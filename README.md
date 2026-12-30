@@ -8,6 +8,8 @@ MXPilot 用本机控制台连接沐曦算力，执行 CUDA → MACA 项目迁移
 
 **[浏览 52 个项目](projects/README.zh-CN.md)** · [英文目录](projects/README.md) · [JSON 清单](projects/catalog.json) · [GitLink 发布记录](docs/C550-projects.md)
 
+**只下载一个项目**。在[中文目录](projects/README.zh-CN.md)中选择 ZIP，解压后运行 `python3 -IB verify.py`。每个包都含中文和英文指南。
+
 |你的目标|打开这里|
 |---|---|
 |看一次实际迁移|[DuoAttention](projects/duo-attention/README.zh-CN.md) 的 [代码改动](projects/duo-attention/bundle/candidate.diff)、[完整修改文件](projects/duo-attention/adapted/) 和 [数值对照](projects/duo-attention/bundle/EVALUATION.zh-CN.md)|

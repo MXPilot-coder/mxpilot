@@ -21,7 +21,18 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-mini-infer-132f9119",
       "original_commit": "3ca955e3a4c999d0981897a7121e835e2e124d19",
       "bundle_tree": "ec0bfe2ab21bbcca910943faaff6fff8c0a88f99",
-      "result": "evidence/result.json"
+      "result": "evidence/result.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/mini-infer-maca.zip",
+        "sha256": "548e5279b672fcbbcffc1682d809a4ade1d9c5a342453fc40bd89ace4c0bbafd",
+        "files": 29,
+        "size": 35527
+      },
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/mini-infer-maca",
+        "head": "689c22f779051dec6a8495d9cf23526ef5c93ce2",
+        "tree": "d14880c5847c1ed99e1389b21c665c8b98c57035"
+      }
     },
     {
       "title": "DuoAttention",
@@ -43,7 +54,18 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-duo-attention-4c14327b",
       "original_commit": "7e675d597decbafb0f4cf4ec3adcba0b18db1fe0",
       "bundle_tree": "13c9ef8454b8f0a22d154178dd17f137057e11ce",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/duo-attention-maca.zip",
+        "sha256": "bbbbb33ef9cc51553c5de966a88ccb1e5ec01f5c8ea6fa81ef17e81e24bafa5b",
+        "files": 32,
+        "size": 60761
+      },
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/duo-attention-maca",
+        "head": "b9b6d1e3c62540311b01a98dc6da09a1db79a0c7",
+        "tree": "1d570b2bc2a01f2d68697f01032ed6a0e5d5d5ea"
+      }
     },
     {
       "title": "Fast Transformers",
@@ -65,7 +87,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-fast-transformers-32c96a14",
       "original_commit": "5dc1f92fe88a704ef6f986f0716b9a352bf8d700",
       "bundle_tree": "a17179bcb861c878fec9d2c4be5e9605fe983a38",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/fast-transformers-maca.zip",
+        "sha256": "8e723b4bde5c4a6406a0b594aed85bf3a2e2b9a3519e6563ee358e34f75b8d4c",
+        "files": 25,
+        "size": 29466
+      },
+      "standalone": null
     },
     {
       "title": "KIVI",
@@ -87,7 +116,18 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-kivi-5dafedbb",
       "original_commit": "58e1aad69899ac33ce9bd06070843cf276a97081",
       "bundle_tree": "e1ca435ca374a51d3e75fa05a916caeab777f7e8",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/kivi-maca.zip",
+        "sha256": "2ff10688b74cab8b2c3ca1e82b5006342e9aed79317306cb9192f8d6ca8573f4",
+        "files": 26,
+        "size": 39109
+      },
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/kivi-maca",
+        "head": "7ffc660c0301df5578a2a78d0173bae2cd07db88",
+        "tree": "26a69cbd2e9aba6a30581bd33edaa816fd1c99f3"
+      }
     },
     {
       "title": "LMCache",
@@ -109,7 +149,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-lmcache-516adbd3",
       "original_commit": "d6c379cfe4549ac2d9f8f42392c91d01c8dcbf91",
       "bundle_tree": "3a41c8cb7eb048a6c6589b0bc1b895a00713d88a",
-      "result": "raw-evaluation.json"
+      "result": "raw-evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/lmcache-maca.zip",
+        "sha256": "c16e583997ff5e5a55343f721d98e04780d93ba76934a746784dd7f63af55c93",
+        "files": 27,
+        "size": 37696
+      },
+      "standalone": null
     },
     {
       "title": "LMDeploy",
@@ -131,7 +178,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-lmdeploy-bab0399b",
       "original_commit": "c7022153c845a20e07a65aeda9a4007f97370d96",
       "bundle_tree": "83e00a1d129b034001e6cf5146aab9c74b9dfa88",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/lmdeploy-maca.zip",
+        "sha256": "0b7bae65e2285c6d81566b245bb7f89c3eb502615476b5d98ca78ec8bafcfef6",
+        "files": 26,
+        "size": 40632
+      },
+      "standalone": null
     },
     {
       "title": "Longformer",
@@ -153,7 +207,18 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-longformer-4f123d47",
       "original_commit": "704e8f93fc307e87a87c9f0061d89313e1394dad",
       "bundle_tree": "ead6ff6929854af7132f98a516c04ce97a408160",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/longformer-maca.zip",
+        "sha256": "94354a537468d30a882bf71166778df6eeb371d5281265502cde20699ffca99c",
+        "files": 34,
+        "size": 54684
+      },
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/longformer-maca",
+        "head": "df433bc232e1fb8c8bb21c83376cd849f0d1cafe",
+        "tree": "fab991075168349b5cb5579827d8bdaec1c70ded"
+      }
     },
     {
       "title": "Mooncake",
@@ -175,7 +240,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-mooncake-12beffaa",
       "original_commit": "dba101237a0b5a45aa8fc878c231659f3a5c6661",
       "bundle_tree": "421874b52cbcd89c0d1a36fb8d542ab6d4291c79",
-      "result": "raw-tcp-evaluation.json"
+      "result": "raw-tcp-evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/mooncake-maca.zip",
+        "sha256": "1363de10b2129085237aed699bfa9d0cefef8157f6a9d37bfa3228c5e44288d5",
+        "files": 20,
+        "size": 25147
+      },
+      "standalone": null
     },
     {
       "title": "Quest",
@@ -197,7 +269,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-quest-3eeaee90",
       "original_commit": "4481e19cafed9ad69d460f8d24d2f5d356af57ef",
       "bundle_tree": "e6e567463ffab25681033c2ed17f471020380ed8",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/quest-maca.zip",
+        "sha256": "374348769825dd11054f6185293700e4ebac0135c0d9a311e792bb4e6e94f23f",
+        "files": 26,
+        "size": 33768
+      },
+      "standalone": null
     },
     {
       "title": "Optimum Quanto",
@@ -219,7 +298,18 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-optimum-quanto-bdd8d091",
       "original_commit": "1af743feb697e627d2d18b5ac62a37e5354ee9ca",
       "bundle_tree": "fc0be09a3bf5deff8bb468b286f231ddacbb27fe",
-      "result": "evidence/result.json"
+      "result": "evidence/result.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/optimum-quanto-maca.zip",
+        "sha256": "ea4f26f59753947ac4b591d06e288946c67430e50503215adbd956be4807d3fe",
+        "files": 39,
+        "size": 57681
+      },
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/optimum-quanto-maca",
+        "head": "0cc91794427ec1a864bacc92cc6c7eafc119879a",
+        "tree": "c4eb622b054f8698a2a36d9ab0b69375234da7eb"
+      }
     },
     {
       "title": "bitsandbytes",
@@ -241,7 +331,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-bitsandbytes-1820a707",
       "original_commit": "dbe3e63b0cbcbf0eedb102c11b6e9453fcd304ca",
       "bundle_tree": "ab44ef103d7b903738ceff6489d5075e5118ad8b",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/bitsandbytes-maca.zip",
+        "sha256": "7600e49acd1e474bd33fd7cfc31dc87cd0b6a5fdd2add65f43c69b422b24a04d",
+        "files": 30,
+        "size": 45639
+      },
+      "standalone": null
     },
     {
       "title": "GPTQ",
@@ -263,7 +360,18 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-gptq-df3acaba",
       "original_commit": "749b12fe149ee9ca855971787272684ddef89302",
       "bundle_tree": "f41156128bec94f4229558f3b51ee8b6320db58e",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/gptq-maca.zip",
+        "sha256": "d3a5ec1802aa35276514a0a88fa77496a73c6d771159b607c9c2dca59bff2f18",
+        "files": 25,
+        "size": 38714
+      },
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/gptq-maca",
+        "head": "dc9eb848a3b92a4e4b90a296ac7a2ca6650e8e4a",
+        "tree": "5cb47dc3985375de02e49e0deaae023ccd7a826f"
+      }
     },
     {
       "title": "HQQ",
@@ -285,7 +393,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-hqq-550e27d2",
       "original_commit": "a7f9792c3bc916670f70b13d7b943280b27c643c",
       "bundle_tree": "a2d52cebfd233977221f981a055351052643c285",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/hqq-maca.zip",
+        "sha256": "b1492ff6bc5cf1109ee4abdd78a548d76b569606a3f7d9e79490e183f4374e52",
+        "files": 26,
+        "size": 42894
+      },
+      "standalone": null
     },
     {
       "title": "Neural Compressor",
@@ -307,7 +422,18 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-neural-compressor-a4bc1668",
       "original_commit": "645e43a8a4c332cf0d10728a2397a07ebda195fe",
       "bundle_tree": "77b02bce0e8512a7b03b6271d6c99596ca723ab8",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/neural-compressor-maca.zip",
+        "sha256": "1efb1d870b5a21f07643edbd1f5cf9b551fb8395acf3e4e6166bbcf474cd283d",
+        "files": 26,
+        "size": 45828
+      },
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/neural-compressor-maca",
+        "head": "16d37d2a982ec051936bce7339a23e894179f8cf",
+        "tree": "fa87d52f6943dda0e100d55139abaa6d9e4e8c22"
+      }
     },
     {
       "title": "QuaRot",
@@ -329,7 +455,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-quarot-f14f2c0d",
       "original_commit": "d66c9f1d1f391b444b3f138fa9eb66caebbb08db",
       "bundle_tree": "49f73ab52efec1d3043feabe8857d2a3cb70381a",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/quarot-maca.zip",
+        "sha256": "fe13dbc72fbdd358e83ad58b71939bce718f87e0c1e040418cd5c18c4f725b4b",
+        "files": 26,
+        "size": 54754
+      },
+      "standalone": null
     },
     {
       "title": "QuIP#",
@@ -351,7 +484,18 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-quip-sharp-0d062cd2",
       "original_commit": "5411b135760166ded528bd506d5d67d0327c4e51",
       "bundle_tree": "70c7a79e6c0ec8fc7db8f536f7fdecda729e1802",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/quip-sharp-maca.zip",
+        "sha256": "c0e20093fb7afc7bad426dfe6c809f9df7e09da68e06751c4e67d6f0cd567d54",
+        "files": 30,
+        "size": 83317
+      },
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/quip-sharp-maca",
+        "head": "f06097c0f91574365c695bd0da3b032d19a6742b",
+        "tree": "e8b85284c8be7dada69bc5969b3993c1fe808bca"
+      }
     },
     {
       "title": "SmoothQuant",
@@ -373,7 +517,18 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-smoothquant-eb9a98b7",
       "original_commit": "beeda85a88c48073f3d9906301f9c57f311e3f58",
       "bundle_tree": "8ced2aa4af825611c7c28dabcac91e8d60504452",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/smoothquant-maca.zip",
+        "sha256": "0d3239373b5f1e4ee08828697a8bb5170be777cc7280523bf16fd21f118986b5",
+        "files": 26,
+        "size": 40022
+      },
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/smoothquant-maca",
+        "head": "f116d974287a5168f7a6e47943c4fa11b56f01e7",
+        "tree": "a3aa1cf6eccc0349df71fae23a7cfd2eb7e8ca76"
+      }
     },
     {
       "title": "SqueezeLLM",
@@ -395,7 +550,18 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-squeezellm-21fd49f9",
       "original_commit": "07f99f009e9656af0d9b76d2905b251a5386514d",
       "bundle_tree": "8a69965e33ea31446e9ff098da70e2e38aeb5e45",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/squeezellm-maca.zip",
+        "sha256": "cded4c4d714c5b895a31332292ec39c2abc456b9bcf0af058e0b4a5a39b79528",
+        "files": 25,
+        "size": 30600
+      },
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/squeezellm-maca",
+        "head": "69745248444351b969326c1043c603c7bceb30df",
+        "tree": "d65a73dda66a81c1c2b418cd9d56fbe743b035b9"
+      }
     },
     {
       "title": "Vector Quantize PyTorch",
@@ -417,7 +583,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-vector-quantize-pytorch-92a38e34",
       "original_commit": "cc089e399edc573591f8eb10944232b68396ed11",
       "bundle_tree": "252937f32d4f2ab81fad143f69fa88a7826eba48",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/vector-quantize-pytorch-maca.zip",
+        "sha256": "0d6b3e439fa1e7538773653f35d30154f3fd235b35e33487a15ea02913052ce2",
+        "files": 26,
+        "size": 45857
+      },
+      "standalone": null
     },
     {
       "title": "LitServe",
@@ -439,7 +612,18 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-litserve-32d71703",
       "original_commit": "0a75b512cbc53e2a6149988ab45f255abe088437",
       "bundle_tree": "152cd2df0412c2beff4a604c1a4c27354ea091db",
-      "result": "evaluation.json"
+      "result": "evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/litserve-maca.zip",
+        "sha256": "2849442d6cb7f8313fe1aeff43e833bf413a7c6fc7f1a050bf69cbf7ab1d1904",
+        "files": 41,
+        "size": 95535
+      },
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/litserve-maca",
+        "head": "bb665099c8b3518afcf5b3a47b5cc7ac6eb3d146",
+        "tree": "da08af7e7deda629bd3ceb849b55b4359c4a91a3"
+      }
     },
     {
       "title": "LightLLM",
@@ -461,7 +645,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-lightllm-d6cedf65",
       "original_commit": "b5c4ad590c6be2e0c81df1aeca12d4b2cd465e0e",
       "bundle_tree": "81f2705a1ab90dbf84e36456a15c989a507b391a",
-      "result": "holdout/evaluation.json"
+      "result": "holdout/evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/lightllm-maca.zip",
+        "sha256": "7a9a254fa8487ebf16569c4d2634eeb7cd283348963d1007b5d721118df8c7a6",
+        "files": 53,
+        "size": 86359
+      },
+      "standalone": null
     },
     {
       "title": "SGLang-MetaX",
@@ -483,7 +674,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-sglang-5c52ca40",
       "original_commit": "2b7c3b1c0631c5d98a7c21a4493cb3c0d2b8cd94",
       "bundle_tree": "215f96f2e35df9a16d70c14b72fb11fc080dd0fc",
-      "result": "evaluation.json"
+      "result": "evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/sglang-maca.zip",
+        "sha256": "296148121110c0d64e6402c753d975ce572bb0e2e90c5fecde657f02eb83c8e2",
+        "files": 30,
+        "size": 46095
+      },
+      "standalone": null
     },
     {
       "title": "Transformers",
@@ -505,7 +703,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-transformers-e5346d3a",
       "original_commit": "c176b73fa96355dc74be755609eda220caf00d91",
       "bundle_tree": "67f1b270833c33450cda07905defe8044b729993",
-      "result": "evaluation.json"
+      "result": "evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/transformers-maca.zip",
+        "sha256": "4151231e41fae6e6018ba1eec884482e8747500416db56cca25b76674fb63e7a",
+        "files": 26,
+        "size": 37080
+      },
+      "standalone": null
     },
     {
       "title": "vLLM",
@@ -527,7 +732,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-vllm-590a2bad",
       "original_commit": "8c8c9f09fad5b9b0102892a1960e8cab0b9d9cd5",
       "bundle_tree": "79d0954e284f320267d0eeb7e554a6393d9ed6cc",
-      "result": "pd-evaluation.json"
+      "result": "pd-evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/vllm-maca.zip",
+        "sha256": "c65aae471dc0ab52e3d22ef982f3c0f059a4450d1ede7dba5c73ff69550e700b",
+        "files": 29,
+        "size": 41462
+      },
+      "standalone": null
     },
     {
       "title": "CTranslate2",
@@ -549,7 +761,18 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-ctranslate2-675c7abf",
       "original_commit": "5998cf52d2f32e43389097e973200de46f581d15",
       "bundle_tree": "817bb240020dcd3c5e2dc10eaed5de1cc0153ac0",
-      "result": "results/result.json"
+      "result": "results/result.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/ctranslate2-maca.zip",
+        "sha256": "0d1962bb509951384949cf46c8614699add135682c110a33d1fdeb70631f4c0f",
+        "files": 118,
+        "size": 193699
+      },
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/ctranslate2-maca",
+        "head": "f35793fe6fcd554f5449e673165e647ecfe86885",
+        "tree": "7b5862b5614dd316ed83d2da02f1732af01fd6e7"
+      }
     },
     {
       "title": "DeepInfer",
@@ -571,7 +794,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-deepinfer-5c74adfc",
       "original_commit": "01f3e52e4faf1abd9ab1950eef7bb6d7a9beb19d",
       "bundle_tree": "c88fd9cf3adea0f4acfb2d2db6fb8520cda7f7e9",
-      "result": "evaluation-repeat.json"
+      "result": "evaluation-repeat.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/deepinfer-maca.zip",
+        "sha256": "a8b3ebfcd23df69398fe88fa9b9234ef25fc46a4172ca4ecbf7f954c533552dc",
+        "files": 30,
+        "size": 34756
+      },
+      "standalone": null
     },
     {
       "title": "FlexLLMGen",
@@ -593,7 +823,18 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-flexllmgen-fb90a79e",
       "original_commit": "e5b97f035da4989d91a19d97e35a7531a329a16b",
       "bundle_tree": "cbf56a76fb01b23c608af24e91ca18bc9e348687",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/flexllmgen-maca.zip",
+        "sha256": "436f3a9cbbe349ed312e102e0e2b0f8a6f5d12bdd6d4e67e8669f0b65435eaea",
+        "files": 25,
+        "size": 44849
+      },
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/flexllmgen-maca",
+        "head": "ac195d11b286603b1cf6ee30ca6d06c6069b165c",
+        "tree": "143ca44e438967a9b4c33081d84758eb3d8b279a"
+      }
     },
     {
       "title": "llama.cpp",
@@ -615,7 +856,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-llama-cpp-1850b235",
       "original_commit": "e503bbacbbeaa882af60f54b682648d1c0b7a60e",
       "bundle_tree": "92a92315335d00365f61721b38cc99b56cde23ef",
-      "result": "qa/guard/smol/evaluation.json"
+      "result": "qa/guard/smol/evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/llama-cpp-maca.zip",
+        "sha256": "171f4dc42f42c7b085ab20cd4a4ac31e862f4c207cc034a34befe7a111162df5",
+        "files": 54,
+        "size": 71426
+      },
+      "standalone": null
     },
     {
       "title": "NanoChat",
@@ -637,7 +885,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-nanochat-f0a12fb0",
       "original_commit": "3632f90d06444fd9648355c34832550ff6460175",
       "bundle_tree": "63837fc363a92fed3577577db362356daf15401d",
-      "result": "evaluation.json"
+      "result": "evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/nanochat-maca.zip",
+        "sha256": "dc284e02c6b8260145bf70f82cf33c1283c3e5548b9f0cc33f0314e890f2bba8",
+        "files": 21,
+        "size": 31175
+      },
+      "standalone": null
     },
     {
       "title": "Punica",
@@ -659,7 +914,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-punica-68ce9af7",
       "original_commit": "e1069e77b172a1c52e807e2af36566af9ffff4f0",
       "bundle_tree": "d2dfb06de673539ca530413ff66aae81aecd4668",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/punica-maca.zip",
+        "sha256": "9730e7801a521078fa6825bd059376d976c2401c09b03a107bebc78ab1c90987",
+        "files": 28,
+        "size": 41187
+      },
+      "standalone": null
     },
     {
       "title": "FAISS",
@@ -681,7 +943,18 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-faiss-fcf34f80",
       "original_commit": "9fc19fb3954b75489b11eb382f2c235c283f7f4b",
       "bundle_tree": "d14c1810bc6ed4dc2f085287e2ee5004637272a1",
-      "result": "release-replay/replay.json"
+      "result": "release-replay/replay.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/faiss-maca.zip",
+        "sha256": "f20356134343623bc1a696eb7345b07d21ba8818fb779d869a2d187fa70adf8d",
+        "files": 120,
+        "size": 347352
+      },
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/faiss-maca",
+        "head": "29df3833cb6f5a07491fa00a8f49c660f49971b4",
+        "tree": "95c823bd67af124c00939e63e135891365afad16"
+      }
     },
     {
       "title": "Sentence Transformers",
@@ -703,7 +976,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-sentence-transformers-28f400cd",
       "original_commit": "f06ce9e45f429ba62b80327b560c846f58f2384b",
       "bundle_tree": "fa1e545971ae1009063f82a6e60fe9a039ca3b52",
-      "result": "evaluation.json"
+      "result": "evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/sentence-transformers-maca.zip",
+        "sha256": "323ba441e71d2d8fc9003690c218a7cab3d4c56f6f7f0bfdb72b1cd2328799d4",
+        "files": 22,
+        "size": 50167
+      },
+      "standalone": null
     },
     {
       "title": "Deformable DETR",
@@ -725,7 +1005,18 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-deformable-detr-38a0a487",
       "original_commit": "491350ae2ad772d76200c617b1d01f6f59fb3a49",
       "bundle_tree": "41fedfedb605b7607729414bcab593ba720b4514",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/deformable-detr-maca.zip",
+        "sha256": "45b3db5555c8ce7fb2ef276c5c8d496e03839038b5b099e7d8c4b4d3226e0694",
+        "files": 33,
+        "size": 55880
+      },
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/deformable-detr-maca",
+        "head": "efcc88a4cc5bbb54a7e381c6c63966f604d7bd90",
+        "tree": "b541fa55dc2eac538eb6d63af3ec4f3ebb5f1955"
+      }
     },
     {
       "title": "MMagic",
@@ -747,7 +1038,18 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-mmagic-fba3cbb0",
       "original_commit": "ad229e158cd0bdb437e5c072e1ce197680c9c89c",
       "bundle_tree": "b84791db6da67cab4b7986433dd0629ca8359cef",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/mmagic-maca.zip",
+        "sha256": "317bf8961d5ebeae3a2a2d3f6d8165f814ad7c17adc6b78eec95898cad3cf6e5",
+        "files": 33,
+        "size": 54975
+      },
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/mmagic-maca",
+        "head": "8fd139c753f322b5adb81ac62c76999d8858bc62",
+        "tree": "2630e8dc626912174a25dc1c3bb3cfb81c1e5bab"
+      }
     },
     {
       "title": "PyTorch3D",
@@ -769,7 +1071,18 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-pytorch3d-dc021e28",
       "original_commit": "cbee01ad3856108cd7fb9fc0913faec51112459c",
       "bundle_tree": "59ecdbcba28606994957e2cc933d7dfcdb0df3b2",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/pytorch3d-maca.zip",
+        "sha256": "4476f0b44fb6091338f6e66274646ec79b61cc8c76bd8cc4c6314abe1d9e18be",
+        "files": 29,
+        "size": 39752
+      },
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/pytorch3d-maca",
+        "head": "64456bf3ac1f0dcf7579191e2549fc3ab98a0bc4",
+        "tree": "c9905d50bd9bae2d2483528b8ec6052ae395db3d"
+      }
     },
     {
       "title": "PyTracking",
@@ -791,7 +1104,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-pytracking-94092564",
       "original_commit": "40d7830cb6220d10919fd1a8b36961b552a27739",
       "bundle_tree": "38d0c6872400f5bedbef93e7d3949d8f0248576c",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/pytracking-maca.zip",
+        "sha256": "fd75f312d5e766b7ba1f995e57bd006f388efa75ea6e2507e69334bd6fbcf51a",
+        "files": 27,
+        "size": 57661
+      },
+      "standalone": null
     },
     {
       "title": "HiFi-GAN",
@@ -813,7 +1133,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-hifi-gan-e91b0502",
       "original_commit": "c75a79dab6f5d26edda3e1bf865c016323f2b58e",
       "bundle_tree": "bfa577c1be23bb34cb252ce0e2776f3b77eb33a4",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/hifi-gan-maca.zip",
+        "sha256": "bfca5754d4637afd403bdd4fc746ebf2fff092de2a5bb3734d10178d21f7f56c",
+        "files": 26,
+        "size": 33279
+      },
+      "standalone": null
     },
     {
       "title": "Tacotron 2",
@@ -835,7 +1162,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-tacotron2-2e6ddc7b",
       "original_commit": "595d738b0fb7d121971bd2d550b7eb1bbcf92813",
       "bundle_tree": "f4779ccb220aa22b8a473deb1af601aebc76342c",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/tacotron2-maca.zip",
+        "sha256": "d96d6c7019e18bd56f68ffbb20c63d023d32775c1c11e97833be7acced0235fa",
+        "files": 27,
+        "size": 36906
+      },
+      "standalone": null
     },
     {
       "title": "WaveGlow",
@@ -857,7 +1191,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-waveglow-41e7263d",
       "original_commit": "f412d795683e31586a3e2fcd99196e30f12d48d6",
       "bundle_tree": "959eba11cef5a449888405edd1144816b91c2cac",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/waveglow-maca.zip",
+        "sha256": "a1a28a8f6883fe7814b1ae055522151aa5414788565014f735547c4a3d8f36e4",
+        "files": 25,
+        "size": 32534
+      },
+      "standalone": null
     },
     {
       "title": "WaveRNN",
@@ -879,7 +1220,18 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-wavernn-ab288ad1",
       "original_commit": "b1593f674ea0e11bed7640e7fadb2e67b4bd2df8",
       "bundle_tree": "0dc288aad9f4efa5de86cb548b7fa7600aff4967",
-      "result": "results.json"
+      "result": "results.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/wavernn-maca.zip",
+        "sha256": "34891cdd7f2a56c22c64c085fe015f05258b8f2a61726f316e161dbf41bdf3a8",
+        "files": 26,
+        "size": 36470
+      },
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/wavernn-maca",
+        "head": "04ee48c152efa36b336e1cd0bcb8443b360755a8",
+        "tree": "08efce9e75482cd54e86dc0bba69c18d4aefe2ac"
+      }
     },
     {
       "title": "whisper.cpp",
@@ -901,7 +1253,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-whisper-cpp-b3f9f8da",
       "original_commit": "18debe4c376151178fa37ca6500bc860890e54cb",
       "bundle_tree": "179874b0fb2d3b9f288f5a279a342301ce978c79",
-      "result": "evaluation.json"
+      "result": "evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/whisper-cpp-maca.zip",
+        "sha256": "d6daeda6d9716cf0b1f2f87299b40ddb5dca20465eafabedbd1b79750522e327",
+        "files": 25,
+        "size": 27792
+      },
+      "standalone": null
     },
     {
       "title": "Guidance",
@@ -923,7 +1282,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-guidance-11f2950f",
       "original_commit": "ace0d44c94ee737862c0fdfe97467043905678bb",
       "bundle_tree": "ec8bfebcc3a3dbc77389ee6ea010b532ce0f0fe1",
-      "result": "evaluation.json"
+      "result": "evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/guidance-maca.zip",
+        "sha256": "537af5bbfb10cf3715cd0f2e3146112cc7af12c394aabf985129f472e05f29b3",
+        "files": 27,
+        "size": 28414
+      },
+      "standalone": null
     },
     {
       "title": "LLGuidance",
@@ -945,7 +1311,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-llguidance-a8facc25",
       "original_commit": "2f82248c52474ff5228805f0e75c815dc1e8f4a3",
       "bundle_tree": "d4ef83f859f7804831fd3f4784d374594da50ea4",
-      "result": "evaluation.json"
+      "result": "evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/llguidance-maca.zip",
+        "sha256": "e75551a80e3d7f0902187f0647622786325cd92d48b4ca64e33d3a91949d78fe",
+        "files": 27,
+        "size": 29159
+      },
+      "standalone": null
     },
     {
       "title": "LM Format Enforcer",
@@ -967,7 +1340,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-lm-format-enforcer-0e075ecf",
       "original_commit": "d34ef7c8a950cb73ebfbc5302a082ef5d83e6d46",
       "bundle_tree": "e27942ac680acffae245a2def434eba1eada9177",
-      "result": "evaluation.json"
+      "result": "evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/lm-format-enforcer-maca.zip",
+        "sha256": "8c2c2b2daec43e69373ed9a270b3871a433104ae042bb2cdde3bfe9dbb037d34",
+        "files": 27,
+        "size": 26793
+      },
+      "standalone": null
     },
     {
       "title": "Outlines",
@@ -989,7 +1369,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-outlines-9bd220e9",
       "original_commit": "d57d395e2148c79ade2526433c855e2ae1690811",
       "bundle_tree": "3845bc0ad42c19328b2296191e3736ed9e1b2fc9",
-      "result": "evaluation.json"
+      "result": "evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/outlines-maca.zip",
+        "sha256": "e9b025bb7458f232a46e1711a68b78a0d5800c7d2b975c5321308b2e8e9885b8",
+        "files": 27,
+        "size": 32789
+      },
+      "standalone": null
     },
     {
       "title": "XGrammar",
@@ -1011,7 +1398,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-xgrammar-6e37fb36",
       "original_commit": "04a0faa164fdb9e8b178e7f7613675c095082b42",
       "bundle_tree": "205890946e5527584326c5402dbc69fda2037866",
-      "result": "evaluation.json"
+      "result": "evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/xgrammar-maca.zip",
+        "sha256": "e97c48de77d5a890ec4754085579bb1a406959e6d50b931f04bb8225d9116af7",
+        "files": 27,
+        "size": 35604
+      },
+      "standalone": null
     },
     {
       "title": "Instructor",
@@ -1033,7 +1427,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-instructor-4febaa47",
       "original_commit": "2fd3c022a2a3421019b85d94328564e3001a00b9",
       "bundle_tree": "7658abe02609d44380b5262335f0e9a3d75705f3",
-      "result": "evaluation.json"
+      "result": "evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/instructor-maca.zip",
+        "sha256": "7866132192da50f7d072922e6587feddd4b6acace9944a6c25fd0fd6ce598af5",
+        "files": 28,
+        "size": 35613
+      },
+      "standalone": null
     },
     {
       "title": "LangChain OpenAI",
@@ -1055,7 +1456,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-langchain-b2e91015",
       "original_commit": "7ef69043feabf3a2e63824c74b317338b7b1fe20",
       "bundle_tree": "70893c95fc3d3d3739f527a3592b414189aece62",
-      "result": "evaluation.json"
+      "result": "evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/langchain-maca.zip",
+        "sha256": "8190e1ba2874ebbbae4972bc390f611e37e4d8efe347fc505b1177f0beffcc83",
+        "files": 28,
+        "size": 35398
+      },
+      "standalone": null
     },
     {
       "title": "OpenAI Agents SDK",
@@ -1077,7 +1485,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-openai-agents-python-788131d4",
       "original_commit": "834a619c74e28ecd7fe9cb59eb7ddd6f00d8141a",
       "bundle_tree": "3714ba272d591bcd958fec81d1c5a3bd2b8bc903",
-      "result": "evaluation.json"
+      "result": "evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/openai-agents-python-maca.zip",
+        "sha256": "a54d007baee9658b937701e7b416c5046fbb4ecc14ae4af88477335ee32358e5",
+        "files": 28,
+        "size": 36074
+      },
+      "standalone": null
     },
     {
       "title": "OpenAI Python",
@@ -1099,7 +1514,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-openai-python-478b5bc7",
       "original_commit": "d59bdc8efd22f3c812bdd06e9a49d9add3b094f3",
       "bundle_tree": "2c850472f5fc60c694c59e5d78b4e4dd09603ec4",
-      "result": "evaluation.json"
+      "result": "evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/openai-python-maca.zip",
+        "sha256": "f6561dabc90c7ecff0cb6a3fe7a1d5145a20316ef806b24a330837408164c29d",
+        "files": 28,
+        "size": 42487
+      },
+      "standalone": null
     },
     {
       "title": "Pydantic AI",
@@ -1121,7 +1543,14 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-pydantic-ai-d7df01fd",
       "original_commit": "0c6c35a95b4bcf3ba952a4b363b9780503eab569",
       "bundle_tree": "6182354816f5d7175989f7028a473f6337ce6943",
-      "result": "evaluation.json"
+      "result": "evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/pydantic-ai-maca.zip",
+        "sha256": "b692dbd6e466108e125acd1a9044ccb60c28895af7a0f2090766537822c790f9",
+        "files": 28,
+        "size": 36027
+      },
+      "standalone": null
     },
     {
       "title": "NVBench",
@@ -1143,7 +1572,20 @@
       "original_url": "https://www.gitlink.org.cn/MXPilot/maca-nvbench-58f65bad",
       "original_commit": "8cd557cee983c031234c30eb3c548686a37c913f",
       "bundle_tree": "c983ba3caa7a56208704a22b1b5d8cece8d02598",
-      "result": "evaluation.json"
+      "result": "evaluation.json",
+      "project_zip": {
+        "url": "https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/nvbench-maca.zip",
+        "sha256": "80134d3e96c8080dc17c1b67ebf4050df6169278742987d5aa6f04d4ea1397c4",
+        "files": 62,
+        "size": 66542
+      },
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/nvbench-maca",
+        "head": "9b3b7c10a100e2a9c5701061bdbfc016c4ac32a4",
+        "tree": "fbd56bd8340ede7847467a5cfd3753328b4d0a3c"
+      }
     }
-  ]
+  ],
+  "standalone_count": 19,
+  "download_commit": "61d1b7eabe2059ca243322cfa15bcdf75b73cabf"
 }

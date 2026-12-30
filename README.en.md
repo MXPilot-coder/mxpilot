@@ -8,6 +8,8 @@ MXPilot connects a local console to MetaX compute over SSH. It runs CUDA-to-MACA
 
 **[Browse all 52 projects](projects/README.md)** · [中文目录](projects/README.zh-CN.md) · [JSON catalog](projects/catalog.json) · [GitLink release history](docs/C550-projects.en.md)
 
+**Need one project?** Pick its ZIP in the [catalog](projects/README.md), extract it and run `python3 -IB verify.py`. Each package includes English and Chinese guides.
+
 |Goal|Open|
 |---|---|
 |Inspect a migration|DuoAttention [patch](projects/duo-attention/bundle/candidate.diff), [complete modified files](projects/duo-attention/adapted/) and [numerical comparisons](projects/duo-attention/bundle/EVALUATION.md)|
