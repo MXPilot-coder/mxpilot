@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": [
+    "ZIP integrity",
+    "no live runtime data in package",
+    "fresh state server startup",
+    "relative runtime path",
+    "real CPU task",
+    "downloadable evaluator source hashes"
+  ],
+  "tokens_checked": 3072
+}

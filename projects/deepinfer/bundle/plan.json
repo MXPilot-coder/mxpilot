@@ -1,0 +1,37 @@
+{
+  "batch_id": "maca-deepinfer-20261202-a",
+  "task_id": "maca-deepinfer-20261202-a/yoco-replay",
+  "upstream": "https://github.com/deepseek-ai/DeepInfer",
+  "source_commit": "68f0edbe7f273b2465303b014a5b763b0d3643df",
+  "source_license": "Apache-2.0",
+  "scope": "Single-C500 mechanism port. DeepInfer's compact and mask replay semantics applied to the final Qwen3 consumer layer; independent Prefill and Decode processes on one device using verified disk handoff.",
+  "model": "Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca",
+  "files": {
+    "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+    "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+  },
+  "documents": [
+    "The team inspected the failure timeline and found that the service had restarted before the request queue recovered. The interim runbook asks the operator to preserve the original logs and verify the state after reconnecting.",
+    "这份记录包含早间推理服务的巡检结果。缓存启用以后先检查回包是否一致，再逐项比较吞吐和延迟。请根据文档继续说明排队期间的行为。",
+    "An engineering notebook lists a fixed model, a fixed tokenizer, input lengths, and a reproducible command. The reader should compare the same request at both ends of the handoff before drawing a conclusion."
+  ],
+  "window_size": 128,
+  "max_backtrack": 12,
+  "keep_tokens": 140,
+  "cases": [
+    {"id":"below-window","prompt_tokens":127,"document":0,"rollback":0},
+    {"id":"exact-boundary","prompt_tokens":140,"document":1,"rollback":12},
+    {"id":"one-over","prompt_tokens":141,"document":2,"rollback":12},
+    {"id":"long-context","prompt_tokens":1024,"document":1,"rollback":12}
+  ],
+  "new_tokens": 8,
+  "max_abs_logit_error": 0.005,
+  "required_gates": [
+    "Native platform preflight preserves the original exit receipt and checks the actual installed accelerator/runtime.",
+    "On one C500, compare full consumer layout with a masked suffix to compact consumer layout, using the same intact producer caches and absolute rotary positions.",
+    "Distinct Prefill and Decode processes verify the handoff file hashes, then compare replay boundary logits and eight greedy continuation tokens. All prompts must pass; compact uses min(prompt_tokens, 140) consumer rows.",
+    "Reject keep_tokens below window plus backtracking, reject too-large rollback, and reject a handoff with a wrong hash. Confirm both actual process IDs in mx-smi."
+  ]
+}

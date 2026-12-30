@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "run_id": "release-wave-20261208/quanto",
+  "source": {
+    "repository_url": "https://github.com/huggingface/optimum-quanto",
+    "commit": "d0b252b64a93df68594cf8674818df509737c77b",
+    "license": "Apache-2.0"
+  },
+  "evidence": {
+    "execution": "direct_ssh",
+    "status": "measured",
+    "outcome": "passed",
+    "evidence_level": "E2",
+    "maca_version": "3.8.4.9",
+    "scope": "C500 backend detection for INT2/INT4 unpack and Qwen3-0.6B mixed quantization."
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "c41d220d2a7516bc6ecbc0ccc958b35986b96dab0bf4bd041173772540bc93fa",
+      "size_bytes": 11622
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "744dbc1f13f6b57e2c17594f1b56a91ceab6cc646a540c44943cafc6a264ab87",
+      "size_bytes": 6738
+    },
+    {
+      "path": "holdout.json",
+      "kind": "manifest",
+      "sha256": "1792653f781fc028fdbbd1bb37f8eb333a83211ae05fb7a0a81d852d94da5ae3",
+      "size_bytes": 731
+    },
+    {
+      "path": "independent.json",
+      "kind": "manifest",
+      "sha256": "9b52b49cd000aa70e1d8661457d69c4cf73d27fd71696a35ff455da5caa4c20e",
+      "size_bytes": 726
+    },
+    {
+      "path": "original.json",
+      "kind": "manifest",
+      "sha256": "2407f19278ef76cdda4ec6e297ed3d756a5f5cb5f357b81545b4c385a1622ae1",
+      "size_bytes": 2359
+    },
+    {
+      "path": "quanto-maca.patch",
+      "kind": "source_diff",
+      "sha256": "b8cbe0725897aa43710e8d2631bbf975348b1ae51358f27de4da7f670cef1702",
+      "size_bytes": 1916
+    },
+    {
+      "path": "quanto-model.py",
+      "kind": "source_code",
+      "sha256": "3b34e7f71c5562b767660a744b2e59a71e3fd5888f7ea39299e000cef88b3d01",
+      "size_bytes": 6979
+    },
+    {
+      "path": "quanto-unpack-corruption.py",
+      "kind": "source_code",
+      "sha256": "5499031c65f2b21ff07447400732ceea25f6bad6156cfcff74066640d7c5443c",
+      "size_bytes": 2375
+    },
+    {
+      "path": "quanto-unpack.py",
+      "kind": "source_code",
+      "sha256": "d59b3cbcfb0f39b9b53854ddb44740a40a579910ada4d103cec095a28a609375",
+      "size_bytes": 1949
+    },
+    {
+      "path": "input-manifest.json",
+      "kind": "manifest",
+      "sha256": "06a426b574c6ab4bb8e9704aba6af9e3d5706e57bc4168282b8ad0a66e7e6849",
+      "size_bytes": 1971
+    },
+    {
+      "path": "control/optimum/quanto/library/extensions/__init__.py",
+      "kind": "source_code",
+      "sha256": "21296ee6031047317ecb0ce786871ba054d73ff32ae0d4ed67b5f1e6a16e8974",
+      "size_bytes": 1325
+    },
+    {
+      "path": "control/optimum/quanto/tensor/weights/qbits.py",
+      "kind": "source_code",
+      "sha256": "38f03e00bd21164238530917c3712f84591f4b114718b096dff8f49cc4ed3c98",
+      "size_bytes": 13326
+    },
+    {
+      "path": "candidate/optimum/quanto/library/extensions/__init__.py",
+      "kind": "source_code",
+      "sha256": "7d33412468a445b4c98ebafce974841543ea143a272469f6440928fcd7e1cfb4",
+      "size_bytes": 1441
+    },
+    {
+      "path": "candidate/optimum/quanto/tensor/weights/qbits.py",
+      "kind": "source_code",
+      "sha256": "5e083b25cfc281a0758b018d3675218555642482bef9f54c7e0bd2f4b2cf76b5",
+      "size_bytes": 13392
+    },
+    {
+      "path": "evidence/candidate-unpack.json",
+      "kind": "report",
+      "sha256": "094668bac0b719f4e482e6ff0856aa1425e254adbed69e8a05beef92e94fc726",
+      "size_bytes": 749
+    },
+    {
+      "path": "evidence/candidate-unpack.txt",
+      "kind": "report",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "evidence/holdout.json",
+      "kind": "report",
+      "sha256": "cec18f11bcb338807d26a04f6012de06749b8476350bbefd39bc76f42ddf439e",
+      "size_bytes": 3648
+    },
+    {
+      "path": "evidence/independent.json",
+      "kind": "report",
+      "sha256": "002a7f0da22305d1edc5f2f23d0af25ff9fc711965d012c88ea175ce0e9ee2ab",
+      "size_bytes": 3667
+    },
+    {
+      "path": "evidence/mutated-input.json",
+      "kind": "report",
+      "sha256": "876df6fcab39f0d8fc13dbaa9c3b3349d4b66f18e194b96d391f20356e6b68a9",
+      "size_bytes": 883
+    },
+    {
+      "path": "evidence/mutated-input.mx-smi.txt",
+      "kind": "report",
+      "sha256": "25ea28c054e7d3604bb6c3f0fb1bba47655cea4be5c812eb46721b05ab7050ca",
+      "size_bytes": 835
+    },
+    {
+      "path": "evidence/result.json",
+      "kind": "correctness_report",
+      "sha256": "8e2f635e1a17cd296ca5f5a52deb4dfa917fb3c02304110f6a2b11115f2e5a82",
+      "size_bytes": 2722
+    },
+    {
+      "path": "evidence/stock-unpack.txt",
+      "kind": "report",
+      "sha256": "9fc7bd553f0ff23f29823e59febba96ba983525c2c04dfa5b409becb203e00dc",
+      "size_bytes": 2023
+    },
+    {
+      "path": "evidence/prior-independent-review.json",
+      "kind": "report",
+      "sha256": "ad401e14b88fc666711a48cc8c41910de389ef38fd9f14409a8769222c386f7b",
+      "size_bytes": 8655
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "24e945cf26cd34a9b1ab4ca05e68a039ec486a9edd6cb6472c84a6bb089d0628",
+      "size_bytes": 1849
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "e90be94a23176745f2fd664eb8a484b092f84fcb3f20d11c9945b5a53b7c2d00",
+      "size_bytes": 452
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "9ff270fecc461b17c874dc05e7ec3cc1494822f5d9118b56f520147da709abba",
+      "size_bytes": 1685
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "0ae07b280c550810ab664cbb0952d04034520a5ee4efedc74631f5bf043d4131",
+      "size_bytes": 433
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "5772aae1b4572886113fbac09e9234fb6cc5f33ce5d0eb2676f74c0386bca9cc",
+      "size_bytes": 1610
+    },
+    {
+      "path": "delivery.json",
+      "kind": "manifest",
+      "sha256": "031d1e0880123fd965fa9cf37ad56344651a23024292df32990ea016b1c5881a",
+      "size_bytes": 4159
+    },
+    {
+      "path": "assessment.json",
+      "kind": "manifest",
+      "sha256": "7ad036802ee584d5d59e7c46754f345038127faa9b201b31b2c7e248f65725c4",
+      "size_bytes": 5676
+    }
+  ],
+  "manifest_sha256": "6b0623b7def61d3e9cf0541978bf926236075f0ea329e0f1537d5aabb221ca83"
+}

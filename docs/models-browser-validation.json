@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "checks": [
+    "asset page and explicit model source dialog",
+    "real model four prompts three A/B repetitions token equality",
+    "RoPE boundary tests paired samples patch manifest hash and exported artifact",
+    "desktop and mobile metrics no horizontal overflow"
+  ],
+  "javascript_errors": [],
+  "llm_run": "run-1da6ba48",
+  "rope_run": "run-d9230c62",
+  "llm_speedup": 1.361119336927101,
+  "llm_groups": {
+    "copy_friendly": {
+      "cases": [
+        "copy-en",
+        "copy-zh"
+      ],
+      "geometric_mean_speedup": 1.8535656356018961
+    },
+    "non_copy": {
+      "cases": [
+        "code",
+        "qa"
+      ],
+      "geometric_mean_speedup": 0.999503774656069
+    }
+  },
+  "rope_speedup": 1.9360701968210927
+}

@@ -1,0 +1,520 @@
+{
+  "task_id": "maca-infra-expansion-20261202-a/lightllm",
+  "run_id": "lightllm-squad-20261203-holdout-01",
+  "plan_sha256": "fc6466ca2a1c3351a06e8375c8db385ef7e18f9c874ef74f15ec99d1f0d7584d",
+  "evaluator_sha256": "cc9759524b6368ede60af16c1dd719cbd6eeb3e7bf0a3ab9c3fecc23604bc8e1",
+  "device": "MetaX C500",
+  "maca_version": "3.3.0.15",
+  "framework": "2.8.0+metax3.3.0.2",
+  "visible_vram_bytes": 68283269120,
+  "checks": {
+    "gpu_worker": {
+      "passed": true
+    },
+    "quality": {
+      "passed": false
+    },
+    "serial_parallel": {
+      "passed": true
+    },
+    "cpu_reference": {
+      "passed": true
+    },
+    "invalid_and_recovery": {
+      "passed": true
+    }
+  },
+  "passed": false,
+  "rows": [
+    {
+      "case": "57092322efce8f15003a7db0",
+      "prompt_sha256": "8947da5c5e40cab0fea68a1cf25a6a5fd3d01e9b1a4841cd14b91b090339fba9",
+      "answer": "BSkyB",
+      "reference_answers": [
+        "BSkyB",
+        "BSkyB",
+        "BSkyB"
+      ],
+      "exact_match": true,
+      "serial_parallel_equal": true
+    },
+    {
+      "case": "570d2417fed7b91900d45c3d",
+      "prompt_sha256": "ad1bdfbecaf25f5663aa9857c0831b291d986940c6e2417002eb6365c7b855fc",
+      "answer": "highly diversified",
+      "reference_answers": [
+        "diversified",
+        "highly diversified",
+        "highly diversified"
+      ],
+      "exact_match": true,
+      "serial_parallel_equal": true
+    },
+    {
+      "case": "57105da9a58dae1900cd699f",
+      "prompt_sha256": "566086b0567b3e7b559479296e245c632aefcb06a7595388c9a9a0632e2c3e9c",
+      "answer": "one-eighth",
+      "reference_answers": [
+        "about one-eighth the number",
+        "about one-eighth",
+        "about one-eighth"
+      ],
+      "exact_match": false,
+      "serial_parallel_equal": true
+    },
+    {
+      "case": "57112686b654c5140001fbd4",
+      "prompt_sha256": "624fb27dca7bffafeb8a5b38f624e508aaf312ee93c2aa0eeba206de3e1bf572",
+      "answer": "Rankine cycle",
+      "reference_answers": [
+        "Rankine",
+        "Rankine cycle",
+        "Rankine cycle",
+        "Rankine cycle"
+      ],
+      "exact_match": true,
+      "serial_parallel_equal": true
+    },
+    {
+      "case": "571a484210f8ca1400304fbe",
+      "prompt_sha256": "5c964333f0325f76e12fdfed9dcca7cf9424f24985458aee32108cf047dc5927",
+      "answer": "hydrogen",
+      "reference_answers": [
+        "helium",
+        "helium",
+        "helium",
+        "helium",
+        "helium"
+      ],
+      "exact_match": false,
+      "serial_parallel_equal": true
+    },
+    {
+      "case": "5725b33f6a3fe71400b8952d",
+      "prompt_sha256": "a48a4c632af4463ff80d70c29d8b4a382e1a63c7bf1640b96c6bba03af1f5b10",
+      "answer": "October 1973",
+      "reference_answers": [
+        "October 1973",
+        "October 1973",
+        "October 1973",
+        "October",
+        "1973"
+      ],
+      "exact_match": true,
+      "serial_parallel_equal": true
+    },
+    {
+      "case": "5725b41838643c19005acb7f",
+      "prompt_sha256": "4d054263b085a6711b52a15f3758b5703e34305fdb7f3eaee8ce3d1e4f580886",
+      "answer": "Project Mercury",
+      "reference_answers": [
+        "Project Mercury",
+        "spacecraft",
+        "Project Mercury",
+        "Apollo",
+        "Project Apollo"
+      ],
+      "exact_match": true,
+      "serial_parallel_equal": true
+    },
+    {
+      "case": "5725c3a9ec44d21400f3d506",
+      "prompt_sha256": "851590e4023f89bc5b2f977f5de49ae38957b489a2eb5f83566fadc4a2c33612",
+      "answer": "Case law by the Court of Justice",
+      "reference_answers": [
+        "international law",
+        "international law",
+        "international law",
+        "international law"
+      ],
+      "exact_match": false,
+      "serial_parallel_equal": true
+    }
+  ],
+  "correct": 5,
+  "samples": 8,
+  "matched_cpu_top3": 37,
+  "cpu_reference_total": 37,
+  "cpu_reference": [
+    {
+      "input_tokens": 178,
+      "tokens": [
+        {
+          "actual": 7347,
+          "reference_top3": [
+            7347,
+            51861,
+            45948
+          ],
+          "passed": true
+        },
+        {
+          "actual": 7891,
+          "reference_top3": [
+            7891,
+            88,
+            45948
+          ],
+          "passed": true
+        },
+        {
+          "actual": 33,
+          "reference_top3": [
+            33,
+            4897,
+            33744
+          ],
+          "passed": true
+        },
+        {
+          "actual": 151645,
+          "reference_top3": [
+            151645,
+            13,
+            320
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "input_tokens": 412,
+      "tokens": [
+        {
+          "actual": 11892,
+          "reference_top3": [
+            11892,
+            611,
+            80956
+          ],
+          "passed": true
+        },
+        {
+          "actual": 398,
+          "reference_top3": [
+            398,
+            84857,
+            32785
+          ],
+          "passed": true
+        },
+        {
+          "actual": 84857,
+          "reference_top3": [
+            84857,
+            16807,
+            151643
+          ],
+          "passed": true
+        },
+        {
+          "actual": 151645,
+          "reference_top3": [
+            151645,
+            25,
+            448
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "input_tokens": 204,
+      "tokens": [
+        {
+          "actual": 603,
+          "reference_top3": [
+            603,
+            3966,
+            9096
+          ],
+          "passed": true
+        },
+        {
+          "actual": 5655,
+          "reference_top3": [
+            5655,
+            69715,
+            36377
+          ],
+          "passed": true
+        },
+        {
+          "actual": 21877,
+          "reference_top3": [
+            21877,
+            1090,
+            89690
+          ],
+          "passed": true
+        },
+        {
+          "actual": 151645,
+          "reference_top3": [
+            151645,
+            279,
+            13
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "input_tokens": 357,
+      "tokens": [
+        {
+          "actual": 22550,
+          "reference_top3": [
+            22550,
+            785,
+            1782
+          ],
+          "passed": true
+        },
+        {
+          "actual": 482,
+          "reference_top3": [
+            482,
+            1103,
+            811
+          ],
+          "passed": true
+        },
+        {
+          "actual": 10775,
+          "reference_top3": [
+            10775,
+            41292,
+            21621
+          ],
+          "passed": true
+        },
+        {
+          "actual": 151645,
+          "reference_top3": [
+            151645,
+            13,
+            151644
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "input_tokens": 238,
+      "tokens": [
+        {
+          "actual": 66129,
+          "reference_top3": [
+            66129,
+            30816,
+            785
+          ],
+          "passed": true
+        },
+        {
+          "actual": 4370,
+          "reference_top3": [
+            4370,
+            58305,
+            42371
+          ],
+          "passed": true
+        },
+        {
+          "actual": 151645,
+          "reference_top3": [
+            151645,
+            13,
+            151644
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "input_tokens": 399,
+      "tokens": [
+        {
+          "actual": 30194,
+          "reference_top3": [
+            30194,
+            16,
+            641
+          ],
+          "passed": true
+        },
+        {
+          "actual": 220,
+          "reference_top3": [
+            220,
+            151645,
+            11
+          ],
+          "passed": true
+        },
+        {
+          "actual": 16,
+          "reference_top3": [
+            16,
+            220,
+            17
+          ],
+          "passed": true
+        },
+        {
+          "actual": 24,
+          "reference_top3": [
+            24,
+            11,
+            267
+          ],
+          "passed": true
+        },
+        {
+          "actual": 22,
+          "reference_top3": [
+            22,
+            151643,
+            21
+          ],
+          "passed": true
+        },
+        {
+          "actual": 18,
+          "reference_top3": [
+            18,
+            17,
+            151643
+          ],
+          "passed": true
+        },
+        {
+          "actual": 151645,
+          "reference_top3": [
+            151645,
+            13,
+            151644
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "input_tokens": 242,
+      "tokens": [
+        {
+          "actual": 7849,
+          "reference_top3": [
+            7849,
+            95909,
+            785
+          ],
+          "passed": true
+        },
+        {
+          "actual": 43562,
+          "reference_top3": [
+            43562,
+            8755,
+            35150
+          ],
+          "passed": true
+        },
+        {
+          "actual": 151645,
+          "reference_top3": [
+            151645,
+            13,
+            2182
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "input_tokens": 477,
+      "tokens": [
+        {
+          "actual": 4207,
+          "reference_top3": [
+            4207,
+            5638,
+            33646
+          ],
+          "passed": true
+        },
+        {
+          "actual": 2329,
+          "reference_top3": [
+            2329,
+            7506,
+            30312
+          ],
+          "passed": true
+        },
+        {
+          "actual": 553,
+          "reference_top3": [
+            553,
+            315,
+            151645
+          ],
+          "passed": true
+        },
+        {
+          "actual": 279,
+          "reference_top3": [
+            279,
+            7513,
+            7154
+          ],
+          "passed": true
+        },
+        {
+          "actual": 7154,
+          "reference_top3": [
+            7154,
+            7513,
+            5473
+          ],
+          "passed": true
+        },
+        {
+          "actual": 315,
+          "reference_top3": [
+            315,
+            151645,
+            13
+          ],
+          "passed": true
+        },
+        {
+          "actual": 11745,
+          "reference_top3": [
+            11745,
+            69686,
+            4599
+          ],
+          "passed": true
+        },
+        {
+          "actual": 151645,
+          "reference_top3": [
+            151645,
+            13,
+            315
+          ],
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "worker_pids": [
+    "1008392"
+  ],
+  "observed_inference_tokens": {
+    "input_tokens": 5014,
+    "output_tokens": 74
+  }
+}

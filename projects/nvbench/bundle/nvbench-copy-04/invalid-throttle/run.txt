@@ -1,0 +1,5 @@
+
+NVBench encountered an error:
+
+/data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/source/nvbench/option_parser.cu:1314: Error handling option `--throttle-threshold 75`:
+/data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/source/nvbench/option_parser.cu:1294: SM throttle sampling is unavailable on MACA.

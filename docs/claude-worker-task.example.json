@@ -1,0 +1,165 @@
+{
+  "example_only": true,
+  "executable": false,
+  "template_notice": "Runner 内部开发示例，不是已授权任务或完整 v1 wire payload。所有金额、资源上限、ID、镜像/evaluator digest、允许路径和策略版本须在计划冻结前核实替换；TaskSpec 子对象单独遵循 OpenAPI。",
+  "schema_version": "mxpilot-worker-task-v1-example",
+  "task_id": "task_example_single_c500_rmsnorm",
+  "requested_agent": {
+    "provider": "claude_code",
+    "reported_model": "Opus 5.5",
+    "capability_test": "required_before_execution",
+    "model_executor_policy": "gpt-6.1",
+    "replacement_policy": "never_silent"
+  },
+  "objective": "在单张实际可见配额的 C500 Worker 上，对一个已登记 adapter_available 的小算子执行固定 commit 的构建、正确性和可比性能验证；若能力、输入或权限不足则结构化 blocked/failed 返回。",
+  "authorization": {
+    "execution_site": "existing_worker_only",
+    "cloud_purchase": false,
+    "cloud_power": false,
+    "gitlink_publish": false,
+    "public_visibility": false,
+    "publisher_credentials_on_worker": false,
+    "max_concurrent_runs": 1,
+    "max_gpus": 1,
+    "max_attempts_per_run": 2,
+    "max_repairs_per_attempt": 1,
+    "effective_limit_rule": "min(example limit, current explicitly authorized policy limit)",
+    "budget": {
+      "currency": "CNY",
+      "per_run_minor": 1200,
+      "daily_minor": 1200,
+      "timezone": "UTC"
+    },
+    "required_decisions": [
+      "budget_exceeded",
+      "new_secret_scope",
+      "license_uncertain",
+      "contract_change",
+      "public_visibility_change"
+    ]
+  },
+  "selection": {
+    "project_id": "REPLACE_WITH_CONTROL_PLANE_PROJECT_ID",
+    "repository_url": "https://github.com/RightNow-AI/autokernel",
+    "source_commit": "77bfaa4b2d45ec19f33d6582080b44c3784929b7",
+    "source_commit_verification": "required_before_freeze",
+    "operator_scope": "RMSNorm only; preserve upstream and isolate MACA candidate",
+    "selection_rule": "这是历史 discovery 的版本线索。须校验对象、许可证与具体文件，完成小范围 adapter 并登记 adapter_available；不存在可隔离入口时 blocked，不执行全仓或静默换 commit。"
+  },
+  "plan": {
+    "project_id": "REPLACE_WITH_CONTROL_PLANE_PROJECT_ID",
+    "estimate_id": "REPLACE_WITH_ESTIMATE_ID",
+    "policy_version": 1,
+    "resource_constraints": {
+      "allowed_tiers_gib": [16],
+      "max_gpus": 1,
+      "preferred_worker_id": null,
+      "prefer_existing": true,
+      "max_cost": {
+        "currency": "CNY",
+        "amount_minor": 1200
+      }
+    },
+    "adapter": {
+      "id": "REPLACE_WITH_REGISTERED_ADAPTER_ID",
+      "version": "REPLACE_WITH_REGISTERED_ADAPTER_VERSION"
+    },
+    "benchmark_profile": "single_gpu_fixed_input_v1",
+    "publish_target_id": null
+  },
+  "task_spec": {
+    "source_commit": "77bfaa4b2d45ec19f33d6582080b44c3784929b7",
+    "model_revision": null,
+    "model_sha256": null,
+    "container_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "adapter": {
+      "id": "REPLACE_WITH_REGISTERED_ADAPTER_ID",
+      "version": "REPLACE_WITH_REGISTERED_ADAPTER_VERSION"
+    },
+    "environment_requirements": [
+      "MetaX C500 visible GPU quota must be reported by heartbeat; 15.25 GiB below is historical example, not a current measurement",
+      "MACA/driver/compiler versions must be captured before execution"
+    ],
+    "allowed_modify_paths": [
+      "REPLACE_WITH_TASK_ALLOWED_PATH"
+    ],
+    "evaluator_sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "input_artifact_ids": [
+      "REPLACE_WITH_INPUT_ARTIFACT_ID"
+    ],
+    "seed": 42,
+    "timing_protocol": "same input and dtype; synchronized device; warmup 10; alternating A/B; 30 repetitions; report median and p95",
+    "max_run_seconds": 900,
+    "max_memory_gib": 15.25,
+    "max_disk_gib": 20,
+    "required_artifacts": [
+      "source_diff",
+      "build_log",
+      "environment",
+      "correctness_report",
+      "benchmark_report",
+      "result_manifest",
+      "checkpoint"
+    ],
+    "model_executor": "gpt-6.1"
+  },
+  "worker_contract": {
+    "enroll": "POST /worker/v1/enroll",
+    "heartbeat": "POST /worker/v1/heartbeat",
+    "claim": "POST /worker/v1/leases/claim",
+    "renew": "POST /worker/v1/leases/{lease_id}/renew",
+    "events": "POST /worker/v1/leases/{lease_id}/events",
+    "artifacts": "POST /worker/v1/leases/{lease_id}/artifacts",
+    "complete": "POST /worker/v1/leases/{lease_id}/complete",
+    "old_fencing_token": "reject",
+    "duplicate_worker_event": "idempotent_by_worker_event_id_and_sequence"
+  },
+  "completion_contract": {
+    "v1_outcome_enum": [
+      "accelerated",
+      "no_gain",
+      "partial",
+      "failed",
+      "cancelled",
+      "deferred"
+    ],
+    "success_rule": "only after correctness, comparable performance, required artifacts, digest and environment checks pass",
+    "correctness_required": true,
+    "performance_required": true,
+    "publisher": "separate_local_or_control_plane_service; receives verified artifact manifest only",
+    "final_files": [
+      "result.json",
+      "report.md",
+      "checkpoint.json"
+    ]
+  },
+  "preflight_gates": [
+    "validate source commit exists and license permits scoped work",
+    "replace all REPLACE placeholders and all-zero container/evaluator digests with verified values",
+    "register canonical adapter ID and version after isolated implementation is ready",
+    "obtain active policy version and effective authorization; example budget is not a provider quote",
+    "replace memory/disk/time caps with verified planned limits no greater than actual quota",
+    "freeze evaluator and input artifact bytes before candidate writer starts",
+    "capability-test user-reported Claude Code Opus 5.5 only if model invocation is authorized"
+  ],
+  "acceptance_profile": {
+    "operator": "rmsnorm",
+    "contract": "2D contiguous FP16; no affine weight; FP32 accumulation; epsilon=1e-6",
+    "main_shapes": [[256, 1024], [1024, 4096], [2048, 4096]],
+    "atol": 0.01,
+    "rtol": 0.01,
+    "boundary_requirements": ["small shape", "non power-of-two width", "zero input", "large and small finite values", "multiple seeds", "explicit rejection outside contract"],
+    "baseline_kind": "same_device_pytorch_expression",
+    "cuda_hardware_baseline": "not_available_in_template",
+    "minimum_speedup_required": false,
+    "evaluator_config_location": "separate frozen input artifact; not additional TaskSpec fields"
+  },
+  "do_not_do": [
+    "do not use browser session credentials for Worker endpoints",
+    "do not print or persist secrets, access tokens, private keys or signed URLs",
+    "do not modify evaluator, container, input artifacts, acceptance thresholds or source commit",
+    "do not claim CPU, simulator or historical evidence as a new MACA GPU measurement",
+    "do not buy cloud resources, publish Gitlink, open PR or merge",
+    "do not silently replace gpt-6.1 or the reported Opus 5.5 model"
+  ]
+}

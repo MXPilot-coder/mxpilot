@@ -1,0 +1,1011 @@
+{
+  "serial": [
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          "Denver Broncos"
+        ],
+        "count_output_tokens": 3,
+        "finish_reason": "stop",
+        "prompt_tokens": 239,
+        "tokens": [
+          {
+            "id": 95201,
+            "logprob": -0.0002222904295194894,
+            "cumlogprob": -0.0002222904295194894,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 239,
+            "text": "Denver"
+          },
+          {
+            "id": 41594,
+            "logprob": -9.918704745359719e-05,
+            "cumlogprob": -0.0001607387384865433,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 239,
+            "text": " Broncos"
+          },
+          {
+            "id": 151645,
+            "logprob": -0.0010972080053761601,
+            "cumlogprob": -0.00047289518018563587,
+            "special": true,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 239,
+            "text": ""
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 239,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    },
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          "Nobel Prize"
+        ],
+        "count_output_tokens": 4,
+        "finish_reason": "stop",
+        "prompt_tokens": 372,
+        "tokens": [
+          {
+            "id": 45,
+            "logprob": -0.3628090023994446,
+            "cumlogprob": -0.3628090023994446,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 372,
+            "text": "N"
+          },
+          {
+            "id": 77106,
+            "logprob": -6.819004192948341e-05,
+            "cumlogprob": -0.1814385950565338,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 372,
+            "text": "obel"
+          },
+          {
+            "id": 31193,
+            "logprob": -0.0005433246842585504,
+            "cumlogprob": -0.12114017208417256,
+            "special": false,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 372,
+            "text": " Prize"
+          },
+          {
+            "id": 151645,
+            "logprob": -0.01574581302702427,
+            "cumlogprob": -0.09479158371686935,
+            "special": true,
+            "count_output_tokens": 4,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 372,
+            "text": ""
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 372,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    },
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          "Rollo"
+        ],
+        "count_output_tokens": 3,
+        "finish_reason": "stop",
+        "prompt_tokens": 228,
+        "tokens": [
+          {
+            "id": 49,
+            "logprob": -0.0006748330197297037,
+            "cumlogprob": -0.0006748330197297037,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 228,
+            "text": "R"
+          },
+          {
+            "id": 27961,
+            "logprob": -6.9141628955549095e-06,
+            "cumlogprob": -0.0003408735792618245,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 228,
+            "text": "ollo"
+          },
+          {
+            "id": 151645,
+            "logprob": -0.005424522794783115,
+            "cumlogprob": -0.002035423337171475,
+            "special": true,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 228,
+            "text": ""
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 228,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    },
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          "Thomas Edison"
+        ],
+        "count_output_tokens": 3,
+        "finish_reason": "stop",
+        "prompt_tokens": 277,
+        "tokens": [
+          {
+            "id": 41393,
+            "logprob": -0.01076071709394455,
+            "cumlogprob": -0.01076071709394455,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 277,
+            "text": "Thomas"
+          },
+          {
+            "id": 73776,
+            "logprob": 0.0,
+            "cumlogprob": -0.005380358546972275,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 277,
+            "text": " Edison"
+          },
+          {
+            "id": 151645,
+            "logprob": -0.07434103637933731,
+            "cumlogprob": -0.02836725115776062,
+            "special": true,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 277,
+            "text": ""
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 277,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    },
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          "Computational complexity theory"
+        ],
+        "count_output_tokens": 5,
+        "finish_reason": "stop",
+        "prompt_tokens": 156,
+        "tokens": [
+          {
+            "id": 58022,
+            "logprob": -0.2899695336818695,
+            "cumlogprob": -0.2899695336818695,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 156,
+            "text": "Comput"
+          },
+          {
+            "id": 1663,
+            "logprob": -1.1920930376163597e-07,
+            "cumlogprob": -0.14498482644557953,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 156,
+            "text": "ational"
+          },
+          {
+            "id": 23094,
+            "logprob": -0.0004331215168349445,
+            "cumlogprob": -0.09680092334747314,
+            "special": false,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 156,
+            "text": " complexity"
+          },
+          {
+            "id": 10126,
+            "logprob": -0.00014556513633579016,
+            "cumlogprob": -0.07263708114624023,
+            "special": false,
+            "count_output_tokens": 4,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 156,
+            "text": " theory"
+          },
+          {
+            "id": 151645,
+            "logprob": -0.07344372570514679,
+            "cumlogprob": -0.07279840707778931,
+            "special": true,
+            "count_output_tokens": 5,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 156,
+            "text": ""
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 156,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    },
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          "curriculum"
+        ],
+        "count_output_tokens": 3,
+        "finish_reason": "stop",
+        "prompt_tokens": 386,
+        "tokens": [
+          {
+            "id": 2352,
+            "logprob": -0.1079966202378273,
+            "cumlogprob": -0.1079966202378273,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 386,
+            "text": "cur"
+          },
+          {
+            "id": 23136,
+            "logprob": -5.960466182841628e-07,
+            "cumlogprob": -0.05399860814213753,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 386,
+            "text": "riculum"
+          },
+          {
+            "id": 151645,
+            "logprob": -0.0010918376501649618,
+            "cumlogprob": -0.03636301805575689,
+            "special": true,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 386,
+            "text": ""
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 386,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    },
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          "18 February 1546"
+        ],
+        "count_output_tokens": 9,
+        "finish_reason": "stop",
+        "prompt_tokens": 264,
+        "tokens": [
+          {
+            "id": 16,
+            "logprob": -0.010607152245938778,
+            "cumlogprob": -0.010607152245938778,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 264,
+            "text": "1"
+          },
+          {
+            "id": 23,
+            "logprob": -0.0032520066015422344,
+            "cumlogprob": -0.0069295791909098625,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 264,
+            "text": "8"
+          },
+          {
+            "id": 7400,
+            "logprob": -7.629423635080457e-06,
+            "cumlogprob": -0.004622262592116992,
+            "special": false,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 264,
+            "text": " February"
+          },
+          {
+            "id": 220,
+            "logprob": -4.0531240301788785e-06,
+            "cumlogprob": -0.0034677102230489254,
+            "special": false,
+            "count_output_tokens": 4,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 264,
+            "text": " "
+          },
+          {
+            "id": 16,
+            "logprob": -0.0004742077726405114,
+            "cumlogprob": -0.0028690097853541372,
+            "special": false,
+            "count_output_tokens": 5,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 264,
+            "text": "1"
+          },
+          {
+            "id": 20,
+            "logprob": -2.3841860752327193e-07,
+            "cumlogprob": -0.0023908812242249646,
+            "special": false,
+            "count_output_tokens": 6,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 264,
+            "text": "5"
+          },
+          {
+            "id": 19,
+            "logprob": -1.4305124977909145e-06,
+            "cumlogprob": -0.0020495311224034856,
+            "special": false,
+            "count_output_tokens": 7,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 264,
+            "text": "4"
+          },
+          {
+            "id": 21,
+            "logprob": 0.0,
+            "cumlogprob": -0.0017933397321030498,
+            "special": false,
+            "count_output_tokens": 8,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 264,
+            "text": "6"
+          },
+          {
+            "id": 151645,
+            "logprob": -0.0012240149080753326,
+            "cumlogprob": -0.0017300814183221923,
+            "special": true,
+            "count_output_tokens": 9,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 264,
+            "text": ""
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 264,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    },
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          "SoCal"
+        ],
+        "count_output_tokens": 3,
+        "finish_reason": "stop",
+        "prompt_tokens": 290,
+        "tokens": [
+          {
+            "id": 4416,
+            "logprob": -0.00022813299437984824,
+            "cumlogprob": -0.00022813299437984824,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 290,
+            "text": "So"
+          },
+          {
+            "id": 8851,
+            "logprob": -0.001190416980534792,
+            "cumlogprob": -0.0007092750165611506,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 290,
+            "text": "Cal"
+          },
+          {
+            "id": 151645,
+            "logprob": -0.001394110731780529,
+            "cumlogprob": -0.0009375535883009434,
+            "special": true,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 290,
+            "text": ""
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 290,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    }
+  ],
+  "parallel": [
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          "Denver Broncos"
+        ],
+        "count_output_tokens": 3,
+        "finish_reason": "stop",
+        "prompt_tokens": 239,
+        "tokens": [
+          {
+            "id": 95201,
+            "logprob": -0.00024959578877314925,
+            "cumlogprob": -0.00024959578877314925,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 239,
+            "text": "Denver"
+          },
+          {
+            "id": 41594,
+            "logprob": -9.871016663964838e-05,
+            "cumlogprob": -0.00017415298498235643,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 239,
+            "text": " Broncos"
+          },
+          {
+            "id": 151645,
+            "logprob": -0.001034675631672144,
+            "cumlogprob": -0.00046099388661483925,
+            "special": true,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 239,
+            "text": ""
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 239,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    },
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          "Nobel Prize"
+        ],
+        "count_output_tokens": 4,
+        "finish_reason": "stop",
+        "prompt_tokens": 372,
+        "tokens": [
+          {
+            "id": 45,
+            "logprob": -0.3745317757129669,
+            "cumlogprob": -0.3745317757129669,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 372,
+            "text": "N"
+          },
+          {
+            "id": 77106,
+            "logprob": -6.079858576413244e-05,
+            "cumlogprob": -0.1872962862253189,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 372,
+            "text": "obel"
+          },
+          {
+            "id": 31193,
+            "logprob": -0.0006008761120028794,
+            "cumlogprob": -0.12506448229153952,
+            "special": false,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 372,
+            "text": " Prize"
+          },
+          {
+            "id": 151645,
+            "logprob": -0.01593765616416931,
+            "cumlogprob": -0.09778277575969696,
+            "special": true,
+            "count_output_tokens": 4,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 372,
+            "text": ""
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 372,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    },
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          "Rollo"
+        ],
+        "count_output_tokens": 3,
+        "finish_reason": "stop",
+        "prompt_tokens": 228,
+        "tokens": [
+          {
+            "id": 49,
+            "logprob": -0.0006203191005624831,
+            "cumlogprob": -0.0006203191005624831,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 228,
+            "text": "R"
+          },
+          {
+            "id": 27961,
+            "logprob": -6.7949526965094265e-06,
+            "cumlogprob": -0.0003135570150334388,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 228,
+            "text": "ollo"
+          },
+          {
+            "id": 151645,
+            "logprob": -0.005418709944933653,
+            "cumlogprob": -0.0020152746389309564,
+            "special": true,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 228,
+            "text": ""
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 228,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    },
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          "Thomas Edison"
+        ],
+        "count_output_tokens": 3,
+        "finish_reason": "stop",
+        "prompt_tokens": 277,
+        "tokens": [
+          {
+            "id": 41393,
+            "logprob": -0.00967386458069086,
+            "cumlogprob": -0.00967386458069086,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 277,
+            "text": "Thomas"
+          },
+          {
+            "id": 73776,
+            "logprob": 0.0,
+            "cumlogprob": -0.00483693229034543,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 277,
+            "text": " Edison"
+          },
+          {
+            "id": 151645,
+            "logprob": -0.074582539498806,
+            "cumlogprob": -0.028085467716058094,
+            "special": true,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 277,
+            "text": ""
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 277,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    },
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          "Computational complexity theory"
+        ],
+        "count_output_tokens": 5,
+        "finish_reason": "stop",
+        "prompt_tokens": 156,
+        "tokens": [
+          {
+            "id": 58022,
+            "logprob": -0.260746031999588,
+            "cumlogprob": -0.260746031999588,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 156,
+            "text": "Comput"
+          },
+          {
+            "id": 1663,
+            "logprob": -1.1920930376163597e-07,
+            "cumlogprob": -0.13037307560443878,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 156,
+            "text": "ational"
+          },
+          {
+            "id": 23094,
+            "logprob": -0.00043300227844156325,
+            "cumlogprob": -0.08705971638361613,
+            "special": false,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 156,
+            "text": " complexity"
+          },
+          {
+            "id": 10126,
+            "logprob": -0.00014604204625356942,
+            "cumlogprob": -0.06533129513263702,
+            "special": false,
+            "count_output_tokens": 4,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 156,
+            "text": " theory"
+          },
+          {
+            "id": 151645,
+            "logprob": -0.06494531035423279,
+            "cumlogprob": -0.06525409817695618,
+            "special": true,
+            "count_output_tokens": 5,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 156,
+            "text": ""
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 156,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    },
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          "curriculum"
+        ],
+        "count_output_tokens": 3,
+        "finish_reason": "stop",
+        "prompt_tokens": 386,
+        "tokens": [
+          {
+            "id": 2352,
+            "logprob": -0.0957222431898117,
+            "cumlogprob": -0.0957222431898117,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 386,
+            "text": "cur"
+          },
+          {
+            "id": 23136,
+            "logprob": -7.152560215217818e-07,
+            "cumlogprob": -0.047861479222774506,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 386,
+            "text": "riculum"
+          },
+          {
+            "id": 151645,
+            "logprob": -0.001092315069399774,
+            "cumlogprob": -0.03227175772190094,
+            "special": true,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 386,
+            "text": ""
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 386,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    },
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          "18 February 1546"
+        ],
+        "count_output_tokens": 9,
+        "finish_reason": "stop",
+        "prompt_tokens": 264,
+        "tokens": [
+          {
+            "id": 16,
+            "logprob": -0.009424131363630295,
+            "cumlogprob": -0.009424131363630295,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 264,
+            "text": "1"
+          },
+          {
+            "id": 23,
+            "logprob": -0.003256491618230939,
+            "cumlogprob": -0.006340311374515295,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 264,
+            "text": "8"
+          },
+          {
+            "id": 7400,
+            "logprob": -9.298368240706623e-06,
+            "cumlogprob": -0.004229973691205184,
+            "special": false,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 264,
+            "text": " February"
+          },
+          {
+            "id": 220,
+            "logprob": -4.0531240301788785e-06,
+            "cumlogprob": -0.0031734935473650694,
+            "special": false,
+            "count_output_tokens": 4,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 264,
+            "text": " "
+          },
+          {
+            "id": 16,
+            "logprob": -1.895445711852517e-05,
+            "cumlogprob": -0.0025425856932997704,
+            "special": false,
+            "count_output_tokens": 5,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 264,
+            "text": "1"
+          },
+          {
+            "id": 20,
+            "logprob": -1.1920930376163597e-07,
+            "cumlogprob": -0.002118841279298067,
+            "special": false,
+            "count_output_tokens": 6,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 264,
+            "text": "5"
+          },
+          {
+            "id": 19,
+            "logprob": -1.0728841743912199e-06,
+            "cumlogprob": -0.0018163029370563371,
+            "special": false,
+            "count_output_tokens": 7,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 264,
+            "text": "4"
+          },
+          {
+            "id": 21,
+            "logprob": 0.0,
+            "cumlogprob": -0.001589265069924295,
+            "special": false,
+            "count_output_tokens": 8,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 264,
+            "text": "6"
+          },
+          {
+            "id": 151645,
+            "logprob": -0.0011555670062080026,
+            "cumlogprob": -0.0015410764349831475,
+            "special": true,
+            "count_output_tokens": 9,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 264,
+            "text": ""
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 264,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    },
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          "SoCal"
+        ],
+        "count_output_tokens": 3,
+        "finish_reason": "stop",
+        "prompt_tokens": 290,
+        "tokens": [
+          {
+            "id": 4416,
+            "logprob": -0.00021668635599780828,
+            "cumlogprob": -0.00021668635599780828,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 290,
+            "text": "So"
+          },
+          {
+            "id": 8851,
+            "logprob": -0.0011894621420651674,
+            "cumlogprob": -0.0007030742708593607,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 290,
+            "text": "Cal"
+          },
+          {
+            "id": 151645,
+            "logprob": -0.0015710409497842193,
+            "cumlogprob": -0.0009923965359727542,
+            "special": true,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 290,
+            "text": ""
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 290,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    }
+  ],
+  "invalid": {
+    "http": 417,
+    "response": "{\"message\":\"max_new_tokens must be at least 1, got -1.\"}"
+  },
+  "recovered": {
+    "http": 200,
+    "response": {
+      "generated_text": [
+        "Denver Broncos"
+      ],
+      "count_output_tokens": 3,
+      "finish_reason": "stop",
+      "prompt_tokens": 239,
+      "tokens": [
+        {
+          "id": 95201,
+          "logprob": -0.0002222904295194894,
+          "cumlogprob": -0.0002222904295194894,
+          "special": false,
+          "count_output_tokens": 1,
+          "mtp_accepted_token_num": 0,
+          "prompt_tokens": 239,
+          "text": "Denver"
+        },
+        {
+          "id": 41594,
+          "logprob": -9.918704745359719e-05,
+          "cumlogprob": -0.0001607387384865433,
+          "special": false,
+          "count_output_tokens": 2,
+          "mtp_accepted_token_num": 0,
+          "prompt_tokens": 239,
+          "text": " Broncos"
+        },
+        {
+          "id": 151645,
+          "logprob": -0.0010972080053761601,
+          "cumlogprob": -0.00047289518018563587,
+          "special": true,
+          "count_output_tokens": 3,
+          "mtp_accepted_token_num": 0,
+          "prompt_tokens": 239,
+          "text": ""
+        }
+      ],
+      "input_usage": {
+        "input_text_tokens": 239,
+        "input_audio_tokens": 0,
+        "input_image_tokens": 0
+      }
+    }
+  },
+  "worker_pids": [
+    "941928"
+  ],
+  "gpu_match": true,
+  "server_pid": 941424
+}

@@ -1,0 +1,2 @@
+# Core controller is stdlib; Python 3.10 needs TOML parsing for provider settings.
+tomli==2.2.1; python_version < "3.11"

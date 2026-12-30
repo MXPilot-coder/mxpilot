@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname "$0")"
+root=$PWD
+work=$root/$1
+mkdir "$work"
+started=$(date -u +%FT%TZ)
+plan=$(sha256sum plan.json | cut -d ' ' -f1)
+trap 'rc=$?; printf "{\"task_id\":\"maca-infra-expansion-20261202-a/lightllm\",\"attempt\":\"scope-acceptance-01\",\"started_at\":\"%s\",\"finished_at\":\"%s\",\"plan_sha256\":\"%s\",\"exit_code\":%s}\n" "$started" "$(date -u +%FT%TZ)" "$plan" "$rc" > "$work/status.json"; exit "$rc"' EXIT
+sha256sum --check inputs.sha256
+prior=/data/mxpilot/maca-infra-expansion-20261202-a
+checkout=/data/mxpilot/infra-wave-20261201-a/lightllm-v110/source
+python=/data/mxpilot/vllm-metax-0120-repro/venv/bin/python
+test "$(git -C "$checkout" rev-parse HEAD)" = 0f5d0ccf98b654e77fe9b0d9de81bda19cb907ad
+mkdir "$work/source"
+git -C "$checkout" archive HEAD | tar -x -C "$work/source"
+(cd "$work/source" && git apply --check "$root/lightllm-prefill.patch" "$root/lightllm-scatter-mask.patch" &&
+ git apply "$root/lightllm-prefill.patch" "$root/lightllm-scatter-mask.patch")
+export MACA_HOME=/opt/maca MACA_PATH=/opt/maca
+export LD_LIBRARY_PATH="/opt/maca/lib:/opt/maca/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1
+export PATH="$prior/lightllm-attempt-08/http-deps/bin:$(dirname "$python"):$PATH"
+export PYTHONPATH="$work/source:$prior/lightllm-attempt-08/http-deps:$prior/lightllm-attempt-02/deps:$prior/lightllm-resume/deps:$(dirname "$checkout")/deps"
+timeout 245 flock -w 75 "$HOME/.local/share/mxpilot/ssh-batches/gpu-acceptance.lock" \
+  "$python" evaluate.py --plan plan.json --source "$work/source" --model /data/mxpilot/qwen3-06b-c1899de --out "$work/evidence"

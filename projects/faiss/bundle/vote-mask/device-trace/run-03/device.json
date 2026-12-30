@@ -1,0 +1,14 @@
+{
+  "trace_files": [
+    {
+      "name": "device-1107766.json",
+      "sha256": "eb2d10903d1763e973a8076a60d3a0f203a1647cebda7791164548773eb62412"
+    }
+  ],
+  "completed_events_device_0": {
+    "faiss::gpu::l2SelectMinK<": 12,
+    "faiss::gpu::ivfInterleavedScan<": 2,
+    "faiss::gpu::ivfInterleavedScan2<": 2
+  },
+  "gpu_path_passed": true
+}

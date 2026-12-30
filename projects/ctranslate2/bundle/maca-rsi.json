@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "outcome": "accepted",
+  "evaluation_sha256": "fa08d29c368c10f71d44504a0a093d4c2606ec4b00560f9d1315de1afdc16f74",
+  "reused_experience_ids": [],
+  "evaluated_checks": 21,
+  "lesson_keys": [
+    "ctranslate2-maca-cccl-fp32-verification"
+  ],
+  "origin": "verified_acceptance"
+}

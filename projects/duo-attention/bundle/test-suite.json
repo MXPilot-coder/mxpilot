@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "project": "duo-attention",
+  "source": {
+    "repository_url": "https://github.com/mit-han-lab/duo-attention",
+    "commit": "fe93c314ae87306ef6629dc16713250b4718ffe7",
+    "license": "MIT"
+  },
+  "archive_sha256": "4bd3cdba7d5745d2edad417959c724ba98ec91350dcc2f6eabb2a5f2760c1eca",
+  "after": {
+    "stock": {
+      "duo_attn/patch/llama.py": "632451d937c8d25e7e090bf2542e2c84d5a09ba4704bac251ab904ff09035bc0",
+      "duo_attn/patch/mistral.py": "96eed2bc45b1f8bf96a91cf5dc7f57df8999dcd0c167c9812f3441fd4da2d2e4"
+    },
+    "candidate": {
+      "duo_attn/patch/llama.py": "7c3e636c033d5beec8ec580850ad6f0fd405b12723274320fdf5e88712a83c02",
+      "duo_attn/patch/mistral.py": "0a95180c881fe18ae0fab6f285e516b19e6478a3b609c02b1e66fc1f3d03c7f9"
+    },
+    "imports": {
+      "duo_attn/patch/llama.py": "cfdfbc39a1a441dd5191ca8ed53a7ac1ac60d22070dbb2b0ab515149db567281",
+      "duo_attn/patch/mistral.py": "0a95180c881fe18ae0fab6f285e516b19e6478a3b609c02b1e66fc1f3d03c7f9"
+    }
+  },
+  "frames": {},
+  "evaluator": "evaluate.py",
+  "result": "results.json",
+  "command": "python3 -IB evaluate.py --run --archive upstream.tar.gz",
+  "entry": "judge.py",
+  "marker": "INDEPENDENT_OK",
+  "fixtures": [
+    {
+      "type": "seeded_python",
+      "path": "tests/holdout.py",
+      "sha256": "2c76c0facad4ffa938ff3802099fa46832006d09003df4f1609bd3fdd6baf644"
+    },
+    {
+      "type": "seeded_python",
+      "path": "tests/regression.py",
+      "sha256": "303f0eeccf2f7b9ee05f12f6619be462e7d258fd69cd06008846094c21114113"
+    }
+  ],
+  "cases": [
+    {
+      "id": "b2-upstream",
+      "variant": "stock",
+      "driver": "regression",
+      "seed": 2812251,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对原版阻塞",
+      "en": "Confirm the original baseline failure",
+      "failure_contains": [
+        "tensor_parallel"
+      ],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "b2-imports",
+      "variant": "imports",
+      "driver": "regression",
+      "seed": 2812251,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对只修导入时的预期失败",
+      "en": "Confirm the expected failure with imports fixed only",
+      "failure_contains": [
+        "failed to dispatch data type"
+      ],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "regression-1",
+      "variant": "candidate",
+      "driver": "regression",
+      "seed": 2812251,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "regression-2",
+      "variant": "candidate",
+      "driver": "regression",
+      "seed": 2812379,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "independent-1",
+      "variant": "candidate",
+      "driver": "holdout",
+      "seed": 2826073,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan",
+        "cache overflow",
+        "scaled rotary",
+        "left alignment"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "independent-2",
+      "variant": "candidate",
+      "driver": "holdout",
+      "seed": 2827181,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan",
+        "cache overflow",
+        "scaled rotary",
+        "left alignment"
+      ],
+      "require_over": false
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+--- a/squeezellm/quant.py
++++ b/squeezellm/quant.py
+@@ -2,7 +2,12 @@
+ import torch
+ import torch.nn as nn
+ import math
+-import quant_cuda
++try:
++    import quant_cuda
++except ModuleNotFoundError as exc:
++    if exc.name != "quant_cuda":
++        raise
++    quant_cuda = None
+ 
+ 
+ def round_to_nearest_pole_sim(w, poles):
+@@ -207,8 +212,48 @@
+         qweight = qweight.astype(np.int32)
+         self.qweight = torch.from_numpy(qweight)
+ 
++    def _forward_4bit_torch(self, x):
++        if self.bits != 4 or (self.include_sparse and self.topX > 0):
++            raise NotImplementedError("Torch GPU inference supports 4-bit LUT with optional CSR only")
++        if not x.is_cuda or self.qweight.device != x.device:
++            raise RuntimeError("Input and packed weights must share a GPU")
++        if x.shape[-1] != self.infeatures or self.infeatures % 32:
++            raise ValueError("Invalid input width for packed 4-bit weights")
++
++        out_shape = x.shape[:-1] + (self.outfeatures,)
++        flat = x.reshape(-1, self.infeatures).float()
++        out = flat.new_empty((flat.shape[0], self.outfeatures))
++        shifts = torch.arange(0, 32, 4, dtype=torch.int32, device=x.device)
++
++        # pack2 stores eight consecutive input codes per signed int32 word.
++        # Mask after shifting to discard sign extension, including bit 31.
++        for start in range(0, self.outfeatures, 128):
++            stop = min(start + 128, self.outfeatures)
++            packed = self.qweight[:, start:stop].t().unsqueeze(-1)
++            codes = ((packed >> shifts) & 15).reshape(stop - start, self.infeatures)
++            weight = self.lookup_table[start:stop].gather(1, codes.long()).float()
++            out[:, start:stop] = torch.mm(flat, weight.t())
++            del codes, weight
++
++        if self.include_sparse and self.vals.numel():
++            # pack2 already subtracts the nearest-to-zero centroid from vals.
++            counts = (self.rows[1:] - self.rows[:-1]).long()
++            row_ids = torch.repeat_interleave(counts, output_size=self.vals.numel())
++            columns = self.cols.long()
++            residuals = self.vals.float()
++            for start in range(0, flat.shape[0], 32):
++                stop = min(start + 32, flat.shape[0])
++                products = flat[start:stop].index_select(1, columns) * residuals
++                out[start:stop].index_add_(1, row_ids, products)
++
++        if self.bias is not None:
++            out.add_(self.bias.float())
++        return out.reshape(out_shape).to(x.dtype)
++
+     # replacement forward pass
+     def forward(self, x):
++        if quant_cuda is None:
++            return self._forward_4bit_torch(x)
+         if x.shape[-1] == x.numel():
+             outshape = list(x.shape)
+             if self.bias is not None:

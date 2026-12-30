@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "run_id": "ssh_58949d59-27b2-49b1-b7bb-952de0dd4c71",
+  "source": {
+    "repository_url": "https://github.com/microsoft/llguidance",
+    "commit": "b0d9a9f7d323921c4b9206455d710306d9763f1b",
+    "license": "MIT"
+  },
+  "evidence": {
+    "execution": "direct_ssh",
+    "status": "measured",
+    "outcome": "passed",
+    "device": "MetaX C500",
+    "maca_version": "3.3.0.15",
+    "framework_version": "2.8.0+metax3.3.0.2",
+    "recipe_sha256": "bc587783e2efc0110b690847aac44af126f1f942c7edb8790f594136f998df48",
+    "checks_passed": 4
+  },
+  "files": [
+    {
+      "path": "migration.patch",
+      "kind": "source_diff",
+      "sha256": "60e4097a161b4f5d81ce52ac7537aaa0ba793dc135a3dfc45752d6f3d4a90519",
+      "size_bytes": 7930
+    },
+    {
+      "path": "self-review.json",
+      "kind": "report",
+      "sha256": "62aef7d4eecef28764c5411883ef9259d118919844eca012d290c5ca86b66a8a",
+      "size_bytes": 778
+    },
+    {
+      "path": "evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "e09145f8fffadc7bce4c8f2cb9125d1bcd74eeea62ec703ef8ef8792e78bce79",
+      "size_bytes": 1472
+    },
+    {
+      "path": "REPORT.md",
+      "kind": "report",
+      "sha256": "89001b80a55cc853939a33d794ef2c78493bbb8e1e739b2b882def60695dde43",
+      "size_bytes": 85
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "8854255ffe766f8a4945c30e0addef82515f4b8b006a609d1c0d160ca59756a6",
+      "size_bytes": 6591
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "size_bytes": 1141
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "535c34f39a2aa7513bd114bd0e4e3113d8479334edc62fea5eb12793297ff024",
+      "size_bytes": 333
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "4adaa00c240990d5264ee334bf7f6debec0c6fa82f9a91cce3f9b746cb3fe045",
+      "size_bytes": 362
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "20a0d9aee499c8f3f8ddca636752c683742652893a7bf5283950dc132dcf0154",
+      "size_bytes": 1007
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "b752c1ff17542add98fca08ce5b32056c4f3053995a1afd2a5d2d9338e4e2501",
+      "size_bytes": 936
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "057539249f45424f569e590f89c72b2efbc16bdac7fa4b14b736726e7287f3ed",
+      "size_bytes": 1453
+    },
+    {
+      "path": "model-manifest.json",
+      "kind": "manifest",
+      "sha256": "e4ba6f57237be2ca5ba206dcd27218c498cdccc59b253e7ec5f977864960fa9d",
+      "size_bytes": 1123
+    },
+    {
+      "path": "download_model.py",
+      "kind": "source_code",
+      "sha256": "6dc6a97370fff27a3c01741c79d30c1342b82a249ae72d8ff97420ff8a9362a6",
+      "size_bytes": 1490
+    },
+    {
+      "path": "run_trial.py",
+      "kind": "source_code",
+      "sha256": "a865cc29eae1a7b3157e5909c20e1f09bc9e1e0e455705069cfd18412d5c2832",
+      "size_bytes": 6277
+    },
+    {
+      "path": "evaluate_structured.py",
+      "kind": "source_code",
+      "sha256": "337b622c5f3f4e6b81129b481d116593f83fcefc46d88be7a0f18f35ce46637b",
+      "size_bytes": 7613
+    },
+    {
+      "path": "install-decode.sh.txt",
+      "kind": "environment",
+      "sha256": "1fb29c56400c381123d6e8ae62e8460187aea6d5e89d0b667e094478fe437ea5",
+      "size_bytes": 1315
+    },
+    {
+      "path": "maca-experience.json",
+      "kind": "report",
+      "sha256": "ab1cb16835ca0344e44374db7c457ed4662af6ae10b32df747ea7df602fdf8a0",
+      "size_bytes": 1442
+    },
+    {
+      "path": "maca-rsi.json",
+      "kind": "report",
+      "sha256": "868f71c33e8e8399025f0bcd6724345e2533205c2dcf3d3045fd723a5e4d6317",
+      "size_bytes": 501
+    }
+  ],
+  "manifest_sha256": "a42ac973f65cd689be3b146f8712302a8967a84461520f4f6885c07a50338f91"
+}

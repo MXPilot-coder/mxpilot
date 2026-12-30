@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository_url": "https://github.com/huggingface/transformers",
+    "commit": "47b0e478f324b54f177ea7998a0791870fdd0324",
+    "license": "Apache-2.0"
+  },
+  "evaluator": "evaluate.py",
+  "result": "evaluation.json",
+  "command": "MACA_HOME=/opt/maca MACA_PATH=/opt/maca HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python run_trial.py --model-dir ./model --out ./trial",
+  "fixtures": [
+    {
+      "type": "pinned model",
+      "path": "model-manifest.json"
+    },
+    {
+      "type": "fixed test inputs",
+      "path": "evaluate.py"
+    }
+  ],
+  "cases": [
+    {
+      "id": "health",
+      "en": "Verify model placement and the MACA runtime.",
+      "zh": "校验模型显存放置和 MACA 环境。"
+    },
+    {
+      "id": "models",
+      "en": "Verify the served model ID.",
+      "zh": "校验服务模型 ID。"
+    },
+    {
+      "id": "arithmetic",
+      "en": "Verify the answer and SSE parity.",
+      "zh": "校验算术答案与 SSE 一致性。"
+    },
+    {
+      "id": "english",
+      "en": "Compare streaming and standard English output.",
+      "zh": "比对英语请求的流式与普通输出。"
+    },
+    {
+      "id": "chinese",
+      "en": "Compare streaming and standard Chinese output.",
+      "zh": "比对中文请求的流式与普通输出。"
+    },
+    {
+      "id": "invalid_model",
+      "en": "Check the unknown model error response.",
+      "zh": "校验未知模型的错误响应。"
+    },
+    {
+      "id": "invalid_messages",
+      "en": "Check the empty message error response.",
+      "zh": "校验空消息的错误响应。"
+    }
+  ]
+}

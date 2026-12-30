@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "run_id": "ssh_81f29def-a0a5-4602-9da6-2712b29aea00/gguf-scope-20261203",
+  "source": {
+    "repository_url": "https://github.com/ggml-org/llama.cpp",
+    "commit": "4762ad7316dcdec20016ab5985fb46a27902204d",
+    "license": "MIT"
+  },
+  "evidence": {
+    "execution": "direct_ssh",
+    "status": "measured",
+    "outcome": "passed",
+    "device": "MetaX C500",
+    "maca_version": "3.3.0.15",
+    "framework_version": "llama.cpp-b6000",
+    "recipe_sha256": "8b7f599115d205865fd6d02dda537989b8c7299dc25594fe20b14b86b4cc17d3",
+    "checks_passed": 4,
+    "evidence_level": "E1",
+    "gguf_holdout": "one_model_failed_strict_parity"
+  },
+  "files": [
+    {
+      "path": "migration.patch",
+      "kind": "source_diff",
+      "sha256": "4d37fd4e71752b3f4110b3ae90057eaabb4b6ec8b631af3a53207b49620a3cc8",
+      "size_bytes": 5524
+    },
+    {
+      "path": "self-review.json",
+      "kind": "report",
+      "sha256": "4bdb24bdd0ae52b38436f59bdd4507f391a7f500e056f955c444657a44e3621b",
+      "size_bytes": 323
+    },
+    {
+      "path": "evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "7e320d36605e5266ac359a8ead08f847a9b6c907a0ed9984ac23238badd3a67c",
+      "size_bytes": 2124
+    },
+    {
+      "path": "REPORT.md",
+      "kind": "report",
+      "sha256": "15246879d39d39dd7a6070a335dabc4fa4085394bc8a993d4adbfb4a4c575e2e",
+      "size_bytes": 759
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "30701f743644ff8e31852e7f78e7e3f1200fb1a3b6e9ed6ffb8b297eb895fb74",
+      "size_bytes": 6044
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "e562a2ddfaf8280537795ac5ecd34e3012b6582a147ef69ba6a6a5c08c84757d",
+      "size_bytes": 1078
+    },
+    {
+      "path": "ggml/src/ggml-blas/CMakeLists.txt",
+      "kind": "environment",
+      "sha256": "6c2d5905d567c101b78bd5fb5d9ae2ac2b335a38ea9d269b688316793366e344",
+      "size_bytes": 4479
+    },
+    {
+      "path": "ggml/src/ggml-blas/ggml-blas.cpp",
+      "kind": "source_code",
+      "sha256": "78b83ded2ac9695f7990ca2292a5cd84d28902bf53728a91b9eb8911f3765e8a",
+      "size_bytes": 17113
+    },
+    {
+      "path": "ggml/src/ggml-blas/ggml-blas-maca.h",
+      "kind": "source_code",
+      "sha256": "85ff3c5b527fb1cc464bcf42523cfb9c8f62eea3a1f03a8c1fc15a37534d3714",
+      "size_bytes": 3427
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "072accfe4e908ffc65ed0441f3dfd678b069206ed5f2b65a2655b8221ec417ca",
+      "size_bytes": 1826
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "a22addc10c2f504fbcdc99290dd2558d07dbe7abc77b998caa9dc1d4ead1bcaf",
+      "size_bytes": 1767
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "30f95c804913b8c1515d3a929a04409f141a07d353c62f064c5488c627cc6807",
+      "size_bytes": 3874
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "122b76289103cdb0d264f167b770f2794c195ce10f300354ffdf883ccab4b763",
+      "size_bytes": 3789
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "68d02612867a40443a1ad67578ba638f4f4a2b7dc2fea6459e828b152e70e29f",
+      "size_bytes": 2210
+    },
+    {
+      "path": "maca-experience.json",
+      "kind": "report",
+      "sha256": "c8cf2e439098bb2bf6f4e4bf530f19d0da986771c9c534babd921369147acd19",
+      "size_bytes": 1516
+    },
+    {
+      "path": "maca-rsi.json",
+      "kind": "report",
+      "sha256": "19c6727468d5540312a32a9a3cb7ec5fcbc0e3dfa2d8209c32b434c7b7e3e3e3",
+      "size_bytes": 532
+    },
+    {
+      "path": "qa/default-qwen/evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "0a268c73d538ce05a9286b68b4f8d9369954df81c94b9c868f315a24fd90b289",
+      "size_bytes": 7555
+    },
+    {
+      "path": "qa/default-qwen/c500-mx-smi.txt",
+      "kind": "environment",
+      "sha256": "5fae47d3fbbf75956c3899f6f308604c7414f5ab92cb94d8939908bc7af574d6",
+      "size_bytes": 1675
+    },
+    {
+      "path": "qa/qwen/evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "0cb3a72a8c81654283c9370ad5b8880f0d071eff53383a76f8fc0e7c104b89df",
+      "size_bytes": 7560
+    },
+    {
+      "path": "qa/qwen/c500-mx-smi.txt",
+      "kind": "environment",
+      "sha256": "a62a0038909b4372e180863bc68e9ad047fc5b481485247b2fa3bcc7ac153f9d",
+      "size_bytes": 1675
+    },
+    {
+      "path": "qa/smol/evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "c3525eb2864f69742fbd0d1b19e40fb10fd302e1db1e488d0a8ab583eee62ca0",
+      "size_bytes": 7779
+    },
+    {
+      "path": "qa/smol/c500-mx-smi.txt",
+      "kind": "environment",
+      "sha256": "91ea9d369b52ff254808d45434b052e15959ef20dd1997dba100f7ebebe2b6f9",
+      "size_bytes": 1675
+    },
+    {
+      "path": "qa/initial-rebuild/qwen/evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "b26b2b2503e49bfd92811ca67ed5bc13d72b980ce54fceb45782a19af74aa6ab",
+      "size_bytes": 7320
+    },
+    {
+      "path": "qa/initial-rebuild/qwen/c500-mx-smi.txt",
+      "kind": "environment",
+      "sha256": "456f76a51dc69b53e1fb6f527c1b4c6bb7e16e9cc2bb90106aadfc75cd932715",
+      "size_bytes": 1675
+    },
+    {
+      "path": "qa/initial-rebuild/smol/evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "cf984bad5b90f3e8b079f07f0a52793bab94b1445437a4e44d3e65f324d587a1",
+      "size_bytes": 7273
+    },
+    {
+      "path": "qa/initial-rebuild/smol/c500-mx-smi.txt",
+      "kind": "environment",
+      "sha256": "ff27400123d9925a7aa2c0e56f47c3769624da2caf78c5530152c47426bedb01",
+      "size_bytes": 1675
+    },
+    {
+      "path": "qa/guard/qwen/evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "b1a19d7b11acaec6067a628fa329925cfe33ef87eac8ca61a24aaf5bb8fe2e1b",
+      "size_bytes": 7340
+    },
+    {
+      "path": "qa/guard/qwen/c500-mx-smi.txt",
+      "kind": "environment",
+      "sha256": "ebbfca23ffd8c7d39925efe8ceb190b711228b3526c3b0398ddf014d0464a74a",
+      "size_bytes": 1675
+    },
+    {
+      "path": "qa/guard/smol/evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "520b4e9f452435b5a396df2bafd11afd7f0b839a6b9636d276750e042f49f738",
+      "size_bytes": 7302
+    },
+    {
+      "path": "qa/guard/smol/c500-mx-smi.txt",
+      "kind": "environment",
+      "sha256": "dc002b19adac72c9cff202e27b130c2c6aec6432ce0ab925f1fe118052b12db4",
+      "size_bytes": 1675
+    },
+    {
+      "path": "qa/native-backend-status.json",
+      "kind": "report",
+      "sha256": "0e0e1dfac28247f9c8ce24518053458c6fee449ea382e96557fa3b9508503c2f",
+      "size_bytes": 257
+    },
+    {
+      "path": "qa/native-backend-configure.txt",
+      "kind": "environment",
+      "sha256": "13043f53e11f3ce0c85130b9a5037d9da20c032999372feaf27483e81a60ad11",
+      "size_bytes": 1377
+    },
+    {
+      "path": "qa/unmodified-status.json",
+      "kind": "report",
+      "sha256": "68837f3a17a39bb6ec1f8e9829b5df659401ccec6a09b65bb675ca58a543aa57",
+      "size_bytes": 258
+    },
+    {
+      "path": "qa/unmodified-configure.txt",
+      "kind": "environment",
+      "sha256": "15383839afe3025a93cd4269d4109d096ace4c564ca168c4a89440e8b834cfae",
+      "size_bytes": 1405
+    },
+    {
+      "path": "qa/initial-rebuild/status.json",
+      "kind": "report",
+      "sha256": "7f93b4a8731f2bda67434df839a3f7d93c4a542c5af4fdfc2af0df65ea6cd456",
+      "size_bytes": 315
+    },
+    {
+      "path": "qa/guard/status.json",
+      "kind": "report",
+      "sha256": "dd0ba02eca46061ff64183f3ba2711ec9c65708a51daac856d25a325b3141822",
+      "size_bytes": 315
+    },
+    {
+      "path": "qa/guard/environment.txt",
+      "kind": "environment",
+      "sha256": "98195e344a16da4f965db61821afde21f02e24890ba80e77b22e49539fd70c16",
+      "size_bytes": 800
+    },
+    {
+      "path": "qa/guard/configuration-negative.txt",
+      "kind": "environment",
+      "sha256": "834cfe576300120b41d34e9bf75e6128a6486bf35a231a0dbbf23bf4b45acfcf",
+      "size_bytes": 1592
+    },
+    {
+      "path": "qa/default-plan.json",
+      "kind": "manifest",
+      "sha256": "29bdc47e2da71f02967ade3292d26a57f59c4e0fe4a4e1aac5b295c8b316fc3d",
+      "size_bytes": 2822
+    },
+    {
+      "path": "qa/plan.json",
+      "kind": "manifest",
+      "sha256": "93551160577194642bbc8363e25b7ed333a28d119145fd6c1bc8b63f083ef2e8",
+      "size_bytes": 2932
+    },
+    {
+      "path": "qa/evaluate.py",
+      "kind": "source_code",
+      "sha256": "cd235bd5ec8ab9fa3648381f914e95b3efe632123645e51d9f49bf6b5d679155",
+      "size_bytes": 9032
+    },
+    {
+      "path": "qa/initial-rebuild/plan.json",
+      "kind": "manifest",
+      "sha256": "518a3aa2c2f0947e47bb28db2d659d7bbb484cd6476c6005ef18cbe02a0073ac",
+      "size_bytes": 3065
+    },
+    {
+      "path": "qa/guard/plan.json",
+      "kind": "manifest",
+      "sha256": "13f525e52be2e514c68fa13b6090420435ede1b8028a9bf058298d38046c18a5",
+      "size_bytes": 3119
+    },
+    {
+      "path": "qa/guard/evaluate.py",
+      "kind": "source_code",
+      "sha256": "e9843fcfad88eeb3330a80b954f91bd926d021741e51747390d9c3c1d5079d24",
+      "size_bytes": 9100
+    },
+    {
+      "path": "qa/guard/migration.patch",
+      "kind": "source_diff",
+      "sha256": "6b794b6855111b180807636b6d600aa9f9aafb7853af09391cd620ddbd1c98c2",
+      "size_bytes": 5825
+    }
+  ],
+  "manifest_sha256": "fb923f739e53b3bce8704411cab2e30c60274279bbfe0efbba9cde0a3f595cf1"
+}

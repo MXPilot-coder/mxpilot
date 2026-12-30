@@ -1,0 +1,37 @@
+--- a/mini_infer/modeling/__init__.py
++++ b/mini_infer/modeling/__init__.py
+@@ -6,14 +6,30 @@
+     MLAAttentionNaive,
+ )
+ from .model_runner import ModelRunner
+-from .moe_layer import EPMoELayer, MoELayer, shard_moe_state_dict
+-from .moe_model import SyntheticMoEConfig, SyntheticMoEModel
+ from .quantization import QuantLinear, QuantMode, quantize_model
+ 
+ __all__ = [
+     "ModelRunner",
+     "QuantLinear", "QuantMode", "quantize_model",
+-    "MoELayer", "EPMoELayer", "shard_moe_state_dict",
+-    "SyntheticMoEConfig", "SyntheticMoEModel",
++]
++
++# Some source distributions omit the optional MoE modules.
++try:
++    from .moe_layer import EPMoELayer, MoELayer, shard_moe_state_dict
++except ModuleNotFoundError as exc:
++    if exc.name != f"{__name__}.moe_layer":
++        raise
++else:
++    __all__ += ["MoELayer", "EPMoELayer", "shard_moe_state_dict"]
++
++try:
++    from .moe_model import SyntheticMoEConfig, SyntheticMoEModel
++except ModuleNotFoundError as exc:
++    if exc.name != f"{__name__}.moe_model":
++        raise
++else:
++    __all__ += ["SyntheticMoEConfig", "SyntheticMoEModel"]
++
++__all__ += [
+     "MLAAttentionNaive", "MLAAttentionLatentCache", "MLAAttentionAbsorbed",
+ ]

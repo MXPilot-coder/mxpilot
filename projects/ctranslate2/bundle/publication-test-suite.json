@@ -1,0 +1,57 @@
+{
+  "repository": "https://github.com/OpenNMT/CTranslate2",
+  "commit": "af9cb4e85b0a25f9e8fcf743fca1d3675be4cb3f",
+  "title": {
+    "en": "CTranslate2 FP32 translation on MetaX C550",
+    "zh": "CTranslate2 FP32 音译路径适配 MetaX C550"
+  },
+  "summary": {
+    "en": "This bounded migration patches CTranslate2's C++ CUDA translation path for the MACA SDK and verifies the upstream v2 Aren transliteration regression model on one C550. The stock GPU build fails on NVIDIA CCCL/PTX constraints. The patched library builds and returns exact CPU/GPU outputs for fixed single and batch inputs.",
+    "zh": "本次限定范围的迁移为 CTranslate2 C++ CUDA 翻译路径补充 MACA SDK 适配，并在单张 C550 上验证上游 v2 Aren 音译回归模型。原版 GPU 构建在 NVIDIA CCCL/PTX 约束处失败，补丁版成功构建，固定单条和批量输入的 CPU/GPU 输出逐字节一致。"
+  },
+  "inputs": {
+    "en": "The suite includes one upstream golden translation, eight preserved short inputs, eight deterministic holdout inputs, and a two-item batch. The model and vocabulary hashes are in model-manifest.json. The holdout generator is checked against the exact executed holdout.tsv.",
+    "zh": "测试集包含一条上游黄金译文、8 条保留的短输入、8 条按固定种子生成的留出输入，以及两项批量输入。模型和词表摘要记录在 model-manifest.json。留出生成器会与实际执行的 holdout.tsv 逐字节核对。"
+  },
+  "setup": {
+    "en": "For the published result, run `python scripts/verify_result.py` with Python 3.10 or newer. To rebuild a C550 bundle, check out the pinned CTranslate2 commit with its recursive submodules, retrieve the upstream v2 Aren fixture, verify it against model-manifest.json, then run `python scripts/build_c550_bundle.py --source-checkout <checkout> --out ctranslate2-c550.tar.gz`. On a C550 with MACA 3.10.2.6, run `bash run.sh ctranslate2-c550.tar.gz <work-directory>`. Preserve the resulting logs and result JSON for comparison.",
+    "zh": "复核已发布结果时，使用 Python 3.10 或更新版本运行 `python scripts/verify_result.py`。重新构建 C550 冻结包时，先检出固定提交及其递归 submodule，取得上游 v2 Aren 测试模型，并按 model-manifest.json 校验摘要，然后运行 `python scripts/build_c550_bundle.py --source-checkout <checkout> --out ctranslate2-c550.tar.gz`。在 MACA 3.10.2.6 的 C550 上运行 `bash run.sh ctranslate2-c550.tar.gz <work-directory>`，并保留生成的日志和 result JSON。"
+  },
+  "limits": {
+    "en": "The acceptance covers one C++ FP32 greedy translation path, one small upstream transliteration regression model, and one C550 sGPU. It establishes neither translation quality on production language data nor latency, throughput, multi-GPU or broad model compatibility. AWQ CUDA entry points explicitly report unavailable on this MACA build and were not tested. Independent review accepted E2 at 61.25/100; public release qualification depends on verified GitLink default-branch readback.",
+    "zh": "验收范围为单张 C550 sGPU 上的一条 C++ FP32 贪心翻译路径和一个小型上游音译回归模型。它不能证明生产语言数据上的翻译质量，也不包含延迟、吞吐、多卡或广泛模型兼容结论。补丁中的 AWQ CUDA 入口在该 MACA 构建中显式返回不可用，本轮未测试 AWQ。独立复核以 61.25/100 接受 E2，公开发布资格仍需核实 GitLink 默认分支回读。"
+  },
+  "evaluator": "scripts/verify_result.py",
+  "result": "results/result.json",
+  "command": "python scripts/verify_result.py\npython scripts/build_c550_bundle.py --source-checkout <checkout> --out ctranslate2-c550.tar.gz\nbash run.sh ctranslate2-c550.tar.gz <work-directory>",
+  "fixtures": [
+    {"type": "pinned upstream source and runtime plan", "path": "c550-run-plan.json"},
+    {"type": "preserved reference inputs", "path": "reference.tsv"},
+    {"type": "generated independent holdout", "path": "holdout-selection-verification.json"},
+    {"type": "upstream model and vocabulary digests", "file_manifest": "model-manifest.json"},
+    {"type": "raw C550 execution result", "path": "results/result.json"}
+  ],
+  "cases": [
+    {"id": "package_verified", "en": "The frozen package inventory, upstream source objects and model assets verify without errors.", "zh": "冻结包清单、上游源码对象和模型文件摘要均校验通过。"},
+    {"id": "c550_device_visible", "en": "Device inventory identifies the allocated MetaX C550 sGPU.", "zh": "设备清单识别到已分配的 MetaX C550 sGPU。"},
+    {"id": "expected_framework", "en": "The recorded PyTorch build matches the pinned MetaX MACA runtime.", "zh": "记录的 PyTorch 构建与固定的 MetaX MACA 运行时一致。"},
+    {"id": "sdk_version_pinned", "en": "The installed MACA SDK reports version 3.10.2.6.", "zh": "已安装的 MACA SDK 版本为 3.10.2.6。"},
+    {"id": "holdout_generation_reproducible", "en": "The deterministic selector reproduces the frozen holdout prompts.", "zh": "确定性选择器能够重现冻结的留出提示。"},
+    {"id": "runtime_plan_bound", "en": "The package runtime plan matches its frozen SHA-256 and plan contents.", "zh": "包内运行计划与冻结 SHA-256 及评测计划内容一致。"},
+    {"id": "executing_runner_bound", "en": "The executed runner matches the bundled runner digest.", "zh": "实际执行的 runner 与包内 runner 摘要一致。"},
+    {"id": "holdout_fixture_matches_selection", "en": "The executed holdout.tsv exactly matches the regenerated prompts.", "zh": "实际执行的 holdout.tsv 与重新生成的提示逐字节一致。"},
+    {"id": "run_labels_bound", "en": "The frozen plan and test-suite run labels match.", "zh": "冻结计划和测试套件的运行标签一致。"},
+    {"id": "stock_gpu_gap_captured", "en": "The unmodified upstream GPU build records the NVIDIA CCCL/PTX compatibility failure.", "zh": "未修改的上游 GPU 构建记录了 NVIDIA CCCL/PTX 兼容性失败。"},
+    {"id": "complete_port_patch_applied", "en": "The complete MACA patch passes check and applies to the pinned source.", "zh": "完整 MACA 补丁通过检查并应用到固定上游源码。"},
+    {"id": "candidate_gpu_build", "en": "The patched CTranslate2 GPU library builds successfully.", "zh": "补丁版 CTranslate2 GPU 库构建成功。"},
+    {"id": "candidate_contains_maca_fatbin", "en": "The candidate library contains an embedded MACA device image.", "zh": "候选库包含嵌入的 MACA 设备镜像。"},
+    {"id": "cpu_regression_tests", "en": "All seven selected upstream CPU regression tests pass.", "zh": "选定的 7 项上游 CPU 回归测试全部通过。"},
+    {"id": "original_cpu_gpu_parity", "en": "The eight preserved inputs produce byte-identical CPU and GPU outputs.", "zh": "8 条保留输入的 CPU 和 GPU 输出逐字节一致。"},
+    {"id": "independent_holdout_cpu_gpu_parity", "en": "All eight generated holdout inputs produce distinct, byte-identical CPU and GPU outputs.", "zh": "8 条生成的留出输入均产生不同输出，且 CPU/GPU 结果逐字节一致。"},
+    {"id": "upstream_known_translation", "en": "The upstream golden input produces its expected output on CPU and GPU.", "zh": "上游黄金输入在 CPU 和 GPU 上均得到预期译文。"},
+    {"id": "upstream_batch_translation", "en": "The two-item batch matches the pinned expected outputs on CPU and GPU.", "zh": "两项批量输入在 CPU 和 GPU 上均匹配固定预期输出。"},
+    {"id": "correct_library_pairing", "en": "The CPU fixture uses the stock CPU library and the GPU fixture uses the patched MACA library.", "zh": "CPU 测试使用原版 CPU 库，GPU 测试使用 MACA 补丁库。"},
+    {"id": "gpu_process_observed", "en": "Live process evidence maps the candidate library and opens the MetaX device nodes.", "zh": "实时进程证据显示已映射候选库并打开 MetaX 设备节点。"},
+    {"id": "missing_model_control", "en": "A missing model returns exit code 5 and identifies model.bin.", "zh": "模型缺失负例返回代码 5，并指出 model.bin。"}
+  ]
+}

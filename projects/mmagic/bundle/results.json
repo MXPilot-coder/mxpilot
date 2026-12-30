@@ -1,0 +1,64 @@
+{
+  "source": {
+    "repository_url": "https://github.com/open-mmlab/mmagic",
+    "commit": "0a560bba9b79ebe78574e1d4cbbdd0e798e63568",
+    "license": "Apache-2.0"
+  },
+  "project": "MMagic",
+  "description": "MMagic · MetaX C550 | BasicVSRNet 四倍视频放大与卷积精度恢复。含补丁、可复现输入、离线校验与本机实测记录。限定范围研究版。",
+  "group": "Vision",
+  "tier": "independent-local",
+  "execution": "local_on_c550",
+  "snapshot": "2026-12-28",
+  "plan_sha256": "375780ea319179a09bc187058807ea0ed48e1d09c17810810099e4bef1c225ae",
+  "original_harness_sha256": "15844421b7b69086e238f749f920eeb18cba5df991c2d3f508574ba0c2d0fdb5",
+  "official_e2": false,
+  "official_e3": false,
+  "value": 67.5,
+  "dimensions": [
+    3,
+    3,
+    3,
+    2,
+    2
+  ],
+  "score_kind": "local_reassessment",
+  "checks": {
+    "b2-upstream": {
+      "passed": true,
+      "rc": 1,
+      "elements": 0,
+      "max_abs": null
+    },
+    "b2-imports": {
+      "passed": true,
+      "rc": 1,
+      "elements": 599040,
+      "max_abs": 0.0003902098603836279
+    },
+    "regression-1": {
+      "passed": true,
+      "rc": 0,
+      "elements": 599040,
+      "max_abs": 6.273166425763144e-07
+    },
+    "regression-2": {
+      "passed": true,
+      "rc": 0,
+      "elements": 599040,
+      "max_abs": 5.727628447083077e-07
+    },
+    "independent-1": {
+      "passed": true,
+      "rc": 0,
+      "elements": 2027520,
+      "max_abs": 6.125783874044721e-07
+    },
+    "independent-2": {
+      "passed": true,
+      "rc": 0,
+      "elements": 2027520,
+      "max_abs": 1.0805388606094368e-06
+    }
+  }
+}

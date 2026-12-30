@@ -1,0 +1,19 @@
+{
+  "task_id": "nvbench-c500-20261203",
+  "source": {
+    "repository_url": "https://github.com/NVIDIA/nvbench",
+    "commit": "ee1dbedefbf892a63244b9fa17b5c06d61188d96",
+    "license": "Apache-2.0 WITH LLVM-exception"
+  },
+  "environment": {"device": "MetaX C500", "maca": "3.3.0.15", "target": "xcore1000", "cards": 1},
+  "scope": "NVBench device discovery, CUDA-event timing, integer data copy and JSON/CSV on a single MACA device, using the NVBench core and native runner. NVML and CUPTI are disabled.",
+  "cases": [
+    {"id": "baseline-build", "criterion": "Record unmodified source and failed CUDA filesystem configuration under the same SDK."},
+    {"id": "core-build", "criterion": "A fresh build produces the actual NVBench library and compiled CUDA objects. A separate downstream executable links and invokes that library."},
+    {"id": "device-path", "criterion": "Device 0 identifies a C500. Actual GPU copies at 4096 and 67108864 bytes produce the expected readback. Report finite positive NVBench GPU-event times and exact byte counts for each workload."},
+    {"id": "manual-events", "criterion": "Record a same-stream, independently written event-timing reference for the same pinned workloads at both sizes. NVBench and the reference must both complete with nonzero timings and complete byte parity. Report measured differences with no cross-device performance claim."},
+    {"id": "report-formats", "criterion": "Parse JSON and CSV and check the workload and device identities, the two sizes and positive GPU-time metrics."},
+    {"id": "negative", "criterion": "Invalid device selection fails and produces no successful timing row. An intentionally corrupted output fails the separate byte validator."},
+    {"id": "independent-replay", "criterion": "An independent execution builds from the fixed archive and patch and reruns device, reporting, and negative checks on a clean path."}
+  ]
+}

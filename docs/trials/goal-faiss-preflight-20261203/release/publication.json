@@ -1,0 +1,13 @@
+{
+  "publication_id": "publication_8d2f0ca0-09d4-4432-a1c1-93d5cd99f384",
+  "repository_url": "https://www.gitlink.org.cn/MXPilot/maca-faiss-fcf34f80",
+  "published_commit": "9fc19fb3954b75489b11eb382f2c235c283f7f4b",
+  "manifest_sha256": "8f31175fde35f20076b7a57e0de0404ac00f7cb2d8e2fd9843a1adc86770666c",
+  "source_files_verified": 110,
+  "reviewed_at": "2026-12-03T09:30:00.474Z",
+  "evidence_url": "https://www.gitlink.org.cn/MXPilot/mxpilot-migration-evaluation",
+  "evidence_commit": "44b3959e94fc10816861389c0762bb58561c7e43",
+  "evidence_path": "docs/trials/faiss-v1/review.json",
+  "review_sha256": "44b409bd1774e75d505aa05dce14509c01a2c7c8988d635582a18ab97d638d47",
+  "review_run_id": "faiss-release-v1-review-20261203-01"
+}

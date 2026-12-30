@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+destination=${1:-inputs}
+mkdir -p -- "$destination"
+cd -- "$destination"
+fetch() {
+    local file=$1 sha=$2 url=$3
+    local expected="$sha  $file"
+    if [[ -e "$file" ]]; then
+        printf '%s\n' "$expected" | sha256sum -c -
+        return
+    fi
+    local tmp
+    tmp=$(mktemp ".$file.XXXXXXXX")
+    if ! curl --proto '=https' --retry 2 --max-time 120 -fsSL --output "$tmp" "$url" ||
+       ! printf '%s  %s\n' "$sha" "$tmp" | sha256sum -c -; then
+        rm -- "$tmp"
+        return 1
+    fi
+    mv -n -- "$tmp" "$file"
+    if [[ -e "$tmp" ]]; then rm -- "$tmp"; fi
+    printf '%s\n' "$expected" | sha256sum -c -
+}
+fetch nvbench.tar.gz bc87d3f8edfdedfb51cda5505d406f0da3a5451c00b3d864e5daf41455655613 \
+    https://codeload.github.com/NVIDIA/nvbench/tar.gz/ee1dbedefbf892a63244b9fa17b5c06d61188d96
+fetch rapids.tar.gz 516d6a7a6f1a2244f01ac11b8c977f3100380a99d86778f655dd5a2e44378418 \
+    https://codeload.github.com/rapidsai/rapids-cmake/tar.gz/refs/heads/release/25.12
+fetch fmt.tar.gz 8b852bb5aa6e7d8564f9e81394055395dd1d1936d38dfd3a17792a02bebd7af0 \
+    https://codeload.github.com/fmtlib/fmt/tar.gz/refs/tags/12.2.0
+fetch json-include.zip b8cb0ef2dd7f57f18933997c9934bb1fa962594f701cd5a8d3c2c80541559372 \
+    https://github.com/nlohmann/json/releases/download/v3.12.0/include.zip
+fetch CPM_0.42.0.cmake 2020b4fc42dba44817983e06342e682ecfc3d2f484a581f11cc5731fbe4dce8a \
+    https://github.com/cpm-cmake/CPM.cmake/releases/download/v0.42.0/CPM.cmake

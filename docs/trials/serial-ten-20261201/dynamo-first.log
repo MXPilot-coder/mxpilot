@@ -1,0 +1,16 @@
+  File "/data/mxpilot/infra-wave-20261201-a/dynamo-deps/dynamo/nixl_connect/__init__.py", line 43, in <module>
+    raise ImportError(
+ImportError: NIXL Python bindings must be installed to use this module. Please install NIXL, ex: 'pip install nixl'.
+INFO Print the version information of mcoplib during compilation.
+
+Version info:Mcoplib_Version = '0.3.0'
+Build_Maca_Version = '3.3.0.15'
+GIT_BRANCH = 'HEAD'
+GIT_COMMIT = '4c327ec'
+Vllm Op Version = 0.12.0
+SGlang Op Version  = 0.5.6 
+
+INFO Staring Check the current MACA version of the operating environment.
+
+INFO: Release major.minor matching,  successful:3.3. 
+

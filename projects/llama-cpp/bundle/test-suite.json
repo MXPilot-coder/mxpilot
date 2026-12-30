@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository_url": "https://github.com/ggml-org/llama.cpp",
+    "commit": "4762ad7316dcdec20016ab5985fb46a27902204d",
+    "license": "MIT"
+  },
+  "evaluator": "evaluate.py",
+  "result": "evaluation.json",
+  "command": "git -C \"$UPSTREAM\" apply \"$DELIVERY/migration.patch\"\nexport MACA_HOME=/opt/maca MACA_PATH=/opt/maca\nexport LD_LIBRARY_PATH=/opt/maca/lib:/opt/maca/lib64:${LD_LIBRARY_PATH:-}\ncmake -S \"$UPSTREAM\" -B \"$UPSTREAM/build\" -DGGML_BLAS=ON -DGGML_BLAS_VENDOR=MetaX -DGGML_CPU_REPACK=OFF -DLLAMA_CURL=OFF\ncmake --build \"$UPSTREAM/build\" --target llama-server -j 8\nmkdir -p \"$PWD/llama-evaluation/artifacts\"\ncp \"$DELIVERY/migration.patch\" \"$PWD/llama-evaluation/artifacts/\"\npython3 \"$DELIVERY/evaluate.py\" \"$UPSTREAM/build/bin/llama-server\" \"$MODEL\" \"$PWD/llama-evaluation/artifacts\"",
+  "fixtures": [
+    {
+      "type": "model",
+      "url": "https://huggingface.co/ggml-org/models/resolve/499bc8821c6b12b4e53c5bffcb21ec206f212d81/tinyllamas/stories15M-q4_0.gguf",
+      "sha256": "66967fbece6dbe97886593fdbb73589584927e29119ec31f08090732d1861739"
+    },
+    {
+      "type": "embedded_prompts",
+      "path": "evaluate.py",
+      "symbols": [
+        "PROMPT",
+        "CONTINUATION"
+      ],
+      "seed": 42,
+      "generated_tokens": 10
+    }
+  ],
+  "cases": [
+    {
+      "id": "http_completion",
+      "en": "Both HTTP requests return 10 generated tokens.",
+      "zh": "两条 HTTP 请求均返回 10 个生成 token。"
+    },
+    {
+      "id": "maca_prefill",
+      "en": "Prefill records at least one mcBLAS SGEMM call and the CPU reference records zero.",
+      "zh": "预填充实际调用 mcBLAS SGEMM，CPU 对照调用次数为零。"
+    },
+    {
+      "id": "cpu_gpu_greedy_parity",
+      "en": "CPU and MACA paths return identical greedy token IDs on both prompts.",
+      "zh": "两条提示词的 CPU 与 MACA 贪心输出 token ID 一致。"
+    },
+    {
+      "id": "kv_cache_resume",
+      "en": "Cached and cold output tokens match, and the cached request evaluates fewer prompt tokens.",
+      "zh": "缓存续跑与冷跑输出一致，且缓存请求重新处理的输入 token 更少。"
+    }
+  ]
+}

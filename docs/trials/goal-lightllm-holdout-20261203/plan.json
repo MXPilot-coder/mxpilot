@@ -1,0 +1,30 @@
+{
+  "run_id": "lightllm-squad-20261203-holdout-01",
+  "task_id": "maca-infra-expansion-20261202-a/lightllm",
+  "source": "https://github.com/ModelTC/lightllm",
+  "upstream_commit": "0f5d0ccf98b654e77fe9b0d9de81bda19cb907ad",
+  "public_commit": "6fdb314e4b19613842a8b78e5891481af8846795",
+  "device": "MetaX C500",
+  "maca": "3.3.0.15",
+  "precision": "bfloat16",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "asset_hashes": {
+    "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+  },
+  "dataset_url": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+  "dataset_license": "CC-BY-SA-4.0",
+  "dataset_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+  "fixture_selection": "Select the next eight qualifying articles (positions 9\u201316) after the release regression under the same SQuAD v1.1 selection rule. Keep the same alternating distractors, requested output format, model, 6/8 quality floor, 95% CPU-reference requirement, and other controls.",
+  "new_tokens": 24,
+  "cases": 8,
+  "minimum_exact_match": 6,
+  "minimum_cpu_top3": 0.95,
+  "parallel_requests": 2,
+  "control": "Same LightLLM environment. The pre-patch startup failure in attempt 03 is the measured MACA gap. Compare BF16 generation against FP32 CPU Transformers on the exact same prefix. Preserve rejection and recovery.",
+  "success": "Require the real GPU worker, at least six exact answers, serial/concurrent token and stop-reason equality, at least 95% CPU top-3 agreement, and invalid-request rejection followed by exact replay.",
+  "start_case": 8
+}

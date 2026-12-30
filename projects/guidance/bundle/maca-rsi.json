@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "outcome": "accepted",
+  "evaluation_sha256": "aa206496202aa08ef3fe2479597bd63614580bbdc9ee2c7c6a99c1f7c612aeba",
+  "reused_experience_ids": [],
+  "evaluated_checks": 4,
+  "lesson_keys": [
+    "verified-regression-baseline"
+  ],
+  "origin": "verified_acceptance"
+}

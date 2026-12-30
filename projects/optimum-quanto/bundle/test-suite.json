@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository_url": "https://github.com/huggingface/optimum-quanto",
+    "commit": "d0b252b64a93df68594cf8674818df509737c77b",
+    "license": "Apache-2.0"
+  },
+  "evaluator": "evaluate.py",
+  "result": "evidence/result.json",
+  "command": "PATH=\"/opt/conda/bin:$PATH\" python3 evaluate.py quanto --source /path/to/pinned-upstream.tar.gz --model /path/to/Qwen3-0.6B --python /path/to/mcPyTorch/python --out ./replay",
+  "fixtures": [
+    {
+      "type": "pinned_fixture",
+      "path": "original.json"
+    },
+    {
+      "type": "pinned_fixture",
+      "path": "holdout.json"
+    },
+    {
+      "type": "pinned_fixture",
+      "path": "independent.json"
+    },
+    {
+      "type": "model_asset_manifest",
+      "path": "input-manifest.json",
+      "file_manifest": "input-manifest.json"
+    }
+  ],
+  "cases": [
+    {
+      "id": "stock_failure",
+      "en": "Stock unpack fails to load quanto_cuda.so.",
+      "zh": "原版解包尝试加载 quanto_cuda.so 并失败。"
+    },
+    {
+      "id": "unpack_device",
+      "en": "All 256 inputs for each bit width match the reference on the device.",
+      "zh": "每种位宽的 256 个输入均与参考一致。"
+    },
+    {
+      "id": "mutated_bytes",
+      "en": "Flip one packed byte and verify only its expected output position changes.",
+      "zh": "改变一个打包字节，仅预期解包位置变化。"
+    },
+    {
+      "id": "holdout",
+      "en": "Original and development holdout meet the mixed-profile top-five and CPU/C500 checks.",
+      "zh": "原始组与开发留出组达到混合量化和 CPU/C500 对照门槛。"
+    },
+    {
+      "id": "independent",
+      "en": "Independent eight-prompt group meets the same quality and device gates.",
+      "zh": "八条独立留出达到相同质量线和设备证据要求。"
+    }
+  ]
+}

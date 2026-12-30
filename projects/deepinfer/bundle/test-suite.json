@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository_url": "https://github.com/deepseek-ai/DeepInfer",
+    "commit": "68f0edbe7f273b2465303b014a5b763b0d3643df",
+    "license": "Apache-2.0"
+  },
+  "evaluator": "evaluate.py",
+  "result": "evaluation.json",
+  "command": "export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1\nexport MACA_HOME=/opt/maca MACA_PATH=/opt/maca\nexport LD_LIBRARY_PATH=\"/opt/maca/lib:/opt/maca/lib64:${LD_LIBRARY_PATH:-}\"\nmkdir replay-output\n\"$MCPYTHON\" evaluate.py prefill --plan plan.json --model \"$MODEL_DIR\" --out replay-output\n\"$MCPYTHON\" evaluate.py decode --plan plan.json --model \"$MODEL_DIR\" --out replay-output",
+  "fixtures": [
+    {
+      "type": "pinned_weights_and_replay_workloads",
+      "path": "plan.json"
+    }
+  ],
+  "cases": [
+    {
+      "id": "handoff",
+      "en": "Separate Prefill and Decode processes both appear on the same C500. Decode verifies all saved state hashes.",
+      "zh": "独立 Prefill 和 Decode 进程均在同一 C500 运行，Decode 核验所有交接文件的摘要。"
+    },
+    {
+      "id": "continuation",
+      "en": "Four frozen workloads pass full-mask versus compact replay and eight-token continuation equality on both runs.",
+      "zh": "两轮的四组固定用例均通过 full-mask 与 compact 回退对照，8 个续解码 token 一致。"
+    },
+    {
+      "id": "negative",
+      "en": "Reject short replay budget, out-of-bound rollback, and an incorrect state hash.",
+      "zh": "拒绝保留窗口不足、回退越界和错误的交接摘要。"
+    }
+  ]
+}

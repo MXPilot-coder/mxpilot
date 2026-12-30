@@ -1,0 +1,244 @@
+{
+  "id": "independent-3",
+  "variant": "candidate",
+  "seed": 2843823,
+  "rc": 0,
+  "comparisons": [
+    {
+      "count": 17358,
+      "max_abs": 1.7763568394002505e-15,
+      "over": 0,
+      "actual": "d9e93ad8ce2acecab0b994b07eea5adcf1af10e9e464b624b84b1660f1bbcf81",
+      "reference": "c7b471dd66f6f92bbd5a5b20d77a5e325f275cc96828536452813ee6710781e2",
+      "field": "forward",
+      "exact": false,
+      "shape": [
+        2,
+        263,
+        3,
+        11
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 12624,
+      "max_abs": 5.329070518200751e-15,
+      "over": 0,
+      "actual": "be3b60c2954b3f9d8d0369a356627d4b88d889f8a2771a7164bedce848e7881f",
+      "reference": "28ef539bfff4722ed81fea57b317c6d1b6231e4274a7f641fb7b978e5b5d5dc0",
+      "field": "left-grad",
+      "exact": false,
+      "shape": [
+        2,
+        263,
+        3,
+        8
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 12624,
+      "max_abs": 0.0,
+      "over": 0,
+      "actual": "ebc8bb119a6de7b30b139910bc29ff1e93a80ed275b37182f5cd5d3e3dcd26e8",
+      "reference": "ebc8bb119a6de7b30b139910bc29ff1e93a80ed275b37182f5cd5d3e3dcd26e8",
+      "field": "right-grad",
+      "exact": false,
+      "shape": [
+        2,
+        263,
+        3,
+        8
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 12624,
+      "max_abs": 0.0,
+      "over": 0,
+      "actual": "47af1374e2d0816e0ab27d3037930300981544018417eb9bf44d307e524d9734",
+      "reference": "47af1374e2d0816e0ab27d3037930300981544018417eb9bf44d307e524d9734",
+      "field": "forward",
+      "exact": false,
+      "shape": [
+        2,
+        263,
+        3,
+        8
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 17358,
+      "max_abs": 2.6645352591003757e-15,
+      "over": 0,
+      "actual": "281316f11aa6d68b454d3902af3b35a5153e762cffa1f1f81fbfb55e77823d69",
+      "reference": "83b6b3ab9e968ee8f7aef0b5311a792165835ec9231febd1fae9d8538ef38164",
+      "field": "left-grad",
+      "exact": false,
+      "shape": [
+        2,
+        263,
+        3,
+        11
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 12624,
+      "max_abs": 0.0,
+      "over": 0,
+      "actual": "dda4510c9ff7feb3cacca12695dd332c2ba1221abbf06f63d799cf140e2869cc",
+      "reference": "dda4510c9ff7feb3cacca12695dd332c2ba1221abbf06f63d799cf140e2869cc",
+      "field": "right-grad",
+      "exact": false,
+      "shape": [
+        2,
+        263,
+        3,
+        8
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 18612,
+      "max_abs": 3.552713678800501e-15,
+      "over": 0,
+      "actual": "c9c2fbd3e77955da6d79bca7ea3ade348ae4b382e86daab8c6316cdfc8167b90",
+      "reference": "c24315452a99cf163b3afe5d22f472314f90f76a0eae79e3bea76aa55a59d61e",
+      "field": "forward",
+      "exact": false,
+      "shape": [
+        2,
+        517,
+        3,
+        6
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 24816,
+      "max_abs": 3.552713678800501e-15,
+      "over": 0,
+      "actual": "d8ffe0504d6fe8fbe6a7ae627674dea7212817c01b50cf3fb2a6cf275118e214",
+      "reference": "170393488b7e909aee198254bfa33804cb48096c3255c3104b6332b3b5ad6fbb",
+      "field": "left-grad",
+      "exact": false,
+      "shape": [
+        2,
+        517,
+        3,
+        8
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 24816,
+      "max_abs": 0.0,
+      "over": 0,
+      "actual": "7046a62ea56357d2622b2913ed6e0c13f5a1c1a2461ffc583eb1d08349f83415",
+      "reference": "7046a62ea56357d2622b2913ed6e0c13f5a1c1a2461ffc583eb1d08349f83415",
+      "field": "right-grad",
+      "exact": false,
+      "shape": [
+        2,
+        517,
+        3,
+        8
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 24816,
+      "max_abs": 0.0,
+      "over": 0,
+      "actual": "046754db32699e18b2ec52e84e5f82978539de42d150dabcf5008d0faeca17f7",
+      "reference": "046754db32699e18b2ec52e84e5f82978539de42d150dabcf5008d0faeca17f7",
+      "field": "forward",
+      "exact": false,
+      "shape": [
+        2,
+        517,
+        3,
+        8
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 18612,
+      "max_abs": 1.7763568394002505e-15,
+      "over": 0,
+      "actual": "6f5c4a549db37ef559a1e7229e48440f2039a118df83273c2668e50fff06e186",
+      "reference": "cf5507cf2d1ec39d9fbd4fd1bd4546ae9d8ebb90a389ca3e48af951928de7095",
+      "field": "left-grad",
+      "exact": false,
+      "shape": [
+        2,
+        517,
+        3,
+        6
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 24816,
+      "max_abs": 0.0,
+      "over": 0,
+      "actual": "8d6c195b796602c0d7f41bd8d69e526bc3f259b09a779f5894875212a34395ad",
+      "reference": "8d6c195b796602c0d7f41bd8d69e526bc3f259b09a779f5894875212a34395ad",
+      "field": "right-grad",
+      "exact": false,
+      "shape": [
+        2,
+        517,
+        3,
+        8
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    }
+  ],
+  "original_log_sha256": "6b08dadaed4b2643a0ebe8abad4a3851247b17768c82bf6b75db8cd3e29f7b41",
+  "original_receipt_sha256": "3be7c0c0af2cfcfcf78d6667f84c4f0671b64d0d5214401afdb510f22c45c420",
+  "rejections": [
+    "noncontiguous upstream",
+    "wrong dilation",
+    "cpu-substitution",
+    "damaged-shape",
+    "one-bad-value",
+    "nan",
+    "noncontiguous upstream",
+    "wrong dilation",
+    "cpu-substitution",
+    "damaged-shape",
+    "one-bad-value",
+    "nan",
+    "noncontiguous upstream",
+    "wrong dilation",
+    "cpu-substitution",
+    "damaged-shape",
+    "one-bad-value",
+    "nan",
+    "noncontiguous upstream",
+    "wrong dilation",
+    "cpu-substitution",
+    "damaged-shape",
+    "one-bad-value",
+    "nan",
+    "short sequence",
+    "mismatched heads"
+  ],
+  "start": "MetaX C550",
+  "failure": ""
+}

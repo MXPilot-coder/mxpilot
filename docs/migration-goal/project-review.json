@@ -1,0 +1,113 @@
+{
+  "target": 50,
+  "project_pool": {
+    "target": 100,
+    "minimum_value_score": 60
+  },
+  "value_scores": {
+    "facebookresearch/faiss": 71.25,
+    "dottxt-ai/outlines": 43.75,
+    "ggml-org/llama.cpp": 67.5,
+    "ggml-org/whisper.cpp": 62.5,
+    "guidance-ai/guidance": 50,
+    "huggingface/sentence-transformers": 50,
+    "huggingface/transformers": 60,
+    "instructor-ai/instructor": 37.5,
+    "karpathy/nanochat": 61.25,
+    "kvcache-ai/mooncake": 61.25,
+    "langchain-ai/langchain": 37.5,
+    "lmcache/lmcache": 43.75,
+    "microsoft/llguidance": 43.75,
+    "mlc-ai/xgrammar": 61.25,
+    "modeltc/lightllm": 67.5,
+    "noamgat/lm-format-enforcer": 43.75,
+    "openai/openai-agents-python": 37.5,
+    "openai/openai-python": 37.5,
+    "pydantic/pydantic-ai": 43.75,
+    "sgl-project/sglang": 65,
+    "vllm-project/vllm": 48.75
+  },
+  "tracks": {
+    "priority_review": {
+      "lightning-ai/litserve": "Independently accepted at 71.25 points and E2. Exact public release replay and 24 disjoint holdout samples passed all checks. The initial access-blocked review is retained alongside the successful retry.",
+      "sgl-project/sglang": "65 points in latest review. Frozen two-model SQuAD test failed: Qwen2.5 scored 8/8, Qwen3 scored 3/8 with and without deterministic mode. Both models passed concurrent serving and recovery. Preserve the failed workload and retain the current qualification.",
+      "ggml-org/llama.cpp": "67.50-point engineering reassessment. Two real Q4_K_M GGUF models passed the fixed QA regression. A clean native build silently used AMX. The guarded build restored mcBLAS and passed the Qwen holdout. SmolLM2 differed on one capitalized token in held-out QA, failing strict parity. Independent v1 acceptance remains pending.",
+      "karpathy/nanochat": "61.25 points. Cache patch has controls. Existing fixtures use very small random weights. Validate an actual checkpoint and representative cache workload.",
+      "kvcache-ai/mooncake": "61.25 points. Verify transport and recovery at the declared scope. Staged KV passed; direct transport correctness varies across fixtures.",
+      "mlc-ai/xgrammar": "61.25 points. Host fallback is useful; native MACA mask still fails. Verify representative structured generation and distinguish native execution.",
+      "vllm-project/vllm": "48.75 points in latest reassessment. Separate demonstrable project-level migration delta from the vendor fork and file-connector replay."
+    },
+    "check_or_develop": {
+      "facebookresearch/faiss": "Independently accepted at 71.25 points and E2. The reviewer-defined 513-query Pendigits holdout and a clean source replay both passed all 18 native configurations and 203148 exact positions. The device trace gate rejected correct CPU-only output. The 110-file bilingual release and independent assessment were read back anonymously from their public Gitlink default branches.",
+      "ai-dynamo/nixl": "66.25 preselection estimate for NIXL 0.8.0. Stock source built against vendor UCX. Bidirectional C500 VRAM WRITE passed byte and corruption checks at the frozen sizes but used TCP loopback. A direct UCX PUT probe also selected software emulation, using TCP with peer error handling and sysv shared memory without it. Direct IPC and established-peer loss are pending.",
+      "nvidia/nvbench": "63.75 preselection estimate. After staging the pinned dependencies offline, the consumer configure reached the CUDA filesystem try_compile; both link variants fail because no CUDA object is produced. Fix the compiler probe and confirm the linked library before GPU timing.",
+      "huggingface/optimum-quanto": "INT4 device parity passed; FP32 reference top-5 quality measured 5/8 against a 6/8 gate. Keep the failure and repair the workload path.",
+      "michaelfeil/infinity": "Fixed version selected for Python 3.10. Establish an actual MACA gap and representative retrieval test.",
+      "opennmt/ctranslate2": "Targeted host/device qualifiers compile past the prior Thrust errors. Attempt 01 then encountered the missing dp4a intrinsic, and attempt 02 with the portable dot fallback reached CUDA-specific inline assembly in the AWQ path. No GPU library or translation result yet.",
+      "ai-dynamo/dynamo": "Native worker is blocked on NIXL. Probe the real worker and KV transfer before drawing conclusions.",
+      "huggingface/text-embeddings-inference": "Candle/cudarc build is blocked. Verify the full runtime feature set and representative retrieval before review.",
+      "deepseek-ai/deepinfer": "Public E1 mechanism experiment. The native engine is blocked and the one-card fixture uses Qwen3. Establish an independent upstream runtime contribution before considering the main goal."
+    },
+    "hold": {
+      "ggml-org/whisper.cpp": "62.50 points after multilingual reassessment. Useful compatibility result; the tested long audio quality and speed leave value below the main threshold.",
+      "cgtuebingen/ggnn": "60.00 preselection estimate. The fixed upstream requires CUDA 12 and C++20. The current cu-bridge reports 11.6.55 and fails configuration.",
+      "nvidia/matx": "56.25 preselection estimate. CCCL and accelerator-library dependencies leave no bounded, maintainable scope in the current plan.",
+      "turboderp-org/exllamav3": "56.25 preselection estimate. The fixed release requires CUDA 12.4+ and matching Torch extension builds. Defer until a bounded single-GPU target with a compatible toolchain is identified.",
+      "huggingface/sentence-transformers": "50 points. Add a representative public retrieval corpus, measured ranking quality and evidence of a MACA-specific delta.",
+      "huggingface/transformers": "60 points. Keep as a baseline. Identify a distinct migration increment versus the already usable mcPyTorch reference stack.",
+      "microsoft/llguidance": "43.75 points in latest reassessment. Keep the structured-generation comparison; independent MACA gap remains unsupported."
+    },
+    "exclude_current_scope": {
+      "modeltc/lightllm": "Independent review gave 67.5 points. The public v1.1.0 backport runs. Upstream PR #1198 already has the MetaX prefill tile change and a Boolean conversion path, and #1335 also carries platform-specific equivalents. The eight-sample holdout was 5/8 on both C500 and independent CPU greedy generation against the frozen 6/8 gate. Retain as compatibility evidence and require a distinct measured increment to reopen.",
+      "openai/openai-python": "37.50 points. Published SDK connectivity and protocol reference; the original scope contributes no independent MACA execution path.",
+      "langchain-ai/langchain": "37.50 points. Thin client integration tested single-turn service access, without independent multi-tool workload evidence or MACA change.",
+      "instructor-ai/instructor": "37.50 points. Type validation demo over a shared MACA service; no independent MACA execution path.",
+      "pydantic/pydantic-ai": "43.75 points. Useful integration proof, with no standalone MACA migration delta in the existing scope.",
+      "openai/openai-agents-python": "37.50 points. Single-turn SDK and one trace item, with no representative failure recovery or MACA-specific code contribution.",
+      "noamgat/lm-format-enforcer": "43.75 points. Three simple grammar cases over the shared backend do not demonstrate an independent port.",
+      "dottxt-ai/outlines": "43.75 points. Three schema cases over the existing stack, with no measured MACA gap in the published scope.",
+      "guidance-ai/guidance": "50 points. Small end-to-end grammar integration. No distinct MACA code increment is evidenced in this scope.",
+      "lmcache/lmcache": "43.75 points in latest reassessment. Record it in the integration track. The vendor wheel and staged TCP evidence are useful, and current cache tests show lower goodput."
+    }
+  },
+  "independent_v1_reviews": [
+    {
+      "project": "lightning-ai/litserve",
+      "decision": "pass",
+      "category": "migration",
+      "evidence_level": "E2",
+      "value_score": 71.25,
+      "min_dimension": 2,
+      "published_commit": "0a75b512cbc53e2a6149988ab45f255abe088437",
+      "manifest_sha256": "0bc5e27dece5e3c6b31921a53b2845a40e4686a1cc4c5786eb9d1b4f9c844339",
+      "plan_sha256": "0c969e6d2be5c0ef0e8a42a4b8940001b809665a2d48f642aa16a8980f2465b8",
+      "reviewer": "Codex gpt-6.1-sol",
+      "review_run_id": "litserve-v1-review-20261202-02",
+      "reviewed_at": "2026-12-02T11:56:06Z",
+      "review_receipt": "trials/goal-litserve-replay-20261202/review-02-final.txt",
+      "review_sha256": "734137ce9a0418ea34e13bee6c44bb5344043f10753d450292422021e5027735",
+      "evidence_url": "https://www.gitlink.org.cn/MXPilot/mxpilot-migration-evaluation",
+      "evidence_commit": "7863f7df6ed63b00d326721913179d3a24367564",
+      "evidence_path": "docs/trials/litserve-v1/review.json"
+    },
+    {
+      "project": "facebookresearch/faiss",
+      "decision": "pass",
+      "category": "migration",
+      "evidence_level": "E2",
+      "value_score": 71.25,
+      "min_dimension": 2,
+      "published_commit": "9fc19fb3954b75489b11eb382f2c235c283f7f4b",
+      "manifest_sha256": "8f31175fde35f20076b7a57e0de0404ac00f7cb2d8e2fd9843a1adc86770666c",
+      "plan_sha256": "13339520c61090cb0da96a986d4673532f8c18886c0c78fc8878d16aecaf26a3",
+      "reviewer": "Codex gpt-6.1-sol",
+      "review_run_id": "faiss-release-v1-review-20261203-01",
+      "reviewed_at": "2026-12-03T09:30:00.474Z",
+      "review_receipt": "trials/goal-faiss-preflight-20261203/release/review.json",
+      "review_sha256": "44b409bd1774e75d505aa05dce14509c01a2c7c8988d635582a18ab97d638d47",
+      "evidence_url": "https://www.gitlink.org.cn/MXPilot/mxpilot-migration-evaluation",
+      "evidence_commit": "44b3959e94fc10816861389c0762bb58561c7e43",
+      "evidence_path": "docs/trials/faiss-v1/review.json"
+    }
+  ]
+}

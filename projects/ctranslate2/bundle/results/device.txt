@@ -1,0 +1,11 @@
+mx-smi  version: 3.100.1
+GPU#0    MXC550      0000:4d:00.0   Available (UUID: GPU-667167d2-9a98-c347-1adb-d166fe681db1)
+  SGPU#1   50% 31.25gb    Available (UUID: GPU-38eeb047-8fc3-18c9-88c2-50b1a91de8d3) sgpu-1796798583
+GPU#1    MXC550      0000:2b:00.0   Not Available(MetaX Sysfs File Unaccessible)
+GPU#2    MXC550      0000:3a:00.0   Not Available(MetaX Sysfs File Unaccessible)
+GPU#3    MXC550      0000:5c:00.0   Not Available(MetaX Sysfs File Unaccessible)
+GPU#4    MXC550      0000:aa:00.0   Not Available(MetaX Sysfs File Unaccessible)
+GPU#5    MXC550      0000:ba:00.0   Not Available(MetaX Sysfs File Unaccessible)
+GPU#6    MXC550      0000:ca:00.0   Not Available(MetaX Sysfs File Unaccessible)
+GPU#7    MXC550      0000:da:00.0   Not Available(MetaX Sysfs File Unaccessible)
+

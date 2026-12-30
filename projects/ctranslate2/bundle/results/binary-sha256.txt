@@ -1,0 +1,2 @@
+1f17d420a8c2e86ea18f9a5dc9384f89c444b006ec729f3f3b48648066821821  /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/candidate-gpu/libctranslate2.so
+56f6f19a97dc07bb1a60914bcf03ce1fe3a7cc3c9fe330a44455e812d4ba54eb  /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/gpu-fixture

@@ -1,0 +1,40 @@
+{
+  "source": {
+    "repository_url": "https://github.com/SqueezeAILab/SqueezeLLM",
+    "commit": "a5fd71f353bf569feb7b55737c1c1493e78e8f31",
+    "license": "MIT"
+  },
+  "project": "SqueezeLLM",
+  "description": "SqueezeLLM · MetaX C550 | 4 位权重查表、稀疏残差和三层分类。含补丁、可复现输入、离线校验与本机实测记录。限定范围研究版。",
+  "group": "Quantization",
+  "tier": "paired-local",
+  "execution": "local_on_c550",
+  "snapshot": "2026-12-22",
+  "plan_sha256": "b1d995d1c211214e7003880815ac5fd171d0fe47478791c16f6a46031a055a74",
+  "original_harness_sha256": "1f3aedb0fdbb3e34bdd893cc30f908e20c073ffefb36ea7f137c657c5c8986d0",
+  "official_e2": false,
+  "official_e3": false,
+  "value": 78.75,
+  "dimensions": [
+    3,
+    4,
+    4,
+    2,
+    2
+  ],
+  "score_kind": "registered",
+  "checks": {
+    "stock": {
+      "passed": true,
+      "rc": 1,
+      "elements": 0,
+      "max_abs": null
+    },
+    "patched": {
+      "passed": true,
+      "rc": 0,
+      "elements": 34884,
+      "max_abs": 1.0069902969256361e-06
+    }
+  }
+}

@@ -1,0 +1,8 @@
+device=MetaX C500 runtime_warp_size=64
+faiss_cpu_vs_integer_reference_different_ranks=0
+flat diagnosis invalid_id=0 duplicate=0 unsorted=0 wrong_l2=0 different_rank=558 max_rank_error=197
+flat rows=17970 invalid=558 recall_at_10_tie_aware=0.993878687 max_distance_error=0
+ivf_all_lists diagnosis invalid_id=0 duplicate=0 unsorted=0 wrong_l2=0 different_rank=251 max_rank_error=111
+ivf_all_lists rows=17970 invalid=251 recall_at_10_tie_aware=0.996828047 max_distance_error=0
+ivf_four_lists diagnosis invalid_id=0 duplicate=0 unsorted=0 wrong_l2=0 different_rank=0 max_rank_error=432
+ivf_four_lists rows=17970 invalid=0 recall_at_10_tie_aware=0.994101280 max_distance_error=0

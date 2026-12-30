@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-30T10:09:32.000534+00:00",
+  "base_url": "http://127.0.0.1:42073",
+  "passed": true,
+  "checks": {
+    "health": {
+      "passed": true,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "gpu": {
+        "name": "MetaX C500",
+        "maca": "3.3.0.15",
+        "visible_memory_bytes": 68283269120,
+        "model_device": "cuda:0",
+        "model_dtype": "torch.float16",
+        "torch_version": "2.8.0+metax3.3.0.2",
+        "transformers_version": "4.57.3"
+      }
+    },
+    "models": {
+      "passed": true,
+      "model_ids": [
+        "Qwen/Qwen2.5-0.5B-Instruct"
+      ]
+    },
+    "arithmetic": {
+      "passed": true,
+      "prompt": "What is 3 + 4? Answer with only the number.",
+      "completion": "7",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 43,
+        "completion_tokens": 2,
+        "total_tokens": 45
+      },
+      "greedy_stream_match": true,
+      "timings_ms": {
+        "non_stream_total": 625.373,
+        "stream_first_text_delta": 46.316,
+        "stream_total": 46.586
+      }
+    },
+    "english": {
+      "passed": true,
+      "prompt": "Write one short sentence about a lighthouse.",
+      "completion": "A lighthouse is a beacon of hope and navigation for ships at sea, providing crucial light and safety guidance to sailors navigating",
+      "finish_reason": "length",
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 24,
+        "total_tokens": 62
+      },
+      "greedy_stream_match": true,
+      "timings_ms": {
+        "non_stream_total": 620.458,
+        "stream_first_text_delta": 45.357,
+        "stream_total": 519.929
+      }
+    },
+    "chinese": {
+      "passed": true,
+      "prompt": "用一句简短的话描述冬天的雪。",
+      "completion": "冬天的雪，如白练飞舞，银装素裹，宛如仙境，给大地披上了一层",
+      "finish_reason": "length",
+      "usage": {
+        "prompt_tokens": 39,
+        "completion_tokens": 24,
+        "total_tokens": 63
+      },
+      "greedy_stream_match": true,
+      "timings_ms": {
+        "non_stream_total": 516.197,
+        "stream_first_text_delta": 23.764,
+        "stream_total": 521.953
+      }
+    },
+    "invalid_model": {
+      "passed": true,
+      "status_code": 400,
+      "error": {
+        "message": "model must be Qwen/Qwen2.5-0.5B-Instruct.",
+        "type": "invalid_request_error",
+        "code": "invalid_request"
+      }
+    },
+    "invalid_messages": {
+      "passed": true,
+      "status_code": 400,
+      "error": {
+        "message": "messages must contain from 1 to 32 messages.",
+        "type": "invalid_request_error",
+        "code": "invalid_request"
+      }
+    }
+  },
+  "timings_scope": "Client-observed wall time. Single requests, no CUDA baseline.",
+  "device": "MetaX C500",
+  "visible_vram_bytes": 68283269120,
+  "maca_version": "3.3.0.15",
+  "framework": "2.8.0+metax3.3.0.2",
+  "patch_sha256": "7ce3dcc7557b9c4d4711a7db02716fa1baf2c46b501e5d0080d95ab82e2e18a5",
+  "execution": "direct_ssh",
+  "sources": {
+    "LICENSE": "77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049",
+    "serve.py": "e9bea7fd1d6ac0b5040f292b0e651211231730ee8a7922960595ae4257771941",
+    "evaluate.py": "767e38eb30367565a472269e1e50fb4f9027bad3074e6b895eafd1eda0c6352e",
+    "run_trial.py": "521d0fd4bb0bfec9aa2d2e3cc87a2b7c32492d891c813bec9aef61f2cabd5671",
+    "model-manifest.json": "29ba50b7e5d8dbab5ceb5eba8b0cfbad8141388ecb4f168166a876e198928ceb",
+    "download_model.py": "fc049193aad33991f7753661bc1033c5b5b19a3005a2d1bef275c43378d926ac"
+  }
+}

@@ -1,0 +1,44 @@
+going to execute cmake from cmake_mock
+dir:/data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/build, transfer param:, cmd:make_maca -j 6 nvbench 
+make maca verion:0220 ...
+[  2%] Generate git revision file for nvbench_git_revision
+[  5%] Building CXX object _deps/fmt-build/CMakeFiles/fmt.dir/src/format.cc.o
+[  8%] Building CXX object _deps/fmt-build/CMakeFiles/fmt.dir/src/os.cc.o
+[  8%] Built target nvbench_git_revision_compute_git_info
+[ 10%] Linking CXX static library libfmt.a
+[ 10%] Built target fmt
+[ 13%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/axes_metadata.cxx.o
+[ 16%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/benchmark_base.cxx.o
+[ 18%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/benchmark_manager.cxx.o
+[ 21%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/axis_base.cxx.o
+[ 24%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/blocking_kernel.cu.o
+[ 27%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/criterion_manager.cxx.o
+[ 29%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/csv_printer.cu.o
+[ 32%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/cuda_call.cu.o
+[ 35%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/device_info.cu.o
+[ 37%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/device_manager.cu.o
+[ 40%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/float64_axis.cxx.o
+[ 43%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/int64_axis.cxx.o
+[ 45%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/markdown_printer.cu.o
+[ 48%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/named_values.cxx.o
+[ 51%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/option_parser.cu.o
+[ 54%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/printer_base.cxx.o
+[ 56%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/printer_multiplex.cxx.o
+[ 59%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/runner.cxx.o
+[ 62%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/state.cxx.o
+[ 64%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/stopping_criterion.cxx.o
+[ 67%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/string_axis.cxx.o
+[ 70%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/type_axis.cxx.o
+[ 72%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/type_strings.cxx.o
+[ 75%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/detail/entropy_criterion.cxx.o
+[ 78%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/detail/measure_cold.cu.o
+[ 81%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/detail/measure_cpu_only.cxx.o
+[ 83%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/detail/measure_hot.cu.o
+[ 86%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/detail/sample_count_criterion.cxx.o
+[ 89%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/detail/state_generator.cxx.o
+[ 91%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/detail/stdrel_criterion.cxx.o
+[ 94%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/internal/nvml.cxx.o
+[ 97%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/json_printer.cu.o
+[100%] Linking CXX shared library ../../lib/libnvbench.so
+[100%] Built target nvbench
+/data/mxpilot/migration-goal-50/nvbench-public-replay

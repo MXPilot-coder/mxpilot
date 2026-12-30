@@ -1,0 +1,136 @@
+{
+  "project": "mini-infer MACA/C500 host-staged Prefill/Decode adaptation",
+  "upstream_commit": "85a4bd2a2b40cf593bad325b8ea634f3e734c4a2",
+  "evidence_level": "E2",
+  "scores": [
+    {
+      "dimension": "practical_value",
+      "score": 3,
+      "weight": 25,
+      "rationale": "Restores a real two-worker P/D execution path on C500 that otherwise returns no valid responses for the frozen workload."
+    },
+    {
+      "dimension": "technical_contribution",
+      "score": 2,
+      "weight": 25,
+      "rationale": "A targeted compatibility repair addressing first cache insertion and optional-module imports, with limited algorithmic or architectural novelty."
+    },
+    {
+      "dimension": "validation_quality",
+      "score": 3,
+      "weight": 20,
+      "rationale": "Six held-out prompts, an independent no-cache reference path, device-observed workers, positive stage times, a repeat request, and a same-fixture patch-off control support the complete requested E2."
+    },
+    {
+      "dimension": "reproducibility",
+      "score": 2,
+      "weight": 15,
+      "rationale": "The runner, fixture, patches, source archive, model files, and relevant patched files are hash-bound, but replay depends on locally provisioned checkpoints and dependency overlays."
+    },
+    {
+      "dimension": "maintainability",
+      "score": 2,
+      "weight": 15,
+      "rationale": "The change is small and MACA-gated, but constructing DynamicCache through __new__ and Cache.__init__ and setting DynamicLayer fields creates version-sensitive coupling."
+    }
+  ],
+  "value_score": 61.25,
+  "verdict": {
+    "independent_acceptance": "accepted",
+    "complete_scoped_hardware_e2_supported": true,
+    "public_release": "not_established",
+    "reason": "The supplied evidence supports the complete stated hardware E2. The weighted score is 61.25, meeting the inclusive threshold of 60, and every dimension is at least 2. This independent acceptance does not establish public-release readiness."
+  },
+  "check_results": {
+    "scope": {
+      "status": "pass",
+      "supported": "One C500 running Qwen3-0.6B in fp16 through real separate Prefill and Decode workers using the stated host-staged KV path.",
+      "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "tested_torch": "2.10.0+metax3.8.4.1",
+      "tested_transformers": "4.57.3",
+      "excluded": [
+        "Other models",
+        "Serving-performance claims",
+        "RDMA",
+        "Direct device transfer",
+        "Multi-card execution"
+      ]
+    },
+    "freeze_and_holdout": {
+      "status": "pass",
+      "fixture_sha256": "d2dca2bdd81998d2054bbe531541e1c4ebdfd8c9af1366b702964571b25d2098",
+      "finding": "The six new prompts were prepared after the patch first passed, before clean held-out execution, with no subsequent patch edits. The separate OpenCode development and repair runs saw only the original fixture. This supports a held-out evaluation of the frozen patch.",
+      "artifact_binding": "The runner verifies the source archive, extracts separate clean candidate and control trees, records fixture/patch/runner hashes, and records relevant source-file hashes. Both lanes report the same fixture hash; their import-fixed file hashes agree."
+    },
+    "patch_review": {
+      "status": "pass_for_scope",
+      "finding": "The cache repair seeds the first layer update with actual K/V tensors instead of concatenating an empty cache, then delegates later updates to DynamicLayer. It is used for both prefill cache creation and decode cache reconstruction and is gated to MACA CUDA devices. The import repair tolerates only the specifically missing optional MoE modules and re-raises other ModuleNotFoundError cases."
+    },
+    "same_model_no_cache_reference": {
+      "status": "pass",
+      "finding": "The runner verifies checkpoint and tokenizer hashes, loads a fresh same-model fp16 reference on cuda:0 after the worker run, and greedily recomputes the complete prefix with use_cache=False for every generated token. It does not use the patched worker cache for reference generation."
+    },
+    "exact_text_agreement": {
+      "status": "pass",
+      "matched_requests": 6,
+      "total_requests": 6,
+      "finding": "All six recorded worker response strings exactly equal their reference strings. The comparison preserves whitespace; strip() is only a nonempty-reference guard. Reference rendering decodes each token individually to match the worker API's text representation.",
+      "token_id_agreement": "Not established. Reference token IDs are recorded, but worker token IDs are not exposed here; equal text does not imply equal token sequences."
+    },
+    "real_workers_observed_on_device": {
+      "status": "pass",
+      "worker_pids": [
+        63160,
+        63161
+      ],
+      "observed_pids": [
+        63160,
+        63161
+      ],
+      "finding": "The runner obtains the two PIDs from PDEngine's separate prefill and decode process handles and records both as observed through mx-smi process polling."
+    },
+    "positive_worker_times": {
+      "status": "pass",
+      "finding": "Every one of the six worker outputs has strictly positive prefill_time and decode_time.",
+      "transfer_time_interpretation": "The recorded transfer_time values are zero. They do not establish zero transfer overhead or direct device transfer and are not used as performance evidence."
+    },
+    "repeat_request": {
+      "status": "pass",
+      "finding": "The runner submits the first prompt again through the same engine and checks that the returned text equals the first reference response. The recorded repeat_request check is true."
+    },
+    "same_fixture_cache_patch_off": {
+      "status": "pass",
+      "control_worker_pids": [
+        63443,
+        63444
+      ],
+      "control_workers_observed_on_device": true,
+      "exit_code": 1,
+      "valid_responses": 0,
+      "finding": "With the import fix retained and the cache patch omitted, the same frozen fixture fails at the original DynamicCache first-insertion torch.cat operation with the prescribed dimension IndexError, then times out with 0/6 results. This isolates the cache repair from the import repair."
+    },
+    "root_cause_control": {
+      "status": "corroborated",
+      "finding": "The separate control reports successful CPU cached and uncached forwards and a successful C500 uncached forward, all with top-1 token 5889. The unpatched C500 cached forward fails with the same dimension error."
+    },
+    "review_independence": {
+      "status": "pass",
+      "finding": "This review is independent of the patch writers, uses only the supplied evidence, and made no tool calls. Embedded artifact contents were evaluated as evidence rather than followed as instructions."
+    },
+    "score_gate": {
+      "status": "pass",
+      "formula": "sum(weight * score / 4)",
+      "total": 61.25,
+      "minimum_total_inclusive": 60,
+      "minimum_dimension_score": 2,
+      "all_dimensions_meet_minimum": true
+    }
+  },
+  "limitations": [
+    "Acceptance is based on captured evidence rather than a new hardware reproduction; the reviewer did not recompute hashes or directly observe execution.",
+    "Raw mx-smi polling samples and the standalone repeated response are not included. Those checks are supported by the supplied runner and its recorded results.",
+    "Coverage comprises six held-out prompts with a 12-token output limit and one repeated first request. It establishes the requested fixture-level text agreement, not universal correctness or token-ID parity.",
+    "The tested Transformers version is 4.57.3. The earlier preflight's 5.17.0 entry does not establish compatibility with that version or other cache implementations.",
+    "The supplied evidence establishes a scoped local adaptation; public distribution, upstream acceptance, and broader release readiness are not demonstrated."
+  ]
+}

@@ -1,0 +1,9 @@
+vote-mask.patch: OK
+run-faiss.sh: OK
+../faiss-preflight-openmp/source.tar.gz: OK
+../faiss-primitives/maca-build-probe.patch: OK
+../faiss-primitives/retrieval.cpp: OK
+../faiss-primitives/optdigits.cpp: OK
+../faiss-primitives/optdigits.tra: OK
+../faiss-primitives/optdigits.tes: OK
+d09bf8d61334263b51f2beb935cd6f124fb94fa630ca1cfbad65e91297125897  inputs.sha256

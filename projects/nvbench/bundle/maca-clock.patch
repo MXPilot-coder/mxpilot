@@ -1,0 +1,165 @@
+diff --git a/cmake/NVBenchWriteConfigHeader.cmake b/cmake/NVBenchWriteConfigHeader.cmake
+index 2d86c94..60f8942 100644
+--- a/cmake/NVBenchWriteConfigHeader.cmake
++++ b/cmake/NVBenchWriteConfigHeader.cmake
+@@ -7,5 +7,9 @@ function(nvbench_write_config_header in_file out_file)
+     set(NVBENCH_HAS_CUPTI 1)
+   endif()
+ 
++  if (NVBench_MACA_CUCC)
++    set(NVBENCH_MACA_EVENT_TIMING_ONLY 1)
++  endif()
++
+   configure_file("${in_file}" "${out_file}")
+ endfunction()
+diff --git a/nvbench/config.cuh.in b/nvbench/config.cuh.in
+index 2f89f4c..3936c4d 100644
+--- a/nvbench/config.cuh.in
++++ b/nvbench/config.cuh.in
+@@ -24,6 +24,9 @@
+ // Defined if NVBench has been built with CUPTI support.
+ #cmakedefine NVBENCH_HAS_CUPTI
+ 
++// MACA uses device events without the NVIDIA SM frequency sampler.
++#cmakedefine NVBENCH_MACA_EVENT_TIMING_ONLY
++
+ #if defined(_MSVC_LANG)
+ #define NVBENCH_CPLUSPLUS _MSVC_LANG
+ #else
+diff --git a/nvbench/CMakeLists.txt b/nvbench/CMakeLists.txt
+index eec4a15..5ad6ed2 100644
+--- a/nvbench/CMakeLists.txt
++++ b/nvbench/CMakeLists.txt
+@@ -30,12 +30,14 @@ set(srcs
+   detail/sample_count_criterion.cxx
+   detail/state_generator.cxx
+   detail/stdrel_criterion.cxx
+-  detail/gpu_frequency.cxx
+-  detail/timestamps_kernel.cu
+ 
+   internal/nvml.cxx
+ )
+ 
++if (NOT NVBench_MACA_CUCC)
++  list(APPEND srcs detail/gpu_frequency.cxx detail/timestamps_kernel.cu)
++endif()
++
+ if (NVBench_ENABLE_CUPTI)
+   list(APPEND srcs detail/measure_cupti.cu)
+   if (EXISTS "${nvbench_cupti_root}/include/cupti_profiler_host.h")
+diff --git a/nvbench/benchmark_base.cuh b/nvbench/benchmark_base.cuh
+index d3900f4..ec54fc9 100644
+--- a/nvbench/benchmark_base.cuh
++++ b/nvbench/benchmark_base.cuh
+@@ -358,7 +358,11 @@ protected:
+   nvbench::float64_t m_skip_time{-1.};
+   nvbench::float64_t m_timeout{15.};
+ 
++#ifdef NVBENCH_MACA_EVENT_TIMING_ONLY
++  nvbench::float32_t m_throttle_threshold{0.f};
++#else
+   nvbench::float32_t m_throttle_threshold{0.75f};      // [% of default SM clock rate]
++#endif
+   nvbench::float32_t m_throttle_recovery_delay{0.05f}; // [seconds]
+ 
+   nvbench::criterion_params m_criterion_params;
+diff --git a/nvbench/detail/measure_cold.cuh b/nvbench/detail/measure_cold.cuh
+index df24519..496d19d 100644
+--- a/nvbench/detail/measure_cold.cuh
++++ b/nvbench/detail/measure_cold.cuh
+@@ -32,7 +32,9 @@
+ #include <nvbench/cpu_timer.cuh>
+ #include <nvbench/cuda_call.cuh>
+ #include <nvbench/cuda_timer.cuh>
++#ifndef NVBENCH_MACA_EVENT_TIMING_ONLY
+ #include <nvbench/detail/gpu_frequency.cuh>
++#endif
+ #include <nvbench/detail/kernel_launcher_timer_wrapper.cuh>
+ #include <nvbench/detail/l2flush.cuh>
+ #include <nvbench/detail/measure_cold_launch_timer_core.cuh>
+@@ -79,8 +81,13 @@ protected:
+   bool is_finished();
+   void run_trials_epilogue();
+   void generate_summaries();
++#ifndef NVBENCH_MACA_EVENT_TIMING_ONLY
+   void gpu_frequency_start() { m_gpu_frequency.start(m_launch.get_stream()); }
+   void gpu_frequency_stop() { m_gpu_frequency.stop(m_launch.get_stream()); }
++#else
++  void gpu_frequency_start() {}
++  void gpu_frequency_stop() {}
++#endif
+ 
+   void check_skip_time(nvbench::float64_t warmup_time);
+ 
+@@ -114,7 +121,9 @@ protected:
+ 
+   nvbench::criterion_params m_criterion_params{};
+   nvbench::stopping_criterion_base &m_stopping_criterion;
++#ifndef NVBENCH_MACA_EVENT_TIMING_ONLY
+   nvbench::detail::gpu_frequency m_gpu_frequency{};
++#endif
+ 
+   bool m_disable_blocking_kernel{false};
+   bool m_run_once{false};
+diff --git a/nvbench/detail/measure_cold.cu b/nvbench/detail/measure_cold.cu
+index eb63d40..ae5f25b 100644
+--- a/nvbench/detail/measure_cold.cu
++++ b/nvbench/detail/measure_cold.cu
+@@ -48,7 +48,11 @@ measure_cold_base::measure_cold_base(state &exec_state)
+         exec_state.get_stopping_criterion())}
+     , m_disable_blocking_kernel{exec_state.get_disable_blocking_kernel()}
+     , m_run_once{exec_state.get_run_once()}
++#ifdef NVBENCH_MACA_EVENT_TIMING_ONLY
++    , m_check_throttling(false)
++#else
+     , m_check_throttling(!exec_state.get_run_once())
++#endif
+     , m_min_samples{exec_state.get_min_samples()}
+     , m_cold_warmup_runs{exec_state.get_cold_warmup_runs()}
+     , m_cold_max_warmup_walltime{exec_state.get_cold_max_warmup_walltime()}
+@@ -68,6 +72,12 @@ measure_cold_base::measure_cold_base(state &exec_state)
+ 
+ void measure_cold_base::check()
+ {
++#ifdef NVBENCH_MACA_EVENT_TIMING_ONLY
++  if (m_throttle_threshold != 0.f)
++  {
++    NVBENCH_THROW(std::runtime_error, "{}", "SM throttle sampling is unavailable on MACA.");
++  }
++#endif
+   const auto device = m_state.get_device();
+   if (!device)
+   {
+@@ -105,6 +115,7 @@ void measure_cold_base::run_trials_prologue() { m_walltime_timer.start(); }
+ 
+ void measure_cold_base::record_measurements()
+ {
++#ifndef NVBENCH_MACA_EVENT_TIMING_ONLY
+   if (m_check_throttling)
+   {
+     const auto current_clock_rate = m_gpu_frequency.get_clock_frequency();
+@@ -152,6 +163,7 @@ void measure_cold_base::record_measurements()
+     m_sm_clock_rates.push_back(current_clock_rate);
+     m_sm_clock_rate_accumulator += current_clock_rate;
+   }
++#endif
+ 
+   // Update and record timers and counters:
+   const auto cur_cuda_time = m_cuda_timer.get_duration();
+diff --git a/nvbench/option_parser.cu b/nvbench/option_parser.cu
+index 55557e2..fbe35ab 100644
+--- a/nvbench/option_parser.cu
++++ b/nvbench/option_parser.cu
+@@ -1288,6 +1288,12 @@ try
+   }
+   else if (prop_arg == "--throttle-threshold")
+   {
++#ifdef NVBENCH_MACA_EVENT_TIMING_ONLY
++    if (value != 0.)
++    {
++      NVBENCH_THROW(std::runtime_error, "{}", "SM throttle sampling is unavailable on MACA.");
++    }
++#endif
+     bench.set_throttle_threshold(static_cast<nvbench::float32_t>(value) / 100.0f);
+   }
+   else if (prop_arg == "--throttle-recovery-delay")

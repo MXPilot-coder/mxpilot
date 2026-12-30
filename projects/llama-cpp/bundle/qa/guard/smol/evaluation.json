@@ -1,0 +1,289 @@
+{
+  "task_id": "ssh_81f29def-a0a5-4602-9da6-2712b29aea00",
+  "run_id": "llama-gguf-holdout-20261203-02/smol",
+  "device": "MetaX C500",
+  "maca_version": "3.3.0.15",
+  "framework": "llama.cpp-b6000",
+  "model": {
+    "repository": "HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF",
+    "revision": "2d4a76a30b4af41ecd395c35725ac11688d4cfe4",
+    "file": "smollm2-1.7b-instruct-q4_k_m.gguf",
+    "sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33",
+    "bytes": 1055609536,
+    "license": "Apache-2.0"
+  },
+  "plan_sha256": "13f525e52be2e514c68fa13b6090420435ede1b8028a9bf058298d38046c18a5",
+  "evaluator_sha256": "e9843fcfad88eeb3330a80b954f91bd926d021741e51747390d9c3c1d5079d24",
+  "server_sha256": "04ab65335d8c2ca798cb9ce5622b22fa59674461c5a34b18ae48396e021d49d0",
+  "checks": {
+    "route": {
+      "passed": true
+    },
+    "correctness": {
+      "passed": false
+    },
+    "negative_and_recovery": {
+      "passed": true
+    },
+    "cache": {
+      "passed": true
+    }
+  },
+  "passed": false,
+  "cpu": {
+    "rows": [
+      {
+        "tokens": [
+          66,
+          15816,
+          2
+        ],
+        "text": "Rollo",
+        "prompt_eval_n": 208,
+        "prompt_ms": 3801.484,
+        "decode_ms": 118.63,
+        "sgemm_count": 0,
+        "input_sha256": "c46a0a908a8ac42dee03bf5a9b31bdc3bb68622cede83b664b6eea4ae22e8fec",
+        "case": "56ddde6b9a695914005b962b",
+        "exact_match": true
+      },
+      {
+        "tokens": [
+          23483,
+          26633,
+          2
+        ],
+        "text": "Thomas Edison",
+        "prompt_eval_n": 165,
+        "prompt_ms": 3005.682,
+        "decode_ms": 110.725,
+        "sgemm_count": 0,
+        "input_sha256": "a0a4dac7ac44c67ea66a03d654f78954af3e1a23dfbbebd21761cbe974b5ce74",
+        "case": "56df9ee138dc421700152109",
+        "exact_match": true
+      },
+      {
+        "tokens": [
+          16078,
+          780,
+          7147,
+          3108,
+          2
+        ],
+        "text": "Computational complexity theory",
+        "prompt_eval_n": 132,
+        "prompt_ms": 2406.603,
+        "decode_ms": 222.267,
+        "sgemm_count": 0,
+        "input_sha256": "bd99789f9db9795297c6d2cbe28af44cd347d245f808dcb081efab41b4a77d70",
+        "case": "56e16182e3433e1400422e28",
+        "exact_match": true
+      },
+      {
+        "tokens": [
+          37770,
+          3889,
+          2
+        ],
+        "text": "Southern California",
+        "prompt_eval_n": 156,
+        "prompt_ms": 2841.432,
+        "decode_ms": 120.145,
+        "sgemm_count": 0,
+        "input_sha256": "7a35225fa7e533825b4555b61efeb773e9881aad5cb8fd4c41ec4cb4eeb2274a",
+        "case": "5705e26d75f01819005e76d4",
+        "exact_match": false
+      }
+    ],
+    "negative_status": 400,
+    "recovered": {
+      "tokens": [
+        66,
+        15816,
+        2
+      ],
+      "text": "Rollo",
+      "prompt_eval_n": 208,
+      "prompt_ms": 3790.788,
+      "decode_ms": 111.663,
+      "sgemm_count": 0,
+      "input_sha256": "c46a0a908a8ac42dee03bf5a9b31bdc3bb68622cede83b664b6eea4ae22e8fec"
+    },
+    "warm": {
+      "tokens": [
+        66,
+        15816,
+        2
+      ],
+      "text": "Rollo",
+      "prompt_eval_n": 9,
+      "prompt_ms": 201.197,
+      "decode_ms": 110.708,
+      "sgemm_count": 0,
+      "input_sha256": "cfc11eaecbfa374730bfebe2dd0a10a2c76ccb4b8b9268eb423144a644b50e90"
+    },
+    "cold": {
+      "tokens": [
+        66,
+        15816,
+        2
+      ],
+      "text": "Rollo",
+      "prompt_eval_n": 217,
+      "prompt_ms": 3962.131,
+      "decode_ms": 111.813,
+      "sgemm_count": 0,
+      "input_sha256": "cfc11eaecbfa374730bfebe2dd0a10a2c76ccb4b8b9268eb423144a644b50e90"
+    },
+    "prime": {
+      "tokens": [
+        66,
+        15816,
+        2
+      ],
+      "text": "Rollo",
+      "prompt_eval_n": 1,
+      "prompt_ms": 55.672,
+      "decode_ms": 110.751,
+      "sgemm_count": 0,
+      "input_sha256": "c46a0a908a8ac42dee03bf5a9b31bdc3bb68622cede83b664b6eea4ae22e8fec"
+    },
+    "pid": 1045482,
+    "device_pid": false,
+    "trace_calls": 0,
+    "device": true
+  },
+  "c500": {
+    "rows": [
+      {
+        "tokens": [
+          66,
+          15816,
+          2
+        ],
+        "text": "Rollo",
+        "prompt_eval_n": 208,
+        "prompt_ms": 1721.122,
+        "decode_ms": 112.266,
+        "sgemm_count": 165,
+        "input_sha256": "c46a0a908a8ac42dee03bf5a9b31bdc3bb68622cede83b664b6eea4ae22e8fec",
+        "case": "56ddde6b9a695914005b962b",
+        "exact_match": true
+      },
+      {
+        "tokens": [
+          23483,
+          26633,
+          2
+        ],
+        "text": "Thomas Edison",
+        "prompt_eval_n": 165,
+        "prompt_ms": 1105.683,
+        "decode_ms": 179.837,
+        "sgemm_count": 165,
+        "input_sha256": "a0a4dac7ac44c67ea66a03d654f78954af3e1a23dfbbebd21761cbe974b5ce74",
+        "case": "56df9ee138dc421700152109",
+        "exact_match": true
+      },
+      {
+        "tokens": [
+          10810,
+          780,
+          7147,
+          3108,
+          2
+        ],
+        "text": "computational complexity theory",
+        "prompt_eval_n": 132,
+        "prompt_ms": 1098.094,
+        "decode_ms": 198.729,
+        "sgemm_count": 165,
+        "input_sha256": "bd99789f9db9795297c6d2cbe28af44cd347d245f808dcb081efab41b4a77d70",
+        "case": "56e16182e3433e1400422e28",
+        "exact_match": true
+      },
+      {
+        "tokens": [
+          37770,
+          3889,
+          2
+        ],
+        "text": "Southern California",
+        "prompt_eval_n": 156,
+        "prompt_ms": 1137.662,
+        "decode_ms": 102.369,
+        "sgemm_count": 165,
+        "input_sha256": "7a35225fa7e533825b4555b61efeb773e9881aad5cb8fd4c41ec4cb4eeb2274a",
+        "case": "5705e26d75f01819005e76d4",
+        "exact_match": false
+      }
+    ],
+    "negative_status": 400,
+    "recovered": {
+      "tokens": [
+        66,
+        15816,
+        2
+      ],
+      "text": "Rollo",
+      "prompt_eval_n": 208,
+      "prompt_ms": 1260.302,
+      "decode_ms": 101.539,
+      "sgemm_count": 165,
+      "input_sha256": "c46a0a908a8ac42dee03bf5a9b31bdc3bb68622cede83b664b6eea4ae22e8fec"
+    },
+    "warm": {
+      "tokens": [
+        66,
+        15816,
+        2
+      ],
+      "text": "Rollo",
+      "prompt_eval_n": 9,
+      "prompt_ms": 202.141,
+      "decode_ms": 99.623,
+      "sgemm_count": 0,
+      "input_sha256": "cfc11eaecbfa374730bfebe2dd0a10a2c76ccb4b8b9268eb423144a644b50e90"
+    },
+    "cold": {
+      "tokens": [
+        66,
+        15816,
+        2
+      ],
+      "text": "Rollo",
+      "prompt_eval_n": 217,
+      "prompt_ms": 1278.692,
+      "decode_ms": 101.682,
+      "sgemm_count": 165,
+      "input_sha256": "cfc11eaecbfa374730bfebe2dd0a10a2c76ccb4b8b9268eb423144a644b50e90"
+    },
+    "prime": {
+      "tokens": [
+        66,
+        15816,
+        2
+      ],
+      "text": "Rollo",
+      "prompt_eval_n": 1,
+      "prompt_ms": 49.66,
+      "decode_ms": 97.91,
+      "sgemm_count": 0,
+      "input_sha256": "c46a0a908a8ac42dee03bf5a9b31bdc3bb68622cede83b664b6eea4ae22e8fec"
+    },
+    "pid": 1045638,
+    "device_pid": true,
+    "trace_calls": 990,
+    "device": true
+  },
+  "observed_inference_tokens": {
+    "cpu": {
+      "evaluated_input": 1096,
+      "output": 26
+    },
+    "c500": {
+      "evaluated_input": 1096,
+      "output": 26
+    }
+  }
+}

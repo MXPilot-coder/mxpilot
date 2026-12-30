@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "plan": {
+    "project_id": "github.com/opennmt/ctranslate2",
+    "upstream_url": "https://github.com/OpenNMT/CTranslate2",
+    "upstream_commit": "af9cb4e85b0a25f9e8fcf743fca1d3675be4cb3f",
+    "license": "MIT",
+    "category": "migration",
+    "user_workload": "Run CTranslate2 C++ FP32 transformer translation with its upstream v2 Aren transliteration fixture on a single MetaX C550.",
+    "maca_gap": "The unmodified CTranslate2 GPU build uses NVIDIA CCCL inline PTX constraints that fail under the C550 MACA bridge.",
+    "delta": "Use the MACA SDK CUB/Thrust headers and add the callable annotations needed by the pinned CTranslate2 functors. The patch also guards NVIDIA-specific device paths; its AWQ CUDA entry points explicitly report that AWQ is unavailable in the MACA build. AWQ is outside this FP32 acceptance and remains unverified.",
+    "value": {
+      "user_workload": {
+        "score": 3,
+        "evidence": "CTranslate2 is a maintained C++ inference runtime used for transformer translation and generation. This acceptance exercises its real Translator API and bundled upstream model."
+      },
+      "maca_gap": {
+        "score": 3,
+        "evidence": "On the same C550 SDK bridge, the unmodified upstream CUDA GPU build fails on NVIDIA CCCL PTX constraints; the pinned MACA patch selects SDK CUB/Thrust headers and adds portable callable annotations."
+      },
+      "deliverable": {
+        "score": 3,
+        "evidence": "The acceptance produced a shared GPU library, full patch, runnable fixture, pinned inputs, result JSON and complete build and run logs."
+      },
+      "reuse": {
+        "score": 2,
+        "evidence": "The patch and recipe target CTranslate2 FP32 device translation. Quantized models, AWQ and other CTranslate2 workloads remain outside this result."
+      },
+      "maintainability": {
+        "score": 2,
+        "evidence": "The migration is a small source patch with a reproducible build recipe. Upstream integration, supported SDK range and performance maintenance are not established."
+      }
+    },
+    "environment": "Ubuntu 24.04.1; MetaX C550 sGPU 1 at 50% allocation with 31.25 GiB visible; MACA SDK 3.10.2.6; torch 2.10.0+metax3.10.2.6; bridge-reported CUDA compatibility 11.6.55; CMake 3.28.3; Ninja 1.11.1; CTranslate2 C++ FP32.",
+    "fixture": {
+      "path": "c550-run-test-suite.json",
+      "sha256": "7c59ced8f9d1b5e40c75fb829df9a6048509e88ad888041ce874586460fab4af"
+    },
+    "command": "Rebuild the frozen C550 bundle from the pinned upstream tree and package inputs. Run the bundled runner on C550. The public release includes c550-run-test-suite.json as the exact assessment fixture and test-suite.json as the bilingual project-level evaluation suite.",
+    "performance_claim": false,
+    "baselines": {
+      "B1": "Unmodified upstream CUDA build on an NVIDIA CUDA card. Not run because this trial host is MetaX C550.",
+      "B2": "Unmodified upstream CUDA-enabled build through the MACA bridge on this C550; measured in evidence/run-20261212T184032Z/results/stock-build.log.",
+      "B3": "Pinned upstream CPU-only build and reference translation on this same host; measured in evidence/run-20261212T184032Z/results/cpu-tests.log and the CPU TSV outputs.",
+      "B4": "Alternative inference implementation comparison. Not applicable to this scoped source-port acceptance; no comparative quality or performance claim is made."
+    },
+    "cases": [
+      {
+        "id": "source-tree-and-delta",
+        "kind": "core",
+        "required": true,
+        "criterion": "All tracked source blobs match the pinned upstream tree, the complete migration patch passes git apply --check and patch digests match the frozen plan."
+      },
+      {
+        "id": "stock-maca-build-gap",
+        "kind": "core",
+        "required": true,
+        "criterion": "The unmodified upstream GPU build reaches the recorded NVIDIA CCCL inline-assembly constraint failure on the same C550 MACA stack."
+      },
+      {
+        "id": "patched-c550-gpu-build",
+        "kind": "core",
+        "required": true,
+        "criterion": "The complete patch configures and builds the CTranslate2 shared library with an embedded MACA device image."
+      },
+      {
+        "id": "upstream-golden-translation",
+        "kind": "workload",
+        "required": true,
+        "criterion": "The pinned upstream six-token transliteration returns the expected token sequence on CPU and C550 GPU."
+      },
+      {
+        "id": "frozen-eight-case-reference",
+        "kind": "workload",
+        "required": true,
+        "criterion": "All eight pre-existing inputs produce nonempty, byte-identical CPU and GPU token sequences."
+      },
+      {
+        "id": "independent-eight-case-holdout",
+        "kind": "workload",
+        "required": true,
+        "criterion": "All eight preregistered holdout inputs produce byte-identical CPU and GPU outputs, with eight distinct outputs."
+      },
+      {
+        "id": "upstream-batch-translation",
+        "kind": "workload",
+        "required": true,
+        "criterion": "The two-item batch matches the upstream expected outputs and CPU reference exactly."
+      },
+      {
+        "id": "cpu-regression-tests",
+        "kind": "workload",
+        "required": true,
+        "criterion": "The five selected upstream operator tests, upstream model translation test and batch translation test all pass."
+      },
+      {
+        "id": "missing-model-negative",
+        "kind": "negative",
+        "required": true,
+        "criterion": "A nonexistent model path returns exit code 5 and explicitly reports failure to open model.bin."
+      }
+    ],
+    "runtime_plan": {
+      "path": "c550-run-plan.json",
+      "sha256": "f6ba0cfb11d13b1aa77c73431ba9384464db19466af6603ae0ec519a4c93aee5"
+    }
+  },
+  "result": {
+    "plan_sha256": "50dbf979dbde7c1d1206ba6df8f0d7b4805e9ac2935026e7c80ab1a409b9fe7e",
+    "execution": "direct_ssh",
+    "identity": "ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e; remote runner PID 426997; frozen package SHA-256 1358225e684d183fa4590e484da1325231b9389e81435530e85a6ce133154fbb",
+    "value": {
+      "user_workload": {
+        "score": 2,
+        "evidence": "The frozen upstream Aren model exercises the real CTranslate2 Translator API, but this remains a narrow short-sequence regression workload."
+      },
+      "maca_gap": {
+        "score": 3,
+        "evidence": "The stock C550 build reproduces NVIDIA CCCL/PTX errors and the patched candidate builds on the same pinned MACA stack."
+      },
+      "deliverable": {
+        "score": 3,
+        "evidence": "The migration delta, runner, fixture, assessment plan, binding proof, raw result and manifest-wide delivery digest are independently inspectable."
+      },
+      "reuse": {
+        "score": 2,
+        "evidence": "The accepted work covers one C++ FP32 translation path; other models, quantized inference and AWQ remain out of scope."
+      },
+      "maintainability": {
+        "score": 2,
+        "evidence": "Pinned source, runtime plan and byte-level artifact verification support replay. Broader SDK and upstream integration remain unverified."
+      }
+    },
+    "raw": {
+      "path": "evidence/run-20261212T184032Z/result.json",
+      "sha256": "9a759ba2fbdaeed6fca4b3fe10cc5814216da5c087248ff8e91ff8d6021b384f"
+    },
+    "cases": [
+      {
+        "id": "source-tree-and-delta",
+        "status": "passed",
+        "record": "evidence/run-20261212T184032Z/result.json#/checks/package_verified; #/checks/executing_runner_bound; #/checks/runtime_plan_bound"
+      },
+      {
+        "id": "stock-maca-build-gap",
+        "status": "passed",
+        "record": "evidence/run-20261212T184032Z/result.json#/checks/stock_gpu_gap_captured"
+      },
+      {
+        "id": "patched-c550-gpu-build",
+        "status": "passed",
+        "record": "evidence/run-20261212T184032Z/result.json#/checks/candidate_gpu_build; #/checks/candidate_contains_maca_fatbin"
+      },
+      {
+        "id": "upstream-golden-translation",
+        "status": "passed",
+        "record": "evidence/run-20261212T184032Z/result.json#/checks/upstream_known_translation"
+      },
+      {
+        "id": "frozen-eight-case-reference",
+        "status": "passed",
+        "record": "evidence/run-20261212T184032Z/result.json#/checks/original_cpu_gpu_parity"
+      },
+      {
+        "id": "independent-eight-case-holdout",
+        "status": "passed",
+        "record": "evidence/run-20261212T184032Z/result.json#/checks/holdout_fixture_matches_selection; #/checks/independent_holdout_cpu_gpu_parity"
+      },
+      {
+        "id": "upstream-batch-translation",
+        "status": "passed",
+        "record": "evidence/run-20261212T184032Z/result.json#/checks/upstream_batch_translation"
+      },
+      {
+        "id": "cpu-regression-tests",
+        "status": "passed",
+        "record": "evidence/run-20261212T184032Z/result.json#/checks/cpu_regression_tests"
+      },
+      {
+        "id": "missing-model-negative",
+        "status": "passed",
+        "record": "evidence/run-20261212T184032Z/result.json#/checks/missing_model_control"
+      }
+    ],
+    "baselines": {
+      "B1": {
+        "status": "not_run",
+        "reason": "The trial host provides a MetaX C550 and no NVIDIA CUDA device."
+      },
+      "B2": {
+        "status": "measured",
+        "evidence": {
+          "path": "evidence/run-20261212T184032Z/results/stock-build.log",
+          "sha256": "48bdff93bdc7c4e14324bca818ebd384d2d267b0aeabdb22db62a991a47ae198"
+        }
+      },
+      "B3": {
+        "status": "measured",
+        "evidence": {
+          "path": "evidence/run-20261212T184032Z/results/cpu-tests.log",
+          "sha256": "00c50d7969d51c002d682c815c1765a19e2745a03d6d8a8097736f27c7406720"
+        }
+      },
+      "B4": {
+        "status": "not_applicable",
+        "reason": "This acceptance makes a bounded functional source-port claim and no comparative performance claim."
+      }
+    },
+    "independent_receipt": {
+      "path": "independent-review-final.json",
+      "sha256": "bef2eb79659aa4b9713102e6b829d80ec2bee00ccdd86715975570be3f2680f8"
+    },
+    "delivery": {
+      "path": "delivery-manifest-r3.json",
+      "sha256": "361040bc668bbf0c13082b52e0504e14e1fd224c9d48687790da1f03830774fb"
+    },
+    "comparison": null
+  }
+}

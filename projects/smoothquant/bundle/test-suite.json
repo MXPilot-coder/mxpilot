@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "project": "smoothquant",
+  "source": {
+    "repository_url": "https://github.com/mit-han-lab/smoothquant",
+    "commit": "c61476d728e42ae0d8a35e7e78494edcac3237b5",
+    "license": "MIT"
+  },
+  "archive_sha256": "002dcf791ebc7642c21c6ce487c3318700c5808dd02f347650e9aa1cfd72b90a",
+  "after": {
+    "stock": {
+      "smoothquant/opt.py": "445853746b250946ed0974a5c5f4518ea7caefdab590097b9ebd6bdaded1a06f",
+      "smoothquant/calibration.py": "e53a5b8b59b47c2eecade2bcf35244bda5ce700176bc22b3e0f1a0762f3cc42b"
+    },
+    "candidate": {
+      "smoothquant/opt.py": "2bd575736543e092f08dd24d25442157536354f68f16269c5d92c3879ed61bf6",
+      "smoothquant/calibration.py": "98a8a4d66c23f65f6873832f8659ad3953fd7333fafaa2103c185f01d7d2defb"
+    }
+  },
+  "frames": {},
+  "evaluator": "evaluate.py",
+  "result": "results.json",
+  "command": "python3 -IB evaluate.py --run --archive upstream.tar.gz",
+  "entry": "verify.py",
+  "marker": "ACCEPTANCE_CHECKS_OK",
+  "fixtures": [
+    {
+      "type": "seeded_python",
+      "path": "tests/case.py",
+      "sha256": "5dac5f4d0c26517f2efd71a4d6cfff1524847290bd2a6061a15163c8b2859349"
+    }
+  ],
+  "cases": [
+    {
+      "id": "stock",
+      "variant": "stock",
+      "driver": "paired",
+      "seed": 231219,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对原版阻塞",
+      "en": "Confirm the original baseline failure",
+      "failure_contains": [
+        "ModuleNotFoundError: No module named 'torch_int'"
+      ],
+      "reject": [],
+      "require_over": false
+    },
+    {
+      "id": "patched",
+      "variant": "candidate",
+      "driver": "paired",
+      "seed": 231219,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [],
+      "require_over": false
+    }
+  ]
+}

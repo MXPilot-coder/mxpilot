@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "run_id": "ssh_448a3ad0-8728-42da-b589-7aeca2cb345a",
+  "source": {
+    "repository_url": "https://github.com/guidance-ai/guidance",
+    "commit": "4bb2b72e8c933558ac23272cb958fa77a1dee073",
+    "license": "MIT"
+  },
+  "evidence": {
+    "execution": "direct_ssh",
+    "status": "measured",
+    "outcome": "passed",
+    "device": "MetaX C500",
+    "maca_version": "3.3.0.15",
+    "framework_version": "2.8.0+metax3.3.0.2",
+    "recipe_sha256": "61675720060eb85c16626a7e37cee9ddf5002cb161e5817846a9a696ef1532da",
+    "checks_passed": 4
+  },
+  "files": [
+    {
+      "path": "migration.patch",
+      "kind": "source_diff",
+      "sha256": "60e4097a161b4f5d81ce52ac7537aaa0ba793dc135a3dfc45752d6f3d4a90519",
+      "size_bytes": 7930
+    },
+    {
+      "path": "self-review.json",
+      "kind": "report",
+      "sha256": "815e5386fb8d3254ea0e40c0d035f41fa72662287fac60db9330f048f232e0ba",
+      "size_bytes": 778
+    },
+    {
+      "path": "evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "aa206496202aa08ef3fe2479597bd63614580bbdc9ee2c7c6a99c1f7c612aeba",
+      "size_bytes": 1468
+    },
+    {
+      "path": "REPORT.md",
+      "kind": "report",
+      "sha256": "e89cdbc86cf3f5890235216dafd5f47c30038c1eedfaa7c101f7630a77cee65c",
+      "size_bytes": 83
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "8854255ffe766f8a4945c30e0addef82515f4b8b006a609d1c0d160ca59756a6",
+      "size_bytes": 6591
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "26626ff4cdf0ff458d8c5bfde70003dceb6bb57d9e691923d349aa7e6a015677",
+      "size_bytes": 1077
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "ec10697c078b52b0b5d378f3127962f5cd06b64c0f2ca2c599240d44ad6d05ed",
+      "size_bytes": 327
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "976e48474053c45f6867e7ddf639b49d10a3f840a3286e12ba55e993c4edb3a9",
+      "size_bytes": 355
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "2dbad4c85ecca28702963ad0020e8daa01f0a2e2b76076757a50434e6d0720ad",
+      "size_bytes": 997
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "26d71a2483a6d374560b694e091f387f3e11e7b71f8b41eebaec3734f3aa9442",
+      "size_bytes": 925
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "966cee5bfdc2efe12039b6d1bf7b3ac395977d897dd48cee32c95eee2e880c55",
+      "size_bytes": 1449
+    },
+    {
+      "path": "model-manifest.json",
+      "kind": "manifest",
+      "sha256": "e4ba6f57237be2ca5ba206dcd27218c498cdccc59b253e7ec5f977864960fa9d",
+      "size_bytes": 1123
+    },
+    {
+      "path": "download_model.py",
+      "kind": "source_code",
+      "sha256": "6dc6a97370fff27a3c01741c79d30c1342b82a249ae72d8ff97420ff8a9362a6",
+      "size_bytes": 1490
+    },
+    {
+      "path": "run_trial.py",
+      "kind": "source_code",
+      "sha256": "a865cc29eae1a7b3157e5909c20e1f09bc9e1e0e455705069cfd18412d5c2832",
+      "size_bytes": 6277
+    },
+    {
+      "path": "evaluate_structured.py",
+      "kind": "source_code",
+      "sha256": "337b622c5f3f4e6b81129b481d116593f83fcefc46d88be7a0f18f35ce46637b",
+      "size_bytes": 7613
+    },
+    {
+      "path": "install-decode.sh.txt",
+      "kind": "environment",
+      "sha256": "1fb29c56400c381123d6e8ae62e8460187aea6d5e89d0b667e094478fe437ea5",
+      "size_bytes": 1315
+    },
+    {
+      "path": "maca-experience.json",
+      "kind": "report",
+      "sha256": "826ac31d9de502747c14cbf016c258f2341e174a076566b2a8a8bdbb0b3d51c5",
+      "size_bytes": 721
+    },
+    {
+      "path": "maca-rsi.json",
+      "kind": "report",
+      "sha256": "64723b70ebde33114024a8f7600b6c2b8e9d30eae89145a9fa327d3bf00bc610",
+      "size_bytes": 292
+    }
+  ],
+  "manifest_sha256": "eec8d21e694648002adcf89e506c22b27d7a4e498842eb998cc4dcee17138e7e"
+}

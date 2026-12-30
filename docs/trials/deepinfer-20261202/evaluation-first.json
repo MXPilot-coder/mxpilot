@@ -1,0 +1,162 @@
+{
+  "task_id": "maca-deepinfer-20261202-a/yoco-replay",
+  "plan_sha256": "8e48f3e185ec771ebf226559033d24b897b03d954656f16a9a8c283bb3ee214e",
+  "model": "Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca",
+  "source_commit": "68f0edbe7f273b2465303b014a5b763b0d3643df",
+  "runtime_passed": true,
+  "processes": [
+    {
+      "pid": 916233,
+      "name": "MetaX C500",
+      "pid_seen": true,
+      "maca": "Version:3.3.0.15",
+      "torch": "2.8.0+metax3.3.0.2",
+      "transformers": "4.57.3"
+    },
+    {
+      "pid": 916413,
+      "name": "MetaX C500",
+      "pid_seen": true,
+      "maca": "Version:3.3.0.15",
+      "torch": "2.8.0+metax3.3.0.2",
+      "transformers": "4.57.3"
+    }
+  ],
+  "cases": [
+    {
+      "id": "below-window",
+      "prompt_tokens": 127,
+      "compact_rows": 127,
+      "rollback": 0,
+      "full_tokens": [
+        2473,
+        1030,
+        80654,
+        1573,
+        279,
+        1681,
+        7177,
+        25335
+      ],
+      "compact_tokens": [
+        2473,
+        1030,
+        80654,
+        1573,
+        279,
+        1681,
+        7177,
+        25335
+      ],
+      "prefill_error": 0.0,
+      "decode_error": 0.0,
+      "mask_replay_error": 0.0,
+      "compact_replay_error": 0.0,
+      "producer_layers": 27,
+      "passed": true
+    },
+    {
+      "id": "exact-boundary",
+      "prompt_tokens": 140,
+      "compact_rows": 140,
+      "rollback": 12,
+      "full_tokens": [
+        101071,
+        18397,
+        67279,
+        64471,
+        101266,
+        3837,
+        87256,
+        100062
+      ],
+      "compact_tokens": [
+        101071,
+        18397,
+        67279,
+        64471,
+        101266,
+        3837,
+        87256,
+        100062
+      ],
+      "prefill_error": 0.0,
+      "decode_error": 0.0,
+      "mask_replay_error": 3.635883331298828e-05,
+      "compact_replay_error": 3.635883331298828e-05,
+      "producer_layers": 27,
+      "passed": true
+    },
+    {
+      "id": "one-over",
+      "prompt_tokens": 141,
+      "compact_rows": 140,
+      "rollback": 12,
+      "full_tokens": [
+        576,
+        6604,
+        1265,
+        9429,
+        279,
+        1852,
+        1681,
+        518
+      ],
+      "compact_tokens": [
+        576,
+        6604,
+        1265,
+        9429,
+        279,
+        1852,
+        1681,
+        518
+      ],
+      "prefill_error": 4.0531158447265625e-06,
+      "decode_error": 3.814697265625e-06,
+      "mask_replay_error": 2.4080276489257812e-05,
+      "compact_replay_error": 2.2649765014648438e-05,
+      "producer_layers": 27,
+      "passed": true
+    },
+    {
+      "id": "long-context",
+      "prompt_tokens": 1024,
+      "compact_rows": 140,
+      "rollback": 12,
+      "full_tokens": [
+        1773,
+        106039,
+        65577,
+        102298,
+        99391,
+        17881,
+        113272,
+        47874
+      ],
+      "compact_tokens": [
+        1773,
+        106039,
+        65577,
+        102298,
+        99391,
+        17881,
+        113272,
+        47874
+      ],
+      "prefill_error": 4.76837158203125e-06,
+      "decode_error": 5.7220458984375e-06,
+      "mask_replay_error": 2.2649765014648438e-05,
+      "compact_replay_error": 2.199411392211914e-05,
+      "producer_layers": 27,
+      "passed": true
+    }
+  ],
+  "negative_controls": {
+    "too_short": true,
+    "rollback_overflow": true,
+    "wrong_hash": true
+  },
+  "visibility_reference_passed": true,
+  "passed": true
+}

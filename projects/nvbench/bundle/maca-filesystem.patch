@@ -1,0 +1,47 @@
+diff --git a/cmake/NVBenchConfigTarget.cmake b/cmake/NVBenchConfigTarget.cmake
+index 839df83..60e5ff7 100644
+--- a/cmake/NVBenchConfigTarget.cmake
++++ b/cmake/NVBenchConfigTarget.cmake
+@@ -124,6 +124,42 @@ int main(int argc, char **argv) { return argc > 1 && filesystem_exists(argv[1]);
+   # otherwise link to incompatible symbols in a newer libstdc++.so and crash.
+   set(filesystem_needs_stdcxxfs FALSE)
+   foreach(filesystem_source_name IN LISTS filesystem_sources)
++    if (NVBench_MACA_CUCC AND filesystem_source_name STREQUAL "filesystem.cu")
++      # The SDK's CMake discovery compiler cannot compile arbitrary CUDA sources.
++      # Keep the CUDA portion of this configure check on the real device compiler.
++      set(probe_dir "${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/NVBenchMacaFilesystem")
++      file(MAKE_DIRECTORY "${probe_dir}")
++      file(WRITE "${probe_dir}/filesystem.cu" "${filesystem_source}")
++      file(WRITE "${probe_dir}/main.cxx" "${main_source}")
++      execute_process(
++        COMMAND "${NVBench_MACA_CUCC}" -std=c++17 -c filesystem.cu -o filesystem.o
++        WORKING_DIRECTORY "${probe_dir}"
++        COMMAND_ERROR_IS_FATAL ANY
++      )
++      if (NOT EXISTS "${probe_dir}/filesystem.o")
++        message(FATAL_ERROR "MACA compiler returned without creating filesystem.o")
++      endif()
++      execute_process(
++        COMMAND "${CMAKE_CXX_COMPILER}" -std=c++17 -c main.cxx -o main.o
++        WORKING_DIRECTORY "${probe_dir}"
++        COMMAND_ERROR_IS_FATAL ANY
++      )
++      set(filesystem_archive)
++      if (filesystem_needs_stdcxxfs)
++        set(filesystem_archive -lstdc++fs)
++      endif()
++      execute_process(
++        COMMAND "${NVBench_MACA_CUCC}" main.o filesystem.o ${filesystem_archive} -o filesystem-check
++        WORKING_DIRECTORY "${probe_dir}"
++        COMMAND_ERROR_IS_FATAL ANY
++      )
++      if (NOT EXISTS "${probe_dir}/filesystem-check")
++        message(FATAL_ERROR "MACA linker returned without creating filesystem-check")
++      endif()
++      message(STATUS "NVBench MACA CUDA filesystem probe linked")
++      continue()
++    endif()
++
+     try_compile(filesystem_links
+       SOURCE_FROM_VAR ${filesystem_source_name} filesystem_source
+       SOURCE_FROM_VAR main.cxx main_source

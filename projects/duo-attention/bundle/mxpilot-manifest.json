@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "run_id": "c550-duo-attention-20261228",
+  "source": {
+    "repository_url": "https://github.com/mit-han-lab/duo-attention",
+    "commit": "fe93c314ae87306ef6629dc16713250b4718ffe7",
+    "license": "MIT"
+  },
+  "evidence": {
+    "execution": "local_on_c550",
+    "status": "measured",
+    "outcome": "bounded_local_pass",
+    "review": "independent-local",
+    "formal_e2": false,
+    "performance_claim": false
+  },
+  "files": [
+    {
+      "path": "candidate.diff",
+      "kind": "source_diff",
+      "sha256": "1f5a020968a9cb447615113007e62906e872785a69f3f0f6e7f976c51d0968af",
+      "size_bytes": 5404
+    },
+    {
+      "path": "environment.json",
+      "kind": "environment",
+      "sha256": "f550c51924a8ff0aa364204aafd19d20343f657da52abaf6b0f7ef7b9fdaadd8",
+      "size_bytes": 1911
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "3ea1c0fc782939639c1fe82814b3be5a7ad4ceca48ead8fbb0ee96954d1b3c65",
+      "size_bytes": 7558
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "b1c7c0c139f9b94857fe98b6581ddc533958eed78c242a7f16eafcf88efd678c",
+      "size_bytes": 2441
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "eea306b080311c07ffc0808fabec0aee098803ca0250caf244618fc464327cc9",
+      "size_bytes": 2424
+    },
+    {
+      "path": "imports.diff",
+      "kind": "source_diff",
+      "sha256": "e2f4be5864d54433a2868c310fbc4799f59040041309fae7d5b43f8522a9528d",
+      "size_bytes": 1322
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "480a5f7ac02bb268cbc83cbfdaf6d459144d66cfc68262fb969da8113067d955",
+      "size_bytes": 1068
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "5963849ba1cb8dc2b92787dc08ecb68b30fba48fa89f45ac38c450a359e9382d",
+      "size_bytes": 2696
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "eeb0c742aafef0ef74c4ac70c548e343caaa31541afc8af95998e11510554a0e",
+      "size_bytes": 2625
+    },
+    {
+      "path": "records/b2-imports.json",
+      "kind": "correctness_report",
+      "sha256": "f5400f5c6dda16953809cb0e8b77b2c59d6283a6a9d2830025fa92d53398578b",
+      "size_bytes": 352
+    },
+    {
+      "path": "records/b2-upstream.json",
+      "kind": "correctness_report",
+      "sha256": "b2ad1bb140375e7b297513a00456f197751ced0732edf1092dffc27c1606f5a0",
+      "size_bytes": 351
+    },
+    {
+      "path": "records/independent-1.json",
+      "kind": "correctness_report",
+      "sha256": "e1f67e878544c9ebd98872d3af7c46f3470d5952587274f81b2e8a468e888620",
+      "size_bytes": 36996
+    },
+    {
+      "path": "records/independent-2.json",
+      "kind": "correctness_report",
+      "sha256": "db9bbdc7aead8bdf4083567eb22c968280bc6451585971d9247ea343f8fda963",
+      "size_bytes": 36999
+    },
+    {
+      "path": "records/regression-1.json",
+      "kind": "correctness_report",
+      "sha256": "49b6bb105550f3d2a8a1ce14be3a2c94a37b25b1eaf34a061ef32708cce82ef4",
+      "size_bytes": 1235
+    },
+    {
+      "path": "records/regression-2.json",
+      "kind": "correctness_report",
+      "sha256": "2c4dde12bd030d0031d9400a23b3a942a23203e5b5d0c0ced9632a400fbfdba8",
+      "size_bytes": 1236
+    },
+    {
+      "path": "requirements.txt",
+      "kind": "environment",
+      "sha256": "869da37902958f624720e6cf1a617e919df2d5705f6c7b14a2206e13748dfb1c",
+      "size_bytes": 649
+    },
+    {
+      "path": "results.json",
+      "kind": "correctness_report",
+      "sha256": "c82a72279916ed2bdfc6a7273499b44bd950b5bb4e3a1f247a3951d909818fde",
+      "size_bytes": 1610
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "d1e42730a9bcf8cbcd314f9d64d02fad291845ff6e1a48f7b9fd09e757c15a6e",
+      "size_bytes": 4604
+    },
+    {
+      "path": "tests/holdout.py",
+      "kind": "source_code",
+      "sha256": "2c76c0facad4ffa938ff3802099fa46832006d09003df4f1609bd3fdd6baf644",
+      "size_bytes": 5555
+    },
+    {
+      "path": "tests/judge.py",
+      "kind": "source_code",
+      "sha256": "648cab9f428844eef14dba5a66360080c0ed00086d2170f5215b39db2d470e5c",
+      "size_bytes": 3771
+    },
+    {
+      "path": "tests/regression.py",
+      "kind": "source_code",
+      "sha256": "303f0eeccf2f7b9ee05f12f6619be462e7d258fd69cd06008846094c21114113",
+      "size_bytes": 7678
+    }
+  ],
+  "manifest_sha256": "1019643b6f54b8ee98f65b2777c65e59985fc4da487e09598edf409720db8c54"
+}

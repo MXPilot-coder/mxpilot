@@ -1,0 +1,15 @@
+Upstream FAISS: Copyright (c) Facebook, Inc. and its affiliates.
+Retain LICENSE with copies of the upstream code and the derivative patches.
+
+Optical Recognition of Handwritten Digits: Alpaydin, E. and Kaynak, C. (1998),
+UCI Machine Learning Repository, doi:10.24432/C50P49, CC BY 4.0.
+https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits
+The test code parses the official splits and discards the class field.
+
+Pen-Based Recognition of Handwritten Digits: Alimoglu, F. and Alpaydin, E. (1998),
+UCI Machine Learning Repository, doi:10.24432/C5MG6K, CC BY 4.0.
+https://archive.ics.uci.edu/dataset/81/pen+based+recognition+of+handwritten+digits
+The test fixture extracts integer features and selects the documented test rows.
+
+CC BY 4.0 legal terms: https://creativecommons.org/licenses/by/4.0/
+The MetaX MACA SDK, cu-bridge and mcTracer are external installation prerequisites.

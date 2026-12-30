@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "outcome": "accepted",
+  "evaluation_sha256": "8c13bee69c2393f85a69fdf467a2c3db3266fa3fb64aa36dd5f1d92972bd05ab",
+  "reused_experience_ids": [
+    "9b1f5373da27bd9b187fc4617140875ef8aef2676d00de3c9b3cac4284f3f2ab:tcp-host-staging-integrity",
+    "transformers-maca-20261120:noninteractive-maca-runtime"
+  ],
+  "evaluated_checks": 4,
+  "lesson_keys": [
+    "verified-regression-baseline"
+  ],
+  "origin": "verified_acceptance"
+}

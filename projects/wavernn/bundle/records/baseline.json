@@ -1,0 +1,34 @@
+{
+  "id": "baseline",
+  "variant": "stock",
+  "seed": 1903,
+  "rc": 1,
+  "comparisons": [
+    {
+      "count": 22492,
+      "max_abs": 0.0006135702133178711,
+      "over": null,
+      "unequal": 21883,
+      "seed": 1903,
+      "shape": [
+        22492
+      ]
+    },
+    {
+      "count": 22492,
+      "max_abs": 0.0007096529006958008,
+      "over": null,
+      "unequal": 21892,
+      "seed": 1974,
+      "shape": [
+        22492
+      ]
+    }
+  ],
+  "original_log_sha256": "2410906977f651d0d1ea5eeb64aae8554982d46392922cc247fa677a1e40aa08",
+  "original_receipt_sha256": "ed622d8e8496e0509e14b8c90a9a43dff671e12a0ef8ef3901c7f78a47000804",
+  "seeds": [
+    1903,
+    1974
+  ]
+}

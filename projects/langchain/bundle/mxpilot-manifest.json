@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "run_id": "ssh_74a0ee6b-3fc6-473b-943b-2569ac03fb7a",
+  "source": {
+    "repository_url": "https://github.com/langchain-ai/langchain",
+    "commit": "f95669aa0aee8df05b55765a5d5ea3000fd61dfe",
+    "license": "MIT"
+  },
+  "evidence": {
+    "execution": "direct_ssh",
+    "status": "measured",
+    "outcome": "passed",
+    "device": "MetaX C500",
+    "maca_version": "3.3.0.15",
+    "framework_version": "2.8.0+metax3.3.0.2",
+    "recipe_sha256": "72748e75df57c15b9b057dea041d4dd48583c917856895e4c206969dec9db959",
+    "checks_passed": 4
+  },
+  "files": [
+    {
+      "path": "migration.patch",
+      "kind": "source_diff",
+      "sha256": "025afe4cdf29098a95ae548d86bb06aaae0b90a5de034045cef4de54673a0a57",
+      "size_bytes": 11141
+    },
+    {
+      "path": "self-review.json",
+      "kind": "report",
+      "sha256": "c45f45d4bca01cc2d545790ab97acf24c937b404335da045f630cc2cf920f14d",
+      "size_bytes": 860
+    },
+    {
+      "path": "evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "2fb6190a7b4123c62327dd076516944af43444e137926de828f2cbb90ac73bfd",
+      "size_bytes": 1653
+    },
+    {
+      "path": "REPORT.md",
+      "kind": "report",
+      "sha256": "08614722f42224c46a44b669b2010ac4d7ff35e04c8f126ce26fc946d12f5847",
+      "size_bytes": 92
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "767e38eb30367565a472269e1e50fb4f9027bad3074e6b895eafd1eda0c6352e",
+      "size_bytes": 9088
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "0e9a6675825549cd637746a2a3aa6d9cc527e6d207add021435d927251017c18",
+      "size_bytes": 1072
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "c8974e7030ac26f5102cd67441a2b4040ce897982bd19dc63afb05d6747c6e51",
+      "size_bytes": 326
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "cab809df6b861d754cad4ce16ebd0e391a4b5c17fc6332d9f630c95b8cc8b60e",
+      "size_bytes": 322
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "9e85e55d769c0b7cce82328e9c136363a4863f96049a22ae2c5f3198f02be72a",
+      "size_bytes": 965
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "85b40cf468286d98195b6c603c0e6339ef05f21b3b6cd1fe658e76119b1dca84",
+      "size_bytes": 884
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "9c8f7f0a7f55d1484d7c23219239d291b38be5bca80aaa9c513fe380787f76b9",
+      "size_bytes": 1375
+    },
+    {
+      "path": "model-manifest.json",
+      "kind": "manifest",
+      "sha256": "29ba50b7e5d8dbab5ceb5eba8b0cfbad8141388ecb4f168166a876e198928ceb",
+      "size_bytes": 1519
+    },
+    {
+      "path": "download_model.py",
+      "kind": "source_code",
+      "sha256": "fc049193aad33991f7753661bc1033c5b5b19a3005a2d1bef275c43378d926ac",
+      "size_bytes": 1526
+    },
+    {
+      "path": "run_trial.py",
+      "kind": "source_code",
+      "sha256": "521d0fd4bb0bfec9aa2d2e3cc87a2b7c32492d891c813bec9aef61f2cabd5671",
+      "size_bytes": 5222
+    },
+    {
+      "path": "serve.py",
+      "kind": "source_code",
+      "sha256": "e9bea7fd1d6ac0b5040f292b0e651211231730ee8a7922960595ae4257771941",
+      "size_bytes": 12839
+    },
+    {
+      "path": "evaluate_harness.py",
+      "kind": "source_code",
+      "sha256": "f86998597a911c6f3e57a67629b5e4e97d30386f038c497153cb50434663d06a",
+      "size_bytes": 10780
+    },
+    {
+      "path": "install-harness.sh.txt",
+      "kind": "environment",
+      "sha256": "23ac17bd436faf86889bdf344e2d767576704ec229eeda004116bc378df6edf7",
+      "size_bytes": 1237
+    },
+    {
+      "path": "maca-experience.json",
+      "kind": "report",
+      "sha256": "a73c99cf92e3ce2b9b06441286c79cf9f27c64889cda48e4c26b3a38617d4b45",
+      "size_bytes": 1461
+    },
+    {
+      "path": "maca-rsi.json",
+      "kind": "report",
+      "sha256": "b7c47ea9786cd4e71bd18160e55e34dd6ba892ea9eaed500d441be9c202ed703",
+      "size_bytes": 346
+    }
+  ],
+  "manifest_sha256": "d9ac192005f40bc19b75cf672150ebe7579fe95ae4f43225a5d87d63cceac5fc"
+}

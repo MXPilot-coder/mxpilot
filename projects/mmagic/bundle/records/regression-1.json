@@ -1,0 +1,36 @@
+{
+  "id": "regression-1",
+  "variant": "candidate",
+  "seed": 2812251,
+  "rc": 0,
+  "comparisons": [
+    {
+      "count": 599040,
+      "max_abs": 6.273166425763144e-07,
+      "over": 0,
+      "actual": "bd27fdd79f11a548618b5a2f8260547a6284cb32b26167564c86a843c8818e37",
+      "reference": "378b18d4ba16297e25056e047f6704b59b66b19ec8834dd4fbf499873e58ebba",
+      "field": "regression",
+      "exact": false,
+      "shape": [
+        1,
+        3,
+        3,
+        256,
+        260
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0"
+    }
+  ],
+  "original_log_sha256": "b49d26fbc929db255408ab5b2b8ec57e41fd1ec00a810987c1ec23ba216a1569",
+  "original_receipt_sha256": "d69c2a52e4448c6032a9bd0b5350ef87378345c4cd6eae047edadd214a312220",
+  "rejections": [
+    "cpu-substitution",
+    "damaged-shape",
+    "one-bad-value",
+    "nan"
+  ],
+  "start": "MetaX C550",
+  "failure": ""
+}

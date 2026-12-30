@@ -1,0 +1,50 @@
+going to execute cmake from cmake_mock
+-- The CUDA compiler identification is NVIDIA 11.6.55
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /data/mxpilot/migration-goal-50/selection-wave/nvbench-run-02/toolchain/cu-bridge/CUDA_DIR/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /data/mxpilot/migration-goal-50/selection-wave/nvbench-run-02/toolchain/cu-bridge/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Testing CXX17 Support: TRUE
+-- Testing CXX20 Support: TRUE
+-- Testing CUDA17 Support: TRUE
+-- Testing CUDA20 Support: FALSE
+-- Found CUDAToolkit: /data/mxpilot/migration-goal-50/selection-wave/nvbench-run-02/toolchain/cu-bridge/CUDA_DIR/targets/x86_64-linux/include (found version "11.6.55")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Creating symlink from /data/mxpilot/migration-goal-50/selection-wave/nvbench-run-02/source/compile_commands.json to /data/mxpilot/migration-goal-50/selection-wave/nvbench-run-02/build/compile_commands.json...
+CMake Error at cmake/NVBenchConfigTarget.cmake:66 (message):
+  NVBench developer builds require that CMAKE_CUDA_HOST_COMPILER matches
+  CMAKE_CXX_COMPILER when using nvcc:
+
+  CMAKE_CUDA_COMPILER:
+  /data/mxpilot/migration-goal-50/selection-wave/nvbench-run-02/toolchain/cu-bridge/CUDA_DIR/bin/nvcc
+
+
+  CMAKE_CUDA_HOST_COMPILER:
+  /data/mxpilot/migration-goal-50/selection-wave/nvbench-run-02/toolchain/cu-bridge/bin/c++
+  ( )
+
+  CMAKE_CXX_COMPILER:
+  /data/mxpilot/migration-goal-50/selection-wave/nvbench-run-02/toolchain/cu-bridge/bin/c++
+  (GNU 13.3.0)
+
+  Rerun cmake with
+  "-DCMAKE_CUDA_HOST_COMPILER=/data/mxpilot/migration-goal-50/selection-wave/nvbench-run-02/toolchain/cu-bridge/bin/c++".
+
+
+  Alternatively, configure the CUDAHOSTCXX and CXX environment variables to
+  match.
+
+Call Stack (most recent call first):
+  CMakeLists.txt:62 (include)
+
+
+-- Configuring incomplete, errors occurred!

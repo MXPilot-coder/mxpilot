@@ -1,1 +1,5 @@
-* -text
+docs/trials/** -text
+adapters/** -text
+docs/discovery-archive.snapshot.json -text
+
+projects/** -text

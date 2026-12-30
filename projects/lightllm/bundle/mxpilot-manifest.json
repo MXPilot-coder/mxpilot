@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "run_id": "maca-infra-expansion-20261202-a/lightllm/lightllm-squad-20261202-01/v1-assessment/holdout-and-provenance",
+  "source": {
+    "repository_url": "https://github.com/ModelTC/lightllm",
+    "commit": "0f5d0ccf98b654e77fe9b0d9de81bda19cb907ad",
+    "license": "Apache-2.0"
+  },
+  "evidence": {
+    "execution": "direct_ssh",
+    "status": "measured",
+    "outcome": "passed",
+    "evidence_level": "E1",
+    "device": "MetaX C500",
+    "maca_version": "3.3.0.15",
+    "framework_version": "2.8.0+metax3.3.0.2",
+    "coverage": "single_c500_bf16_squad_qa",
+    "frozen_workload_sha256": "44bc4828d15a7cf5ffc25d0e86a8c48a01bc48e23747c412e2e19cf30285ee12",
+    "checks_passed": 5,
+    "holdout_outcome": "failed",
+    "holdout_score": "5/8",
+    "holdout_plan_sha256": "fc6466ca2a1c3351a06e8375c8db385ef7e18f9c874ef74f15ec99d1f0d7584d"
+  },
+  "files": [
+    {
+      "path": "status.json",
+      "kind": "report",
+      "sha256": "861a2197b6fec1d6d53e10e4d553561acadaad3b2ec795704248def233317820",
+      "size_bytes": 255
+    },
+    {
+      "path": "evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "e7fa5bbb744b6665064950e77e1a7ca9776eeb5bae26c57f07b773f3a50cd051",
+      "size_bytes": 6495
+    },
+    {
+      "path": "http.json",
+      "kind": "report",
+      "sha256": "549c2203877fa8dcd2e774a82bd53c0256b3fd679437e67d29500a53befa2d4b",
+      "size_bytes": 26144
+    },
+    {
+      "path": "mx-smi.txt",
+      "kind": "environment",
+      "sha256": "d7801ccf0b95c69b0481ab6c8a660872f35396412ee9f1c47828b3125b180551",
+      "size_bytes": 1675
+    },
+    {
+      "path": "status-repeat.json",
+      "kind": "report",
+      "sha256": "79b050d93ceebbfe7fdb45c447cf8fc9f7384c4af03ac57018c78b37cab098e6",
+      "size_bytes": 255
+    },
+    {
+      "path": "evaluation-repeat.json",
+      "kind": "correctness_report",
+      "sha256": "e7fa5bbb744b6665064950e77e1a7ca9776eeb5bae26c57f07b773f3a50cd051",
+      "size_bytes": 6495
+    },
+    {
+      "path": "http-repeat.json",
+      "kind": "report",
+      "sha256": "4393aa83b4c82126e3f6bade9268e416049489db1f66053374467af30bd270a7",
+      "size_bytes": 26142
+    },
+    {
+      "path": "mx-smi-repeat.txt",
+      "kind": "environment",
+      "sha256": "43d8fff6b49d20c63a31f22e98722d70d2d073e204e7b73bd2705bf3580eaff9",
+      "size_bytes": 1675
+    },
+    {
+      "path": "lightllm-prefill.patch",
+      "kind": "source_diff",
+      "sha256": "ebfce6ae789573cd2b12c26bb4209c7483332e8b4d74bee1643c66744e915bd9",
+      "size_bytes": 593
+    },
+    {
+      "path": "lightllm-scatter-mask.patch",
+      "kind": "source_diff",
+      "sha256": "465ef42d5c8f9cfa60c6c90a59d4460835667c94187c6975886938673e952b37",
+      "size_bytes": 432
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "bb8c83ca4081f26b9f5f8f6b7f6d383e2433c5ef2d2ffced5c4b239d25251558",
+      "size_bytes": 7625
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size_bytes": 11357
+    },
+    {
+      "path": "runner.sh.txt",
+      "kind": "documentation",
+      "sha256": "38086968464e6ab4fe83b735574485eb862cb3004711e7784edf9211a39a1f33",
+      "size_bytes": 1694
+    },
+    {
+      "path": "runner-inputs.txt",
+      "kind": "environment",
+      "sha256": "87674c2893a9f20776dd6be264de3a644fa5625b9d2e69502d687b6ef4cdfa3f",
+      "size_bytes": 410
+    },
+    {
+      "path": "original-status.json",
+      "kind": "report",
+      "sha256": "d80fc1c01913d8773869313683e1e2be40d8bc5eb2f7746c04b3480aa5e77dd7",
+      "size_bytes": 154
+    },
+    {
+      "path": "original-shared-memory.txt",
+      "kind": "report",
+      "sha256": "2d6311c68a657ea1ec5742fe71a5a451f3e7e5eec74b403515e2bc8649dc0b17",
+      "size_bytes": 708
+    },
+    {
+      "path": "plan.json",
+      "kind": "manifest",
+      "sha256": "acbba4263d9b711fe75aa28597fc9a0793487cb77ad2dedc346a414d3ae2036a",
+      "size_bytes": 1743
+    },
+    {
+      "path": "squad/status.json",
+      "kind": "report",
+      "sha256": "55bff41aca9ca5c635129d3c555e8d409a1d47b3615ee2dc68bb7939fa1ba6ba",
+      "size_bytes": 261
+    },
+    {
+      "path": "squad/evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "9bc6afa5c4eb3bc77b9db328d6e3fd4cd6766853638f3f3f5ce65735e4d8cdae",
+      "size_bytes": 9862
+    },
+    {
+      "path": "squad/http.json",
+      "kind": "report",
+      "sha256": "92fa157fa41277e35217ea33561383bd5c54c29775b9b868b55b1a5d0cbeff50",
+      "size_bytes": 28409
+    },
+    {
+      "path": "squad/mx-smi.txt",
+      "kind": "environment",
+      "sha256": "9c49a5b3a3818463a6d7faabe771bc28b036eeefdf743ddf659babc1cfa57bd6",
+      "size_bytes": 1675
+    },
+    {
+      "path": "squad/plan.json",
+      "kind": "manifest",
+      "sha256": "44bc4828d15a7cf5ffc25d0e86a8c48a01bc48e23747c412e2e19cf30285ee12",
+      "size_bytes": 2035
+    },
+    {
+      "path": "squad/evaluate_scope.py",
+      "kind": "source_code",
+      "sha256": "658de2dcacf09e6607043a150a76efe79dd7e0009ea60d10367cbeb2d4500564",
+      "size_bytes": 4687
+    },
+    {
+      "path": "squad/lightllm_http.py",
+      "kind": "source_code",
+      "sha256": "bb8c83ca4081f26b9f5f8f6b7f6d383e2433c5ef2d2ffced5c4b239d25251558",
+      "size_bytes": 7625
+    },
+    {
+      "path": "squad/squad_slice.py",
+      "kind": "source_code",
+      "sha256": "7cb5bcb91ae87f68e2efe36db956ad1aa29fd156043635e508d8df65befc759d",
+      "size_bytes": 7593
+    },
+    {
+      "path": "smoke-test-suite.json",
+      "kind": "manifest",
+      "sha256": "5058145963469ab50ad144bc26332bc8d5db558a54bbf7c93bf5357386d48039",
+      "size_bytes": 2260
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "65b8687c7ffecbdfa5361e8ebd608fcd5100afa1bde40b1dcc1a27de487e3f37",
+      "size_bytes": 2537
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "95e1d32cfb1e01ec5325624ae764bf797fcc7270e01b2fdbb1fb23091ef14048",
+      "size_bytes": 2542
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "92f3effbb8075cd69a2eff319b86999b70f5abefc7fb778b54c8a4d2f3efbc9a",
+      "size_bytes": 2274
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "3ffc691b73ff4a8cf39e8802c182a32773bce7c95ff156285c05b96c8b04f2e5",
+      "size_bytes": 5670
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "644a3fb3d3c7877aa0112e8f35c5f79198a00af599f29db494e1f6dc6c0b8049",
+      "size_bytes": 5353
+    },
+    {
+      "path": "squad/without-patches-status.json",
+      "kind": "report",
+      "sha256": "ac614c57a3562fe8036ff81e6b3d6af2957aeef5ad1c54a1b02d9ef9420c3146",
+      "size_bytes": 261
+    },
+    {
+      "path": "squad/without-patches.txt",
+      "kind": "report",
+      "sha256": "7a9004ca88b4316b5742f28f1c3246f37a93fb29b806044a72bf891f19a8a0fb",
+      "size_bytes": 706
+    },
+    {
+      "path": "assessment.json",
+      "kind": "manifest",
+      "sha256": "a7d1fb3d486e4d82aeba3ce772fecab03e4683bd8046e35a8d0f4c0e449b1462",
+      "size_bytes": 8178
+    },
+    {
+      "path": "holdout/plan.json",
+      "kind": "manifest",
+      "sha256": "fc6466ca2a1c3351a06e8375c8db385ef7e18f9c874ef74f15ec99d1f0d7584d",
+      "size_bytes": 1940
+    },
+    {
+      "path": "holdout/status.json",
+      "kind": "report",
+      "sha256": "7c12733616a4f430a4f9cfbbd26733f2b443dab59d91f474115e0bb29cea4ecd",
+      "size_bytes": 269
+    },
+    {
+      "path": "holdout/evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "a4a28ddceb2a1a888df000de040e1b2970a41be32e1d1b60d2314d4203e87019",
+      "size_bytes": 10708
+    },
+    {
+      "path": "holdout/evaluate_scope.py",
+      "kind": "source_code",
+      "sha256": "cc9759524b6368ede60af16c1dd719cbd6eeb3e7bf0a3ab9c3fecc23604bc8e1",
+      "size_bytes": 4734
+    },
+    {
+      "path": "holdout/cpu-diagnostic.json",
+      "kind": "report",
+      "sha256": "dc77c28349bc1365bcad1d94650415efa282e1475a6c6795c31a4a22dd3fb210",
+      "size_bytes": 2270
+    },
+    {
+      "path": "holdout/diagnose_cpu.py",
+      "kind": "source_code",
+      "sha256": "b34deb2fd2a415080cebfd6fc2959e3289ebb5e9604fef26af5b100d2cf7f363",
+      "size_bytes": 3102
+    },
+    {
+      "path": "holdout/upstream-provenance.json",
+      "kind": "report",
+      "sha256": "ecec86910168e8ba5f374894eb7a1c318022abb2412f3c4b58495eb5001317a3",
+      "size_bytes": 3389
+    },
+    {
+      "path": "holdout/squad_slice.py",
+      "kind": "source_code",
+      "sha256": "7cb5bcb91ae87f68e2efe36db956ad1aa29fd156043635e508d8df65befc759d",
+      "size_bytes": 7593
+    },
+    {
+      "path": "holdout/lightllm_http.py",
+      "kind": "source_code",
+      "sha256": "bb8c83ca4081f26b9f5f8f6b7f6d383e2433c5ef2d2ffced5c4b239d25251558",
+      "size_bytes": 7625
+    },
+    {
+      "path": "holdout/independent-review.json",
+      "kind": "report",
+      "sha256": "7cbc7db4f4e8c5dcee9276c2ae7132cd0e3eaae5be6d8dfe5758b5a36b7b2014",
+      "size_bytes": 11601
+    }
+  ],
+  "manifest_sha256": "ca527d71408f95892b511c7ef12b2d24fe0aa87f3b39d2d68a0e3882905b33b9"
+}

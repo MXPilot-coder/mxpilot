@@ -1,0 +1,57 @@
+--- a/mini_infer/runtime/pd_worker.py
++++ b/mini_infer/runtime/pd_worker.py
+@@ -138,7 +138,7 @@
+                 with torch.no_grad():
+                     out = model(
+                         input_ids=input_ids,
+-                        past_key_values=DynamicCache(),
++                        past_key_values=_new_dynamic_cache(config.device),
+                         use_cache=True,
+                     )
+ 
+@@ -267,6 +267,36 @@
+             traceback.print_exc()
+ 
+ 
++def _new_dynamic_cache(device: str) -> DynamicCache:
++    """Create a dense cache with first-update compatibility for MACA/C500."""
++    if not (getattr(torch.version, "maca", None) and torch.device(device).type == "cuda"):
++        return DynamicCache()
++
++    from transformers.cache_utils import Cache, DynamicLayer
++
++    class _C500DynamicLayer(DynamicLayer):
++        def update(
++            self,
++            key_states: torch.Tensor,
++            value_states: torch.Tensor,
++            cache_kwargs: dict[str, Any] | None = None,
++        ) -> tuple[torch.Tensor, torch.Tensor]:
++            if not self.is_initialized:
++                # Seed with actual K/V tensors, avoiding the first empty-cache cat.
++                self.keys = key_states
++                self.values = value_states
++                self.dtype = key_states.dtype
++                self.device = key_states.device
++                self.is_initialized = True
++                return self.keys, self.values
++            return super().update(key_states, value_states, cache_kwargs)
++
++    # Initialize the DynamicCache container with the C500 layer factory.
++    cache = DynamicCache.__new__(DynamicCache)
++    Cache.__init__(cache, layer_class_to_replicate=_C500DynamicLayer)
++    return cache
++
++
+ def _rebuild_dynamic_cache(
+     kv_layers: list[tuple[torch.Tensor, torch.Tensor]],
+     device: str,
+@@ -277,7 +307,7 @@
+     kv_layers[i] = (k, v)，shape [seq_len, num_kv_heads, head_dim]
+     DynamicCache 期望 shape [batch, num_kv_heads, seq_len, head_dim]
+     """
+-    cache = DynamicCache()
++    cache = _new_dynamic_cache(device)
+     for i, (k, v) in enumerate(kv_layers):
+         # [seq, heads, dim] → [1, heads, seq, dim]
+         k_gpu = k.to(device).permute(1, 0, 2).unsqueeze(0)

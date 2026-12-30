@@ -1,0 +1,7 @@
+# Source and verification
+
+The single upstream identity is `github.com/facebookresearch/faiss`. The public base is pinned at `e09c72d189af70cdad6015cdd84178c80c2ca77c` and contains the MIT license reproduced here. The MXPilot evidence ledger contains no earlier release for this upstream. Direct public lookups for `MetaX-MACA/faiss` on GitHub and `metax-maca/faiss` on Gitee returned 404. The node's existing SDK offers CUDA API bridging and MACA libraries. The native FAISS source still required source adaptation in the reproduced build. This check covers the inspected public paths, the pinned source and the tested SDK.
+
+The unmodified configuration and initial GPU object build failures are preserved. After the first MACA build patch, the Optdigits exact ranking still failed on both native GPU paths. The CPU integer diagnostic matched the CPU FAISS result. A device probe reproduced the incorrect 32-bit mask behavior, and the second patch repairs logical-half voting in both queue implementations. [Build failure](history/openmp/maca-build.log.txt) · [Pre-fix ranking](history/optdigits-before-vote-fix/optdigits.log.txt) · [Device probe](vote-mask/probe-run-01/device.log.txt)
+
+The proof is bounded to single-card FP32 L2. The two index layouts share a CPU-trained fixture in the reviewer-designed holdout. Device traces are used to verify native execution. The release makes no relative performance claim against a replacement index or CUDA hardware.

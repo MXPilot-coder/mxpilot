@@ -1,0 +1,139 @@
+{
+  "dataset": {
+    "name": "UCI Pen-Based Recognition of Handwritten Digits",
+    "uci_id": 81,
+    "database_file": "pendigits.tra",
+    "query_file": "pendigits.tes",
+    "database_rows": 7494,
+    "query_pool_rows": 3498,
+    "dimensions": 16,
+    "feature_range": [0, 100],
+    "parsing": "Preserve file order; use the first 16 integer fields as features and exclude the label.",
+    "database_ids": "Zero-based training-row positions, 0 through 7493.",
+    "device_storage": "FP32 database and device-resident FP32 queries.",
+    "freeze": "Before execution, record source-file SHA-256 hashes, parsed-feature hashes, selected positions, configurations and expected dispatch manifest."
+  },
+  "position_selection": {
+    "index_base": 0,
+    "count": 513,
+    "formula": "position(i) = (17 + 37*i) % 3498, for i = 0,...,512",
+    "first_positions": [17, 54, 91],
+    "last_position": 1471,
+    "properties": "All positions are distinct because gcd(37,3498)=1; selection uses no labels, predictions or expected neighbors.",
+    "execution_order": "Increasing i; preserve this order for every configuration.",
+    "representative_records": {
+      "fixed_query_ordinals": [0, 1, 31, 32, 255, 256, 511, 512],
+      "additional_data_only_cases": "Within the fixed subset, select minimum and maximum integer squared norm, maximum zero-coordinate count, and maximum 100-coordinate count. Break ties by smallest query ordinal; deduplicate and freeze these cases before device execution.",
+      "coverage_rule": "Score and retain every selected query, not only representative records."
+    }
+  },
+  "ks": [1, 32, 33],
+  "batch_sizes": {
+    "requested": [256, 513],
+    "actual_batches": {
+      "256": [256, 256, 1],
+      "513": [513]
+    },
+    "tail_query": {
+      "subset_ordinal": 512,
+      "test_row_position": 1471
+    }
+  },
+  "required_controls": {
+    "provenance": {
+      "candidate_commit": "e09c72d189af70cdad6015cdd84178c80c2ca77c",
+      "portable_build_patch": "180d51a66a61eee811538034af1317ef99341617e8eb7ff1da1417bdee5c4dee",
+      "logical_half_vote_mask_fix": "aef4be845522ccbce22548279a440a1c410d6ecf49c8ed7f390d291d49e8798f",
+      "required_records": "Record actual source revision, applied patch hashes, build flags, binary hash, FAISS version, MACA versions and C500 identity."
+    },
+    "execution_matrix": {
+      "indexes": ["native GpuIndexFlatL2", "native interleaved GpuIndexIVFFlat"],
+      "metric": "Squared L2",
+      "precision": "FP32; disable FP16 storage and computation options.",
+      "coverage": "Run every index, k and requested batch size on one C500.",
+      "ivf": {
+        "nlist": 64,
+        "nprobe": 64,
+        "interleavedLayout": true,
+        "training": "Train one CPU fixture using all 7494 training vectors, exact assignment, one CPU thread, seed 1234, 25 iterations and one redo. Freeze centroids and assignments before GPU execution; reuse them across IVF controls.",
+        "population": "Add all 7494 vectors exactly once with their original row IDs; verify list sizes sum to 7494."
+      }
+    },
+    "feature_off": {
+      "feature": "IVF interleaved layout",
+      "interleavedLayout": false,
+      "coverage": "Repeat all holdout k and batch configurations with identical centroids, assignments, IDs, FP32 settings and nprobe=64.",
+      "acceptance": "Apply the same exact correctness gates and require completed native noninterleaved IVF device execution."
+    },
+    "correctness": {
+      "oracle": "Compute every query-to-training-vector squared L2 directly from original integers with int64 accumulation. Independently obtain CPU exact top-k, canonically sorted by (integer distance, ID).",
+      "per_returned_id": "Recompute integer squared L2 directly for every returned ID; never infer its distance from its output rank.",
+      "rank_gate": "Zero mismatched ranks: each returned ID's direct integer distance must equal the CPU oracle distance at that rank. Alternate IDs at equal distance are allowed, including boundary ties.",
+      "distance_gate": "Every reported distance must be finite and differ from its direct per-ID integer squared L2 by at most 0.001.",
+      "id_gate": "Every ID must be in [0,7493] and unique within its query result.",
+      "ordering_gate": "Returned IDs' direct integer distances must be nondecreasing.",
+      "batch_gate": "Each batching mode must independently pass every gate; equal-distance alternate IDs across batches are allowed.",
+      "scope": "Apply these gates to Flat, exhaustive interleaved IVF and the feature-off control."
+    },
+    "device_execution": {
+      "query_provenance": "Record device allocations and verify search receives device pointers containing the frozen selected queries.",
+      "dispatch_manifest": "Before execution, map build symbols and source locations to native Flat selection and interleaved IVF scan/selection specializations for k=1, k=32 and k=33. Verify the distinct 32-to-64 selection-capacity dispatch boundary where applicable.",
+      "required_evidence": "Capture actual C500 kernel activity linked to each search, k and batch, with completed device events bounding the relevant kernels. For IVF, require the appropriate scan and selection activity with all 64 lists probed; for Flat, require native distance and selection activity or their fused equivalent.",
+      "output_chain": "Complete device execution before copying results for scoring; retain allocation, stream, launch, completion and output-copy associations plus a hash of the unmodified copied outputs.",
+      "rejection": "Reject CPU-only correct output, CPU fallback, unrelated device events, missing kernel completion, wrong-k dispatch or missing IVF scan evidence."
+    },
+    "existing_optdigits": {
+      "retain": "Keep every existing Optdigits acceptance gate unchanged and require it in addition to the holdout.",
+      "N": 3823,
+      "Q": 1797,
+      "dimensions": 64,
+      "k": 10,
+      "additional_requirement": "Require direct per-ID integer L2, CPU exact top-k, valid ordering, unique valid IDs, zero rank mismatches allowing equal-distance ties, absolute distance tolerance 0.001 and native device execution evidence."
+    },
+    "benchmark_policy": "Correctness only; no latency, throughput or speedup acceptance threshold."
+  },
+  "raw_records": {
+    "format": "One frozen manifest.json plus JSONL records; retain source data, integer oracle artifacts, unmodified device outputs and kernel traces with SHA-256 references.",
+    "manifest_fields": [
+      "dataset hashes and parsing rules",
+      "all 513 selected positions in execution order",
+      "representative-case ordinals",
+      "source and build provenance",
+      "hardware and runtime identity",
+      "index and training configuration",
+      "centroid, assignment and list-size hashes",
+      "k-specific kernel dispatch mapping"
+    ],
+    "per_query_fields": [
+      "run ID, index mode, k, requested batch size, actual batch size and batch offset",
+      "subset ordinal, original test-row position and 16 integer features",
+      "returned IDs and unmodified FP32 distances",
+      "direct integer distance for every returned ID",
+      "CPU canonical top-k IDs and integer distances",
+      "all IDs tied at the kth oracle distance",
+      "rank mismatch count, distance errors, ID validity, uniqueness and ordering checks",
+      "kernel trace and completed-event references"
+    ],
+    "per_launch_fields": [
+      "run ID, device ID, stream ID and batch association",
+      "actual kernel symbol and specialization",
+      "input and output allocation references",
+      "device event identifiers and completion status",
+      "trace artifact hash and copied-output hash"
+    ],
+    "summary_fields": [
+      "expected and observed query counts per configuration",
+      "missing or duplicate record counts",
+      "rank mismatch, distance, ID, ordering and execution-evidence failure counts",
+      "separate existing Optdigits gate results"
+    ],
+    "audit_rule": "Retain every result and failure. Missing evidence or incomplete configurations fail acceptance; do not replace failed queries or alter frozen sets."
+  },
+  "rationale": {
+    "holdout": "The fixed modular selection supplies 513 independent public holdout queries without consulting predictions.",
+    "dispatch": "k=1 covers minimum selection; k=32 and k=33 straddle the 32-entry dispatch boundary.",
+    "tail": "Batch size 256 produces two full batches and a one-query tail; batch size 513 checks the identical queries in one search.",
+    "control": "Disabling IVF interleaving isolates the layout-dependent path while preserving exhaustive search.",
+    "oracle": "Integer features permit exact per-ID squared L2 and auditable tie handling; completed kernel evidence establishes that accepted outputs came through the required device paths."
+  }
+}

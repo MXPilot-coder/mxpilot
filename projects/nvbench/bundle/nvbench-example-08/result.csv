@@ -1,0 +1,2 @@
+Benchmark,Device,Device Name,Skipped,NumElements,DataSize (bytes),Samples,CPU Time (sec),Noise,GPU Time (sec),Noise,Elem/s (elem/sec),GlobalMem BW (bytes/sec),BWUtil,Samples,Batch GPU (sec)
+throughput_bench,0,MetaX C500,No,16777216,67108864,16,0.0002572052500000001,0.22482154862199333,0.00022116800211369992,0.2077260610464669,75857338492.27895,606858707938.2316,0.32924192053940515,8436,0.00016914189692750933

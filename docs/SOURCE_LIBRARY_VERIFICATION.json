@@ -1,0 +1,70 @@
+{
+  "verified_at": "2026-11-18T06:11:24.929Z",
+  "local_url": "http://127.0.0.1:4173",
+  "mode": "legacy",
+  "mock_enabled": false,
+  "source_count": 2,
+  "execution_authorized": false,
+  "items": [
+    {
+      "id": "source_0a1fa748-1685-44cf-a98c-47bf9ea13d5f",
+      "kind": "paper",
+      "provider": "doi",
+      "url": "https://doi.org/10.48550/arxiv.2205.14135",
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+      "commit": null,
+      "metadata_status": "verified"
+    },
+    {
+      "id": "source_257460a1-f530-40f8-883e-a53875e70304",
+      "kind": "repository",
+      "provider": "github",
+      "url": "https://github.com/NVIDIA/cuda-samples",
+      "title": "NVIDIA/cuda-samples",
+      "commit": "0ec046d5e99d7214cc8e9fbac2cc1e66f3019878",
+      "metadata_status": "verified"
+    }
+  ],
+  "browser_checks": [
+    "repository_import",
+    "doi_import",
+    "canonical_duplicate_without_new_record",
+    "search",
+    "type_filter",
+    "refresh_persistence"
+  ],
+  "automated": {
+    "tests_passed": 144,
+    "js_syntax_files": 51,
+    "contract_paths": 62,
+    "contract_operations": 74,
+    "contract_schemas": 110
+  },
+  "preserved": [
+    {
+      "file": "bridge-config.json",
+      "unchanged": true,
+      "sha256": "b4c6651862202365d9d47ecde24d464b53850819b5e4ea0d27deeb000e06123c"
+    },
+    {
+      "file": "discovery-archive.json",
+      "unchanged": true,
+      "sha256": "da56d2cd8a2915d310dfebdaf553518de53e5ca11ca889cc99279286d605680d"
+    },
+    {
+      "file": "mock-state.json",
+      "unchanged": true,
+      "sha256": "6c6377bcac6952f93c0693e0a1b57d606430a1c74a42d1ede32273510003e910"
+    },
+    {
+      "file": "publisher-state.json",
+      "unchanged": true,
+      "sha256": "929cf99583cf38b7d40bb92dd29836572dd1577b518c4660b8440a1d4130d20f"
+    },
+    {
+      "file": "remote-known-hosts",
+      "unchanged": true,
+      "sha256": "ae31f42a8702a2fdd3cf7222644be6dbe9b49ec01ce66b05d7fc2189d7122e83"
+    }
+  ]
+}

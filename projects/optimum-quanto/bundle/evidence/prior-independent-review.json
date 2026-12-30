@@ -1,0 +1,119 @@
+{
+  "project": "huggingface/optimum-quanto",
+  "upstream_commit": "d0b252b64a93df68594cf8674818df509737c77b",
+  "scores": {
+    "user_workload": 3,
+    "maca_gap": 4,
+    "actual_source_contribution": 2,
+    "reuse": 3,
+    "maintainability": 3
+  },
+  "value_score": 76.25,
+  "dimension_evidence": [
+    {
+      "dimension": "user_workload",
+      "weight_percent": 25,
+      "evidence": "Exercises a pinned Qwen3-0.6B model with 196 quantized modules, real C500 execution, and three distinct eight-prompt groups. The independent group was frozen before execution and was not used to select the mixed profile. Coverage is limited to next-token scoring."
+    },
+    {
+      "dimension": "maca_gap",
+      "weight_percent": 25,
+      "evidence": "The unmodified source fails while loading quanto_cuda.so on mcPyTorch, which reports CUDA compatibility metadata on C500. The patch recognizes torch.version.maca and avoids NVIDIA-specific extension and weight-backend selection. Patched unpacking and model evaluation succeed through existing device-capable PyTorch operations."
+    },
+    {
+      "dimension": "actual_source_contribution",
+      "weight_percent": 20,
+      "evidence": "A legitimate, narrowly scoped source adaptation changes optimum/quanto/library/extensions/__init__.py and optimum/quanto/tensor/weights/qbits.py. It adds MACA-aware dispatch guards and reuses existing generic implementations. The contribution does not include new MACA unpack or GEMM kernels."
+    },
+    {
+      "dimension": "reuse",
+      "weight_percent": 15,
+      "evidence": "The changes operate at library backend-selection boundaries and contain no Qwen-specific conditions. Exhaustive packed-byte tests cover both INT2 and INT4. Model-level reuse is demonstrated for uniform INT4 and mixed attention-INT8/MLP-INT4 profiles on one model."
+    },
+    {
+      "dimension": "maintainability",
+      "weight_percent": 15,
+      "evidence": "The patch is small, uses a defensive getattr check, and reuses one NVIDIA predicate within qbits.py. Inspectable acceptance runners expose module inventories, numerical comparisons, and actual input corruption. Broader backend regression coverage and complete evidence-manifest integration remain outstanding."
+    }
+  ],
+  "verdict": {
+    "value": "PASS: sum(weight_percent * score / 4) = 76.25, exceeding 60, with every dimension at least 2.",
+    "technical_acceptance": "PASS on the supplied evidence for the original development gate at the tested scope: one MetaX C500, exhaustive single-byte INT2/INT4 unpacking, actual packed-input mutation sensitivity, visible device workers, the required uniform-INT4 control, mixed-profile prompt thresholds, and CPU/C500 numerical agreement.",
+    "tested_environment": "One 65536 MiB MetaX C500; MACA SDK 3.8.4.9; mcPyTorch 2.10.0+metax3.8.4.1 reporting torch.version.maca 3.8.4.1; Transformers 4.57.3.",
+    "source_scope": "MACA-aware extension and backend dispatch enabling existing generic PyTorch execution paths.",
+    "performance": "UNASSESSED: no latency, throughput, speedup, or peak-memory measurements are supplied.",
+    "public_release_package": "NOT VERIFIED: no public release artifact or publication readback is bound to the reviewed source and execution evidence."
+  },
+  "evidence_level": "E2",
+  "passed_cases": [
+    {
+      "case": "unmodified_failure_and_patched_execution",
+      "evidence": "Original unpack exits 1 with a quanto_cuda.so ImportError; patched unpack exits 0. Patched execution reports C500, a visible GPU worker, and no registered quanto::unpack CUDA kernel. Existing generic PyTorch device operations provide the accepted execution path."
+    },
+    {
+      "case": "exhaustive_packed_byte_unpacking",
+      "packed_byte_values_per_bitwidth": 256,
+      "bitwidths": [2, 4],
+      "int2_output_bytes": 1024,
+      "int4_output_bytes": 512,
+      "evidence": "The runner checks every packed byte from 0 through 255 against an independent shift-and-mask oracle, requires CUDA-device output, and compares the complete output bytes. Reported hashes match the expected INT2 and INT4 outputs."
+    },
+    {
+      "case": "actual_packed_input_corruption",
+      "evidence": "The added corruption runner executes both clean and genuinely modified device inputs. For INT2 and INT4, flipping bit 0 of packed byte 0 changes exactly output index 0, and both outputs match their respective independent oracles. The receipt reports worker PID 41900, device_process=true, and exit 0. This supplies the input-sensitivity check absent from the earlier expected-output-only negative comparison."
+    },
+    {
+      "case": "model_quality_and_required_control",
+      "model": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "frozen_original_fp32_reference_reproduced": true,
+      "quality_metric": "The CPU FP32 reference argmax token appears among the quantized C500 output's top five tokens.",
+      "uniform_int4": {
+        "qint4_modules": 196,
+        "original_hits_out_of_8": 5,
+        "development_holdout_hits_out_of_8": 8,
+        "independent_hits_out_of_8": 7,
+        "control_result": "PASS: the original 5/8 result is the required control, despite its individual suite.passed field being false against the general 6/8 threshold."
+      },
+      "attention_int8_mlp_int4": {
+        "qint8_modules": 112,
+        "qint4_modules": 84,
+        "original_hits_out_of_8": 7,
+        "development_holdout_hits_out_of_8": 8,
+        "independent_hits_out_of_8": 7,
+        "minimum_required_per_group": 6,
+        "result": "PASS"
+      }
+    },
+    {
+      "case": "same_profile_cpu_c500_functional_comparison",
+      "comparison_scope": "All vocabulary logits for the original eight prompts plus the corresponding added eight-prompt group in each run.",
+      "exact_argmax_both_profiles_both_runs": true,
+      "maximum_absolute_logit_errors": {
+        "development_holdout_run": {
+          "uniform_int4": 6.389617919921875e-05,
+          "attention_int8_mlp_int4": 6.29425048828125e-05
+        },
+        "independent_run": {
+          "uniform_int4": 4.9114227294921875e-05,
+          "attention_int8_mlp_int4": 5.054473876953125e-05
+        }
+      },
+      "maximum_allowed_error": 0.05,
+      "observed_device_worker_pids": [26590, 27179],
+      "result": "PASS"
+    }
+  ],
+  "limitations": [
+    "E2 is supported by the supplied inspectable runners, native-device execution records, independent prompts, negative controls, and functional comparisons. This review did not independently execute the runners or recompute artifact hashes.",
+    "Coverage is bounded to one C500, one model revision, the stated software stack, and the tested profiles. NVIDIA, HIP, other MACA versions, and broader model or tensor-layout regression coverage are not demonstrated.",
+    "The model runner evaluates next-token logits and records zero generated output tokens. Top-five reference-token retention does not establish generated-text quality, long-context behavior, or performance gains.",
+    "The model runner's final pass expression enforces device and numerical checks for the mixed candidate. Uniform-INT4 numerical agreement passes in the supplied records but is not enforced by that final expression.",
+    "The supplied model result JSONs omit per-prompt fields emitted by the shown runner, so their raw-output-to-summary provenance remains unbound. The added corruption artifacts also are absent from the displayed aggregate manifests."
+  ],
+  "release_package_binding_remaining": [
+    "Create a release manifest linking the claimed upstream commit, input archive SHA-256 446d59ededda6cae27e7605788561edb3ab51a0962e36d27ec482d15a3af2b0d, patch SHA-256 b8cbe0725897aa43710e8d2631bbf975348b1ae51358f27de4da7f670cef1702, tested patched source-tree digest, and final distributable digest. Include the applicable Apache-2.0 LICENSE, NOTICE, and modification provenance.",
+    "Bind the exact acceptance scripts, three prompt groups, pinned model/tokenizer assets, software environment, raw result JSONs, exit codes, and device snapshots into that manifest. Include the added corruption runner and receipts, and document the transformation from raw model outputs to supplied summaries. Record Quanto-specific provenance separately from the inherited LitServe metadata in original.json.",
+    "Publish an immutable release revision and artifacts, then independently read back the public bytes and verify their hashes and packaged source/test contents against the tested-tree and evidence manifest. This establishes publication and package identity separately from the scoped technical acceptance."
+  ]
+}

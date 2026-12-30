@@ -1,0 +1,5 @@
+1eac87432c8ed64736b2b305ded4d5278127a4b830f7a66e3323c2aa30c0221e  holdout-inputs.sha256
+134c275d06c72f9920a2b466c299efbfab2e68784b23c23e98143a6c2bd373a9  /data/mxpilot/migration-goal-50/faiss-vote-mask/native-run-01/status.json
+5a35cc5b6cdd3ce2d4965137dd14586e5cc122421f5d03350acdbe8a10e643db  /data/mxpilot/migration-goal-50/faiss-vote-mask/native-run-01/library.sha256
+c5551bc54523b491712a725a677ae037641dc9f564d459c5d45adf579a104757  /data/mxpilot/migration-goal-50/faiss-vote-mask/device-trace/holdout-run-01/pendigits
+505966541acd81b6990dc96f737d02fd1705c722e8369ce3ce95a1bc96da291e  /data/mxpilot/migration-goal-50/faiss-vote-mask/device-trace/holdout-run-01/ivf.index

@@ -1,0 +1,21 @@
+{
+  "mode": "cpu",
+  "k": 32,
+  "requested_batch": 256,
+  "rows": 16416,
+  "errors": {
+    "shape": 0,
+    "id": 0,
+    "duplicate": 0,
+    "rank": 0,
+    "distance": 0,
+    "order": 0
+  },
+  "trace_files": {},
+  "completed_device_kernels": {
+    "l2SelectMinK<int, float, 32,": 0
+  },
+  "raw_sha256": "ebc2cf1324c9bfce7ad742e97e8d3ebd3a2b253beef064b503b2f607778f3872",
+  "correctness_passed": true,
+  "gpu_path_passed": false
+}

@@ -1,0 +1,43 @@
+{
+  "device": "MetaX C550, 50%, 32000 MiB",
+  "torch": "2.10.0+metax3.10.2.6",
+  "maca": "3.10.2.6",
+  "python": "3.12",
+  "image_digest": null,
+  "observed_packages": {},
+  "extra_wheels": {
+    "addict": {
+      "wheel": "addict-2.4.0-py3-none-any.whl",
+      "sha256": "249bb56bbfd3cdc2a004ea0ff4c2b6ddc84d53bc2194761636eb314d5cfa5dfc"
+    },
+    "mmengine-lite": {
+      "wheel": "mmengine_lite-0.10.7-py3-none-any.whl",
+      "sha256": "2d05ab34aa3a0ce13a4f922ded1b066fbda91e0e49be786b786c024c1d6044d5"
+    },
+    "pybase64": {
+      "wheel": "pybase64-1.4.2-cp312-cp312-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl",
+      "sha256": "ace8b23093a6bb862477080d9059b784096ab2f97541e8bfc40d42f062875149"
+    },
+    "shortuuid": {
+      "wheel": "shortuuid-1.0.13-py3-none-any.whl",
+      "sha256": "a482a497300b49b4953e15108a7913244e1bb0d41f9d332f5e9925dba33a3c5a"
+    },
+    "yapf": {
+      "wheel": "yapf-0.43.0-py3-none-any.whl",
+      "sha256": "224faffbc39c428cb095818cf6ef5511fdab6f7430a10783fdfb292ccf2852ca"
+    }
+  },
+  "base_inventory_at_packaging": {
+    "torch": "2.10.0+metax3.10.2.6",
+    "torchvision": "0.25.0+metax3.10.2.6torch2.10",
+    "transformers": "5.24.1",
+    "numpy": "1.26.4",
+    "scipy": "1.16.0",
+    "pillow": "11.2.1",
+    "triton": "3.6.0+metax3.10.2.6torch2.10",
+    "einops": "0.8.1",
+    "flashinfer": "0.2.6+metax3.10.2.6torch2.10",
+    "safetensors": "0.8.0",
+    "packaging": "26.4"
+  }
+}

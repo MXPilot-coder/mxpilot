@@ -1,0 +1,19 @@
+{
+  "project": "llama.cpp",
+  "plan": {
+    "title": "llama.cpp b6000 · MACA BLAS 推理",
+    "source_url": "https://github.com/ggml-org/llama.cpp",
+    "source_commit": "4762ad7316dcdec20016ab5985fb46a27902204d",
+    "memory_gib": null,
+    "criteria": "Build llama-server using the reviewed MetaX BLAS route. Run the pinned TinyStories 15M Q4_0 GGUF over loopback HTTP. Require successful completion, observed mcBLAS SGEMM during prefill, CPU/GPU greedy token parity and cached-vs-cold continuation parity with fewer evaluated prompt tokens."
+  },
+  "license": "MIT",
+  "timeout_seconds": 900,
+  "environment": {
+    "family": "inference-engine",
+    "device": "MetaX C500",
+    "maca_version": "3.3.0.15",
+    "framework_version": "llama.cpp-b6000",
+    "signals": ["kv-cache", "ggml-blas", "chunked-decode"]
+  }
+}

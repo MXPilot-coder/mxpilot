@@ -1,0 +1,12 @@
+{
+  "id": "package-import",
+  "variant": "candidate",
+  "seed": 2829251,
+  "rc": 1,
+  "comparisons": [],
+  "original_log_sha256": "e4e67445b5a112a3a4a74989cb1d6f3185bf49ef7ec4ca0f65e3d9b9253c6aa1",
+  "original_receipt_sha256": "7193ca38c64b0d2a2f17faa2cda3e784e318b0f902b40e8b17d2bc0b502e0b41",
+  "rejections": [],
+  "start": "MetaX C550",
+  "failure": "ModuleNotFoundError: No module named 'transformers.modeling_bart'"
+}

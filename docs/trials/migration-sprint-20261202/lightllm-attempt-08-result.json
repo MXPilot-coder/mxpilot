@@ -1,0 +1,64 @@
+{
+  "upstream_commit": "0f5d0ccf98b654e77fe9b0d9de81bda19cb907ad",
+  "model": "Qwen/Qwen3-0.6B",
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "passed": false,
+  "serial": [
+    {
+      "generated_text": [
+        " 2 + 2 is 4.\n\n**Question**\n"
+      ],
+      "count_output_tokens": 12,
+      "finish_reason": "length",
+      "prompt_tokens": 11,
+      "input_usage": {
+        "input_text_tokens": 11,
+        "input_audio_tokens": 0,
+        "input_image_tokens": 0
+      }
+    },
+    {
+      "generated_text": [
+        "秋天是季节的季节，是收获的季节，是"
+      ],
+      "count_output_tokens": 12,
+      "finish_reason": "length",
+      "prompt_tokens": 5,
+      "input_usage": {
+        "input_text_tokens": 5,
+        "input_audio_tokens": 0,
+        "input_image_tokens": 0
+      }
+    }
+  ],
+  "parallel": [
+    {
+      "generated_text": [
+        " 2 + 2 is 4.\n\n**Question**\n"
+      ],
+      "count_output_tokens": 12,
+      "finish_reason": "length",
+      "prompt_tokens": 11,
+      "input_usage": {
+        "input_text_tokens": 11,
+        "input_audio_tokens": 0,
+        "input_image_tokens": 0
+      }
+    },
+    {
+      "generated_text": [
+        "秋天是季节的季节，是收获的季节，是"
+      ],
+      "count_output_tokens": 12,
+      "finish_reason": "length",
+      "prompt_tokens": 5,
+      "input_usage": {
+        "input_text_tokens": 5,
+        "input_audio_tokens": 0,
+        "input_image_tokens": 0
+      }
+    }
+  ],
+  "gpu_processes": "mx-smi  version: 2.2.9\n\n=================== MetaX System Management Interface Log ===================\nTimestamp                                         : Wed Dec  2 08:12:24 2026\n\nAttached GPUs                                     : 1\n\n+---------------------------------------------------------------------------------+\n| Process:                                                                        |\n|  GPU                    PID         Process Name                 GPU Memory     |\n|                                                                  Usage(MiB)     |\n|=================================================================================|\n|  0                   914262         lightllm::44721              2570           |\n+---------------------------------------------------------------------------------+\n\nEnd of Log\n",
+  "http_passed": true
+}

@@ -1,0 +1,29 @@
+{
+  "project": "huggingface/optimum-quanto",
+  "source_commit": "d0b252b64a93df68594cf8674818df509737c77b",
+  "mode": "patched",
+  "framework": "2.10.0+metax3.8.4.1",
+  "cuda_reported": "11.6",
+  "torch_arches": [
+    "sm_80"
+  ],
+  "device": "MetaX C500",
+  "nvcc_on_path": false,
+  "native_registered": false,
+  "records": [
+    {
+      "bits": 2,
+      "passed": true,
+      "data_sha256": "fdbe6d5982312e54eb5963940d62f0761ac42abc653cb7f0eec33186540114c1",
+      "negative_difference_detected": true
+    },
+    {
+      "bits": 4,
+      "passed": true,
+      "data_sha256": "55836aeb21e650a9b04843fdef9142e7c9026096aa2eea778525d57b8ad7b9ad",
+      "negative_difference_detected": true
+    }
+  ],
+  "passed": true,
+  "gpu_worker_observed": true
+}

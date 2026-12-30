@@ -1,0 +1,40 @@
+diff --git a/src/litserve/connector.py b/src/litserve/connector.py
+index d7fbfa5..d377864 100644
+--- a/src/litserve/connector.py
++++ b/src/litserve/connector.py
+@@ -77,12 +77,12 @@ class _Connector:
+ 
+     def _accelerator_device_count(self) -> int:
+         if self._accelerator == "cuda":
+-            return check_cuda_with_nvidia_smi()
++            return check_cuda_devices()
+         return 1
+ 
+     @staticmethod
+     def _choose_gpu_accelerator_backend():
+-        if check_cuda_with_nvidia_smi() > 0:
++        if check_cuda_devices() > 0:
+             return "cuda"
+ 
+         try:
+@@ -96,6 +96,20 @@ class _Connector:
+         return None
+ 
+ 
++def check_cuda_devices() -> int:
++    """Count devices on CUDA-compatible runtimes without NVIDIA management tools."""
++    count = check_cuda_with_nvidia_smi()
++    if count:
++        return count
++
++    try:
++        import torch
++    except ImportError:
++        return 0
++
++    return torch.cuda.device_count()
++
++
+ @lru_cache(maxsize=1)
+ def check_cuda_with_nvidia_smi() -> int:
+     """Checks if CUDA is installed using the `nvidia-smi` command-line tool.

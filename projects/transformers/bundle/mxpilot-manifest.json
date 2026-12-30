@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "run_id": "ssh_ad0fceeb-e977-42f0-9d34-d30d95568dc5",
+  "source": {
+    "repository_url": "https://github.com/huggingface/transformers",
+    "commit": "47b0e478f324b54f177ea7998a0791870fdd0324",
+    "license": "Apache-2.0"
+  },
+  "evidence": {
+    "execution": "direct_ssh",
+    "status": "measured",
+    "outcome": "passed",
+    "device": "MetaX C500",
+    "maca_version": "3.3.0.15",
+    "framework_version": "2.8.0+metax3.3.0.2",
+    "recipe_sha256": "ef30adae143e2c2a429ea5d4037aa6d6e72f03299a6375153e371449a81643a1",
+    "checks_passed": 7
+  },
+  "files": [
+    {
+      "path": "migration.patch",
+      "kind": "source_diff",
+      "sha256": "7ce3dcc7557b9c4d4711a7db02716fa1baf2c46b501e5d0080d95ab82e2e18a5",
+      "size_bytes": 9439
+    },
+    {
+      "path": "self-review.json",
+      "kind": "report",
+      "sha256": "3817be8b7e478c5b4ff668e6f81bea364d20a2428ba5e66826062adf09880a28",
+      "size_bytes": 667
+    },
+    {
+      "path": "evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "393ffb5331c21873d3e50ffeba4b1f1a33be8d264ba5bef68306b003593ab077",
+      "size_bytes": 3666
+    },
+    {
+      "path": "REPORT.md",
+      "kind": "report",
+      "sha256": "1f3858b5009a1b9a8bbe68a5fc73e3f59d80cb7b29a3f9ccbb1ed5dbd0ba7063",
+      "size_bytes": 88
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "767e38eb30367565a472269e1e50fb4f9027bad3074e6b895eafd1eda0c6352e",
+      "size_bytes": 9088
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049",
+      "size_bytes": 11418
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "f1be955e1dda25c32df1964e2e893d28643a5a84f03f9db59017261bd79bae64",
+      "size_bytes": 218
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "d68234fba20e8e9a498491fc0fa14eddbc11a411318c2c893e028628abc9a4d2",
+      "size_bytes": 238
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "5b6e207ef7201325b10eb1e5be3df41c839e020512c6d594c6e5ae236aba617c",
+      "size_bytes": 777
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "f36a1102fa6dde5044b9bfd93eca01d02767967233929901df52e7152a61684a",
+      "size_bytes": 733
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "f4d95fc4d50cafe593f139cab747bddb4542642eb4f8cea7f5eb1332c8450367",
+      "size_bytes": 1625
+    },
+    {
+      "path": "model-manifest.json",
+      "kind": "manifest",
+      "sha256": "29ba50b7e5d8dbab5ceb5eba8b0cfbad8141388ecb4f168166a876e198928ceb",
+      "size_bytes": 1519
+    },
+    {
+      "path": "download_model.py",
+      "kind": "source_code",
+      "sha256": "fc049193aad33991f7753661bc1033c5b5b19a3005a2d1bef275c43378d926ac",
+      "size_bytes": 1526
+    },
+    {
+      "path": "run_trial.py",
+      "kind": "source_code",
+      "sha256": "521d0fd4bb0bfec9aa2d2e3cc87a2b7c32492d891c813bec9aef61f2cabd5671",
+      "size_bytes": 5222
+    },
+    {
+      "path": "serve.py",
+      "kind": "source_code",
+      "sha256": "e9bea7fd1d6ac0b5040f292b0e651211231730ee8a7922960595ae4257771941",
+      "size_bytes": 12839
+    },
+    {
+      "path": "maca-experience.json",
+      "kind": "report",
+      "sha256": "bfed188e409ac603761f7ec41ddd157787fa93b414f94d3db11faf369a27bfe6",
+      "size_bytes": 756
+    },
+    {
+      "path": "maca-rsi.json",
+      "kind": "report",
+      "sha256": "dc0914971cbd1ce44a05183ff1465b945a91ee9549861ce1e4b58bd4ad0bb17b",
+      "size_bytes": 422
+    }
+  ],
+  "manifest_sha256": "7070b835cd99beaecae2b42becbd8ff2542d3222daf86724c0b470401627cbfb"
+}

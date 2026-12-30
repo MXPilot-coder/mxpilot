@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "run_id": "lmcache-v039-prefill-decode-c500-20261130",
+  "source": {
+    "repository_url": "https://github.com/LMCache/LMCache",
+    "commit": "0b4c03720a3e04accfcb2283fc3c22c55581776a",
+    "license": "Apache-2.0"
+  },
+  "evidence": {
+    "execution": "direct_ssh",
+    "status": "measured",
+    "outcome": "passed",
+    "device": "MetaX C500",
+    "maca_version": "3.3.0.15",
+    "framework_version": "2.8.0+metax3.3.0.2",
+    "checks_passed": 5
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size_bytes": 11357
+    },
+    {
+      "path": "install-lmcache.sh.txt",
+      "kind": "environment",
+      "sha256": "70c2870b642cf4276ed1ea8c5a7a81af6883406e2a3117637c3e3712b2cfced5",
+      "size_bytes": 1106
+    },
+    {
+      "path": "install-vllm.sh.txt",
+      "kind": "environment",
+      "sha256": "1c0e83f81f1e3753c7821eadea6ce180b3007f1dcf02a282eef8dd1b0ec5c662",
+      "size_bytes": 2963
+    },
+    {
+      "path": "download_model.py",
+      "kind": "source_code",
+      "sha256": "6dc6a97370fff27a3c01741c79d30c1342b82a249ae72d8ff97420ff8a9362a6",
+      "size_bytes": 1490
+    },
+    {
+      "path": "evaluate_lmcache.py",
+      "kind": "source_code",
+      "sha256": "97bcdf9100edbc0d3767eb7efd19648cb660e1abd61c28d21cc268dce60267de",
+      "size_bytes": 8704
+    },
+    {
+      "path": "run_trial.py",
+      "kind": "source_code",
+      "sha256": "a865cc29eae1a7b3157e5909c20e1f09bc9e1e0e455705069cfd18412d5c2832",
+      "size_bytes": 6277
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "8854255ffe766f8a4945c30e0addef82515f4b8b006a609d1c0d160ca59756a6",
+      "size_bytes": 6591
+    },
+    {
+      "path": "model-manifest.json",
+      "kind": "manifest",
+      "sha256": "e4ba6f57237be2ca5ba206dcd27218c498cdccc59b253e7ec5f977864960fa9d",
+      "size_bytes": 1123
+    },
+    {
+      "path": "raw-evaluation.json",
+      "kind": "report",
+      "sha256": "f767e8698c0791d7ceca7374a003fd007ac103b14dbf0f999bbd2af0c410b00b",
+      "size_bytes": 2215
+    },
+    {
+      "path": "evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "f486514faa89e0431d775458182a3d8516ef949ce13590b79b2816de0252b83c",
+      "size_bytes": 2530
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "f6d7a0fd3743114df4acb71bb9efca18d3deab5e69c3c04a2024bd48192df28c",
+      "size_bytes": 2004
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "90b360280f7b825750b68111e173a13cc51364ac050967e50ceddf7695468e18",
+      "size_bytes": 815
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "9689f4763ad46fbf28f3a6714242ffcbd196805667af606f41a48df2153bd34f",
+      "size_bytes": 1382
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "8f734a9cb98db462a7bb5173ce0f5e36ce2fd6993e1dc40c6046013a774aa745",
+      "size_bytes": 785
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "41f8c79aa5a97f9cdc3a2a908c99dbb15d8758a975c7d5528bb0a5179822132e",
+      "size_bytes": 1341
+    },
+    {
+      "path": "REPORT.md",
+      "kind": "report",
+      "sha256": "339c3440f1c861f121d3e6883787d87e6863dc7a97779df6aeeb3ecd882bf1ac",
+      "size_bytes": 850
+    },
+    {
+      "path": "maca-experience.json",
+      "kind": "report",
+      "sha256": "c35e5134b08e0cee07ab3283181c7a7ec87e3270f8f9e0f0b7e04dff34454edb",
+      "size_bytes": 1603
+    },
+    {
+      "path": "maca-rsi.json",
+      "kind": "report",
+      "sha256": "139f58bc7f0a65936905986960596b3206d63cee0ec2d3a2fad3c8a90537c0ea",
+      "size_bytes": 585
+    }
+  ],
+  "manifest_sha256": "774647bf5d1deb9e164962ebe8662270df08c2a65fa70f77fea6ca782826d96b"
+}

@@ -1,0 +1,73 @@
+--- a/hqq/core/quantize.py
++++ b/hqq/core/quantize.py
+@@ -898,8 +898,69 @@
+     def forward_pytorch_backprop_compile(self, x: Tensor) -> Tensor:
+         return HQQMatmulNoCacheMul.apply(x, self.matmul_compile, self.bias)
+ 
++    @staticmethod
++    def _metax_fp16_matmul(x: Tensor, weight: Tensor) -> Tensor:
++        n, k = weight.shape
++        inputs = x.reshape(-1, k)
++        m = inputs.shape[0]
++        output = x.new_empty((m, n))
++
++        # Keep FP32 intermediates bounded independently of the layer size.
++        # Separate reduction lanes shorten the accumulation chains.
++        lanes = 16
++        depth = 1024
++        use_bmm = torch.get_float32_matmul_precision() == "highest"
++        tile = 256 if use_bmm else 64
++
++        def split_lanes(block):
++            block = block.float()
++            padding = (-block.shape[1]) % lanes
++            if padding:
++                block = nn.functional.pad(block, (0, padding))
++            return block.reshape(block.shape[0], -1, lanes).permute(2, 0, 1).contiguous()
++
++        with torch.autocast(device_type="cuda", enabled=False):
++            for i in range(0, m, tile):
++                rows = inputs[i : i + tile]
++                for j in range(0, n, tile):
++                    cols = weight[j : j + tile]
++                    total = None
++                    for start in range(0, k, depth):
++                        a = split_lanes(rows[:, start : start + depth])
++                        b = split_lanes(cols[:, start : start + depth])
++                        if use_bmm:
++                            partial = torch.bmm(a, b.transpose(1, 2))
++                        else:
++                            # Avoid reduced-precision GEMM without changing global flags.
++                            partial = torch.linalg.vecdot(
++                                a.unsqueeze(2), b.unsqueeze(1), dim=-1
++                            )
++                        total = partial if total is None else total + partial
++
++                    # Round the completed dot products before adding the bias.
++                    output[i : i + tile, j : j + tile] = total.sum(
++                        dim=0, dtype=torch.float32
++                    ).to(torch.float16)
++
++        return output.reshape(*x.shape[:-1], n)
++
+     def forward_pytorch(self, x: Tensor) -> Tensor:
+-        out = torch.matmul(x, self.dequantize().t())
++        weight = self.dequantize()
++        if (
++            x.is_cuda
++            and x.device == weight.device
++            and x.dtype == weight.dtype == torch.float16
++            and "+metax" in torch.__version__.lower()
++            and not torch.compiler.is_compiling()
++            and x.ndim > 0
++            and weight.ndim == 2
++            and x.shape[-1] == weight.shape[1]
++            and x.numel() > 0
++            and weight.numel() > 0
++        ):
++            out = self._metax_fp16_matmul(x, weight)
++        else:
++            out = torch.matmul(x, weight.t())
+         if self.bias is not None:
+             out += self.bias
+         return out

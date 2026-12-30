@@ -1,0 +1,24 @@
+{
+  "run_id": "nvbench-c500-20261203-copy-04",
+  "passed": true,
+  "device": "MetaX C500",
+  "cases": [
+    {
+      "bytes": 4096,
+      "samples": 16,
+      "gpu_seconds": 1.779200043529272e-05,
+      "manual_gpu_seconds": 1.48640002e-05,
+      "relative_difference": 0.19698601963774998
+    },
+    {
+      "bytes": 67108864,
+      "samples": 16,
+      "gpu_seconds": 0.00013920000102370976,
+      "manual_gpu_seconds": 0.000141215999,
+      "relative_difference": -0.01427598848973366
+    }
+  ],
+  "invalid_device_rejected": true,
+  "invalid_throttle_rejected": true,
+  "corrupted_outputs_skipped": 2
+}

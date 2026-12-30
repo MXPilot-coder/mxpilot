@@ -1,0 +1,33 @@
+{
+  "batch": "maca-infra-expansion-20261202-a",
+  "project": "Lightning-AI/LitServe",
+  "commit": "68c4943be1eeabd18561ac6704b6043459d6fa40",
+  "license": "Apache-2.0",
+  "device": "MetaX C500",
+  "maca": "3.3.0.15",
+  "framework": "2.8.0+metax3.3.0.2",
+  "model": "Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca",
+  "assets": {
+    "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+    "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+  },
+  "prompts": [
+    "Summarize this incident: the primary replica restarted during the morning deploy.",
+    "请根据描述归类工单：服务在高并发时出现排队。类别是",
+    "Classify this support ticket: my order still has not arrived. Category:",
+    "Translate to English: 今天的推理工作由同一张加速卡完成。",
+    "The capital of France is",
+    "Complete the sequence: 1, 2, 3, 4,",
+    "Return a JSON key for a customer's billing address: {\"",
+    "Complete this Python expression: len([1, 2, 3]) =="
+  ],
+  "long_prefix": "The serving worker batches requests while retaining response ownership. ",
+  "long_repeat": 42,
+  "parallel_requests": 8,
+  "max_batch_size": 4,
+  "batch_wait_seconds": 0.2,
+  "max_logit_abs_error": 0.03,
+  "gate": "Unmodified same-card auto selects CPU. Patched auto and explicit CUDA select the real card. Patched auto with hidden devices selects CPU. HTTP CPU and C500 agree on every next-token ID with CPU-selected top-five logits within tolerance. At least one C500 batch contains heterogeneous requests, and the matched worker appears in mx-smi. Empty and missing text are rejected; a later valid request agrees with its reference. No throughput claim."
+}

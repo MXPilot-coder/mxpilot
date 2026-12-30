@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "run_id": "maca-deepinfer-20261202-a/yoco-replay",
+  "source": {
+    "repository_url": "https://github.com/deepseek-ai/DeepInfer",
+    "commit": "68f0edbe7f273b2465303b014a5b763b0d3643df",
+    "license": "Apache-2.0"
+  },
+  "evidence": {
+    "execution": "direct_ssh",
+    "status": "measured",
+    "outcome": "passed",
+    "device": "MetaX C500",
+    "maca_version": "3.3.0.15",
+    "framework_version": "2.8.0+metax3.3.0.2",
+    "evidence_level": "E1",
+    "coverage": "bounded_replay_mechanism_only",
+    "checks_passed": 3,
+    "workload_sha256": "8e48f3e185ec771ebf226559033d24b897b03d954656f16a9a8c283bb3ee214e"
+  },
+  "files": [
+    {
+      "path": "evaluation-first.json",
+      "kind": "report",
+      "sha256": "4fddc7fb83fa8a810c604399dea449d1d4543c1423ddf60453fe3fff9dc0af1f",
+      "size_bytes": 3408
+    },
+    {
+      "path": "status-first.json",
+      "kind": "report",
+      "sha256": "5b4cb8a05690b87b44b66cbdf93a7c49847152283ae664d32ce40e1295d40c20",
+      "size_bytes": 278
+    },
+    {
+      "path": "upstream-build-first.txt",
+      "kind": "environment",
+      "sha256": "9217f66e023fe390d802eb220ea034caa4bc804bcbe83c29a51d81fa69e0790c",
+      "size_bytes": 101
+    },
+    {
+      "path": "evaluation-repeat.json",
+      "kind": "report",
+      "sha256": "57e481287579d6451b9a552d69ed53a3f63e1ed77a32195dde8242f2e485ecb0",
+      "size_bytes": 3408
+    },
+    {
+      "path": "status-repeat.json",
+      "kind": "report",
+      "sha256": "df4c38b7ee78b7ea23918f33c33d42691f8334512257058da48ccf8a8d405d25",
+      "size_bytes": 278
+    },
+    {
+      "path": "upstream-build.txt",
+      "kind": "environment",
+      "sha256": "96f1e3c5b020c89f940c006bba2c3e2c68cb76bad69f4e8365dd57bedacc849b",
+      "size_bytes": 48
+    },
+    {
+      "path": "upstream-entry.txt",
+      "kind": "environment",
+      "sha256": "f4346728d2b21401d1529718d80e4dd6374de908db262c140ad748bdd91c3a1f",
+      "size_bytes": 797
+    },
+    {
+      "path": "native-preflight.json",
+      "kind": "environment",
+      "sha256": "d6b870547775628f7202799792747df6737f943c0a7bdb2b3b12c34f2f6f0a06",
+      "size_bytes": 495
+    },
+    {
+      "path": "prefill-mx-smi.txt",
+      "kind": "environment",
+      "sha256": "4a8161b04aed4267e342041ab042ff0bc97d9a3161b829021e86179e1c1ca0c2",
+      "size_bytes": 1675
+    },
+    {
+      "path": "decode-mx-smi.txt",
+      "kind": "environment",
+      "sha256": "6b9eb6e8f4c260210e7c310483250f73ca08ca444df79585b30dc2a038c45b72",
+      "size_bytes": 1675
+    },
+    {
+      "path": "handoff.json",
+      "kind": "report",
+      "sha256": "87b24b1882f8170a26dbe94822faab3b1fd04f197c9c576143b7d8fb1a66cc22",
+      "size_bytes": 23774
+    },
+    {
+      "path": "evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "a648a1869489837edeacc1b8d8a7ff13d509f5462b49a88249037ee3824cc2a9",
+      "size_bytes": 639
+    },
+    {
+      "path": "replay.py",
+      "kind": "source_code",
+      "sha256": "f276aee70edbb27ae3ab29904eae51246104a3fb1c6edd3d7fe7ab4992e1cade",
+      "size_bytes": 2756
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "e3e13af4dd470ec4db2059617181937e55e9e71e45e8e786123eb0770eeeb774",
+      "size_bytes": 9015
+    },
+    {
+      "path": "plan.json",
+      "kind": "manifest",
+      "sha256": "8e48f3e185ec771ebf226559033d24b897b03d954656f16a9a8c283bb3ee214e",
+      "size_bytes": 2725
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      "size_bytes": 11558
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "e64328593d8aed717d44f82632aa04748bf71c3e7c2b5d949b4763701fc524ed",
+      "size_bytes": 1562
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "bdae55dbf9b21b93283a497234b8964bfb6fa303955fd32667e79fdcd180cdac",
+      "size_bytes": 869
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "dff0e01c779086489503c355e51910322d986dd9c537dd1fd0bfe8a6fe334643",
+      "size_bytes": 1953
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "0133df0c4d651fc12c41d13895fe82f18ff33958a001c67bdb99fd5f7e1c5aaf",
+      "size_bytes": 796
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "70178dde3cfc9f54d542aac7200e5770b6c17dabb43526ae18ffe28c827f6a77",
+      "size_bytes": 1821
+    }
+  ],
+  "manifest_sha256": "34204d1c568e9134a594ea10567a55587158483ce45d687362b25fe3d8b368e0"
+}

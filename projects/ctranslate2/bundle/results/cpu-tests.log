@@ -1,0 +1,29 @@
+Note: Google Test filter = OpTest.Transpose1D:OpTest.Squeeze:OpTest.Unsqueeze:OpTest.GemmInt16:OpTest.QuantizeINT16:TranslatorTest/ModelVariantTest.Transliteration/v2_aren_transliteration:TranslatorTest/SearchVariantTest.TranslateBatch/GreedySearch
+[==========] Running 7 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 5 tests from OpTest
+[ RUN      ] OpTest.Transpose1D
+[       OK ] OpTest.Transpose1D (0 ms)
+[ RUN      ] OpTest.Squeeze
+[       OK ] OpTest.Squeeze (0 ms)
+[ RUN      ] OpTest.Unsqueeze
+[       OK ] OpTest.Unsqueeze (0 ms)
+[ RUN      ] OpTest.GemmInt16
+[       OK ] OpTest.GemmInt16 (0 ms)
+[ RUN      ] OpTest.QuantizeINT16
+[       OK ] OpTest.QuantizeINT16 (0 ms)
+[----------] 5 tests from OpTest (0 ms total)
+
+[----------] 1 test from TranslatorTest/ModelVariantTest
+[ RUN      ] TranslatorTest/ModelVariantTest.Transliteration/v2_aren_transliteration
+[       OK ] TranslatorTest/ModelVariantTest.Transliteration/v2_aren_transliteration (2770 ms)
+[----------] 1 test from TranslatorTest/ModelVariantTest (2770 ms total)
+
+[----------] 1 test from TranslatorTest/SearchVariantTest
+[ RUN      ] TranslatorTest/SearchVariantTest.TranslateBatch/GreedySearch
+[       OK ] TranslatorTest/SearchVariantTest.TranslateBatch/GreedySearch (11 ms)
+[----------] 1 test from TranslatorTest/SearchVariantTest (11 ms total)
+
+[----------] Global test environment tear-down
+[==========] 7 tests from 3 test suites ran. (2782 ms total)
+[  PASSED  ] 7 tests.

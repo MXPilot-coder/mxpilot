@@ -1,0 +1,12 @@
+{
+  "id": "b2-upstream",
+  "variant": "stock",
+  "seed": 2812251,
+  "rc": 1,
+  "comparisons": [],
+  "original_log_sha256": "29f2a3c554080b7069efe9d80ec3e890295bd5912b21553293937b476865d607",
+  "original_receipt_sha256": "2764bb1cfd2bec3eb38a99c903fdbc85c4f494af6fb7dfe3779d1864c439d903",
+  "rejections": [],
+  "start": "MetaX C550",
+  "failure": ""
+}

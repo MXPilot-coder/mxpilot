@@ -1,0 +1,308 @@
+{
+  "id": "independent-1",
+  "variant": "candidate",
+  "seed": 2826073,
+  "rc": 0,
+  "comparisons": [
+    {
+      "count": 832,
+      "max_abs": 4.0245584642661925e-16,
+      "over": 0,
+      "actual": "1a6ac53340363997bd819fbf207bf95fc2206de99b9837b22693830855573b77",
+      "reference": "7113bb9d0e572e4f522f19c77ac575117c1c15a72697b97b43e8db6735adfc21",
+      "field": "output",
+      "exact": false,
+      "shape": [
+        2,
+        13,
+        32
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 832,
+      "max_abs": 2.220446049250313e-16,
+      "over": 0,
+      "actual": "e1ba4c1d78e88ae6ea6f3df727d717ff752b9439b435322d9341647de2d0f04b",
+      "reference": "104eb6ed6282c0c5c7c9b9de215ccc66a7ac6b36882542ebfb9d2bcf4b1f60a1",
+      "field": "query",
+      "exact": false,
+      "shape": [
+        2,
+        13,
+        32
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 6592,
+      "max_abs": 3.7470027081099033e-16,
+      "over": 0,
+      "actual": "68810d15a45d2b6c751e552b003c43668cafca14f7a4f85ab145aaed37a941ae",
+      "reference": "822d5f1d1f7072a5b63b525be84525ae103fb1c3967470ec7e0d13140246e510",
+      "field": "value",
+      "exact": false,
+      "shape": [
+        2,
+        103,
+        32
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 156,
+      "max_abs": 2.4868995751603507e-14,
+      "over": 0,
+      "actual": "e36bc59470546da517930e29caf71886e4754553479b3eff9768d181619a84ba",
+      "reference": "dcd865f7b80134b215b6262b841cc27e9f7764212b7a03f00c802ab075a961dd",
+      "field": "reference",
+      "exact": false,
+      "shape": [
+        2,
+        13,
+        3,
+        2
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 3072,
+      "max_abs": 4.440892098500626e-15,
+      "over": 0,
+      "actual": "0f439a49d0d205b204f8b10a8d2fc4f37e8ec9744e5d9921ef11bf694f4fa983",
+      "reference": "4899017c4100701f18f094f31290a8767acf30bb04526946d4c57c04f7268fa6",
+      "field": "offset-W",
+      "exact": false,
+      "shape": [
+        96,
+        32
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 1536,
+      "max_abs": 2.525757381022231e-15,
+      "over": 0,
+      "actual": "23cd2904c84d7ca43b8c574425995f4dcb68f42b2ac92444a3863c7b36159635",
+      "reference": "a3da60eaa7b2b1f8f897145bc927a6919f5b6fc6176eb644c7b1a0149c7a23a9",
+      "field": "attention-W",
+      "exact": false,
+      "shape": [
+        48,
+        32
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 1024,
+      "max_abs": 2.1718737919229625e-15,
+      "over": 0,
+      "actual": "55db987430afe4573bdc2c4c49c214b9e52122aa30a5b8e3d26547a6539aac56",
+      "reference": "77bc5fb838e0e3ccad1f79be59940ce7593f86f183da0ab0deb20473203b3ecd",
+      "field": "value-W",
+      "exact": false,
+      "shape": [
+        32,
+        32
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 1024,
+      "max_abs": 2.1094237467877974e-15,
+      "over": 0,
+      "actual": "30597bc23aa2a61e28c7cb4426b2c597eb4a60db63a86ff986c34708f1be945e",
+      "reference": "641d34fa550ad6620776c8ec2f837e0454abdf63771e5dd75d59d56b23195e57",
+      "field": "out-W",
+      "exact": false,
+      "shape": [
+        32,
+        32
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 832,
+      "max_abs": 4.0245584642661925e-16,
+      "over": 0,
+      "actual": "1a6ac53340363997bd819fbf207bf95fc2206de99b9837b22693830855573b77",
+      "reference": "7113bb9d0e572e4f522f19c77ac575117c1c15a72697b97b43e8db6735adfc21",
+      "field": "masked-input",
+      "exact": false,
+      "shape": [
+        2,
+        13,
+        32
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 832,
+      "max_abs": 7.771561172376096e-16,
+      "over": 0,
+      "actual": "d2277bb0aee92ac682ba4c9f7430f6afdd87261c12b313fbfa3ac02c34d09b08",
+      "reference": "5411d8e0af9983f129119fb1b614a6b550ff103a77254ae1a5321a4ba1e794ab",
+      "field": "output",
+      "exact": false,
+      "shape": [
+        2,
+        13,
+        32
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 832,
+      "max_abs": 4.163336342344337e-16,
+      "over": 0,
+      "actual": "5cf72136550b7bf583faf5593ed7770f52f858bac17ab822e06d419bff676b64",
+      "reference": "cf808015c2d60e13771e838f60e7aa35be5ae8429607c229419b120d82c24d9a",
+      "field": "query",
+      "exact": false,
+      "shape": [
+        2,
+        13,
+        32
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 6592,
+      "max_abs": 4.996003610813204e-16,
+      "over": 0,
+      "actual": "73ad7584bd09978c1e0c38352b76425a565a152534c91e122b442af7ffd04393",
+      "reference": "c745e79833f9e41bd75951557a06239bbdc938ddc47949deea5d9a410dd29d48",
+      "field": "value",
+      "exact": false,
+      "shape": [
+        2,
+        103,
+        32
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 312,
+      "max_abs": 1.7763568394002505e-14,
+      "over": 0,
+      "actual": "06a11caede080e3604e2dc0943d552ea1753e6b2df688ab1eaadce9432f25826",
+      "reference": "e0ba8546096cd9a2cfbd90b63a0d296bc12f41be3b65315c8fbf4e1a35d939cf",
+      "field": "reference",
+      "exact": false,
+      "shape": [
+        2,
+        13,
+        3,
+        4
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 3072,
+      "max_abs": 3.9968028886505635e-15,
+      "over": 0,
+      "actual": "8abb61448bd6a434e51b1f551e32ccd15e4c475860cc6ff825ab10f314800124",
+      "reference": "885e313f3329e7b1eca1963a67261c189007c2143dd3fbd137aa58bddc7f952d",
+      "field": "offset-W",
+      "exact": false,
+      "shape": [
+        96,
+        32
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 1536,
+      "max_abs": 3.3306690738754696e-15,
+      "over": 0,
+      "actual": "8ef0088603ef032abf4a5cfbed8c85e059e0d90ac436d86a999825abe2f44bd1",
+      "reference": "a9efabc2bb66455c352a3533098600923614d49b0a096fb9f5c2302039055148",
+      "field": "attention-W",
+      "exact": false,
+      "shape": [
+        48,
+        32
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 1024,
+      "max_abs": 6.217248937900877e-15,
+      "over": 0,
+      "actual": "cad6a5babf00f7eda963569791b89c8a82ee7c1a67cd2c93cf1986d349101784",
+      "reference": "e27cda18bff29d50564826dc25505ba53fec1d0c4961f47498e5b4529bbe1ac5",
+      "field": "value-W",
+      "exact": false,
+      "shape": [
+        32,
+        32
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 1024,
+      "max_abs": 3.1086244689504383e-15,
+      "over": 0,
+      "actual": "171ca6a2dcd3d383eb5723a82dfa1c04bd33587c8ee07c34aa083f2b364ecc31",
+      "reference": "11254b10a469372d789c1bfe6131177bb3e1ff92d7eef3fcac5ad003c0d63835",
+      "field": "out-W",
+      "exact": false,
+      "shape": [
+        32,
+        32
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 832,
+      "max_abs": 7.771561172376096e-16,
+      "over": 0,
+      "actual": "d2277bb0aee92ac682ba4c9f7430f6afdd87261c12b313fbfa3ac02c34d09b08",
+      "reference": "5411d8e0af9983f129119fb1b614a6b550ff103a77254ae1a5321a4ba1e794ab",
+      "field": "masked-input",
+      "exact": false,
+      "shape": [
+        2,
+        13,
+        32
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    }
+  ],
+  "original_log_sha256": "301f91e7d71da5fd1f104f6af3ab7066280a18d6eb4d6b7d351c6856299b35eb",
+  "original_receipt_sha256": "c0b88390dc2839965cd45ddcf19bc9ea87466c5cebdbb28e524e2af027c43204",
+  "rejections": [
+    "shifted reference",
+    "cpu-substitution",
+    "damaged-shape",
+    "one-bad-value",
+    "nan",
+    "shifted reference",
+    "cpu-substitution",
+    "damaged-shape",
+    "one-bad-value",
+    "nan",
+    "CPU branch",
+    "bad coordinates"
+  ],
+  "start": "MetaX C550",
+  "failure": ""
+}

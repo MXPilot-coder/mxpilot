@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "bits": 2,
+      "passed": true,
+      "input_count": 256,
+      "changed_input_indices": [
+        0
+      ],
+      "changed_output_indices": [
+        0
+      ],
+      "clean_sha256": "fdbe6d5982312e54eb5963940d62f0761ac42abc653cb7f0eec33186540114c1",
+      "mutated_sha256": "8cbdbf32f8a707b86257765a9f64add015393b7c18e55f9c679606cd76f9f3d4"
+    },
+    {
+      "bits": 4,
+      "passed": true,
+      "input_count": 256,
+      "changed_input_indices": [
+        0
+      ],
+      "changed_output_indices": [
+        0
+      ],
+      "clean_sha256": "55836aeb21e650a9b04843fdef9142e7c9026096aa2eea778525d57b8ad7b9ad",
+      "mutated_sha256": "7e72704099dd2617e0a050aeb656a69c63dad53b1f1ac10754d4e46fd1561f55"
+    }
+  ],
+  "pid": 395157,
+  "device_process": true,
+  "framework": "2.10.0+metax3.8.4.1",
+  "cuda_kernel_registered": false
+}

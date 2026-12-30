@@ -1,0 +1,64 @@
+{
+  "source": {
+    "repository_url": "https://github.com/mit-han-lab/duo-attention",
+    "commit": "fe93c314ae87306ef6629dc16713250b4718ffe7",
+    "license": "MIT"
+  },
+  "project": "DuoAttention",
+  "description": "DuoAttention · MetaX C550 | Llama 混合 KV 缓存的分块预填与逐步解码。含补丁、可复现输入、离线校验与本机实测记录。限定范围研究版。",
+  "group": "Attention",
+  "tier": "independent-local",
+  "execution": "local_on_c550",
+  "snapshot": "2026-12-28",
+  "plan_sha256": "2a3bcae55f812a6c3a7f80fe3e336cba390eab61e4d84164e4262b45c9b7c32d",
+  "original_harness_sha256": "15844421b7b69086e238f749f920eeb18cba5df991c2d3f508574ba0c2d0fdb5",
+  "official_e2": false,
+  "official_e3": false,
+  "value": 76.25,
+  "dimensions": [
+    3,
+    3,
+    4,
+    3,
+    2
+  ],
+  "score_kind": "local_reassessment",
+  "checks": {
+    "b2-upstream": {
+      "passed": true,
+      "rc": 1,
+      "elements": 0,
+      "max_abs": null
+    },
+    "b2-imports": {
+      "passed": true,
+      "rc": 1,
+      "elements": 0,
+      "max_abs": null
+    },
+    "regression-1": {
+      "passed": true,
+      "rc": 0,
+      "elements": 534163,
+      "max_abs": 2.824201866813425e-07
+    },
+    "regression-2": {
+      "passed": true,
+      "rc": 0,
+      "elements": 534163,
+      "max_abs": 2.5502771960894677e-07
+    },
+    "independent-1": {
+      "passed": true,
+      "rc": 0,
+      "elements": 51916,
+      "max_abs": 4.76837158203125e-07
+    },
+    "independent-2": {
+      "passed": true,
+      "rc": 0,
+      "elements": 51916,
+      "max_abs": 5.364418029785156e-07
+    }
+  }
+}

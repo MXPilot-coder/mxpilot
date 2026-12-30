@@ -1,0 +1,120 @@
+--- a/lmdeploy/pytorch/backends/dlinfer/maca/op_backend.py
++++ b/lmdeploy/pytorch/backends/dlinfer/maca/op_backend.py
+@@ -93,14 +93,17 @@
+         attn_metadata = attn_meta_cls(
+             step_context.is_decoding,
+             step_context.block_offsets.int(),
+-            q_start_loc=cu_seqlens,
++            q_start_loc=cu_seqlens[:-1],
+             q_seqlens=q_seqlens,
+             kv_seqlens=kv_seqlens,
++            cu_seqlens_q=cu_seqlens,
++            cu_seqlens_q_cpu=cu_seqlens.cpu(),
++            kv_seqlens_cpu=kv_seqlens.cpu(),
+             kv_start_indices=kv_start_indices,
+             block_size=block_size,
+             attention_mask=attention_mask,
+             is_prefill_no_cache=is_prefill_no_cache,
+-            max_q_seq_len=max_q_seq_len,
++            max_q_seqlen=max_q_seq_len,
+             max_kv_seq_len=max_kv_seq_len,
+         )
+ 
+@@ -118,3 +121,62 @@
+     def support_ray():
+         """Support ray."""
+         return True
++
++
++def maca_fill_kv_cache(key, value, k_cache, v_cache, kv_start_indices,
++                       k_scales_zeros=None, v_scales_zeros=None, quant_bits=0):
++    """Write packed tokens into the contiguous MACA block layout."""
++    if quant_bits or k_scales_zeros or v_scales_zeros:
++        raise NotImplementedError('Quantized MACA cache requires dlinfer')
++    if not k_cache.is_cuda or not v_cache.is_cuda:
++        raise RuntimeError('MACA cache must reside on GPU')
++    slots = kv_start_indices.reshape(-1).long()
++    for cache, states in ((k_cache, key), (v_cache, value)):
++        if not cache.is_contiguous():
++            raise ValueError('MACA requires contiguous KV cache tensors')
++        token_shape = cache.shape[2:]
++        cache.view(-1, *token_shape).index_copy_(0, slots, states.reshape(-1, *token_shape))
++    return k_cache, v_cache
++
++
++def maca_paged_attention_fwd(query_states, key_states, value_states, attn_output,
++                             key_cache, value_cache, block_offsets, *, block_size,
++                             num_heads, num_kv_heads, softmax_scale, cu_seqlens_q_cpu,
++                             kv_seqlens_cpu, **kwargs):
++    """Run GPU SDPA over each request's logical sequence of physical pages."""
++    from torch.nn.attention import SDPBackend, sdpa_kernel
++    from torch.nn.functional import scaled_dot_product_attention
++
++    if not query_states.is_cuda or not block_offsets.is_cuda:
++        raise RuntimeError('MACA attention requires GPU query and page table')
++    if num_heads % num_kv_heads:
++        raise ValueError('Query heads must be divisible by KV heads')
++    starts = cu_seqlens_q_cpu.tolist()
++    totals = kv_seqlens_cpu.tolist()
++    groups = num_heads // num_kv_heads
++    query = query_states.view(-1, num_heads, query_states.size(-1))
++    output = attn_output.view(-1, num_heads, attn_output.size(-1))
++    with sdpa_kernel(SDPBackend.MATH):
++        for i, total in enumerate(totals):
++            begin, end = starts[i], starts[i + 1]
++            count = end - begin
++            if count == 0:
++                continue
++            if total < count or total > block_offsets.size(1) * block_size:
++                raise ValueError('Invalid MACA paged sequence length')
++            pages = block_offsets[i, :(total + block_size - 1) // block_size].long()
++            k = key_cache.index_select(0, pages).flatten(0, 1)[:total]
++            v = value_cache.index_select(0, pages).flatten(0, 1)[:total]
++            q = query[begin:end].transpose(0, 1).unflatten(0, (num_kv_heads, groups))
++            k = k.transpose(0, 1).unsqueeze(1)
++            v = v.transpose(0, 1).unsqueeze(1)
++            # Queries follow the cached prefix. Decode can attend to every valid slot.
++            mask = None
++            if 1 < count < total:
++                mask = torch.ones((count, total), dtype=torch.bool, device=q.device)
++                mask.tril_(diagonal=total - count)
++            result = scaled_dot_product_attention(
++                q.float(), k.float(), v.float(), attn_mask=mask,
++                is_causal=(count == total), scale=softmax_scale)
++            output[begin:end].copy_(result.flatten(0, 1).transpose(0, 1))
++    return attn_output
+--- a/lmdeploy/pytorch/backends/dlinfer/attention.py
++++ b/lmdeploy/pytorch/backends/dlinfer/attention.py
+@@ -57,7 +57,18 @@
+             **kwargs,
+         )
+ 
+-        from lmdeploy.pytorch.kernels.dlinfer import fill_kv_cache, paged_attention_fwd, sparse_attention_fwd
++        try:
++            from lmdeploy.pytorch.kernels.dlinfer import fill_kv_cache, paged_attention_fwd, sparse_attention_fwd
++        except ModuleNotFoundError as exc:
++            from lmdeploy.pytorch.devices import get_device_manager
++            if exc.name != 'dlinfer' or get_device_manager().current_context().device_type != 'maca':
++                raise
++            if (alibi or sliding_window not in (None, -1, (-1, -1))
++                    or (logit_softcapping is not None and logit_softcapping > 0)):
++                raise NotImplementedError('Native MACA attention requires standard causal attention') from exc
++            from .maca.op_backend import maca_fill_kv_cache as fill_kv_cache
++            from .maca.op_backend import maca_paged_attention_fwd as paged_attention_fwd
++            sparse_attention_fwd = None
+ 
+         self.fill_kv_cache = fill_kv_cache
+         self.paged_attention_fwd = paged_attention_fwd
+@@ -93,6 +104,12 @@
+         max_q_seqlen = attn_metadata.max_q_seqlen
+         max_kv_seq_len = attn_metadata.max_kv_seq_len
+         quant_bits = attn_metadata.quant_policy
++
++        if self.sparse_attention_fwd is None:
++            if (nsa_indices is not None or learnable_sink is not None or quant_bits
++                    or attn_metadata.quant_meta is not None or attn_mask
++                    or attn_metadata.is_multi_token_decoding):
++                raise NotImplementedError('Native MACA attention requires dense unquantized causal KV')
+ 
+         if attn_metadata.quant_meta is not None:
+             k_scales_zeros = [next(attn_metadata.quant_meta['k_scales']),

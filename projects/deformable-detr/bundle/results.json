@@ -1,0 +1,64 @@
+{
+  "source": {
+    "repository_url": "https://github.com/fundamentalvision/Deformable-DETR",
+    "commit": "11169a60c33333af00a4849f1808023eba96a931",
+    "license": "Apache-2.0"
+  },
+  "project": "Deformable DETR",
+  "description": "Deformable DETR · MetaX C550 | 多尺度可变形注意力的设备后备路径及一阶梯度。含补丁、可复现输入、离线校验与本机实测记录。限定范围研究版。",
+  "group": "Vision",
+  "tier": "independent-local",
+  "execution": "local_on_c550",
+  "snapshot": "2026-12-28",
+  "plan_sha256": "64557dc604721386e85c4aea93024784331b26af717fddfe7fd5e93c67b58634",
+  "original_harness_sha256": "15844421b7b69086e238f749f920eeb18cba5df991c2d3f508574ba0c2d0fdb5",
+  "official_e2": false,
+  "official_e3": false,
+  "value": 70.0,
+  "dimensions": [
+    3,
+    3,
+    2,
+    3,
+    3
+  ],
+  "score_kind": "local_reassessment",
+  "checks": {
+    "b2-upstream": {
+      "passed": true,
+      "rc": 1,
+      "elements": 0,
+      "max_abs": null
+    },
+    "b2-imports": {
+      "passed": true,
+      "rc": 1,
+      "elements": 0,
+      "max_abs": null
+    },
+    "regression-1": {
+      "passed": true,
+      "rc": 0,
+      "elements": 9320,
+      "max_abs": 1.2478070958721332e-06
+    },
+    "regression-2": {
+      "passed": true,
+      "rc": 0,
+      "elements": 9320,
+      "max_abs": 9.850244422349164e-07
+    },
+    "independent-1": {
+      "passed": true,
+      "rc": 0,
+      "elements": 31956,
+      "max_abs": 2.4868995751603507e-14
+    },
+    "independent-2": {
+      "passed": true,
+      "rc": 0,
+      "elements": 31956,
+      "max_abs": 3.197442310920451e-14
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "b2-imports",
+  "variant": "imports",
+  "seed": 2812251,
+  "rc": 1,
+  "comparisons": [],
+  "original_log_sha256": "5390c93f4c4dd8308e250877473fcc7dd5205c247f3e8f25f5d3e9ec9f50adb2",
+  "original_receipt_sha256": "e513067c8392982207fa16076ca0a7c204cd6d7039772a7c74f9368e0c141eff",
+  "rejections": [],
+  "start": "MetaX C550",
+  "failure": ""
+}

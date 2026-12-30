@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname "$0")"
+inputs=$(realpath "${1:?Supply the directory with the five pinned dependency inputs}")
+attempt=${2:?Supply a new build attempt ID}
+[[ "$attempt" =~ ^[a-zA-Z0-9-]+$ ]]
+out=$PWD/nvbench-build-$attempt
+mkdir "$out" "$out/source" "$out/rapids" "$out/fmt" "$out/json" "$out/toolchain"
+phase=inputs
+commit=ee1dbedefbf892a63244b9fa17b5c06d61188d96
+finish() {
+    local rc=$?
+    printf '{"task_id":"nvbench-c500-20261203","run_id":"nvbench-c500-20261203-%s","source_commit":"%s","phase":"%s","exit_code":%d,"finished_at":"%s"}\n' \
+        "${out##*/}" "$commit" "$phase" "$rc" "$(date -u +%FT%TZ)" > "$out/status.tmp"
+    mv "$out/status.tmp" "$out/status.json"
+    exit "$rc"
+}
+trap finish EXIT
+(
+    cd "$inputs"
+    sha256sum -c - <<'CHECKSUMS'
+bc87d3f8edfdedfb51cda5505d406f0da3a5451c00b3d864e5daf41455655613  nvbench.tar.gz
+516d6a7a6f1a2244f01ac11b8c977f3100380a99d86778f655dd5a2e44378418  rapids.tar.gz
+8b852bb5aa6e7d8564f9e81394055395dd1d1936d38dfd3a17792a02bebd7af0  fmt.tar.gz
+b8cb0ef2dd7f57f18933997c9934bb1fa962594f701cd5a8d3c2c80541559372  json-include.zip
+2020b4fc42dba44817983e06342e682ecfc3d2f484a581f11cc5731fbe4dce8a  CPM_0.42.0.cmake
+CHECKSUMS
+) > "$out/inputs.log"
+sha256sum maca-filesystem.patch maca-clock.patch plan.json consumer.CMakeLists.txt run-maca-build.sh.txt >> "$out/inputs.log"
+tar -xzf "$inputs/nvbench.tar.gz" -C "$out/source" --strip-components=1
+tar -xzf "$inputs/rapids.tar.gz" -C "$out/rapids" --strip-components=1
+tar -xzf "$inputs/fmt.tar.gz" -C "$out/fmt" --strip-components=1
+python3 -m zipfile -e "$inputs/json-include.zip" "$out/json"
+cp consumer.CMakeLists.txt "$out/CMakeLists.txt"
+git -C "$out/source" apply --check "$PWD/maca-filesystem.patch" "$PWD/maca-clock.patch"
+git -C "$out/source" apply "$PWD/maca-filesystem.patch" "$PWD/maca-clock.patch"
+export MACA_HOME=/opt/maca MACA_PATH=/opt/maca
+cat "$MACA_HOME/Version.txt" > "$out/environment.log"
+test "$(cat "$out/environment.log")" = Version:3.3.0.15
+export PATH="${MXPILOT_CMAKE_BIN:-/usr/local/bin}:/opt/maca/tools/cu-bridge/tools:$PATH"
+export LD_LIBRARY_PATH=/opt/maca/lib:/opt/maca/lib64
+export CUCC_TARGETS=xcore1000 CUCC_CMAKE_ENTRY=2 CUBRIDGE_HOME="$out/toolchain"
+bridge=/opt/maca/tools/cu-bridge/tools/cmake_maca
+phase=configure
+rc=0
+timeout -k 5 125 "$bridge" -S "$out" -B "$out/build" \
+    -DCMAKE_CUDA_ARCHITECTURES=80 -DCMAKE_BUILD_TYPE=Release \
+    -DNVBench_MACA_CUCC=/opt/maca/tools/cu-bridge/bin/cucc \
+    -DBUILD_SHARED_LIBS=ON -DNVBench_ENABLE_NVML=OFF -DNVBench_ENABLE_CUPTI=OFF \
+    -DNVBench_ENABLE_EXAMPLES=ON -DFETCHCONTENT_FULLY_DISCONNECTED=ON \
+    "-DFETCHCONTENT_SOURCE_DIR_RAPIDS-CMAKE=$out/rapids" \
+    "-DCPM_DOWNLOAD_LOCATION=$inputs/CPM_0.42.0.cmake" \
+    "-DFETCHCONTENT_SOURCE_DIR_FMT=$out/fmt" "-DFETCHCONTENT_SOURCE_DIR_NLOHMANN_JSON=$out/json" \
+    > "$out/configure.log" 2>&1 || rc=$?
+printf '%d\n' "$rc" > "$out/configure.rc"
+test "$rc" -eq 0
+test -s "$out/build/Makefile"
+grep -q 'NVBench MACA CUDA filesystem probe linked' "$out/configure.log"
+test -s "$out/build/nvbench-project/CMakeFiles/NVBenchMacaFilesystem/filesystem.o"
+phase=library
+rc=0
+timeout -k 5 250 "$bridge" --build "$out/build" --target nvbench --parallel 6 > "$out/build.log" 2>&1 || rc=$?
+printf '%d\n' "$rc" > "$out/build.rc"
+find "$out/build/nvbench-project" -name '*.cu.o' -type f > "$out/gpu-objects.txt"
+test "$rc" -eq 0
+if grep -Eq '(^| )error:|Error [0-9]+$' "$out/build.log"; then exit 1; fi
+test -s "$out/gpu-objects.txt"
+test -s "$out/build/lib/libnvbench.so"
+sha256sum "$out/build/lib/libnvbench.so" > "$out/library.sha256"
+phase=downstream
+rc=0
+timeout -k 5 120 "$bridge" --build "$out/build" --target nvbench.example.cpp17.throughput --parallel 6 > "$out/example-build.log" 2>&1 || rc=$?
+printf '%d\n' "$rc" > "$out/example-build.rc"
+test "$rc" -eq 0
+if grep -Eq '(^| )error:|Error [0-9]+$' "$out/example-build.log"; then exit 1; fi
+test -x "$out/build/bin/nvbench.example.cpp17.throughput"
+ldd "$out/build/bin/nvbench.example.cpp17.throughput" > "$out/example-linked.txt"
+if grep -q 'not found' "$out/example-linked.txt"; then exit 1; fi
+phase=complete

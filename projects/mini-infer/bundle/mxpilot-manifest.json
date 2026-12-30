@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "run_id": "release-wave-20261208/mini-infer",
+  "source": {
+    "repository_url": "https://github.com/psmarter/mini-infer",
+    "commit": "85a4bd2a2b40cf593bad325b8ea634f3e734c4a2",
+    "license": "MIT"
+  },
+  "evidence": {
+    "execution": "direct_ssh",
+    "status": "measured",
+    "outcome": "passed",
+    "evidence_level": "E2",
+    "maca_version": "3.8.4.9",
+    "scope": "Single-C500 FP16 two-worker Prefill/Decode with host-staged KV for Qwen3-0.6B."
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "df122cb9e5956bc68e269e5d8153a90d4285eb1126eb1e75dee46c1c255a4adc",
+      "size_bytes": 1064
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "744dbc1f13f6b57e2c17594f1b56a91ceab6cc646a540c44943cafc6a264ab87",
+      "size_bytes": 6738
+    },
+    {
+      "path": "mini-cache.patch",
+      "kind": "source_diff",
+      "sha256": "8dd9bf60fca8b85de81fdd74720210bb113365784390d193abeff8120f71ae4c",
+      "size_bytes": 2255
+    },
+    {
+      "path": "mini-holdout.json",
+      "kind": "manifest",
+      "sha256": "d2dca2bdd81998d2054bbe531541e1c4ebdfd8c9af1366b702964571b25d2098",
+      "size_bytes": 1387
+    },
+    {
+      "path": "mini-import.patch",
+      "kind": "source_diff",
+      "sha256": "4bbf1f20e87c4299d727813be1dbf6b3cf314b9cde39dd7d1988e25e36c9e543",
+      "size_bytes": 1189
+    },
+    {
+      "path": "stock-inference-v4.py",
+      "kind": "source_code",
+      "sha256": "1594684f3ce3f9a376cf2680e2e76b84e77dea2baa9d3b171087a8909ae6d91d",
+      "size_bytes": 11016
+    },
+    {
+      "path": "evidence/candidate.json",
+      "kind": "report",
+      "sha256": "9f242abb8db1f92310546ec5eadb741bc3189819fb1f3a829f37a827dd60965c",
+      "size_bytes": 4250
+    },
+    {
+      "path": "evidence/candidate.txt",
+      "kind": "report",
+      "sha256": "db329453ab4cd78dd25defa71834558ed8d3bc8f4580c168f033fc06c534287a",
+      "size_bytes": 150
+    },
+    {
+      "path": "evidence/patch-off.json",
+      "kind": "report",
+      "sha256": "b3c9cb3c58d5b160459f09a5f805c73baf862234974293632b97ca49d32ef8a3",
+      "size_bytes": 834
+    },
+    {
+      "path": "evidence/patch-off.txt",
+      "kind": "report",
+      "sha256": "d4e1c6e00389379c367bfe6d3ba58e3d99a7c0a1fe08c20b11949cfe30c6eb0d",
+      "size_bytes": 28268
+    },
+    {
+      "path": "evidence/result.json",
+      "kind": "correctness_report",
+      "sha256": "1a705965a0221e04cc47ee5e92c624a0523e95bde6877a36b3a7631e4d355725",
+      "size_bytes": 1852
+    },
+    {
+      "path": "evidence/prior-independent-review.json",
+      "kind": "report",
+      "sha256": "69e198497a5a0b819db73ec423c1b029bad791046e940c60d16c71229ef0dea5",
+      "size_bytes": 8031
+    },
+    {
+      "path": "evidence/prior-value-review.json",
+      "kind": "report",
+      "sha256": "7ac623597c94d4ff8b263bd9c3fef7e886ddbba06f6c10d4f17350f655812b07",
+      "size_bytes": 1104
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "b96a50dff56b02b56dcb1830fe5d452c436463e687a64c83704f7bebd12773c9",
+      "size_bytes": 1543
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "0c489db022218ca8e3b66d0979f9dd3a0319f33b070d02855c250bf41ec97019",
+      "size_bytes": 488
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "bad6e4f7702cb4067055a2b564c79dd4cbc6ee0c5e772b8ab324c9f309cb1f94",
+      "size_bytes": 1390
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "9ec870a658406a17247b08d993338a417d0391ac97832085ce9ca97b8ece4fbc",
+      "size_bytes": 492
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "828e8444e1543787573b37fefc1b3a20942b9cf8ac52ee7240f66daa30e7be0d",
+      "size_bytes": 1323
+    },
+    {
+      "path": "delivery.json",
+      "kind": "manifest",
+      "sha256": "cdc596f77451df245e6a102001d52c8d974aba2a23fb5458ed21e32ff089101f",
+      "size_bytes": 2671
+    },
+    {
+      "path": "assessment.json",
+      "kind": "manifest",
+      "sha256": "0a62e9b88595cd45acc7aa0cba4c2cd67a2d5e7c4406150928c1e9ac3c8fbd6d",
+      "size_bytes": 5866
+    }
+  ],
+  "manifest_sha256": "316037067ad148f96fcf509e97b5dcc190ced5c61d7a779492a5c346d10ffd23"
+}

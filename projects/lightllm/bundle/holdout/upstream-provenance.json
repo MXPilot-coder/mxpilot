@@ -1,0 +1,83 @@
+{
+  "project": "github.com/modeltc/lightllm",
+  "pinned_release": "0f5d0ccf98b654e77fe9b0d9de81bda19cb907ad",
+  "public_mxpilot_commit": "6fdb314e4b19613842a8b78e5891481af8846795",
+  "pr1198": {
+    "url": "https://github.com/ModelTC/LightLLM/pull/1198",
+    "head": "d00576aea4996953aaf9441d49bc7297a1c90e86",
+    "code": [
+      {
+        "commit": "d00576aea4996953aaf9441d49bc7297a1c90e86",
+        "path": "lightllm/common/basemodel/triton_kernel/att/prefill_att/context_flashattention_nopad.py",
+        "line": 127,
+        "sha256": "ecc00c077aa7c581fba91c3d7b4c5e2e30833a41fa9e5324bddf0dbc063b637c",
+        "excerpt": [
+          "    BLOCK_M = 128",
+          "    if is_tesla() or is_metax():",
+          "        BLOCK_M = 64",
+          "    # shape constraints"
+        ]
+      },
+      {
+        "commit": "d00576aea4996953aaf9441d49bc7297a1c90e86",
+        "path": "lightllm/common/basemodel/triton_kernel/gather_token_id.py",
+        "line": 32,
+        "sha256": "e90610d4a057aea608d20ea6868ddea130b7a9af87f981905f394ac2eb1189d0",
+        "excerpt": [
+          "        if OLD_VERSION_TRITON:",
+          "            cur_has_out = cur_has_out != 0",
+          "        tl.store(",
+          "            req_to_next_token_ids + cur_req_idx * req_to_next_token_ids_stride + cur_mtp_index,"
+        ]
+      }
+    ]
+  },
+  "pr1335": {
+    "url": "https://github.com/ModelTC/LightLLM/pull/1335",
+    "head": "ed2209db73c23b652a3ded2b3c8a4f397c7e9953",
+    "code": [
+      {
+        "commit": "ed2209db73c23b652a3ded2b3c8a4f397c7e9953",
+        "path": "lightllm/common/basemodel/triton_kernel/att/prefill_att/context_flashattention_nopad.py",
+        "line": 463,
+        "sha256": "0a4c28a93b503bdcecd2f403dfe25cea7a3a9d4e0b5e72d83ec7fabe199b3ef4",
+        "excerpt": [
+          "):",
+          "    if is_tesla() or get_backend().name == \"maca\":",
+          "        BLOCK_M = 64",
+          "    else:"
+        ]
+      },
+      {
+        "commit": "ed2209db73c23b652a3ded2b3c8a4f397c7e9953",
+        "path": "lightllm/common/basemodel/triton_kernel/gather_token_id.py",
+        "line": 32,
+        "sha256": "427a41475f06d7eb442b4a8bb063cc902e527b9fb91484f75c57cc98b79cf7d2",
+        "excerpt": [
+          "        # Mask must have boolean scalar type on NPU",
+          "        cur_has_out = cur_has_out.to(tl.int1)",
+          "        if OLD_VERSION_TRITON:",
+          "            cur_has_out = cur_has_out != 0"
+        ]
+      }
+    ]
+  },
+  "upstream_head": {
+    "head": "950b916318bd1420965847413f7a6f208b1b8e20",
+    "code": [
+      {
+        "commit": "950b916318bd1420965847413f7a6f208b1b8e20",
+        "path": "lightllm/common/basemodel/triton_kernel/gather_token_id.py",
+        "line": 32,
+        "sha256": "47a4e741d474996286bc3f56ae052a2ac63f858b8a4a8ff0b3b2f13bb6fbb4d7",
+        "excerpt": [
+          "        if OLD_VERSION_TRITON:",
+          "            cur_has_out = cur_has_out != 0",
+          "        tl.store(",
+          "            req_to_next_token_ids + cur_req_idx * req_to_next_token_ids_stride + cur_mtp_index,"
+        ]
+      }
+    ]
+  },
+  "finding": "The release backports equivalent classes of changes already present in public upstream development. The compared refs were inspected, not executed on C500. No independent migration increment or need for this older release has been substantiated in the tested scope."
+}

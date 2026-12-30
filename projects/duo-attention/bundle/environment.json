@@ -1,0 +1,54 @@
+{
+  "device": "MetaX C550, 50%, 32000 MiB",
+  "torch": "2.10.0+metax3.10.2.6",
+  "maca": "3.10.2.6",
+  "python": "3.12",
+  "image_digest": null,
+  "observed_packages": {
+    "torch": "2.10.0+metax3.10.2.6",
+    "torchvision": "0.25.0+metax3.10.2.6torch2.10",
+    "transformers": "4.45.2",
+    "flash-attn": "2.6.3+metax3.10.2.6torch2.10",
+    "numpy": "1.26.4",
+    "pillow": "11.2.1"
+  },
+  "extra_wheels": {
+    "accelerate": {
+      "wheel": "accelerate-1.12.0-py3-none-any.whl",
+      "sha256": "3e2091cd341423207e2f084a6654b1efcd250dc326f2a37d6dde446e07cabb11"
+    },
+    "huggingface-hub": {
+      "wheel": "huggingface_hub-0.25.2-py3-none-any.whl",
+      "sha256": "1897caf88ce7f97fe0110603d8f66ac264e3ba6accdf30cd66cc0fed5282ad25"
+    },
+    "protobuf": {
+      "wheel": "protobuf-4.25.6-cp37-abi3-manylinux2014_x86_64.whl",
+      "sha256": "4434ff8bb5576f9e0c78f47c41cdf3a152c0b44de475784cd3fd170aef16205a"
+    },
+    "sentencepiece": {
+      "wheel": "sentencepiece-0.2.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "0cdfecef430d985f1c2bcbfff3defd1d95dae876fbd0173376012d2d7d24044b"
+    },
+    "tokenizers": {
+      "wheel": "tokenizers-0.20.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "f2b7cb962564785a83dafbba0144ecb7f579f1d57d8c406cdaa7f32fe32f18ad"
+    },
+    "transformers": {
+      "wheel": "transformers-4.45.2-py3-none-any.whl",
+      "sha256": "c551b33660cfc815bae1f9f097ecfd1e65be623f13c6ee0dda372bd881460210"
+    }
+  },
+  "base_inventory_at_packaging": {
+    "torch": "2.10.0+metax3.10.2.6",
+    "torchvision": "0.25.0+metax3.10.2.6torch2.10",
+    "transformers": "5.24.1",
+    "numpy": "1.26.4",
+    "scipy": "1.16.0",
+    "pillow": "11.2.1",
+    "triton": "3.6.0+metax3.10.2.6torch2.10",
+    "einops": "0.8.1",
+    "flashinfer": "0.2.6+metax3.10.2.6torch2.10",
+    "safetensors": "0.8.0",
+    "packaging": "26.4"
+  }
+}

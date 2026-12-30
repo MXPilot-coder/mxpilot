@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository_url": "https://github.com/langchain-ai/langchain",
+    "commit": "f95669aa0aee8df05b55765a5d5ea3000fd61dfe",
+    "license": "MIT"
+  },
+  "evaluator": "evaluate_harness.py",
+  "result": "evaluation.json",
+  "command": "python download_model.py ./model\nbash install-harness.sh.txt ./runtime langchain-openai python\nMACA_HOME=/opt/maca MACA_PATH=/opt/maca HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONPATH=\"$PWD/runtime/packages\" python evaluate_harness.py --project langchain-openai --model-dir ./model --out ./trial",
+  "fixtures": [
+    {
+      "type": "pinned model",
+      "path": "model-manifest.json"
+    },
+    {
+      "type": "fixed test inputs",
+      "path": "evaluate_harness.py"
+    }
+  ],
+  "cases": [
+    {
+      "id": "chat",
+      "en": "Return the expected arithmetic result from the model.",
+      "zh": "模型返回预期的算术结果。"
+    },
+    {
+      "id": "stream",
+      "en": "Compare streamed and non-streamed answers.",
+      "zh": "比对流式和非流式回复。"
+    },
+    {
+      "id": "usage",
+      "en": "Verify observed token usage.",
+      "zh": "核验实测 token 用量。"
+    },
+    {
+      "id": "gpu_execution",
+      "en": "Verify that mx-smi reports VRAM for the engine's PID.",
+      "zh": "通过 mx-smi 核验本次推理进程的显存用量。"
+    }
+  ]
+}

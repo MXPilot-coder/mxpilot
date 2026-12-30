@@ -1,0 +1,135 @@
+--- a/duo_attn/patch/llama.py
++++ b/duo_attn/patch/llama.py
+@@ -33,7 +33,12 @@
+ from .tuple_kv_cache import enable_tuple_kv_cache_for_llama
+ from .flashinfer_utils import apply_rope_inplace, enable_flashinfer_rmsnorm
+ 
+-from tensor_parallel.pretrained_model import TensorParallelPreTrainedModel
++try:
++    from tensor_parallel.pretrained_model import TensorParallelPreTrainedModel
++except ModuleNotFoundError as exc:
++    if exc.name != 'tensor_parallel':
++        raise
++    TensorParallelPreTrainedModel = ()  # No tensor-parallel instances.
+ from flash_attn import flash_attn_func, flash_attn_with_kvcache
+ from duo_attn.ulysses import UlyssesAttention
+ 
+@@ -305,6 +310,32 @@
+ 
+     return attn_output, attn_weights, past_key_value
+ 
++
++
++def _metax_causal(q, k, v, causal=True, dropout_p=0.0):
++    # In incremental attention the first query is aligned to the right edge
++    # of the cache, unlike the top-left triangular mask used for plain SDPA.
++    if not causal or dropout_p or k.shape[1] < q.shape[1] or q.size(2) % k.size(2):
++        raise ValueError('Expected causal grouped queries and an aligned cache')
++    width = q.size(2) // k.size(2)
++    keys, queries = k.size(1), q.size(1)
++    visible = torch.ones((queries, keys), dtype=torch.bool, device=q.device).tril(keys - queries)
++    out = torch.nn.functional.scaled_dot_product_attention(
++        q.transpose(1, 2), k.transpose(1, 2).repeat_interleave(width, 1),
++        v.transpose(1, 2).repeat_interleave(width, 1), attn_mask=visible)
++    return out.transpose(1, 2).contiguous()
++
++
++def _metax_rotary(q, k, positions, theta):
++    dim = q.size(-1)
++    dtype = torch.float64 if q.dtype == torch.float64 else torch.float32
++    freq = torch.arange(0, dim, 2, dtype=dtype, device=q.device) / dim
++    angle = positions.to(dtype)[..., None, None] * torch.pow(theta, -freq)
++    cosine, sine = angle.cos(), angle.sin()
++    def rotate(x):
++        a, b = x.to(dtype).chunk(2, dim=-1)
++        return torch.cat([a*cosine-b*sine, b*cosine+a*sine], dim=-1).to(x.dtype)
++    return rotate(q), rotate(k)
+ 
+ def llama_duo_attention_forward_one_way_reordered_static(
+     self,
+@@ -333,23 +364,15 @@
+     if kv_cache is not None:
+         kv_seq_len += kv_cache.kv_seq_len
+ 
+-    # Replace the Huggingface's apply rotory pos emb with FlashInfer's rope
+-
+-    # cos, sin = self.rotary_emb(value_states, position_ids)
+-    # query_states, key_states = apply_rotary_pos_emb(
+-    #     query_states,
+-    #     key_states,
+-    #     cos,
+-    #     sin,
+-    #     unsqueeze_dim=2,  # unsqueeze_dim=2 for the flash attention
+-    # )
+-
+-    rope_scale = 1.0
+-    if self.config.rope_scaling is not None:
+-        rope_scale = self.config.rope_scaling.get("factor", 1.0)
+-    apply_rope_inplace(
+-        query_states, key_states, position_ids[:, 0], rope_scale, self.rope_theta
+-    )
++    attention = flash_attn_func
++    if query_states.is_cuda and '+metax' in torch.__version__.lower():
++        if self.config.rope_scaling is not None:
++            raise NotImplementedError('MetaX static KV currently requires default RoPE')
++        attention = _metax_causal
++        query_states, key_states = _metax_rotary(query_states, key_states, position_ids, self.rope_theta)
++    else:
++        rope_scale = (self.config.rope_scaling or {}).get('factor', 1.0)
++        apply_rope_inplace(query_states, key_states, position_ids[:, 0], rope_scale, self.rope_theta)
+ 
+     (
+         full_key_states,
+@@ -363,7 +386,7 @@
+ 
+     if q_len == kv_seq_len:
+         # Initial pre-filling
+-        attn_output = flash_attn_func(
++        attn_output = attention(
+             query_states,
+             key_states,
+             value_states,
+@@ -391,7 +414,7 @@
+ 
+         if num_full_query_head > 0:
+             full_query_states = query_states[:, :, :num_full_query_head, :]
+-            full_attn_output = flash_attn_func(
++            full_attn_output = attention(
+                 full_query_states,
+                 full_key_states,
+                 full_value_states,
+@@ -403,7 +426,7 @@
+ 
+         if self.num_heads - num_full_query_head > 0:
+             streaming_query_states = query_states[:, :, num_full_query_head:, :]
+-            streaming_attn_output = flash_attn_func(
++            streaming_attn_output = attention(
+                 streaming_query_states,
+                 streaming_key_states,
+                 streaming_value_states,
+@@ -559,7 +582,8 @@
+     full_attention_heads,
+ ):
+     enable_duo_attention_static_kv_cache_for_llama(model)
+-    enable_flashinfer_rmsnorm(model)
++    if '+metax' not in torch.__version__.lower():
++        enable_flashinfer_rmsnorm(model)
+ 
+     device = next(model.parameters()).device
+     dtype = next(model.parameters()).dtype
+--- a/duo_attn/patch/mistral.py
++++ b/duo_attn/patch/mistral.py
+@@ -33,7 +33,12 @@
+ from .tuple_kv_cache import enable_tuple_kv_cache_for_mistral
+ from .flashinfer_utils import apply_rope_inplace, enable_flashinfer_rmsnorm
+ 
+-from tensor_parallel.pretrained_model import TensorParallelPreTrainedModel
++try:
++    from tensor_parallel.pretrained_model import TensorParallelPreTrainedModel
++except ModuleNotFoundError as exc:
++    if exc.name != 'tensor_parallel':
++        raise
++    TensorParallelPreTrainedModel = ()  # No tensor-parallel instances.
+ from flash_attn import flash_attn_func, flash_attn_with_kvcache
+ from duo_attn.ulysses import UlyssesAttention
+ 

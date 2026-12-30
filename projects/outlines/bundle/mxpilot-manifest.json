@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "run_id": "ssh_e20eb1aa-9b72-468b-929c-02efdf9aa6cf",
+  "source": {
+    "repository_url": "https://github.com/dottxt-ai/outlines",
+    "commit": "87234d202924acce84ead694f8d06748608fd5f9",
+    "license": "Apache-2.0"
+  },
+  "evidence": {
+    "execution": "direct_ssh",
+    "status": "measured",
+    "outcome": "passed",
+    "device": "MetaX C500",
+    "maca_version": "3.3.0.15",
+    "framework_version": "2.8.0+metax3.3.0.2",
+    "recipe_sha256": "9c31d56cb6f41bda41cca2e19ed7a08c1fe49b869e08fd3bae34641f6c9043c6",
+    "checks_passed": 4
+  },
+  "files": [
+    {
+      "path": "migration.patch",
+      "kind": "source_diff",
+      "sha256": "8bf7781a0ededb1ea4bc43c240723680ced3ae77d60ba3ac631c6e4a51add3d6",
+      "size_bytes": 4705
+    },
+    {
+      "path": "self-review.json",
+      "kind": "report",
+      "sha256": "8e875922b604de40d0dcc69ac372744d207cf3307aa2886beef9c668872c5c67",
+      "size_bytes": 778
+    },
+    {
+      "path": "evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "aa0fabdd8401c77266e7b0d915a734b74d751220a7d5855376be328ae763fa45",
+      "size_bytes": 1423
+    },
+    {
+      "path": "REPORT.md",
+      "kind": "report",
+      "sha256": "904b252af164b37d1262bb01e9b47f1c73c38fb01f5d07b29af0e3c93c42983e",
+      "size_bytes": 83
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "8854255ffe766f8a4945c30e0addef82515f4b8b006a609d1c0d160ca59756a6",
+      "size_bytes": 6591
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "f71078ee8aaa3d5670488756f1993b9de3ae64c9546a0232ebbbdd595c5375d7",
+      "size_bytes": 11354
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "1142e63e509f977f650071fb3e2f2c35c86a00dec78468be9913a44d0717b4ce",
+      "size_bytes": 222
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "65c4c21356d0c8dbc12dd6c4a9dce535e0fae9e039331dee7014021c88751dc8",
+      "size_bytes": 252
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "f94ec311ec3bd8e7ef465461339e4dbda9f471fd0dbd5661005bb2367b5bd622",
+      "size_bytes": 808
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "79fae6553627488b4890b5052c631dff4ab185948801ee3ab1f0cc8faa83b6fc",
+      "size_bytes": 729
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "1a2b2c5704c288ead743ea32f84aad0cad335716a50c2ac56ccc7be7d8e79ed2",
+      "size_bytes": 1454
+    },
+    {
+      "path": "model-manifest.json",
+      "kind": "manifest",
+      "sha256": "e4ba6f57237be2ca5ba206dcd27218c498cdccc59b253e7ec5f977864960fa9d",
+      "size_bytes": 1123
+    },
+    {
+      "path": "download_model.py",
+      "kind": "source_code",
+      "sha256": "6dc6a97370fff27a3c01741c79d30c1342b82a249ae72d8ff97420ff8a9362a6",
+      "size_bytes": 1490
+    },
+    {
+      "path": "run_trial.py",
+      "kind": "source_code",
+      "sha256": "a865cc29eae1a7b3157e5909c20e1f09bc9e1e0e455705069cfd18412d5c2832",
+      "size_bytes": 6277
+    },
+    {
+      "path": "evaluate_structured.py",
+      "kind": "source_code",
+      "sha256": "a682fb33edd122174dba98d2eba755617c2f25e4ed472c8ba792b82cc27ded48",
+      "size_bytes": 4453
+    },
+    {
+      "path": "install-decode.sh.txt",
+      "kind": "environment",
+      "sha256": "2b50d09dacd6b336008b3da0be303c9183957aa4c662d70c86c428a290d132fc",
+      "size_bytes": 418
+    },
+    {
+      "path": "maca-experience.json",
+      "kind": "report",
+      "sha256": "c0d0a2696ac9268114a822c3af9ee34da48cebf4bc7e2f6bc8e1baa14e145ee8",
+      "size_bytes": 731
+    },
+    {
+      "path": "maca-rsi.json",
+      "kind": "report",
+      "sha256": "c58eba811ebc87d5e07aac63ccb5efb369642c0fed83069ae4ac572fe85e030f",
+      "size_bytes": 455
+    }
+  ],
+  "manifest_sha256": "21412a06008844b5d9238826202bf7b3969d3bc1db9b0673adcd46a6c11f8ff1"
+}

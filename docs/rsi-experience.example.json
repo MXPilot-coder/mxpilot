@@ -1,0 +1,84 @@
+{
+  "schema_version": "rsi-design-0.1",
+  "notice": "Synthetic design example only. Not a measured run, not a production API payload, and not eligible for promotion.",
+  "synthetic": true,
+  "executable": false,
+  "promotion_eligible": false,
+  "experience": {
+    "id": "synthetic-exp-compiler-header",
+    "revision": 1,
+    "state": "candidate",
+    "workspace_id": "synthetic-workspace",
+    "episode_refs": ["synthetic-episode-001"],
+    "source": {
+      "repository_url": null,
+      "commit": null,
+      "quality": "synthetic_not_evidence"
+    },
+    "context": {
+      "operator": "synthetic-operator",
+      "stage": "building",
+      "maca_version": "synthetic-sdk-A",
+      "compiler_version": "synthetic-compiler-A",
+      "adapter_version": "synthetic-adapter-A",
+      "environment_fingerprint": null
+    },
+    "observations": [
+      {
+        "statement": "The synthetic compiler log reports a missing SDK header.",
+        "evidence_ref": "synthetic-artifact-build-log",
+        "verified": false
+      }
+    ],
+    "hypotheses": [
+      {
+        "statement": "The include directory may be absent from the compiler invocation.",
+        "confidence": "unvalidated",
+        "alternatives": ["SDK package absent", "Header name unsupported by this SDK"]
+      }
+    ],
+    "attempted_actions": [
+      {"action": "Retry the unchanged command", "result": "same_synthetic_error", "recommended": false}
+    ],
+    "candidate_advice": {
+      "preconditions": ["The exact error signature matches", "The declared SDK and compiler versions are compatible"],
+      "steps": ["Read the authorized environment manifest", "Check whether the documented header exists", "Inspect declared include paths before proposing a change"],
+      "prohibited_inferences": ["Do not assume a missing include path is the only cause", "Do not install packages or change SDK without task authorization"]
+    },
+    "counterexamples": [
+      {"condition": "A different SDK has removed the API", "decision": "not_applicable", "reason": "Changing include paths cannot restore an absent API"}
+    ],
+    "conflicts": [],
+    "evaluation": {
+      "status": "not_run",
+      "decision": "not_eligible",
+      "dataset_digest": null,
+      "evaluator_digest": null,
+      "reviewer": null,
+      "learning_gain": "not_measured"
+    },
+    "evidence_refs": [
+      {"artifact_id": "synthetic-artifact-build-log", "sha256": null, "size_bytes": null, "availability": "synthetic_not_uploaded"}
+    ],
+    "supersedes": null,
+    "deprecation": null
+  },
+  "retrieval_example": {
+    "strategy_version": "synthetic-strategy-001",
+    "query": {"error_signature": "synthetic_missing_header", "maca_version": "unknown"},
+    "matches": [],
+    "excluded": [
+      {"experience_id": "synthetic-exp-compiler-header", "revision": 1, "reason": "critical_environment_unknown_and_candidate_unvalidated"}
+    ],
+    "outcome": "no_applicable_experience",
+    "action_authorized": false
+  },
+  "rollback_example": {
+    "status": "design_only_not_executed",
+    "trigger": "Independent evaluation detects a correctness regression",
+    "from_strategy": "synthetic-strategy-002",
+    "to_strategy": "synthetic-strategy-001",
+    "effect": "Stop new references to the candidate; in-flight tasks retain their frozen strategy; keep all evaluation records",
+    "authorization": "normal_policy_and_version_checks_required"
+  }
+}

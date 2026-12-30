@@ -1,0 +1,3 @@
+device=MetaX C500
+role=control memory=host packed_key_bytes=11 address_match=1 length=65536
+role=device memory=maca packed_key_bytes=139 address_match=1 length=65536

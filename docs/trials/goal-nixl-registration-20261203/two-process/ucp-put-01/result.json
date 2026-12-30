@@ -1,0 +1,143 @@
+{
+  "run_id": "nixl-c500-20261203-ucp-put-control-01",
+  "scope": "Vendor UCX 1.14.0, two processes, one C500, 256 KiB per direction through ucp_put_nbx. Files carry metadata and completion markers only.",
+  "source_sha256": "70fb319422749fcf64173d2fe5897e041220f0a5aa503598f3f08591c6a29c85",
+  "runs": [
+    {
+      "directory": "ucp-put-01",
+      "matrix_sha256": "52461edc217ab3af1efd3900cd191d663be9ef753bc3313b1ee27572d4058877",
+      "archive_sha256": "6bd6cc4ad6e1962f130c441483990531f032c804715f6375ba6ccb1434a0603f",
+      "transports_enabled": [
+        "maca_ipc",
+        "maca_copy",
+        "sm",
+        "self",
+        "tcp"
+      ],
+      "logs": [
+        {
+          "file": "none-memh/rank0.log",
+          "transport": "sysv/memory",
+          "checksum": "36f8e3847df4ae07716b9f4aad006fae7c72dc270d67809d46112b5cd1e20c98",
+          "mismatch_bytes": 0
+        },
+        {
+          "file": "none-memh/rank1.log",
+          "transport": "sysv/memory",
+          "checksum": "8bc55bbb44e738ab89b84a8c5ff9e2c7e2b24a49556e2356bc5e688eeba4c1fe",
+          "mismatch_bytes": 0
+        },
+        {
+          "file": "none-multi/rank0.log",
+          "transport": "sysv/memory",
+          "checksum": "ee9bbc48b1d2fb5fb85a28d61cdb08d459d6747c9b7e25c6247c332c3bd7fd05",
+          "mismatch_bytes": 0
+        },
+        {
+          "file": "none-multi/rank1.log",
+          "transport": "sysv/memory",
+          "checksum": "487170cbdb671103c1e055f7fdcdc8ae9fd319df6fbf974564a1233aaaa644fb",
+          "mismatch_bytes": 0
+        },
+        {
+          "file": "none-plain/rank0.log",
+          "transport": "sysv/memory",
+          "checksum": "1067f261d2f73de99292e66322283b02e94558bc59bb52ff39af0bfee1fd3e82",
+          "mismatch_bytes": 0
+        },
+        {
+          "file": "none-plain/rank1.log",
+          "transport": "sysv/memory",
+          "checksum": "4e18a76a676e1bb15cbd1df96fd87167d8ea6ccbc71415300ae99cbcd477162b",
+          "mismatch_bytes": 0
+        },
+        {
+          "file": "peer-memh/rank0.log",
+          "transport": "tcp/lo",
+          "checksum": "6f9d1970776c51a8e5beb1077dcb1f5255ecb66a171ed4be0e209bdcc4a05e80",
+          "mismatch_bytes": 0
+        },
+        {
+          "file": "peer-memh/rank1.log",
+          "transport": "tcp/lo",
+          "checksum": "899fad0abe0672069c0ecad59d35d548f83dde3b11d4ebc0345736092ccdb967",
+          "mismatch_bytes": 0
+        },
+        {
+          "file": "peer-multi/rank0.log",
+          "transport": "tcp/lo",
+          "checksum": "4c402d853ffd339ea5b72ee00a5e81684cec2b3f7c0177c0831fd31ca212a0da",
+          "mismatch_bytes": 0
+        },
+        {
+          "file": "peer-multi/rank1.log",
+          "transport": "tcp/lo",
+          "checksum": "540c6617f329f71e932b3f4bd3a5e51e4be838002d614687a96b2de40ae75255",
+          "mismatch_bytes": 0
+        },
+        {
+          "file": "peer-plain/rank0.log",
+          "transport": "tcp/lo",
+          "checksum": "ab5355cf5e231c84294c1e354e1d961a5ce5128e82a12ccf449e0d564f7ea173",
+          "mismatch_bytes": 0
+        },
+        {
+          "file": "peer-plain/rank1.log",
+          "transport": "tcp/lo",
+          "checksum": "845d5ca358e532e0bc19c8cf3c4bc5a9206e4e2a7427558b685a0eaa77125454",
+          "mismatch_bytes": 0
+        }
+      ]
+    },
+    {
+      "directory": "ucp-put-ipc-only-01",
+      "matrix_sha256": "2b0fcd65906d258c3fc94d855ef3ce70e584af0c68aa3bb9767e12f1fe2fbb81",
+      "archive_sha256": "b9d048252b3921b0d05fbd7fad34bebe44f77dcba2135e7fce15684422019a40",
+      "transports_enabled": [
+        "maca_ipc",
+        "maca_copy",
+        "sm",
+        "self"
+      ],
+      "logs": [
+        {
+          "file": "memh/rank0.log",
+          "transport": "sysv/memory",
+          "checksum": "db0a4b4a6ef84916b9cd53e7f5fd5b834eda59bdabc5d70fabfdcf0243caafca",
+          "mismatch_bytes": 0
+        },
+        {
+          "file": "memh/rank1.log",
+          "transport": "sysv/memory",
+          "checksum": "35ea256c38bdb6d685e69439861b9f05a1f694dee598642e73f858aefa96aa1c",
+          "mismatch_bytes": 0
+        },
+        {
+          "file": "multi/rank0.log",
+          "transport": "sysv/memory",
+          "checksum": "65ece5a06955f24c1807a5c388615d819fde0c3dd0c72ae084160990f13d9ee1",
+          "mismatch_bytes": 0
+        },
+        {
+          "file": "multi/rank1.log",
+          "transport": "sysv/memory",
+          "checksum": "3fd424c64df07d8b6c9dfcb0adc9b2787f112bc07bf508b92da88827a96708c2",
+          "mismatch_bytes": 0
+        },
+        {
+          "file": "plain/rank0.log",
+          "transport": "sysv/memory",
+          "checksum": "72afa52a9ffd2226265dd5b04ff31a047b0a4226c3b40616893b1dbad19d9234",
+          "mismatch_bytes": 0
+        },
+        {
+          "file": "plain/rank1.log",
+          "transport": "sysv/memory",
+          "checksum": "93470df6f0b566428761bd6dfa3f972431af539e2b29bef7f0c4d89848be6aa2",
+          "mismatch_bytes": 0
+        }
+      ]
+    }
+  ],
+  "direct_ipc_gate_passed": false
+}

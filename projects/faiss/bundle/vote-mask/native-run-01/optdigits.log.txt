@@ -1,0 +1,4 @@
+device=MetaX C500 runtime_warp_size=64
+flat rows=17970 invalid=0 recall_at_10_tie_aware=1.000000000 max_distance_error=0
+ivf_all_lists rows=17970 invalid=0 recall_at_10_tie_aware=1.000000000 max_distance_error=0
+ivf_four_lists rows=17970 invalid=0 recall_at_10_tie_aware=0.997217585 max_distance_error=0

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "project": "fast-transformers",
+  "source": {
+    "repository_url": "https://github.com/idiap/fast-transformers",
+    "commit": "2ad36b97e64cb93862937bd21fcc9568d989561f",
+    "license": "MIT"
+  },
+  "archive_sha256": "da99277cbdbaac193e8c7a7bd43eb0502a2a5b06e379675fe2b435e837e94f2c",
+  "after": {
+    "stock": {
+      "fast_transformers/local_product/__init__.py": "6ed2d8f4b7ae84c4f9852d9096db0ab6c3bba4644cc2bd4985a0b31e4ab6a504"
+    },
+    "candidate": {
+      "fast_transformers/local_product/__init__.py": "4757224c3e4785219f375f9e7d002e8073ee52fb5a9f1a3d1c9dd92e23574fb0"
+    }
+  },
+  "frames": {},
+  "evaluator": "evaluate.py",
+  "result": "results.json",
+  "command": "python3 -IB evaluate.py --run --archive upstream.tar.gz",
+  "entry": "verify.py",
+  "marker": "ACCEPTANCE_CHECKS_OK",
+  "fixtures": [
+    {
+      "type": "seeded_python",
+      "path": "tests/case.py",
+      "sha256": "0e4bf314679a10ae2983d285a95b669b82690977e59440f7629f3d0f31d5d851"
+    }
+  ],
+  "cases": [
+    {
+      "id": "stock",
+      "variant": "stock",
+      "driver": "paired",
+      "seed": 231219,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对原版阻塞",
+      "en": "Confirm the original baseline failure",
+      "failure_contains": [
+        "ModuleNotFoundError: No module named 'fast_transformers.local_product.local_product_cpu'"
+      ],
+      "reject": [],
+      "require_over": false
+    },
+    {
+      "id": "patched",
+      "variant": "candidate",
+      "driver": "paired",
+      "seed": 231219,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [],
+      "require_over": false
+    }
+  ]
+}

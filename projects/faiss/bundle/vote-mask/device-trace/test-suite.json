@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository_url": "https://github.com/facebookresearch/faiss",
+    "commit": "e09c72d189af70cdad6015cdd84178c80c2ca77c"
+  },
+  "datasets": [
+    {"id": "optdigits", "source": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits", "license": "CC-BY-4.0", "plan": "../primitives/OPTDIGITS_PLAN.md"},
+    {"id": "pendigits", "source": "https://archive.ics.uci.edu/dataset/81/pen+based+recognition+of+handwritten+digits", "license": "CC-BY-4.0", "plan": "holdout-design.json", "fixture": "holdout-fixture.json"}
+  ],
+  "patches": [
+    {"path": "../primitives/maca-build-probe.patch", "sha256": "180d51a66a61eee811538034af1317ef99341617e8eb7ff1da1417bdee5c4dee"},
+    {"path": "../vote-mask/vote-mask.patch", "sha256": "aef4be845522ccbce22548279a440a1c410d6ecf49c8ed7f390d291d49e8798f"}
+  ],
+  "cases": [
+    {"id": "gpu-flat-and-ivf", "runner": "run.sh", "evidence": "Completed kernels on device 0 with matching Optdigits scores."},
+    {"id": "optdigits-regression", "runner": "../vote-mask/run-faiss.sh", "evidence": "1,797 queries, Top-10, exact and approximate gates, original tolerances."},
+    {"id": "pendigits-holdout", "runner": "run-pendigits.sh", "evidence": "513 held-out queries, k=1,32,33, query batches 256,256,1 or 513, all 64 lists probed."},
+    {"id": "ivf-feature-off", "runner": "run-pendigits.sh", "evidence": "Same frozen CPU index, input, k and batches with noninterleaved GPU IVF."},
+    {"id": "reject-cpu-only", "runner": "run.sh", "evidence": "Correct CPU ranking must be rejected by the GPU trace gate."},
+    {"id": "reject-corrupted-id", "runner": "../vote-mask/run-faiss.sh", "evidence": "Corrupted GPU index ID makes the original workload exit 2."}
+  ]
+}

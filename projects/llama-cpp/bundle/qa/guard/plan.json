@@ -1,0 +1,55 @@
+{
+  "task_id": "ssh_81f29def-a0a5-4602-9da6-2712b29aea00",
+  "run_id": "llama-gguf-holdout-20261203-02",
+  "repository": "https://github.com/ggml-org/llama.cpp",
+  "source_commit": "4762ad7316dcdec20016ab5985fb46a27902204d",
+  "public_commit": "f1ac4fbec758d484d48378c3ef3ed1e057caf90a",
+  "patch_sha256": "6b794b6855111b180807636b6d600aa9f9aafb7853af09391cd620ddbd1c98c2",
+  "server_sha256": null,
+  "maca": "3.3.0.15",
+  "device": "MetaX C500",
+  "dataset": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+  "dataset_license": "CC-BY-SA-4.0",
+  "dataset_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+  "case_ids": [
+    "56ddde6b9a695914005b962b",
+    "56df9ee138dc421700152109",
+    "56e16182e3433e1400422e28",
+    "5705e26d75f01819005e76d4"
+  ],
+  "models": {
+    "qwen": {
+      "repository": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+      "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "bytes": 1117320736,
+      "license": "Apache-2.0"
+    },
+    "smol": {
+      "repository": "HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF",
+      "revision": "2d4a76a30b4af41ecd395c35725ac11688d4cfe4",
+      "file": "smollm2-1.7b-instruct-q4_k_m.gguf",
+      "sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33",
+      "bytes": 1055609536,
+      "license": "Apache-2.0"
+    }
+  },
+  "context_size": 2048,
+  "output_token_limit": 16,
+  "threads": 4,
+  "request_timeout_seconds": 75,
+  "criteria": {
+    "route": "All four QA prompts trigger traced mcBLAS work above zero, with zero traced calls in the explicitly disabled same-binary control. Bind each GPU run to the server process in mx-smi.",
+    "correctness": "The exact greedy sequences from the same-device CPU path and mcBLAS prefill match for all four frozen QA requests and the cache extension for each model. Label accuracy is descriptive.",
+    "negative_and_recovery": "With server context shifting explicitly disabled, reject context overflow with HTTP 4xx, then return the prior valid token sequence. Preserve default-shift behavior as a separate failed control.",
+    "cache": "Run fresh and warm forms of a frozen first-question prefix extended by a follow-up. Require identical tokens and fewer evaluated prompt tokens in the warm run.",
+    "timing": "Record llama-server prompt and decode times per request. Single-repetition response timings are descriptive without speed or throughput acceptance."
+  },
+  "alternatives": {
+    "B2": "Disable mcBLAS using the same patched b6000 binary and record zero calls.",
+    "B4": "Inspect and attempt the public full-backend ref ggml-org/llama.cpp#22212 separately. It is a different source revision and device execution path."
+  },
+  "context_shift": false,
+  "server_binding": "Rebuild the public source patch plus the explicit x86 native/AMX guard. Reproduces clean holdout 01 with the same examples, flags from the earlier functioning build, and guard rejection as a distinct negative control."
+}

@@ -1,0 +1,34 @@
+{
+  "id": "evidence",
+  "variant": "candidate",
+  "seed": 1903,
+  "rc": 0,
+  "comparisons": [
+    {
+      "count": 133440,
+      "max_abs": 0.00048828125,
+      "over": 0,
+      "unequal": 12,
+      "seed": 1903,
+      "shape": [
+        133440
+      ]
+    },
+    {
+      "count": 133440,
+      "max_abs": 1.52587890625e-05,
+      "over": 0,
+      "unequal": 1,
+      "seed": 1974,
+      "shape": [
+        133440
+      ]
+    }
+  ],
+  "original_log_sha256": "8b45ced15dda3b83ad62a70f80b0952ff972669e8b0271837840c55435216163",
+  "original_receipt_sha256": "cf092858689e2971d0ff36d5c2d097b18c913c890f06bf0a230f81b01758986a",
+  "seeds": [
+    1903,
+    1974
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "project": "github.com/facebookresearch/faiss",
+  "task_id": "faiss-c500-20261203",
+  "run_id": "faiss-c500-20261203-preflight-01",
+  "source": "https://github.com/facebookresearch/faiss",
+  "commit": "e09c72d189af70cdad6015cdd84178c80c2ca77c",
+  "license": "MIT",
+  "preselection": {
+    "dimensions": [4, 2, 2, 2, 2],
+    "estimated_value": 62.5,
+    "input": "FAISS GpuIndexFlatL2 and GpuIndexIVFFlat for dense vector retrieval. Use the same fixed dataset and IDs for CPU/GPU checks once build preflight succeeds."
+  },
+  "target_device": "MetaX C500",
+  "maca_version": "3.3.0.15",
+  "control": "Configure clean upstream with GPU indexes enabled and optional cuVS disabled. Compare ordinary CMake and the CUDA-to-MACA SDK wrapper.",
+  "stage_limit": "90 seconds each for Git checkout and CUDA/MACA GPU-object compilation. The preflight starts no GPU worker.",
+  "continuation_gate": "Identify a reproducible diagnosis and a practical source change for actual GpuIndexIVFFlat execution without delegating retrieval to CPU."
+}

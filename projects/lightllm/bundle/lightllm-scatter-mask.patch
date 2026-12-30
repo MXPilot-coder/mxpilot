@@ -1,0 +1,11 @@
+--- a/lightllm/common/basemodel/triton_kernel/gather_token_id.py
++++ b/lightllm/common/basemodel/triton_kernel/gather_token_id.py
+@@ -30,7 +30,7 @@
+         tl.store(
+             req_to_next_token_ids + cur_req_idx * req_to_next_token_ids_stride + cur_mtp_index,
+             cur_next_token_id,
+-            mask=cur_has_out & block_mask,
++            mask=(cur_has_out != 0) & block_mask,
+         )
+     else:
+         tl.store(

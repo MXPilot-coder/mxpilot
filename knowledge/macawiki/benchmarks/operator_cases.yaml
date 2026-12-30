@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "dtype": "float32",
+  "seed": 20260722,
+  "profiles": {
+    "smoke": {"warmup": 2, "iterations": 5},
+    "c500": {"warmup": 20, "iterations": 100}
+  },
+  "operators": [
+    {
+      "name": "add",
+      "case_id": "add-f32-4096",
+      "shape": [4096],
+      "parameters": {"alpha": 1.0},
+      "tolerance": {"atol": 1e-5, "rtol": 1e-5}
+    },
+    {
+      "name": "softmax",
+      "case_id": "softmax-f32-64x128",
+      "shape": [64, 128],
+      "parameters": {"dim": -1},
+      "tolerance": {"atol": 1e-5, "rtol": 1e-5}
+    },
+    {
+      "name": "layer_norm",
+      "case_id": "layernorm-f32-64x128",
+      "shape": [64, 128],
+      "parameters": {"normalized_shape": [128], "eps": 1e-5},
+      "tolerance": {"atol": 2e-5, "rtol": 2e-5}
+    },
+    {
+      "name": "matmul",
+      "case_id": "matmul-f32-64x128x64",
+      "shape": [64, 128, 64],
+      "parameters": {},
+      "tolerance": {"atol": 2e-5, "rtol": 2e-5}
+    },
+    {
+      "name": "quantize",
+      "case_id": "quantize-f32-8192",
+      "shape": [8192],
+      "parameters": {"scale": 0.1},
+      "tolerance": {"atol": 1e-1, "rtol": 1e-2}
+    },
+    {
+      "name": "transpose",
+      "case_id": "transpose-f32-128x4096",
+      "shape": [128, 4096],
+      "parameters": {},
+      "tolerance": {"atol": 1e-6, "rtol": 1e-6},
+      "contract": {
+        "output": "materialized",
+        "note": "Both backends must produce a materialised (contiguous) transposed output — views/stride-changes are not valid because they do not represent equivalent workloads. PyTorch baseline MUST use torch.t(x).contiguous(), not torch.t(x) alone."
+      }
+    },
+    {
+      "name": "moe_routing",
+      "case_id": "moe-routing-f32-1024x8-top2",
+      "shape": [1024, 8],
+      "parameters": {"topk": 2, "dim": -1},
+      "tolerance": {"atol": 1e-5, "rtol": 1e-5}
+    }
+  ]
+}

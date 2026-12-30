@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "project": "github.com/opennmt/ctranslate2",
+  "source_commit": "af9cb4e85b0a25f9e8fcf743fca1d3675be4cb3f",
+  "run_id": "ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e",
+  "remote_runner_pid": 426997,
+  "frozen_bundle_sha256": "1358225e684d183fa4590e484da1325231b9389e81435530e85a6ce133154fbb",
+  "device": "MetaX C550 sGPU 1, 50% allocation, 31.25 GiB",
+  "artifacts": [
+    {
+      "path": "batch-expected.tsv",
+      "sha256": "e7dfeca1f07e20659b3d6b52e3deeee568aaf96927cc5b5b11add7008895c931",
+      "size": 24,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "batch.tsv",
+      "sha256": "282872fee6bf16ca58da6b6df2bcc0f532e49e9fea4c073bf23455c356229643",
+      "size": 27,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "c550-run-plan.json",
+      "sha256": "f6ba0cfb11d13b1aa77c73431ba9384464db19466af6603ae0ec519a4c93aee5",
+      "size": 5120,
+      "role": "Frozen C550 runtime plan and source/toolchain inputs."
+    },
+    {
+      "path": "ctranslate2-maca-fp32.patch",
+      "sha256": "731b4bbfd888e022e17d6d4d40fde2621b1c63d7e31610037698ff93323b564d",
+      "size": 162435,
+      "role": "Complete MACA migration source delta."
+    },
+    {
+      "path": "ctranslate2-source.tar.gz",
+      "sha256": "9b697316274923f9226960e44848fe8776451c1e1422a4bcff69c18534732521",
+      "size": 3753567,
+      "role": "Canonical source archive from the pinned upstream commit."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/result.json",
+      "sha256": "9a759ba2fbdaeed6fca4b3fe10cc5814216da5c087248ff8e91ff8d6021b384f",
+      "size": 11655,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/applied-delta.patch",
+      "sha256": "c2896a99b9118baae2e9395cad1d4d88a2f5816c509958fdd6d78a0d9d8e23d9",
+      "size": 25858,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/applied-delta.sha256",
+      "sha256": "afe2ed1cc4ffa0424be5247ea64c04bc7d5f37cb04a6febc7a94e5bd583502ce",
+      "size": 170,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/batch-cpu.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/batch-cpu.tsv",
+      "sha256": "e7dfeca1f07e20659b3d6b52e3deeee568aaf96927cc5b5b11add7008895c931",
+      "size": 24,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/batch-gpu.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/batch-gpu.tsv",
+      "sha256": "e7dfeca1f07e20659b3d6b52e3deeee568aaf96927cc5b5b11add7008895c931",
+      "size": 24,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/binary-sha256.txt",
+      "sha256": "6660bdbd6e8abb1061c332509b8c99acbc28082c7f6873e9dda6cb6e4c329291",
+      "size": 328,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/candidate-build.log",
+      "sha256": "f2b183c46008383d42c78ed4ace2d446284c8bd154d79e7afadf9a28dc88df51",
+      "size": 56528,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/candidate-configure.log",
+      "sha256": "b634f4c5537fd30026d849e52c6c2eb743ea638f1ae3476936fc5cd2b30249f1",
+      "size": 3141,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/cpu-build.log",
+      "sha256": "b81d30183d75bb1993e84afc9e44abe62d01e18afed876fd5c86b5d4fb43d4b7",
+      "size": 42239,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/cpu-configure.log",
+      "sha256": "3e203c407ed83ff046ec09d8e0e5e10253619a551c68966ac2a441efe1e172d3",
+      "size": 2323,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/cpu-fixture-ldd.txt",
+      "sha256": "a636676564a036d5bac9f3de16283235b8a8289aa71491cfb05df2cd477fb2e1",
+      "size": 754,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/cpu-fixture-link.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/cpu-tests.log",
+      "sha256": "00c50d7969d51c002d682c815c1765a19e2745a03d6d8a8097736f27c7406720",
+      "size": 1494,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/device.txt",
+      "sha256": "ac1c94d9a81e2c23aed7b0182c5275631cfcd3bdbaede51a2b567b249c25e160",
+      "size": 789,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/framework.json",
+      "sha256": "d92b27b991d7b5276d593fa715123765c756340d314e3dc715dd7a8a62186c1a",
+      "size": 160,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/gold-cpu.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/gold-cpu.tsv",
+      "sha256": "6957bddfa3bf0e3c3c794d7c5a54361154561a3fb1cac42bcaf948481a878dc1",
+      "size": 14,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/gold-gpu.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/gold-gpu.tsv",
+      "sha256": "6957bddfa3bf0e3c3c794d7c5a54361154561a3fb1cac42bcaf948481a878dc1",
+      "size": 14,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/gpu-fixture-ldd.txt",
+      "sha256": "32f4c54e6f003ac00011f91308bbb994b4300f816c405ad005592322231db8fa",
+      "size": 2312,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/gpu-fixture-link.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/gpu-process.txt",
+      "sha256": "d13bb8f3325438d1a700adf52eca720f5756bd3cfe11d85b2e32760d4f768f83",
+      "size": 5836,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/holdout-cpu.rc",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/holdout-cpu.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/holdout-cpu.tsv",
+      "sha256": "ccd09556bb4fb4d4796c59eef9571f37fb4cdc020bd792d0fd714c0067bc5b18",
+      "size": 66,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/holdout-gpu.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/holdout-gpu.tsv",
+      "sha256": "ccd09556bb4fb4d4796c59eef9571f37fb4cdc020bd792d0fd714c0067bc5b18",
+      "size": 66,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/library-dynamic.txt",
+      "sha256": "47e8bbcd1f0ea849bab78e40565b0eea5630527d1861baa4348c8e1220c8fc93",
+      "size": 2666,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/library-sections.txt",
+      "sha256": "b4bc06b1459608713fcc946c49141feee5aad081df61faf8f3327975833d06db",
+      "size": 4819,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/maca-version.txt",
+      "sha256": "3284af08239a894351b89e42f03cf65f7a555c34375e48778b48306d451bbb05",
+      "size": 17,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/negative.log",
+      "sha256": "158f5c7912f7b5680c5c139947e24e8fa3fb40a1d53b767b7d04087b112c7218",
+      "size": 133,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/package-verification.json",
+      "sha256": "38c578e2e6a6f31a6f5fa81ba746cca0bfac9311d88dc4b780488d93e24329b8",
+      "size": 2031,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/patch-apply.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/patch-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/reference-cpu.rc",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/reference-cpu.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/reference-cpu.tsv",
+      "sha256": "8a989f3fbcc0eb0892729b884dd829e691c9c3d5aa533ff7e6058022461c9e64",
+      "size": 74,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/reference-gpu.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/reference-gpu.tsv",
+      "sha256": "8a989f3fbcc0eb0892729b884dd829e691c9c3d5aa533ff7e6058022461c9e64",
+      "size": 74,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/result.json",
+      "sha256": "6e70047a1dd9e94feae85ab98cef9caeea14a95eed57de3dc141ee9a813a9462",
+      "size": 11464,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/stock-build.log",
+      "sha256": "48bdff93bdc7c4e14324bca818ebd384d2d267b0aeabdb22db62a991a47ae198",
+      "size": 121206,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/stock-configure.log",
+      "sha256": "85cc7e9792e04cb3a5523084e784c53d077f86ec9564975845750ff50893d1ab",
+      "size": 3238,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/summary.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/runner.log",
+      "sha256": "c248e63baae7858078263165a7669c0e750a4f11559d3620aa9b878dc5fe1df6",
+      "size": 736,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "fixture.cc",
+      "sha256": "16ab164245e6b9046863eeb3dc97cf6180f6315326335cc879a1dc10ae58b7eb",
+      "size": 2986,
+      "role": "C++ CPU/GPU translation harness."
+    },
+    {
+      "path": "generate_holdout.py",
+      "sha256": "b04cfeac927855c01ad11a548050d75ac3c4155d4a7fb01b4d5fcfc8a3a0f876",
+      "size": 2430,
+      "role": "Deterministic frozen holdout selector."
+    },
+    {
+      "path": "gold-expected.tsv",
+      "sha256": "6957bddfa3bf0e3c3c794d7c5a54361154561a3fb1cac42bcaf948481a878dc1",
+      "size": 14,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "gold.tsv",
+      "sha256": "7ac41f7243c18345a2ab4139329c7516f61f142c6f1687ea8b82e74ce2243b66",
+      "size": 18,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "holdout-selection-verification.json",
+      "sha256": "7026e419248eda9b68f98d965c289f244b4af669acb29fd01faa0492ad1ce8b2",
+      "size": 1606,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "holdout.json",
+      "sha256": "cd6afd39dcd356292f3d6986cd7bb00fd3f1de4ece8374c98d11a3358588637b",
+      "size": 525,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "holdout.tsv",
+      "sha256": "13e4c29688c12033569944d07fabb9b9fbbdbc682121d04b29d21655a3e4bf20",
+      "size": 24,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "model.bin",
+      "sha256": "8870c0c32eb5dcce3f0a004cd5e13383d365d16d905a6f3c8d9732b98a30112d",
+      "size": 741720,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "prior-independent-review-inconclusive.json",
+      "sha256": "67976090b8027ee2edf51e3226f6493c5d1094230ca262c9cce66c800c5321dd",
+      "size": 7048,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "README.md",
+      "sha256": "a0fdb8800cb279c63a88c410420e9614a009c8d1f11c24f9279b26ea4ad32918",
+      "size": 3989,
+      "role": "Bilingual trial summary, measured scope and limitations."
+    },
+    {
+      "path": "reference.tsv",
+      "sha256": "14610bae0e130809a478e5a252134b69f6d9690fbce7fdfaf1c1a00a66366a39",
+      "size": 75,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "run.sh",
+      "sha256": "d5b80780a1f05ea07c7c7a565912c6caf00240c9e30d7969e49c97ddb852f7f0",
+      "size": 24858,
+      "role": "Exact runner executed on the C550 node."
+    },
+    {
+      "path": "source-tree.json",
+      "sha256": "478bb7317c1edc9733e580b31fc33cb24287f54a485e4df083421fbce17e9d93",
+      "size": 74975,
+      "role": "Pinned upstream source tree Git blob manifest."
+    },
+    {
+      "path": "source_vocabulary.txt",
+      "sha256": "c8148dcb5cee44e84ea3b53c97d0517dece1b2e0733c39f34e9f5a1d4ef8bee5",
+      "size": 210,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "target_vocabulary.txt",
+      "sha256": "7bf04200cec44de8a082e9df617ec434afad11597066e4025d9e617f22fd9e29",
+      "size": 149,
+      "role": "Frozen input, raw build record, runtime evidence or test output for the bound C550 trial."
+    },
+    {
+      "path": "test-suite.json",
+      "sha256": "7c59ced8f9d1b5e40c75fb829df9a6048509e88ad888041ce874586460fab4af",
+      "size": 4647,
+      "role": "Frozen nine-case C550 acceptance plan and exact runner/input hashes."
+    }
+  ],
+  "public_default_branch_readback": null
+}

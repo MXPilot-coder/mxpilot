@@ -1,0 +1,23 @@
+{
+  "name": "MetaX Purple · 沐曦紫",
+  "base": "dark",
+  "overrides": {
+    "claude": "#b79af7",
+    "claudeShimmer": "#ddccff",
+    "promptBorder": "#9570d9",
+    "promptBorderShimmer": "#ccb4ff",
+    "permission": "#b79af7",
+    "permissionShimmer": "#ddccff",
+    "suggestion": "#c9b1ff",
+    "remember": "#c6a7f5",
+    "planMode": "#af9fff",
+    "userMessageBackground": "#282135",
+    "userMessageBackgroundHover": "#352943",
+    "memoryBackgroundColor": "#2d233b",
+    "selectionBg": "#4d3969",
+    "composerSidebarBackground": "#211c2b",
+    "briefLabelClaude": "#b79af7",
+    "clawd_body": "#b79af7",
+    "clawd_background": "#211b2b"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/karpathy/nanochat",
+  "source_commit": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+  "execution": "direct_ssh",
+  "worker": "remote_codex_cli",
+  "requested_model": "gpt-6.1-sol",
+  "candidate_attempt": "nanochat-20261123-jOgPfq",
+  "validation": "separate_ssh_root_replay",
+  "baseline_exit": 1,
+  "evaluation_exit": 0,
+  "patch_bytes": 3221,
+  "patch_sha256": "5e8f922b5352305aacc489ce3df3ac0e265eeb43f78dff1e2eb88a655c44997f",
+  "evaluator_sha256": "8b0173a40c3e6de3adfdc53943f430dcd135e03b981d0f638b3527c729285686",
+  "image_digest": null,
+  "candidate_archive_sha256": "b6ffb1e855ac2afdd69a0105b0a482d13566e8a7c6b732ee50775ace80f9d9ee"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "device": "MetaX C550 sGPU 1 (50% allocation)",
+  "maca_version": "3.10.2.6",
+  "framework_version": "2.10.0+metax3.10.2.6",
+  "cards": [
+    {
+      "key": "ctranslate2-maca-cccl-fp32-verification",
+      "title": "在 CTranslate2 C++ 路径分层验证 MACA 兼容性",
+      "observation": "固定 CTranslate2 提交在 C550 MACA 3.10.2.6 上，原版 GPU 构建在 NVIDIA CCCL/PTX 约束处失败。MACA 头文件与设备注解补丁构建通过，FP32 音译留出结果与 CPU 一致。",
+      "suggestion": "先保存同提交原版构建诊断，再核对补丁摘要、候选库中的 .mc_fatbin、CPU/GPU 的 ldd 路径和设备进程证据。对确定性留出输入同时绑定生成器、选择回执和实际执行 TSV。",
+      "limit": "证据仅覆盖固定上游提交、C550、MACA 3.10.2.6 和小型上游音译回归模型。AWQ 在该补丁中不可用。其它模型、精度、量化和性能需独立验收。",
+      "families": [
+        "inference-engine"
+      ],
+      "signals": [
+        "compiler",
+        "fp32",
+        "gpu-build",
+        "holdout"
+      ],
+      "scope": "project"
+    }
+  ]
+}

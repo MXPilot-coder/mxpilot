@@ -1,0 +1,8 @@
+run.sh: OK
+test-suite.json: OK
+litserve-maca.patch: OK
+serve.py: OK
+evaluate.py: OK
+litserve-source.tar.gz: OK
+error: patch failed: src/litserve/connector.py:77
+error: src/litserve/connector.py: patch does not apply

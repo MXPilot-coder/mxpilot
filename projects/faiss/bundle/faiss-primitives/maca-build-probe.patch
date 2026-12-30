@@ -1,0 +1,310 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -89,6 +89,10 @@
+ option(FAISS_ENABLE_GPU "Enable support for GPU indexes." ON)
+ option(FAISS_GPU_STATIC "Link GPU libraries statically." OFF)
+ option(FAISS_ENABLE_CUVS "Enable cuVS for GPU indexes." OFF)
++option(FAISS_ENABLE_MACA "Build the MACA GPU backend through cu-bridge." OFF)
++if(FAISS_ENABLE_MACA AND (NOT FAISS_ENABLE_GPU OR FAISS_ENABLE_ROCM OR FAISS_ENABLE_CUVS))
++  message(FATAL_ERROR "The MACA build requires GPU support with ROCm and cuVS disabled")
++endif()
+ option(FAISS_ENABLE_ROCM "Enable ROCm for GPU indexes." OFF)
+ option(FAISS_ENABLE_MKL "Enable MKL." ON)
+ option(FAISS_ENABLE_PYTHON "Build Python extension." ON)
+--- a/faiss/CMakeLists.txt
++++ b/faiss/CMakeLists.txt
+@@ -815,7 +815,11 @@
+   endif()
+ endif()
+ 
+-find_package(OpenMP REQUIRED)
++if(FAISS_ENABLE_MACA)
++  find_package(OpenMP REQUIRED COMPONENTS CXX)
++else()
++  find_package(OpenMP REQUIRED)
++endif()
+ target_link_libraries(faiss PRIVATE OpenMP::OpenMP_CXX)
+ target_link_libraries(faiss_avx2 PRIVATE OpenMP::OpenMP_CXX)
+ target_link_libraries(faiss_avx512 PRIVATE OpenMP::OpenMP_CXX)
+--- a/faiss/gpu/CMakeLists.txt
++++ b/faiss/gpu/CMakeLists.txt
+@@ -152,6 +152,7 @@
+   utils/NoTypeTensor.cuh
+   utils/Pair.cuh
+   utils/PtxUtils.cuh
++  utils/ThrustPolicy.cuh
+   utils/ReductionOperators.cuh
+   utils/Reductions.cuh
+   utils/Select.cuh
+@@ -278,6 +279,9 @@
+ endif()
+ 
+ add_library(faiss_gpu_objs OBJECT ${FAISS_GPU_SRC})
++if(FAISS_ENABLE_MACA)
++  target_compile_definitions(faiss_gpu_objs PUBLIC FAISS_USE_MACA=1)
++endif()
+ set_target_properties(faiss_gpu_objs PROPERTIES
+   POSITION_INDEPENDENT_CODE ON
+   WINDOWS_EXPORT_ALL_SYMBOLS ON
+--- a/faiss/gpu/StandardGpuResources.cpp
++++ b/faiss/gpu/StandardGpuResources.cpp
+@@ -385,7 +385,12 @@
+             prop.major,
+             prop.minor);
+ 
+-#if USE_AMD_ROCM
++#if defined(FAISS_USE_MACA)
++    FAISS_ASSERT_FMT(
++            prop.warpSize == 64,
++            "Device id %d does not report the validated MACA wave size of 64",
++            device);
++#elif USE_AMD_ROCM
+     // Our code is pre-built with and expects warpSize == 32 or 64, validate
+     // that
+     FAISS_ASSERT_FMT(
+--- a/faiss/gpu/impl/Distance.cu
++++ b/faiss/gpu/impl/Distance.cu
+@@ -21,7 +21,7 @@
+ 
+ #include <faiss/gpu/impl/IndexUtils.h>
+ #include <thrust/device_ptr.h>
+-#include <thrust/execution_policy.h>
++#include <faiss/gpu/utils/ThrustPolicy.cuh>
+ #include <thrust/fill.h>
+ #include <thrust/for_each.h>
+ #include <algorithm>
+@@ -59,7 +59,7 @@
+     // If we're querying against a 0 sized set, just return empty results
+     if (centroids.numElements() == 0) {
+         thrust::fill(
+-                thrust::cuda::par.on(stream),
++                FAISS_THRUST_PAR.on(stream),
+                 outDistances.data(),
+                 outDistances.end(),
+                 Limits<float>::getMax());
+@@ -151,13 +151,13 @@
+     // If we're querying against a 0 sized set, just return empty results
+     if (centroids.numElements() == 0) {
+         thrust::fill(
+-                thrust::cuda::par.on(stream),
++                FAISS_THRUST_PAR.on(stream),
+                 outDistances.data(),
+                 outDistances.end(),
+                 Limits<float>::getMax());
+ 
+         thrust::fill(
+-                thrust::cuda::par.on(stream),
++                FAISS_THRUST_PAR.on(stream),
+                 outIndices.data(),
+                 outIndices.end(),
+                 -1);
+--- a/faiss/gpu/impl/GeneralDistance.cuh
++++ b/faiss/gpu/impl/GeneralDistance.cuh
+@@ -16,7 +16,7 @@
+ #include <faiss/gpu/utils/Select.cuh>
+ 
+ #include <thrust/device_ptr.h>
+-#include <thrust/execution_policy.h>
++#include <faiss/gpu/utils/ThrustPolicy.cuh>
+ #include <thrust/fill.h>
+ #include <thrust/for_each.h>
+ #include <algorithm>
+@@ -287,13 +287,13 @@
+     // If we're querying against a 0 sized set, just return empty results
+     if (centroids.numElements() == 0) {
+         thrust::fill(
+-                thrust::cuda::par.on(stream),
++                FAISS_THRUST_PAR.on(stream),
+                 outDistances.data(),
+                 outDistances.end(),
+                 Limits<float>::getMax());
+ 
+         thrust::fill(
+-                thrust::cuda::par.on(stream),
++                FAISS_THRUST_PAR.on(stream),
+                 outIndices.data(),
+                 outIndices.end(),
+                 -1);
+--- a/faiss/gpu/impl/IVFUtils.cu
++++ b/faiss/gpu/impl/IVFUtils.cu
+@@ -7,7 +7,7 @@
+ 
+ #include <faiss/gpu/utils/DeviceUtils.h>
+ #include <faiss/gpu/utils/StaticUtils.h>
+-#include <thrust/execution_policy.h>
++#include <faiss/gpu/utils/ThrustPolicy.cuh>
+ #include <thrust/scan.h>
+ #include <faiss/gpu/impl/IVFUtils.cuh>
+ #include <faiss/gpu/utils/Tensor.cuh>
+@@ -178,7 +178,7 @@
+             res, stream, thrustMem.data(), thrustMem.getSizeInBytes());
+ 
+     thrust::inclusive_scan(
+-            thrust::cuda::par(alloc).on(stream),
++            FAISS_THRUST_PAR(alloc).on(stream),
+             prefixSumOffsets.data(),
+             prefixSumOffsets.data() + totalSize,
+             prefixSumOffsets.data());
+--- a/faiss/gpu/impl/PQCodeLoad.cuh
++++ b/faiss/gpu/impl/PQCodeLoad.cuh
+@@ -47,7 +47,25 @@
+     return getBitfield(v, pos, width);
+ }
+ 
+-#ifdef USE_AMD_ROCM
++#if defined(FAISS_USE_MACA)
++
++template <int NumSubQuantizers>
++struct LoadCode32 {
++    static inline __device__ void load(
++            unsigned int* code32, const uint8_t* p, int offset) {
++        p += static_cast<size_t>(offset) * NumSubQuantizers;
++        // Codes may be byte-aligned only. Preserve packed little-endian words.
++        for (int word = 0; word < (NumSubQuantizers + 3) / 4; ++word) {
++            unsigned value = 0;
++            for (int byte = 0; byte < 4 && 4 * word + byte < NumSubQuantizers; ++byte) {
++                value |= unsigned(p[4 * word + byte]) << (8 * byte);
++            }
++            code32[word] = value;
++        }
++    }
++};
++
++#elif defined(USE_AMD_ROCM)
+ 
+ template <int NumSubQuantizers>
+ struct LoadCode32 {};
+--- a/faiss/gpu/utils/ConversionOperators.cuh
++++ b/faiss/gpu/utils/ConversionOperators.cuh
+@@ -12,7 +12,7 @@
+ #include <faiss/gpu/utils/Float16.cuh>
+ 
+ #include <cuda.h>
+-#include <thrust/execution_policy.h>
++#include <faiss/gpu/utils/ThrustPolicy.cuh>
+ #include <thrust/transform.h>
+ 
+ namespace faiss {
+@@ -117,7 +117,7 @@
+ template <typename From, typename To>
+ void runConvert(const From* in, To* out, size_t num, cudaStream_t stream) {
+     thrust::transform(
+-            thrust::cuda::par.on(stream),
++            FAISS_THRUST_PAR.on(stream),
+             in,
+             in + num,
+             out,
+--- a/faiss/gpu/utils/DeviceUtils.cu
++++ b/faiss/gpu/utils/DeviceUtils.cu
+@@ -384,7 +384,12 @@
+ 
+ int getWarpSize(int device) {
+     const auto& prop = getDeviceProperties(device);
++#if defined(FAISS_USE_MACA)
++    FAISS_ASSERT_FMT(prop.warpSize == 64, "Unexpected MACA wave size %d", prop.warpSize);
++    return 32; // Match the device-side layout in DeviceDefs.cuh.
++#else
+     return prop.warpSize;
++#endif
+ }
+ 
+ int getWarpSizeCurrentDevice() {
+--- a/faiss/gpu/utils/DeviceVector.cuh
++++ b/faiss/gpu/utils/DeviceVector.cuh
+@@ -12,7 +12,7 @@
+ #include <faiss/gpu/utils/DeviceUtils.h>
+ #include <faiss/gpu/utils/StaticUtils.h>
+ #include <faiss/impl/FaissAssert.h>
+-#include <thrust/execution_policy.h>
++#include <faiss/gpu/utils/ThrustPolicy.cuh>
+ #include <thrust/fill.h>
+ #include <algorithm>
+ #include <vector>
+@@ -147,7 +147,7 @@
+     void setAll(const T& value, cudaStream_t stream) {
+         if (num_ > 0) {
+             thrust::fill(
+-                    thrust::cuda::par.on(stream), data(), data() + num_, value);
++                    FAISS_THRUST_PAR.on(stream), data(), data() + num_, value);
+         }
+     }
+ 
+--- a/faiss/gpu/utils/LoadStoreOperators.cuh
++++ b/faiss/gpu/utils/LoadStoreOperators.cuh
+@@ -23,7 +23,7 @@
+ namespace faiss {
+ namespace gpu {
+ 
+-#ifdef USE_AMD_ROCM
++#if defined(USE_AMD_ROCM) || defined(FAISS_USE_MACA)
+ 
+ template <typename T>
+ struct LoadStore {
+--- a/faiss/gpu/utils/PtxUtils.cuh
++++ b/faiss/gpu/utils/PtxUtils.cuh
+@@ -15,7 +15,42 @@
+ namespace faiss {
+ namespace gpu {
+ 
+-#ifdef USE_AMD_ROCM
++#if defined(FAISS_USE_MACA)
++
++template <typename UInt>
++__device__ __forceinline__ UInt getBitfield(UInt value, int pos, int len) {
++    const int bits = sizeof(UInt) * 8;
++    pos &= 0xff;
++    len &= 0xff;
++    if (pos >= bits || len == 0) {
++        return 0;
++    }
++    const UInt shifted = value >> pos;
++    return len >= bits ? shifted : shifted & ((UInt(1) << len) - 1);
++}
++
++#define GET_BITFIELD_U32(OUT, VAL, POS, LEN) \
++    do { OUT = getBitfield(uint32_t(VAL), POS, LEN); } while (0)
++#define GET_BITFIELD_U64(OUT, VAL, POS, LEN) \
++    do { OUT = getBitfield(uint64_t(VAL), POS, LEN); } while (0)
++
++__device__ __forceinline__ unsigned int setBitfield(
++        unsigned int val, unsigned int toInsert, int pos, int len) {
++    pos &= 0xff;
++    len &= 0xff;
++    if (pos >= 32 || len == 0) {
++        return val;
++    }
++    const unsigned mask = len >= 32 ? ~0u : (1u << len) - 1;
++    return (val & ~(mask << pos)) | ((toInsert & mask) << pos);
++}
++
++__device__ __forceinline__ int getLaneId() {
++    // FAISS uses logical 32-thread groups on the C500's 64-lane wave.
++    return ::__lane_id() & 31;
++}
++
++#elif defined(USE_AMD_ROCM)
+ 
+ #define GET_BITFIELD_U32(OUT, VAL, POS, LEN)        \
+     do {                                            \
+--- /dev/null
++++ b/faiss/gpu/utils/ThrustPolicy.cuh
+@@ -0,0 +1,19 @@
++/*
++ * Copyright (c) Meta Platforms, Inc. and affiliates.
++ *
++ * This source code is licensed under the MIT license found in the
++ * LICENSE file in the root directory of this source tree.
++ */
++
++#pragma once
++
++#include <thrust/execution_policy.h>
++
++#if defined(FAISS_USE_MACA)
++#include <thrust/system/mc/execution_policy.h>
++#define FAISS_THRUST_PAR thrust::mc::par
++#elif defined(USE_AMD_ROCM)
++#define FAISS_THRUST_PAR thrust::hip::par
++#else
++#define FAISS_THRUST_PAR thrust::cuda::par
++#endif

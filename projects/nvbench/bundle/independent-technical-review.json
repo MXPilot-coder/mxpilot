@@ -1,0 +1,45 @@
+{
+  "decision": "pass",
+  "category": "scoped CUDA-to-MACA technical migration",
+  "evidence_level": "E2: native C500 execution and physical clean-path replay, reviewed from supplied evidence. This is not a blinded benchmark or evidence of a separate independent operator.",
+  "value_score": 67.5,
+  "min_dimension": 2,
+  "dimensions": {
+    "user_workload": {
+      "score": 2,
+      "evidence": "Representative NVBench functionality runs through its actual library and native runner: device discovery, event timing, 4096-byte and 64-MiB device copies, and JSON/CSV reporting. The upstream throughput example also executes. Named downstream users and adoption are not established."
+    },
+    "maca_gap": {
+      "score": 4,
+      "evidence": "Recorded failures establish actual MACA incompatibilities: the CUDA filesystem configuration probe cannot link, and timestamps_kernel.cu fails on an NVIDIA assembly constraint. Substantive patches change compiler probing and remove unsupported frequency sampling while retaining event timing and explicitly rejecting unsupported throttle settings."
+    },
+    "deliverable": {
+      "score": 3,
+      "evidence": "Pinned upstream source and dependency archives produce libnvbench.so and downstream executables linked to that library and libmcruntime.so. Native reports show complete byte parity, positive event timings, and matching JSON/CSV results. Invalid-device, invalid-throttle, and deliberate-corruption controls pass. Final publication packaging remains outside this acceptance."
+    },
+    "reuse": {
+      "score": 2,
+      "evidence": "Build, runtime, and evaluation scripts support reconstruction and replay. Separate builds 08/09 and runs 02/03 support physical clean-path reproducibility with matching source and patch identities. Portability is limited by fixed environment paths and the externally supplied consumer.CMakeLists.txt, whose contents and hash are absent."
+    },
+    "maintainability": {
+      "score": 2,
+      "evidence": "MACA behavior is conditionally isolated, unsupported throttle requests fail explicitly, and automated validation covers reports and corruption. Remaining limitations include the custom filesystem probe, environment-specific scripts, and no supplied regression evidence for the original CUDA configuration."
+    }
+  },
+  "blockers": [],
+  "plan_file_sha256": "f85b7233374d2057be27b331161f2a8b22234ae0797a1a6f297bd44d7ac05d22",
+  "patches_sha256": {
+    "maca-filesystem.patch": "b798eff96836e80f0bf58b0280fab552a74127ca0c66f078457812b5b2083156",
+    "maca-clock.patch": "4c27ed7519e2e214c5954cc2818d1e8c813106346c1efb4987d76ede35a91790"
+  },
+  "scope": {
+    "upstream_commit": "ee1dbedefbf892a63244b9fa17b5c06d61188d96",
+    "environment": "One MetaX C500, MACA 3.3.0.15, xcore1000",
+    "accepted": "NVBench core/library integration, device discovery, GPU-event timing, deterministic device-copy correctness at two sizes, JSON/CSV reporting, negative controls, and physical clean-path replay.",
+    "scoring": "Sum of score/4 multiplied by weights 25/25/20/15/15; 67.5 exceeds the inclusive 60 threshold and every dimension is at least 2.",
+    "timing_limits": "Manual event references share the device, runtime, stream, and copy operation. Differences are observations, not calibrated timing accuracy: approximately 18–19% for 4096 bytes and within 0.7% for 64 MiB.",
+    "corruption_semantics": "Corrupted cases retain preliminary timing summaries in JSON but are marked skipped; CSV contains no successful timing rows. Consumers must honor skipped status.",
+    "excluded": "NVML, CUPTI, measured SM clock-rate telemetry, Intel/NVIDIA comparisons, broader NVBench compatibility, and blinded benchmarking.",
+    "publication": "Final publication bundle and anonymous public default-branch readback remain pending. This technical pass does not establish publication or increase the verified project count."
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "project": "deformable-detr",
+  "source": {
+    "repository_url": "https://github.com/fundamentalvision/Deformable-DETR",
+    "commit": "11169a60c33333af00a4849f1808023eba96a931",
+    "license": "Apache-2.0"
+  },
+  "archive_sha256": "a6ee7f97dd241b67cf462d2a43550ff9782ab0128c205a185eccbc6ebfefc3db",
+  "after": {
+    "stock": {
+      "util/misc.py": "a59160a600005dad56a9f575e65037f3b0d9771a9a55184d46ed3df2640cf1e2",
+      "models/ops/functions/ms_deform_attn_func.py": "dd9906037ce7dc45b9ef6f39d4934bb4dddefc3e09049024496827714b6738bc",
+      "models/ops/modules/ms_deform_attn.py": "1a093690d4fd1cb50aadba936f3450b54f7919dbed7dc68410a1ee622a40e408"
+    },
+    "candidate": {
+      "util/misc.py": "ead73c0c13cd5b48d1271eadff94c26ec0820fd876ff302b3a55a039e543d13f",
+      "models/ops/functions/ms_deform_attn_func.py": "37067c6f18374ca0f3950e4a644e73aab9ffa1f417e00faba4ccb7d2fd99d786",
+      "models/ops/modules/ms_deform_attn.py": "49c692e59abaf9fb97f712118d7c3deebe73cf8af81fcd3f4150131f33859732"
+    },
+    "imports": {
+      "util/misc.py": "ead73c0c13cd5b48d1271eadff94c26ec0820fd876ff302b3a55a039e543d13f",
+      "models/ops/functions/ms_deform_attn_func.py": "dd9906037ce7dc45b9ef6f39d4934bb4dddefc3e09049024496827714b6738bc",
+      "models/ops/modules/ms_deform_attn.py": "1a093690d4fd1cb50aadba936f3450b54f7919dbed7dc68410a1ee622a40e408"
+    }
+  },
+  "frames": {},
+  "evaluator": "evaluate.py",
+  "result": "results.json",
+  "command": "python3 -IB evaluate.py --run --archive upstream.tar.gz",
+  "entry": "judge.py",
+  "marker": "INDEPENDENT_OK",
+  "fixtures": [
+    {
+      "type": "seeded_python",
+      "path": "tests/holdout.py",
+      "sha256": "5719fd069c17068df5e756d131f6569eadfed4d7017bc30293aff0c58dbfe6d3"
+    },
+    {
+      "type": "seeded_python",
+      "path": "tests/regression.py",
+      "sha256": "7060ff5c057ced49c0e903dd5a838204294f27f55f81dd07234b7eb6eab608f3"
+    }
+  ],
+  "cases": [
+    {
+      "id": "b2-upstream",
+      "variant": "stock",
+      "driver": "regression",
+      "seed": 2812251,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对原版阻塞",
+      "en": "Confirm the original baseline failure",
+      "failure_contains": [
+        "_NewEmptyTensorOp"
+      ],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "b2-imports",
+      "variant": "imports",
+      "driver": "regression",
+      "seed": 2812251,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对只修导入时的预期失败",
+      "en": "Confirm the expected failure with imports fixed only",
+      "failure_contains": [
+        "MultiScaleDeformableAttention"
+      ],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "regression-1",
+      "variant": "candidate",
+      "driver": "regression",
+      "seed": 2812251,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "regression-2",
+      "variant": "candidate",
+      "driver": "regression",
+      "seed": 2812379,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "independent-1",
+      "variant": "candidate",
+      "driver": "holdout",
+      "seed": 2826073,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan",
+        "shifted reference",
+        "CPU branch",
+        "bad coordinates"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "independent-2",
+      "variant": "candidate",
+      "driver": "holdout",
+      "seed": 2827181,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan",
+        "shifted reference",
+        "CPU branch",
+        "bad coordinates"
+      ],
+      "require_over": false
+    }
+  ]
+}

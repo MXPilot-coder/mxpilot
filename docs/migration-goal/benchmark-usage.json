@@ -1,0 +1,171 @@
+[
+  {
+    "project": "sgl-project/sglang",
+    "run_id": "maca-goal-sglang-squad-20261202-a/qwen3-deterministic",
+    "source": "trials/goal-sglang-squad-20261202/run-01/qwen3-deterministic/evaluation.json",
+    "sha256": "ec53d8d9806ce0ada5acff1d34b871048037db692aaac3e327093c4a5c3ed937",
+    "scope": "Serial and concurrent QA; recovery request excluded"
+  },
+  {
+    "project": "sgl-project/sglang",
+    "run_id": "maca-goal-sglang-squad-20261202-a/qwen25-deterministic",
+    "source": "trials/goal-sglang-squad-20261202/run-01/qwen25-deterministic/evaluation.json",
+    "sha256": "aaad8a96153da98c7d2381e8706371799265adff4f6f04d3328a0f0b874f2e5d",
+    "scope": "Serial and concurrent QA; recovery request excluded"
+  },
+  {
+    "project": "sgl-project/sglang",
+    "run_id": "maca-goal-sglang-squad-20261202-a/qwen3-normal",
+    "source": "trials/goal-sglang-squad-20261202/run-01/qwen3-normal/evaluation.json",
+    "sha256": "6750ffc1fd788f6aa930c8e26dbf495b52752cf7edd0850dd207e9e2c6f37d4e",
+    "scope": "Serial and concurrent QA; recovery request excluded"
+  },
+  {
+    "project": "modeltc/lightllm",
+    "run_id": "lightllm-http-smoke/attempt-01",
+    "source": "trials/migration-goal-lightllm/evaluation.json",
+    "sha256": "e7fa5bbb744b6665064950e77e1a7ca9776eeb5bae26c57f07b773f3a50cd051",
+    "scope": "Serial and concurrent HTTP smoke requests; recovery excluded",
+    "execution": {
+      "source": "trials/migration-goal-lightllm/status.json",
+      "sha256": "861a2197b6fec1d6d53e10e4d553561acadaad3b2ec795704248def233317820"
+    }
+  },
+  {
+    "project": "modeltc/lightllm",
+    "run_id": "lightllm-http-smoke/attempt-02",
+    "source": "trials/migration-goal-lightllm/evaluation-repeat.json",
+    "sha256": "e7fa5bbb744b6665064950e77e1a7ca9776eeb5bae26c57f07b773f3a50cd051",
+    "scope": "Serial and concurrent HTTP smoke requests; recovery excluded",
+    "execution": {
+      "source": "trials/migration-goal-lightllm/status-repeat.json",
+      "sha256": "79b050d93ceebbfe7fdb45c447cf8fc9f7384c4af03ac57018c78b37cab098e6"
+    }
+  },
+  {
+    "project": "modeltc/lightllm",
+    "run_id": "lightllm-squad-20261202-01",
+    "source": "trials/goal-lightllm-squad-20261202/run-01/evidence/evaluation.json",
+    "sha256": "9bc6afa5c4eb3bc77b9db328d6e3fd4cd6766853638f3f3f5ce65735e4d8cdae",
+    "scope": "Serial and concurrent QA; recovery request excluded"
+  },
+  {
+    "project": "modeltc/lightllm",
+    "run_id": "lightllm-squad-20261203-holdout-01",
+    "source": "trials/goal-lightllm-holdout-20261203/run-01/evidence/evaluation.json",
+    "sha256": "a4a28ddceb2a1a888df000de040e1b2970a41be32e1d1b60d2314d4203e87019",
+    "scope": "Serial and concurrent holdout QA; recovery request excluded"
+  },
+  {
+    "project": "ggml-org/llama.cpp",
+    "run_id": "llama-gguf-20261203-01/qwen",
+    "source": "trials/goal-llama-gguf-20261203/raw/llama-gguf/qwen-run-01/result/evaluation.json",
+    "sha256": "0a268c73d538ce05a9286b68b4f8d9369954df81c94b9c868f315a24fd90b289",
+    "mode": "cpu",
+    "scope": "Server-reported evaluated prompt and generated IDs from four QA rows, recovery and three cache requests. Invalid overflow probe is excluded."
+  },
+  {
+    "project": "ggml-org/llama.cpp",
+    "run_id": "llama-gguf-20261203-01/qwen",
+    "source": "trials/goal-llama-gguf-20261203/raw/llama-gguf/qwen-run-01/result/evaluation.json",
+    "sha256": "0a268c73d538ce05a9286b68b4f8d9369954df81c94b9c868f315a24fd90b289",
+    "mode": "c500",
+    "scope": "Server-reported evaluated prompt and generated IDs from four QA rows, recovery and three cache requests. Invalid overflow probe is excluded."
+  },
+  {
+    "project": "ggml-org/llama.cpp",
+    "run_id": "llama-gguf-20261203-02/qwen",
+    "source": "trials/goal-llama-gguf-20261203/raw/llama-gguf-noshift/qwen-run-01/result/evaluation.json",
+    "sha256": "0cb3a72a8c81654283c9370ad5b8880f0d071eff53383a76f8fc0e7c104b89df",
+    "mode": "cpu",
+    "scope": "Server-reported evaluated prompt and generated IDs from four QA rows, recovery and three cache requests. Invalid overflow probe is excluded."
+  },
+  {
+    "project": "ggml-org/llama.cpp",
+    "run_id": "llama-gguf-20261203-02/qwen",
+    "source": "trials/goal-llama-gguf-20261203/raw/llama-gguf-noshift/qwen-run-01/result/evaluation.json",
+    "sha256": "0cb3a72a8c81654283c9370ad5b8880f0d071eff53383a76f8fc0e7c104b89df",
+    "mode": "c500",
+    "scope": "Server-reported evaluated prompt and generated IDs from four QA rows, recovery and three cache requests. Invalid overflow probe is excluded."
+  },
+  {
+    "project": "ggml-org/llama.cpp",
+    "run_id": "llama-gguf-20261203-02/smol",
+    "source": "trials/goal-llama-gguf-20261203/raw/llama-gguf-noshift/smol-run-01/result/evaluation.json",
+    "sha256": "c3525eb2864f69742fbd0d1b19e40fb10fd302e1db1e488d0a8ab583eee62ca0",
+    "mode": "cpu",
+    "scope": "Server-reported evaluated prompt and generated IDs from four QA rows, recovery and three cache requests. Invalid overflow probe is excluded."
+  },
+  {
+    "project": "ggml-org/llama.cpp",
+    "run_id": "llama-gguf-20261203-02/smol",
+    "source": "trials/goal-llama-gguf-20261203/raw/llama-gguf-noshift/smol-run-01/result/evaluation.json",
+    "sha256": "c3525eb2864f69742fbd0d1b19e40fb10fd302e1db1e488d0a8ab583eee62ca0",
+    "mode": "c500",
+    "scope": "Server-reported evaluated prompt and generated IDs from four QA rows, recovery and three cache requests. Invalid overflow probe is excluded."
+  },
+  {
+    "project": "ggml-org/llama.cpp",
+    "run_id": "llama-gguf-holdout-20261203-01/qwen",
+    "source": "trials/goal-llama-gguf-20261203/raw/llama-gguf-holdout/run-01/qwen/evaluation.json",
+    "sha256": "b26b2b2503e49bfd92811ca67ed5bc13d72b980ce54fceb45782a19af74aa6ab",
+    "mode": "cpu",
+    "scope": "Server-reported evaluated prompt and generated IDs from four QA rows, recovery and three cache requests. Invalid overflow probe is excluded."
+  },
+  {
+    "project": "ggml-org/llama.cpp",
+    "run_id": "llama-gguf-holdout-20261203-01/qwen",
+    "source": "trials/goal-llama-gguf-20261203/raw/llama-gguf-holdout/run-01/qwen/evaluation.json",
+    "sha256": "b26b2b2503e49bfd92811ca67ed5bc13d72b980ce54fceb45782a19af74aa6ab",
+    "mode": "c500",
+    "scope": "Server-reported evaluated prompt and generated IDs from four QA rows, recovery and three cache requests. Invalid overflow probe is excluded. Reported C500-configured mode ran on CPU because no device dispatch was observed."
+  },
+  {
+    "project": "ggml-org/llama.cpp",
+    "run_id": "llama-gguf-holdout-20261203-01/smol",
+    "source": "trials/goal-llama-gguf-20261203/raw/llama-gguf-holdout/run-01/smol/evaluation.json",
+    "sha256": "cf984bad5b90f3e8b079f07f0a52793bab94b1445437a4e44d3e65f324d587a1",
+    "mode": "cpu",
+    "scope": "Server-reported evaluated prompt and generated IDs from four QA rows, recovery and three cache requests. Invalid overflow probe is excluded."
+  },
+  {
+    "project": "ggml-org/llama.cpp",
+    "run_id": "llama-gguf-holdout-20261203-01/smol",
+    "source": "trials/goal-llama-gguf-20261203/raw/llama-gguf-holdout/run-01/smol/evaluation.json",
+    "sha256": "cf984bad5b90f3e8b079f07f0a52793bab94b1445437a4e44d3e65f324d587a1",
+    "mode": "c500",
+    "scope": "Server-reported evaluated prompt and generated IDs from four QA rows, recovery and three cache requests. Invalid overflow probe is excluded. Reported C500-configured mode ran on CPU because no device dispatch was observed."
+  },
+  {
+    "project": "ggml-org/llama.cpp",
+    "run_id": "llama-gguf-holdout-20261203-02/qwen",
+    "source": "trials/goal-llama-gguf-20261203/raw/llama-gguf-guard/run-01/qwen/evaluation.json",
+    "sha256": "b1a19d7b11acaec6067a628fa329925cfe33ef87eac8ca61a24aaf5bb8fe2e1b",
+    "mode": "cpu",
+    "scope": "Server-reported evaluated prompt and generated IDs from four QA rows, recovery and three cache requests. Invalid overflow probe is excluded."
+  },
+  {
+    "project": "ggml-org/llama.cpp",
+    "run_id": "llama-gguf-holdout-20261203-02/qwen",
+    "source": "trials/goal-llama-gguf-20261203/raw/llama-gguf-guard/run-01/qwen/evaluation.json",
+    "sha256": "b1a19d7b11acaec6067a628fa329925cfe33ef87eac8ca61a24aaf5bb8fe2e1b",
+    "mode": "c500",
+    "scope": "Server-reported evaluated prompt and generated IDs from four QA rows, recovery and three cache requests. Invalid overflow probe is excluded."
+  },
+  {
+    "project": "ggml-org/llama.cpp",
+    "run_id": "llama-gguf-holdout-20261203-02/smol",
+    "source": "trials/goal-llama-gguf-20261203/raw/llama-gguf-guard/run-01/smol/evaluation.json",
+    "sha256": "520b4e9f452435b5a396df2bafd11afd7f0b839a6b9636d276750e042f49f738",
+    "mode": "cpu",
+    "scope": "Server-reported evaluated prompt and generated IDs from four QA rows, recovery and three cache requests. Invalid overflow probe is excluded."
+  },
+  {
+    "project": "ggml-org/llama.cpp",
+    "run_id": "llama-gguf-holdout-20261203-02/smol",
+    "source": "trials/goal-llama-gguf-20261203/raw/llama-gguf-guard/run-01/smol/evaluation.json",
+    "sha256": "520b4e9f452435b5a396df2bafd11afd7f0b839a6b9636d276750e042f49f738",
+    "mode": "c500",
+    "scope": "Server-reported evaluated prompt and generated IDs from four QA rows, recovery and three cache requests. Invalid overflow probe is excluded."
+  }
+]

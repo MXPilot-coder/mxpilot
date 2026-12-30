@@ -1,0 +1,99 @@
+--- a/models/llama_kivi.py
++++ b/models/llama_kivi.py
+@@ -7,13 +7,81 @@
+ from torch import nn
+ 
+ from quant.new_pack import triton_quantize_and_pack_along_last_dim
+-from quant.matmul import cuda_bmm_fA_qB_outer
++try:
++    from quant.matmul import cuda_bmm_fA_qB_outer
++except ModuleNotFoundError as exc:
++    if exc.name != 'kivi_gemv':
++        raise
++    from quant.new_pack import unpack_and_dequant_vcache
++
++    def cuda_bmm_fA_qB_outer(group_size, fA, qB, scales, zeros, bits):
++        # Both transposed keys and values are packed along the last axis.
++        if not fA.is_cuda or any(t.device != fA.device for t in (qB, scales, zeros)):
++            raise ValueError('Compressed cache multiplication requires one GPU')
++        if bits not in (2, 4) or qB.dtype != torch.int32:
++            raise ValueError('Expected an int32 packed 2-bit or 4-bit cache')
++        batch, heads, rows, inner = fA.shape
++        kv_heads = qB.shape[1]
++        if qB.shape[0] != batch or qB.shape[2] != inner or heads % kv_heads:
++            raise ValueError('Incompatible query and compressed cache shapes')
++        dense = unpack_and_dequant_vcache(
++            qB, scales.unsqueeze(-1), zeros.unsqueeze(-1), group_size, bits
++        )
++        # Group query heads sharing a KV head without duplicating the cache.
++        grouped = fA.reshape(batch, kv_heads, (heads // kv_heads) * rows, inner)
++        out = torch.matmul(grouped, dense.to(dtype=fA.dtype))
++        return out.reshape(batch, heads, rows, dense.shape[-1])
+ 
+ from transformers.models.llama.configuration_llama import *
+ from transformers.models.llama.modeling_llama import *
+ from transformers.modeling_attn_mask_utils import _prepare_4d_causal_attention_mask
+ 
++import inspect as _inspect
++from typing import Union
++from transformers import utils as _hf_utils
++from transformers.models.llama import modeling_llama as _llama
++from transformers.models.llama.modeling_llama import (
++    LlamaRotaryEmbedding, LlamaMLP, LlamaRMSNorm, repeat_kv,
++    apply_rotary_pos_emb,
++)
++from transformers.modeling_outputs import BaseModelOutputWithPast, CausalLMOutputWithPast
++
+ _CONFIG_FOR_DOC = "LlamaConfig"
++
++# Recent Transformers versions restrict wildcard exports and have retired
++# some of the legacy documentation helpers used by KIVI.
++def _prepend_docs(*sections):
++    def decorate(fn):
++        fn.__doc__ = ''.join(sections) + (fn.__doc__ or '')
++        return fn
++    return decorate
++
++
++def _return_docs(output_type, config_class):
++    def decorate(fn):
++        fn.__doc__ = (fn.__doc__ or '') + '\nReturns:\n    ' + output_type.__name__ + ' for ' + config_class + '.\n'
++        return fn
++    return decorate
++
++
++if 'add_start_docstrings_to_model_forward' not in globals():
++    add_start_docstrings_to_model_forward = getattr(
++        _hf_utils, 'add_start_docstrings_to_model_forward', _prepend_docs
++    )
++if 'replace_return_docstrings' not in globals():
++    replace_return_docstrings = getattr(_hf_utils, 'replace_return_docstrings', _return_docs)
++if 'LLAMA_INPUTS_DOCSTRING' not in globals():
++    LLAMA_INPUTS_DOCSTRING = getattr(
++        _llama, 'LLAMA_INPUTS_DOCSTRING',
++        'Llama inputs with optional attention mask, position IDs and KIVI cache.\n'
++    )
++
++# Newer RoPE APIs consume position_ids in LlamaRotaryEmbedding and
++# expose unsqueeze_dim as the fifth argument of apply_rotary_pos_emb.
++_rope_parameters = _inspect.signature(_llama.apply_rotary_pos_emb).parameters
++if 'position_ids' not in _rope_parameters and 'unsqueeze_dim' in _rope_parameters:
++    def apply_rotary_pos_emb(q, k, cos, sin, position_ids=None):
++        return _llama.apply_rotary_pos_emb(q, k, cos, sin)
+ 
+ 
+ class LlamaAttention_KIVI(nn.Module):
+--- a/quant/new_pack.py
++++ b/quant/new_pack.py
+@@ -216,6 +216,11 @@
+ 
+ def triton_quantize_and_pack_along_last_dim(data: torch.Tensor, group_size: int, bit: int):
+ 	assert len(data.shape) == 4
++	if data.is_cuda and 'metax' in torch.__version__.lower():
++		# MetaX Triton driver initialization can fail when committing its JIT cache.
++		# Transposed keys and values both use last-axis grouping and packing.
++		code, scale, mn = quant_and_pack_vcache(data.contiguous(), group_size, bit)
++		return code, scale.squeeze(-1), mn.squeeze(-1)
+ 	shape = data.shape
+ 	B, nh, D, T = shape
+ 	# ================== Get Scale & Zeros ===============

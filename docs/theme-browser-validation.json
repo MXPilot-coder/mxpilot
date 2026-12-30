@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "offline HTML",
+    "served HTML",
+    "native before/after toggle",
+    "theme JSON download",
+    "workbench entry",
+    "mobile layout",
+    "no document overflow",
+    "no JavaScript errors"
+  ]
+}

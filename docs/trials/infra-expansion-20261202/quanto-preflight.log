@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/data/mxpilot/maca-infra-expansion-20261202-a/quanto-preflight.py", line 41, in <module>
+    raise SystemExit(main(*sys.argv[1:]))
+  File "/data/mxpilot/maca-infra-expansion-20261202-a/quanto-preflight.py", line 26, in main
+    result = torch.ops.quanto.unpack(packed, bits)
+  File "/opt/conda/lib/python3.10/site-packages/torch/_ops.py", line 1243, in __call__
+    return self._op(*args, **kwargs)
+  File "/data/mxpilot/maca-infra-expansion-20261202-a/quanto/original/optimum/quanto/library/extensions/cuda/__init__.py", line 79, in unpack_cuda
+    return ext.lib.unpack(t, bits)
+  File "/data/mxpilot/maca-infra-expansion-20261202-a/quanto/original/optimum/quanto/library/extensions/extension.py", line 44, in lib
+    self._lib = load(
+  File "/opt/conda/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1779, in load
+    return _jit_compile(
+  File "/opt/conda/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 2262, in _jit_compile
+    return _import_module_from_library(name, build_directory, is_python_module)
+  File "/opt/conda/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 2734, in _import_module_from_library
+    module = importlib.util.module_from_spec(spec)
+  File "<frozen importlib._bootstrap>", line 571, in module_from_spec
+  File "<frozen importlib._bootstrap_external>", line 1176, in create_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+ImportError: /data/mxpilot/maca-infra-expansion-20261202-a/quanto/original/optimum/quanto/library/extensions/cuda/build/quanto_cuda.so: cannot open shared object file: No such file or directory

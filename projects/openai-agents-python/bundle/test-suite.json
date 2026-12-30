@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository_url": "https://github.com/openai/openai-agents-python",
+    "commit": "a450c21bfe642eff8383eda807ce5c402eb7792e",
+    "license": "MIT"
+  },
+  "evaluator": "evaluate_harness.py",
+  "result": "evaluation.json",
+  "command": "python download_model.py ./model\nbash install-harness.sh.txt ./runtime openai-agents python\nMACA_HOME=/opt/maca MACA_PATH=/opt/maca HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONPATH=\"$PWD/runtime/packages\" python evaluate_harness.py --project openai-agents --model-dir ./model --out ./trial",
+  "fixtures": [
+    {
+      "type": "pinned model",
+      "path": "model-manifest.json"
+    },
+    {
+      "type": "fixed test inputs",
+      "path": "evaluate_harness.py"
+    }
+  ],
+  "cases": [
+    {
+      "id": "chat",
+      "en": "Return the expected arithmetic result from the model.",
+      "zh": "模型返回预期的算术结果。"
+    },
+    {
+      "id": "usage",
+      "en": "Verify observed token usage.",
+      "zh": "核验实测 token 用量。"
+    },
+    {
+      "id": "trace",
+      "en": "Retain the model turn in the harness run.",
+      "zh": "Harness 记录本次模型调用。"
+    },
+    {
+      "id": "gpu_execution",
+      "en": "Verify that mx-smi reports VRAM for the engine's PID.",
+      "zh": "通过 mx-smi 核验本次推理进程的显存用量。"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-11-18T06:01:22.936Z",
+  "scope": "read_only_source_metadata_preview",
+  "transport": "production_https_with_public_dns_validation_and_address_pinning",
+  "persisted_source_items": 0,
+  "temporary_directory_file_count": 0,
+  "remote_execution": false,
+  "results": [
+    {
+      "name": "GitHub CUDA samples",
+      "input": "https://github.com/NVIDIA/cuda-samples",
+      "status": "verified",
+      "title": "NVIDIA/cuda-samples",
+      "provider": "github",
+      "commit": "0ec046d5e99d7214cc8e9fbac2cc1e66f3019878",
+      "license": "NOASSERTION",
+      "authors": [],
+      "doi": null,
+      "arxiv_id": null,
+      "provenance": {
+        "fetched_at": "2026-11-18T06:01:30.803Z",
+        "metadata_source": "github",
+        "url": "https://api.github.com/repos/NVIDIA/cuda-samples",
+        "check_result": "metadata_verified"
+      },
+      "warnings": [],
+      "execution_authorized": false,
+      "duration_ms": 7866
+    },
+    {
+      "name": "arXiv FlashAttention",
+      "input": "arxiv:2205.14135",
+      "status": "pending_metadata",
+      "title": null,
+      "provider": "arxiv",
+      "commit": null,
+      "license": null,
+      "authors": [],
+      "doi": null,
+      "arxiv_id": "2205.14135",
+      "provenance": {
+        "fetched_at": "2026-11-18T06:01:34.951Z",
+        "metadata_source": "arxiv",
+        "url": "https://arxiv.org/abs/2205.14135",
+        "check_result": "metadata_unavailable"
+      },
+      "warnings": [
+        "暂未取得可核实的来源元数据；标题、许可证与提交版本保持未知。"
+      ],
+      "execution_authorized": false,
+      "duration_ms": 12011
+    },
+    {
+      "name": "DataCite arXiv DOI",
+      "input": "10.48550/arXiv.2205.14135",
+      "status": "verified",
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+      "provider": "doi",
+      "commit": null,
+      "license": null,
+      "authors": [
+        "Dao, Tri",
+        "Fu, Daniel Y.",
+        "Ermon, Stefano",
+        "Rudra, Atri",
+        "Ré, Christopher"
+      ],
+      "doi": "10.48550/arxiv.2205.14135",
+      "arxiv_id": null,
+      "provenance": {
+        "fetched_at": "2026-11-18T06:01:27.203Z",
+        "metadata_source": "doi",
+        "url": "https://api.datacite.org/dois/10.48550%2Farxiv.2205.14135",
+        "check_result": "metadata_verified"
+      },
+      "warnings": [],
+      "execution_authorized": false,
+      "duration_ms": 4263
+    }
+  ],
+  "limitations": [
+    "Retrieved metadata verifies source response identity only; it is not a CUDA compatibility, license audit, or migration result.",
+    "Pending metadata and errors are reported as observed, without promoting them to verified."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "decision": "pass",
+  "patch_sha256": "8bf7781a0ededb1ea4bc43c240723680ced3ae77d60ba3ac631c6e4a51add3d6",
+  "reviewed_files": {
+    "LICENSE": "f71078ee8aaa3d5670488756f1993b9de3ae64c9546a0232ebbbdd595c5375d7",
+    "evaluate_structured.py": "a682fb33edd122174dba98d2eba755617c2f25e4ed472c8ba792b82cc27ded48",
+    "install-decode.sh.txt": "2b50d09dacd6b336008b3da0be303c9183957aa4c662d70c86c428a290d132fc",
+    "model-manifest.json": "e4ba6f57237be2ca5ba206dcd27218c498cdccc59b253e7ec5f977864960fa9d",
+    "download_model.py": "6dc6a97370fff27a3c01741c79d30c1342b82a249ae72d8ff97420ff8a9362a6",
+    "run_trial.py": "a865cc29eae1a7b3157e5909c20e1f09bc9e1e0e455705069cfd18412d5c2832",
+    "evaluate.py": "8854255ffe766f8a4945c30e0addef82515f4b8b006a609d1c0d160ca59756a6"
+  }
+}

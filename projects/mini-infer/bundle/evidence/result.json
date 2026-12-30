@@ -1,0 +1,52 @@
+{
+  "project": "mini-infer",
+  "device": "GPU#0    MXC500      0000:d4:00.0   Available",
+  "sdk": "Version:3.8.4.9",
+  "framework": [
+    "3.12.11",
+    "2.10.0+metax3.8.4.1"
+  ],
+  "source_archive_sha256": "86325db019b3b24e3a60392e67e138a70c7497e52d5e7ebed4262726d7092ad9",
+  "source_files": {
+    "mini_infer/modeling/__init__.py": "f9f70fba76ff8b02cac4be8cdb272df0a6fc61b07eb806aa0e344807780a8632",
+    "mini_infer/runtime/pd_worker.py": "5cd0ecf21370543719226900beaf7712ecb32e9c6a5627a93d8b99b246943c4e"
+  },
+  "inputs": {
+    "LICENSE": "df122cb9e5956bc68e269e5d8153a90d4285eb1126eb1e75dee46c1c255a4adc",
+    "evaluate.py": "744dbc1f13f6b57e2c17594f1b56a91ceab6cc646a540c44943cafc6a264ab87",
+    "mini-cache.patch": "8dd9bf60fca8b85de81fdd74720210bb113365784390d193abeff8120f71ae4c",
+    "mini-holdout.json": "d2dca2bdd81998d2054bbe531541e1c4ebdfd8c9af1366b702964571b25d2098",
+    "mini-import.patch": "4bbf1f20e87c4299d727813be1dbf6b3cf314b9cde39dd7d1988e25e36c9e543",
+    "stock-inference-v4.py": "1594684f3ce3f9a376cf2680e2e76b84e77dea2baa9d3b171087a8909ae6d91d"
+  },
+  "stages": {
+    "candidate": {
+      "exit_code": 0,
+      "log_sha256": "db329453ab4cd78dd25defa71834558ed8d3bc8f4580c168f033fc06c534287a",
+      "result_sha256": "9f242abb8db1f92310546ec5eadb741bc3189819fb1f3a829f37a827dd60965c"
+    },
+    "patch-off": {
+      "exit_code": 1,
+      "log_sha256": "d4e1c6e00389379c367bfe6d3ba58e3d99a7c0a1fe08c20b11949cfe30c6eb0d",
+      "result_sha256": "b3c9cb3c58d5b160459f09a5f805c73baf862234974293632b97ca49d32ef8a3"
+    }
+  },
+  "checks": {
+    "two_workers_on_device": {
+      "passed": true
+    },
+    "matching_texts": {
+      "passed": true
+    },
+    "positive_stage_times": {
+      "passed": true
+    },
+    "repeat_request": {
+      "passed": true
+    },
+    "patch_off": {
+      "passed": true
+    }
+  },
+  "passed": true
+}

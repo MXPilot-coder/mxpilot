@@ -1,0 +1,44 @@
+# Command Line
+
+```
+/data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-copy-04/copy-benchmark --stopping-criterion sample-count --min-samples 16 --target-samples 16 --timeout 6 --skip-time 0 --devices 0 --json /data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-copy-04/positive/result.json --csv /data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-copy-04/positive/result.csv
+```
+
+# Devices
+
+## [0] `MetaX C500`
+* SM Version: 800 (PTX Version: 100)
+* Number of SMs: 104
+* SM Default Clock Rate: 1600 MHz
+* Global Memory: 63628 MiB Free / 65120 MiB Total
+* Global Memory Bus Peak: 1843 GB/sec (4096-bit DDR @1800MHz)
+* Max Shared Memory: 64 KiB/SM, 64 KiB/Block
+* L2 Cache Size: 8192 KiB
+* Maximum Active Blocks: 16/SM
+* Maximum Active Threads: 2048/SM, 1024/Block
+* Available Registers: 131072/SM, 131072/Block
+* ECC Enabled: Yes
+
+# Log
+
+```
+Run:  [1/2] copy_benchmark [Device=0 Bytes=4096]
+Pass: Cold: 0.017792ms GPU, 0.044175ms CPU, 0.00s total GPU, 0.00s total wall, 16x 
+copy_check phase=nvbench bytes=4096 mismatches=0
+copy_check phase=manual bytes=4096 mismatches=0 samples=16 manual_mean_ms=0.0148640002
+Run:  [2/2] copy_benchmark [Device=0 Bytes=67108864]
+Pass: Cold: 0.139200ms GPU, 0.165003ms CPU, 0.00s total GPU, 0.00s total wall, 16x 
+copy_check phase=nvbench bytes=67108864 mismatches=0
+copy_check phase=manual bytes=67108864 mismatches=0 samples=16 manual_mean_ms=0.141215999
+```
+
+# Benchmark Results
+
+## copy_benchmark
+
+### [0] MetaX C500
+
+|  Bytes   | Read Bytes | Written Bytes | Samples |  CPU Time  | Noise |  GPU Time  | Noise | GlobalMem BW | BWUtil |
+|----------|------------|---------------|---------|------------|-------|------------|-------|--------------|--------|
+|     4096 |  4.000 KiB |     4.000 KiB |     16x |  44.175 us | 4.34% |  17.792 us | 1.49% | 460.432 MB/s |  0.02% |
+| 67108864 | 64.000 MiB |    64.000 MiB |     16x | 165.003 us | 1.26% | 139.200 us | 1.36% | 964.208 GB/s | 52.31% |

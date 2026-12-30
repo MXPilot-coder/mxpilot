@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "project": "kivi",
+  "source": {
+    "repository_url": "https://github.com/jy-yuan/KIVI",
+    "commit": "876b4d2d08e3b1d5f70d0969c299d8c7c42ddfb6",
+    "license": "MIT"
+  },
+  "archive_sha256": "caa633031fda3f4add1a1b4f41da5815cc5a91e500c9b19230bbcf200457ac37",
+  "after": {
+    "stock": {
+      "models/llama_kivi.py": "67ca858604a460fcafae018d97c5e420841b1ea7dcce522daf554e2df3af68f1",
+      "quant/new_pack.py": "3678af0e34a0ba18e5d80a4128acf11d4070667c800a15540a16d07253a4f75e"
+    },
+    "candidate": {
+      "models/llama_kivi.py": "d049cd8188ef6e9c49a210a0ed887d78bbfd217a94497395467fc671a1fbaef7",
+      "quant/new_pack.py": "8438a7d6354032c6118d166b0dea185ce878dc1b82cd5a7a8f049f48a4020163"
+    }
+  },
+  "frames": {},
+  "evaluator": "evaluate.py",
+  "result": "results.json",
+  "command": "python3 -IB evaluate.py --run --archive upstream.tar.gz",
+  "entry": "verify.py",
+  "marker": "ACCEPTANCE_CHECKS_OK",
+  "fixtures": [
+    {
+      "type": "seeded_python",
+      "path": "tests/case.py",
+      "sha256": "96ed34d01cb360edd5520067b1a07aee48a373ffdf57805743b13db2b499d0ad"
+    }
+  ],
+  "cases": [
+    {
+      "id": "stock",
+      "variant": "stock",
+      "driver": "paired",
+      "seed": 231219,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对原版阻塞",
+      "en": "Confirm the original baseline failure",
+      "failure_contains": [
+        "ModuleNotFoundError: No module named 'kivi_gemv'"
+      ],
+      "reject": [],
+      "require_over": false
+    },
+    {
+      "id": "patched",
+      "variant": "candidate",
+      "driver": "paired",
+      "seed": 231219,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [],
+      "require_over": false
+    }
+  ]
+}

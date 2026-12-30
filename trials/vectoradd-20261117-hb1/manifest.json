@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "source_repository": "https://github.com/NVIDIA/cuda-samples",
+  "source_commit": "0ec046d5e99d7214cc8e9fbac2cc1e66f3019878",
+  "source_path": "cpp/0_Introduction/vectorAdd/vectorAdd.cu",
+  "source_git_blob": "b5392c3393955ccaf46beb3c95a11d475de838b8",
+  "remote_directory": "/data/mxpilot/trials/vectoradd-20261117-hb1",
+  "kind": "authorized_bounded_manual_migration_trial",
+  "automated_agent": false,
+  "container_digest": null,
+  "files": {
+    "vectorAdd.upstream.cu": {
+      "sha256": "e02d4a73913aff50976cd9ed5e54d57349b0361d01f80446ecebcd9c71cfc9ae",
+      "size_bytes": 4514
+    },
+    "vectorAdd.maca.cpp": {
+      "sha256": "55ad5aa62ba2dde99c8794aa514e0e8c55e613c780a5feaad1fadbc0d993ca55",
+      "size_bytes": 4604
+    },
+    "evaluator.cpp": {
+      "sha256": "7982f16cb6c3a642848137b6fca20cea20b3166ededeb07d0f4ddb9c6ccd4bea",
+      "size_bytes": 2086
+    }
+  },
+  "limits": {
+    "compile_timeout_seconds": 90,
+    "run_timeout_seconds": 30,
+    "cases": [
+      1,
+      255,
+      256,
+      257,
+      1024,
+      65537
+    ],
+    "max_abs_error": 1e-06
+  },
+  "performance": "not_measured",
+  "cuda_baseline": "not_available",
+  "publication": "not_requested"
+}

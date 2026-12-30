@@ -1,0 +1,189 @@
+{
+  "task_id": "ssh_5a211f50-e71d-4635-ac00-b5ba9e9fbbc1",
+  "batch_id": "maca-goal-sglang-squad-20261202-a",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "mode": "deterministic",
+  "plan_sha256": "f90e26900d120c5e74ec10f16bb5b526d7a10626ffdb2721898804f70a3885da",
+  "evaluator_sha256": "7cb5bcb91ae87f68e2efe36db956ad1aa29fd156043635e508d8df65befc759d",
+  "passed": true,
+  "checks": {
+    "gpu_worker": {
+      "passed": true
+    },
+    "answer_quality": {
+      "passed": true
+    },
+    "parallel_equivalence": {
+      "passed": true
+    },
+    "failure_and_recovery": {
+      "passed": true
+    }
+  },
+  "device": "MetaX C500",
+  "maca_version": "3.3.0.15",
+  "visible_vram_bytes": 68283269120,
+  "framework": "2.8.0+metax3.3.0.2",
+  "packages": {
+    "sglang": "0.5.7+maca3.3.0.15",
+    "sgl-kernel": "0.3.20+maca3.3.0.15.torch2.8.0",
+    "mcoplib": "0.3.0+maca3.3.0.15.torch2.8",
+    "torch": "2.8.0+metax3.3.0.2"
+  },
+  "serial": [
+    {
+      "id": "56be4db0acb8001400a502ec",
+      "text": "Denver Broncos",
+      "finish": "stop",
+      "input_tokens": 239,
+      "output_tokens": 3,
+      "exact_match": true
+    },
+    {
+      "id": "5733a5f54776f41900660f45",
+      "text": "Nobel Prize",
+      "finish": "stop",
+      "input_tokens": 372,
+      "output_tokens": 4,
+      "exact_match": true
+    },
+    {
+      "id": "56ddde6b9a695914005b962b",
+      "text": "Rollo",
+      "finish": "stop",
+      "input_tokens": 228,
+      "output_tokens": 3,
+      "exact_match": true
+    },
+    {
+      "id": "56df9ee138dc421700152109",
+      "text": "Thomas Edison",
+      "finish": "stop",
+      "input_tokens": 277,
+      "output_tokens": 3,
+      "exact_match": true
+    },
+    {
+      "id": "56e16182e3433e1400422e28",
+      "text": "Computational complexity theory",
+      "finish": "stop",
+      "input_tokens": 156,
+      "output_tokens": 5,
+      "exact_match": true
+    },
+    {
+      "id": "56e7477700c9c71400d76f23",
+      "text": "curriculum",
+      "finish": "stop",
+      "input_tokens": 386,
+      "output_tokens": 3,
+      "exact_match": true
+    },
+    {
+      "id": "56f7c651aef2371900625bf6",
+      "text": "18 February 1546",
+      "finish": "stop",
+      "input_tokens": 264,
+      "output_tokens": 9,
+      "exact_match": true
+    },
+    {
+      "id": "5705e26d75f01819005e76d4",
+      "text": "SoCal",
+      "finish": "stop",
+      "input_tokens": 290,
+      "output_tokens": 3,
+      "exact_match": true
+    }
+  ],
+  "parallel": [
+    {
+      "id": "56be4db0acb8001400a502ec",
+      "text": "Denver Broncos",
+      "finish": "stop",
+      "input_tokens": 239,
+      "output_tokens": 3,
+      "exact_match": true
+    },
+    {
+      "id": "5733a5f54776f41900660f45",
+      "text": "Nobel Prize",
+      "finish": "stop",
+      "input_tokens": 372,
+      "output_tokens": 4,
+      "exact_match": true
+    },
+    {
+      "id": "56ddde6b9a695914005b962b",
+      "text": "Rollo",
+      "finish": "stop",
+      "input_tokens": 228,
+      "output_tokens": 3,
+      "exact_match": true
+    },
+    {
+      "id": "56df9ee138dc421700152109",
+      "text": "Thomas Edison",
+      "finish": "stop",
+      "input_tokens": 277,
+      "output_tokens": 3,
+      "exact_match": true
+    },
+    {
+      "id": "56e16182e3433e1400422e28",
+      "text": "Computational complexity theory",
+      "finish": "stop",
+      "input_tokens": 156,
+      "output_tokens": 5,
+      "exact_match": true
+    },
+    {
+      "id": "56e7477700c9c71400d76f23",
+      "text": "curriculum",
+      "finish": "stop",
+      "input_tokens": 386,
+      "output_tokens": 3,
+      "exact_match": true
+    },
+    {
+      "id": "56f7c651aef2371900625bf6",
+      "text": "18 February 1546",
+      "finish": "stop",
+      "input_tokens": 264,
+      "output_tokens": 9,
+      "exact_match": true
+    },
+    {
+      "id": "5705e26d75f01819005e76d4",
+      "text": "SoCal",
+      "finish": "stop",
+      "input_tokens": 290,
+      "output_tokens": 3,
+      "exact_match": true
+    }
+  ],
+  "exact_match": 8,
+  "invalid": {
+    "status": 404,
+    "code": "model_not_found"
+  },
+  "recovery": {
+    "id": "56be4db0acb8001400a502ec",
+    "text": "Denver Broncos",
+    "finish": "stop",
+    "input_tokens": 239,
+    "output_tokens": 3,
+    "exact_match": true
+  },
+  "workers": [
+    {
+      "gpu_index": 0,
+      "process": "sglang::schedul",
+      "allocated_mib": 12932
+    }
+  ],
+  "observed_inference_tokens": {
+    "input_tokens": 4424,
+    "output_tokens": 66
+  }
+}

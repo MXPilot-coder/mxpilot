@@ -1,0 +1,66 @@
+{
+  "decision": "pass",
+  "category": "migration",
+  "evidence_level": "E2",
+  "value_score": 71.25,
+  "min_dimension": 2,
+  "dimensions": {
+    "user_workload": {
+      "score": 3,
+      "evidence": "Defined dense-vector retrieval tasks use real public datasets, exact-search assertions and a frozen approximate-search recall threshold. Production downstream adoption is not demonstrated."
+    },
+    "maca_gap": {
+      "score": 3,
+      "evidence": "Unmodified configuration fails to find the CUDA compiler. Build adaptation alone leaves 558 Flat and 251 exhaustive-IVF ranking errors on Optdigits despite zero returned-distance error. The vote probe and subsequent corrected searches support the logical-half voting diagnosis on C500."
+    },
+    "deliverable": {
+      "score": 3,
+      "evidence": "Two substantive source patches, portable build and acceptance scripts, frozen inputs, integer correctness checks, native kernel evidence and a successful fresh-source release replay establish a scoped executable migration."
+    },
+    "reuse": {
+      "score": 3,
+      "evidence": "The backend is exercised across three retrieval corpora, both IVF layouts and multiple selection capacities. The diagnosis and replay fixtures are reusable; other devices and index families remain unverified."
+    },
+    "maintainability": {
+      "score": 2,
+      "evidence": "Conditional changes are pinned to upstream commit and SDK, with reproducible commands, provenance and notices. Maintenance remains dependent on MACA 3.3.0.15, cu-bridge and its profiler; broader version compatibility is untested."
+    }
+  },
+  "blockers": [],
+  "manifest_sha256": "8f31175fde35f20076b7a57e0de0404ac00f7cb2d8e2fd9843a1adc86770666c",
+  "plan_sha256": "13339520c61090cb0da96a986d4673532f8c18886c0c78fc8878d16aecaf26a3",
+  "scope": {
+    "approval": "Approved for public publication as a scoped E2 functional migration. Publication completion and project counting are not yet established.",
+    "review_basis": "Supplied evidence only; no tools, modifications, independent execution or hash recomputation by this reviewer.",
+    "upstream": {
+      "project_id": "github.com/facebookresearch/faiss",
+      "commit": "e09c72d189af70cdad6015cdd84178c80c2ca77c"
+    },
+    "environment": "One MetaX C500, 64-lane physical wave, MACA SDK 3.3.0.15, xcore1000 cu-bridge, native FP32 squared L2, cuVS disabled.",
+    "original_defect": "The observed ranking defect belongs to the adapted MACA execution path; this evidence does not establish a defect on NVIDIA CUDA. Correct per-ID distances and high recall alone would have missed the incorrect exact rankings.",
+    "device_path_controls": "Completed native Flat selection and IVF scan events accompany accepted outputs. CPU-only output passes numerical correctness but is rejected by the GPU-path requirement. Corrupted-ID rejection checks result integrity. Noninterleaved IVF is a layout control, not an ablation isolating the vote-mask repair.",
+    "frozen_holdout": "Pendigits was independently designed after development and frozen before GPU execution. Its separate public data, 513 fixed queries, integer oracle, k=1/32/33 dispatch boundary and 256/513 batching provide a legitimate acceptance holdout. It is not a pre-development or secret dataset.",
+    "accepted_results": "All 18 native Pendigits configurations pass, covering 203148 returned positions with zero recorded shape, ID, duplicate, rank, distance or ordering failures. The existing Optdigits gates also pass, including exact ranking and the frozen approximate-search requirement.",
+    "repeatability": "The separate release replay freshly unpacks fixed upstream, applies the same two patches, rebuilds the fixture and repeats acceptance successfully. Earlier replay failures remain recorded. This supports functional repeatability, not statistical performance or long-duration stability.",
+    "migration_contribution": "Conditional build/device adaptations and the logical-half vote repair change native FAISS execution. This exceeds validation-only or generic-wrapper work. Existing-solution checks cover the inspected public vendor paths and SDK, not every possible private adaptation.",
+    "distribution": "Approval covers the supplied source, patches, scripts and evidence package with MIT notices and applicable dataset attribution retained. MACA SDK, cu-bridge and mcTracer are external prerequisites; no permission to redistribute their binaries is inferred.",
+    "audit_records": "Every case summary and selected rows/traces are public. Complete original holdout rows and traces are retained for audit, and scripts regenerate all rows; public excerpts are not represented as the complete raw archive.",
+    "baselines": {
+      "B1": "not_run; no NVIDIA comparison or relative performance claim",
+      "B2": "measured functional failures and same-device layout control; no isolated performance attribution",
+      "B3": "measured CPU exact and direct integer L2 references",
+      "B4": "not_run; replacement-index competitiveness remains unknown"
+    },
+    "remaining_limits": [
+      "No E3, CUDA performance parity, speedup, throughput, latency or production SLO claim.",
+      "No general acceptance of other hardware, SDKs, metrics, precisions, k values or index families.",
+      "Build changes affecting PQ, conversion and other unexercised paths are not functionally validated by these retrieval results."
+    ],
+    "publication_readback": {
+      "status": "pending",
+      "countable_now": false,
+      "required_after_publication": "Read back the public Gitlink default-branch commit, verify source, bilingual documentation and evaluation artifacts against the approved candidate, bind the release receipt to that commit, and complete canonical-upstream deduplication before counting."
+    }
+  },
+  "published_commit": "9fc19fb3954b75489b11eb382f2c235c283f7f4b"
+}

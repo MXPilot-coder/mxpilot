@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository_url": "https://github.com/psmarter/mini-infer",
+    "commit": "85a4bd2a2b40cf593bad325b8ea634f3e734c4a2",
+    "license": "MIT"
+  },
+  "evaluator": "evaluate.py",
+  "result": "evidence/result.json",
+  "command": "PATH=\"/opt/conda/bin:$PATH\" python3 evaluate.py mini-infer --source /path/to/pinned-upstream.tar.gz --model /path/to/Qwen3-0.6B --python /path/to/mcPyTorch/python --out ./replay --dependencies /path/to/pinned/overlays",
+  "fixtures": [
+    {
+      "type": "pinned_fixture",
+      "path": "mini-holdout.json"
+    }
+  ],
+  "cases": [
+    {
+      "id": "two_workers_on_device",
+      "en": "Both real workers are visible on the C500.",
+      "zh": "两个 Worker 都出现在 C500 遥测中。"
+    },
+    {
+      "id": "matching_texts",
+      "en": "All six held-out outputs exactly match same-card no-cache reference.",
+      "zh": "六条留出结果与同卡无缓存参考逐字一致。"
+    },
+    {
+      "id": "positive_stage_times",
+      "en": "Each measured prefill and decode stage records a positive duration.",
+      "zh": "每条请求的 Prefill 和 Decode 耗时均为正。"
+    },
+    {
+      "id": "repeat_request",
+      "en": "Repeat the first case and match its output.",
+      "zh": "重复第一条请求并得到相同输出。"
+    },
+    {
+      "id": "patch_off",
+      "en": "Disable the MACA cache patch and reproduce IndexError with no successful request.",
+      "zh": "关闭缓存补丁复现 IndexError，没有成功请求。"
+    }
+  ]
+}

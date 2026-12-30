@@ -1,0 +1,69 @@
+{
+  "project": "quanto",
+  "device": "GPU#0    MXC500      0000:d4:00.0   Available",
+  "sdk": "Version:3.8.4.9",
+  "framework": [
+    "3.12.11",
+    "2.10.0+metax3.8.4.1"
+  ],
+  "source_archive_sha256": "446d59ededda6cae27e7605788561edb3ab51a0962e36d27ec482d15a3af2b0d",
+  "source_files": {
+    "optimum/quanto/library/extensions/__init__.py": "7d33412468a445b4c98ebafce974841543ea143a272469f6440928fcd7e1cfb4",
+    "optimum/quanto/tensor/weights/qbits.py": "5e083b25cfc281a0758b018d3675218555642482bef9f54c7e0bd2f4b2cf76b5"
+  },
+  "inputs": {
+    "LICENSE": "c41d220d2a7516bc6ecbc0ccc958b35986b96dab0bf4bd041173772540bc93fa",
+    "evaluate.py": "744dbc1f13f6b57e2c17594f1b56a91ceab6cc646a540c44943cafc6a264ab87",
+    "holdout.json": "1792653f781fc028fdbbd1bb37f8eb333a83211ae05fb7a0a81d852d94da5ae3",
+    "independent.json": "9b52b49cd000aa70e1d8661457d69c4cf73d27fd71696a35ff455da5caa4c20e",
+    "original.json": "2407f19278ef76cdda4ec6e297ed3d756a5f5cb5f357b81545b4c385a1622ae1",
+    "quanto-maca.patch": "b8cbe0725897aa43710e8d2631bbf975348b1ae51358f27de4da7f670cef1702",
+    "quanto-model.py": "3b34e7f71c5562b767660a744b2e59a71e3fd5888f7ea39299e000cef88b3d01",
+    "quanto-unpack-corruption.py": "5499031c65f2b21ff07447400732ceea25f6bad6156cfcff74066640d7c5443c",
+    "quanto-unpack.py": "d59b3cbcfb0f39b9b53854ddb44740a40a579910ada4d103cec095a28a609375"
+  },
+  "stages": {
+    "stock-unpack": {
+      "exit_code": 1,
+      "log_sha256": "9fc7bd553f0ff23f29823e59febba96ba983525c2c04dfa5b409becb203e00dc"
+    },
+    "candidate-unpack": {
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result_sha256": "094668bac0b719f4e482e6ff0856aa1425e254adbed69e8a05beef92e94fc726"
+    },
+    "mutated-input": {
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result_sha256": "876df6fcab39f0d8fc13dbaa9c3b3349d4b66f18e194b96d391f20356e6b68a9"
+    },
+    "holdout": {
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result_sha256": "cec18f11bcb338807d26a04f6012de06749b8476350bbefd39bc76f42ddf439e"
+    },
+    "independent": {
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result_sha256": "002a7f0da22305d1edc5f2f23d0af25ff9fc711965d012c88ea175ce0e9ee2ab"
+    }
+  },
+  "checks": {
+    "stock_failure": {
+      "passed": true
+    },
+    "unpack_device": {
+      "passed": true
+    },
+    "mutated_bytes": {
+      "passed": true
+    },
+    "holdout": {
+      "passed": true
+    },
+    "independent": {
+      "passed": true
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,39 @@
+INFO 12-02 07:05:54 [cache_tensor_manager.py:17] USE_GPU_TENSOR_CACHE is On
+WARNING 12-02 07:05:54 [sgl_utils.py:14] sgl_kernel is not installed, you can't use the api of it.                    You can solve it by running `pip install sgl_kernel`.
+WARNING 12-02 07:05:54 [sgl_utils.py:29] sgl_kernel is not installed, or the installed version did not support fa3.         Try to upgrade it.
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/opt/conda/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/data/mxpilot/infra-wave-20261201-a/lightllm-v110/source/lightllm/server/api_server.py", line 8, in <module>
+    from .api_start import pd_master_start, normal_or_p_d_start, config_server_start
+  File "/data/mxpilot/infra-wave-20261201-a/lightllm-v110/source/lightllm/server/api_start.py", line 14, in <module>
+    from .detokenization.manager import start_detokenization_process
+  File "/data/mxpilot/infra-wave-20261201-a/lightllm-v110/source/lightllm/server/detokenization/manager.py", line 15, in <module>
+    from ..tokenizer import get_tokenizer
+  File "/data/mxpilot/infra-wave-20261201-a/lightllm-v110/source/lightllm/server/tokenizer.py", line 25, in <module>
+    from ..models.tarsier2.model import Tarsier2Tokenizer
+  File "/data/mxpilot/infra-wave-20261201-a/lightllm-v110/source/lightllm/models/__init__.py", line 1, in <module>
+    from lightllm.models.cohere.model import CohereTpPartModel
+  File "/data/mxpilot/infra-wave-20261201-a/lightllm-v110/source/lightllm/models/cohere/model.py", line 3, in <module>
+    from lightllm.common.basemodel.basemodel import TpPartBaseModel
+  File "/data/mxpilot/infra-wave-20261201-a/lightllm-v110/source/lightllm/common/basemodel/__init__.py", line 1, in <module>
+    from .layer_weights.base_layer_weight import BaseLayerWeight
+  File "/data/mxpilot/infra-wave-20261201-a/lightllm-v110/source/lightllm/common/basemodel/layer_weights/base_layer_weight.py", line 4, in <module>
+    from lightllm.common.basemodel.layer_weights.meta_weights import BaseWeight
+  File "/data/mxpilot/infra-wave-20261201-a/lightllm-v110/source/lightllm/common/basemodel/layer_weights/meta_weights/__init__.py", line 2, in <module>
+    from .mm_weight import (
+  File "/data/mxpilot/infra-wave-20261201-a/lightllm-v110/source/lightllm/common/basemodel/layer_weights/meta_weights/mm_weight/__init__.py", line 1, in <module>
+    from .mm_weight import (
+  File "/data/mxpilot/infra-wave-20261201-a/lightllm-v110/source/lightllm/common/basemodel/layer_weights/meta_weights/mm_weight/mm_weight.py", line 6, in <module>
+    from lightllm.common.quantization.quantize_method import QuantizationMethod
+  File "/data/mxpilot/infra-wave-20261201-a/lightllm-v110/source/lightllm/common/quantization/__init__.py", line 5, in <module>
+    from .w8a8_quant import *
+  File "/data/mxpilot/infra-wave-20261201-a/lightllm-v110/source/lightllm/common/quantization/w8a8_quant.py", line 7, in <module>
+    from lightllm.common.quantization.triton_quant.fp8.fp8w8a8_block_gemm_kernel import w8a8_block_fp8_matmul
+  File "/data/mxpilot/infra-wave-20261201-a/lightllm-v110/source/lightllm/common/quantization/triton_quant/fp8/fp8w8a8_block_gemm_kernel.py", line 10, in <module>
+    from lightllm.common.triton_utils.autotuner import autotune
+  File "/data/mxpilot/infra-wave-20261201-a/lightllm-v110/source/lightllm/common/triton_utils/autotuner.py", line 2, in <module>
+    import orjson
+ModuleNotFoundError: No module named 'orjson'

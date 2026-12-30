@@ -1,0 +1,25 @@
+{
+  "engine": "mini-infer",
+  "stage": "two_stock_workers",
+  "torch": "2.10.0+metax3.8.4.1",
+  "transformers": "4.57.3",
+  "model_files": {
+    "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd"
+  },
+  "accelerate": true,
+  "passed": false,
+  "fixture_sha256": "d2dca2bdd81998d2054bbe531541e1c4ebdfd8c9af1366b702964571b25d2098",
+  "device": "MetaX C500",
+  "worker_pids": [
+    243348,
+    243349
+  ],
+  "workers_seen_on_device": [
+    243348,
+    243349
+  ],
+  "error": "TimeoutError: 超时：已收到 0/6 个结果"
+}

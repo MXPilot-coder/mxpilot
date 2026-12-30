@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository_url": "https://github.com/ModelTC/lightllm",
+    "commit": "0f5d0ccf98b654e77fe9b0d9de81bda19cb907ad",
+    "license": "Apache-2.0"
+  },
+  "evaluator": "evaluate.py",
+  "result": "evaluation.json",
+  "command": "git clone https://github.com/ModelTC/lightllm.git source\ngit -C source checkout --detach 0f5d0ccf98b654e77fe9b0d9de81bda19cb907ad\n(cd source && git apply ../lightllm-prefill.patch ../lightllm-scatter-mask.patch)\n\"$MCPYTHON\" -m pip install --no-deps --target lightllm-deps \\\n    easydict==1.13 rpyc==5.3.1 plumbum==1.8.2 atomics==1.0.3 \\\n    librosa==0.11.0 audioread==3.0.1 joblib==1.4.2 pooch==1.8.2 lazy_loader==0.4 \\\n    scikit-learn==1.6.1 threadpoolctl==3.6.0 soundfile==0.13.1 soxr==0.5.0.post1 \\\n    orjson==3.11.2 gunicorn==23.0.0 ujson==5.10.0\nexport PATH=\"$PWD/lightllm-deps/bin:$(dirname \"$MCPYTHON\"):$PATH\"\nexport PYTHONPATH=\"$PWD/source:$PWD/lightllm-deps\"\nexport MACA_HOME=/opt/maca MACA_PATH=/opt/maca\nexport LD_LIBRARY_PATH=\"/opt/maca/lib:/opt/maca/lib64:${LD_LIBRARY_PATH:-}\"\nexport HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1\n\"$MCPYTHON\" evaluate.py --source source --model \"$MODEL_DIR\" --plan plan.json --out output",
+  "fixtures": [
+    {
+      "type": "pinned_qwen3_and_bilingual_prompts",
+      "path": "plan.json"
+    }
+  ],
+  "cases": [
+    {
+      "id": "gpu_worker",
+      "en": "The model loading PID appears as a LightLLM worker on C500.",
+      "zh": "模型加载 PID 与 C500 的 LightLLM 进程对应。"
+    },
+    {
+      "id": "serial_parallel_tokens",
+      "en": "Four exact eight-token sequences match between serial and two-request concurrency.",
+      "zh": "四条请求各 8 个生成 token，在串行和双并发模式下逐个一致。"
+    },
+    {
+      "id": "cpu_reference",
+      "en": "At least 95% of served token IDs appear in the CPU top three on the same prefix.",
+      "zh": "至少 95% 的服务输出 token 出现在同前缀的 CPU top-3。"
+    },
+    {
+      "id": "invalid_and_recover",
+      "en": "A negative output limit returns HTTP 4xx, then a valid replay retains its original tokens.",
+      "zh": "负数生成上限返回 HTTP 4xx，随后有效请求输出与原始结果一致。"
+    }
+  ]
+}

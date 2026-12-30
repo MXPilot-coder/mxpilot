@@ -1,0 +1,64 @@
+--- a/fake_quant/hadamard_utils.py
++++ b/fake_quant/hadamard_utils.py
+@@ -1,5 +1,10 @@
+ import torch, math
+-import fast_hadamard_transform
++try:
++    import fast_hadamard_transform
++except ModuleNotFoundError as exc:
++    if exc.name != 'fast_hadamard_transform':
++        raise
++    fast_hadamard_transform = None
+ # Adapted from https://github.com/Cornell-RelaxML/quip-sharp/blob/main/lib/utils/matmul_had.py
+ 
+ def get_hadK(n, transpose=False):
+@@ -91,6 +96,11 @@
+ 
+ def matmul_hadU_cuda(X, hadK, K):
+     n = X.shape[-1]
++    if fast_hadamard_transform is None:
++        if not X.is_cuda or K != 1 or not is_pow2(n):
++            raise NotImplementedError('The Torch Hadamard path requires a power-of-two GPU input and K=1')
++        # Reuse the normalized butterfly transform on the input device.
++        return matmul_hadU(X.contiguous())
+     if K == 1:
+         return fast_hadamard_transform.hadamard_transform(X.contiguous(), 1.0/torch.tensor(n).sqrt()) 
+     # if transpose:
+@@ -130,10 +140,10 @@
+         if output:
+             W_ = W_.t()
+             transposed_shape = W_.shape
+-            W_ = fast_hadamard_transform.hadamard_transform(
+-                W_.reshape(-1, transposed_shape[-1]//had_dim, had_dim), 
+-                scale=1/math.sqrt(had_dim)
+-                ).reshape(transposed_shape).t()
++            W_ = matmul_hadU_cuda(
++                W_.reshape(-1, transposed_shape[-1]//had_dim, had_dim),
++                None, 1
++            ).reshape(transposed_shape).t()
+         else:
+             raise NotImplementedError("Not implemented (or tested) yet!")
+             n = W_.shape[1]
+--- a/fake_quant/quant_utils.py
++++ b/fake_quant/quant_utils.py
+@@ -3,7 +3,6 @@
+ import torch
+ import utils
+ import hadamard_utils
+-import fast_hadamard_transform
+ 
+ def get_minq_maxq(bits, sym):
+     if sym:
+@@ -232,8 +231,10 @@
+                 
+             init_shape = x.shape
+             if self.K == 1:
+-                x = fast_hadamard_transform.hadamard_transform(x.reshape(-1, init_shape[-1]//self.had_dim, self.had_dim).transpose(1, 2),
+-                                                               scale=1/math.sqrt(init_shape[-1]//self.had_dim)).transpose(1, 2)
++                x = hadamard_utils.matmul_hadU_cuda(
++                    x.reshape(-1, init_shape[-1]//self.had_dim, self.had_dim).transpose(1, 2),
++                    None, 1
++                ).transpose(1, 2)
+             else:
+                 x = (self.had_K.to(x.dtype) @ x.reshape(-1, init_shape[-1]//self.had_dim, self.had_dim)) / math.sqrt(init_shape[-1]//self.had_dim)
+                 

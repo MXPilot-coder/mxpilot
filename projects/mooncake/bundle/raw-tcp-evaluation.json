@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "transport": "tcp_loopback",
+  "model": null,
+  "shape": [
+    2,
+    128,
+    8,
+    128
+  ],
+  "dtype": "float16",
+  "sender_memory": "cuda",
+  "receiver_memory": "cuda",
+  "host_staging": true,
+  "observed": {
+    "pid": 659682,
+    "device": "MetaX C500",
+    "transfer_code": 0,
+    "bytes": 524288,
+    "passed": true,
+    "different_values": 0,
+    "first_values": [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0,
+      11.0,
+      12.0,
+      13.0,
+      14.0,
+      15.0
+    ],
+    "sha256": "87299389f7770b85724cd64e6c22eda3ae29f412bf1f6a0a1cccd59269cefdad",
+    "expected_sha256": "87299389f7770b85724cd64e6c22eda3ae29f412bf1f6a0a1cccd59269cefdad"
+  },
+  "sender_pid": 659540,
+  "sender_device": "MetaX C500",
+  "worker_exit_codes": {
+    "decode": 0,
+    "prefill": 0
+  }
+}

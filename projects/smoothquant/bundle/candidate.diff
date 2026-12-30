@@ -1,0 +1,338 @@
+--- a/smoothquant/opt.py
++++ b/smoothquant/opt.py
+@@ -12,10 +12,133 @@
+     BaseModelOutputWithPast,
+ )
+ from typing import Optional, Tuple, List
+-from torch_int.nn.linear import W8A8BFP32OFP32Linear, W8A8B8O8Linear, W8A8B8O8LinearReLU
+-from torch_int.nn.fused import LayerNormQ
+ from transformers.utils import logging
+-from torch_int.nn.bmm import BMM_S8T_S8N_S8T, BMM_S8T_S8N_F32T
++
++try:
++    from torch_int.nn.linear import W8A8BFP32OFP32Linear, W8A8B8O8Linear, W8A8B8O8LinearReLU
++    from torch_int.nn.fused import LayerNormQ
++    from torch_int.nn.bmm import BMM_S8T_S8N_S8T, BMM_S8T_S8N_F32T
++except ModuleNotFoundError as error:
++    if error.name != 'torch_int':
++        raise
++
++    def _s8(x):
++        return x.round().clamp(-128, 127).to(torch.int8)
++
++    def _quantize_tensor(x):
++        x = x.detach().float()
++        scale = x.abs().amax().clamp_min(1e-5) / 127.0
++        return _s8(x / scale), scale
++
++    def _s8_dot_transposed(left, right):
++        # Both operands store the reduction dimension last. Keep products and
++        # reductions integral even on devices without a native INT8 GEMM.
++        if left.dtype != torch.int8 or right.dtype != torch.int8:
++            raise TypeError('Expected signed INT8 operands')
++        if not left.is_cuda or left.device != right.device:
++            raise ValueError('INT8 operands must share a GPU')
++        if left.size(-1) != right.size(-1):
++            raise ValueError('Incompatible reduction dimensions')
++        k = left.size(-1)
++        if k > 131071:
++            raise OverflowError('Reduction may overflow INT32')
++        batch = left.numel() // max(1, left.size(-2) * k)
++        cols = min(128, max(1, right.size(-2)))
++        rows = max(1, (1 << 22) // max(1, batch * cols * k))
++        outputs = []
++        for a in left.split(rows, dim=-2):
++            a = a.to(torch.int32).unsqueeze(-2)
++            tiles = []
++            for b in right.split(cols, dim=-2):
++                b = b.to(torch.int32).unsqueeze(-3)
++                tiles.append((a * b).sum(dim=-1, dtype=torch.int32))
++            outputs.append(torch.cat(tiles, dim=-1))
++        return torch.cat(outputs, dim=-2)
++
++    class LayerNormQ(nn.LayerNorm):
++        def __init__(self, normalized_shape, eps=1e-5, device=None):
++            super().__init__(normalized_shape, eps=eps, device=device)
++            self.register_buffer('output_scale', torch.ones((), device=device))
++
++        @classmethod
++        @torch.no_grad()
++        def from_float(cls, module, output_scale):
++            layer = cls(module.normalized_shape, module.eps, module.weight.device)
++            layer.weight.copy_(module.weight)
++            layer.bias.copy_(module.bias)
++            layer.output_scale.fill_(output_scale)
++            return layer
++
++        def forward(self, x):
++            return _s8(super().forward(x.float()) / self.output_scale)
++
++    class W8A8BFP32OFP32Linear(nn.Module):
++        quantized_output = False
++        relu = False
++
++        def __init__(self, in_features, out_features, device=None):
++            super().__init__()
++            self.in_features = in_features
++            self.out_features = out_features
++            self.register_buffer('weight', torch.zeros(out_features, in_features, dtype=torch.int8, device=device))
++            bias_dtype = torch.int8 if self.quantized_output else torch.float32
++            self.register_buffer('bias', torch.zeros(out_features, dtype=bias_dtype, device=device))
++            self.register_buffer('acc_scale', torch.ones((), device=device))
++            self.register_buffer('bias_scale', torch.ones((), device=device))
++            self.register_buffer('output_scale', torch.ones((), device=device))
++
++        @classmethod
++        @torch.no_grad()
++        def from_float(cls, module, input_scale, output_scale=None):
++            layer = cls(module.in_features, module.out_features, module.weight.device)
++            layer.weight, weight_scale = _quantize_tensor(module.weight)
++            layer.acc_scale = weight_scale * input_scale
++            if cls.quantized_output:
++                if output_scale is None or output_scale <= 0:
++                    raise ValueError('Expected a positive output scale')
++                layer.output_scale.fill_(output_scale)
++                if module.bias is not None:
++                    layer.bias, layer.bias_scale = _quantize_tensor(module.bias)
++            elif module.bias is not None:
++                layer.bias.copy_(module.bias)
++            return layer
++
++        def forward(self, x):
++            shape = x.shape[:-1] + (self.out_features,)
++            acc = _s8_dot_transposed(x.reshape(-1, self.in_features), self.weight)
++            y = acc.reshape(shape).float() * self.acc_scale
++            y = y + self.bias.float() * self.bias_scale
++            if self.relu:
++                y = torch.relu(y)
++            if self.quantized_output:
++                return _s8(y / self.output_scale)
++            return y
++
++    class W8A8B8O8Linear(W8A8BFP32OFP32Linear):
++        quantized_output = True
++
++    class W8A8B8O8LinearReLU(W8A8B8O8Linear):
++        relu = True
++
++    class BMM_S8T_S8N_F32T(nn.Module):
++        def __init__(self, alpha):
++            super().__init__()
++            self.register_buffer('alpha', torch.as_tensor(alpha, dtype=torch.float32))
++
++        @classmethod
++        def from_scale(cls, left_scale, right_scale):
++            return cls(left_scale * right_scale)
++
++        def forward(self, left, right):
++            return _s8_dot_transposed(left, right).float() * self.alpha
++
++    class BMM_S8T_S8N_S8T(BMM_S8T_S8N_F32T):
++        @classmethod
++        def from_scale(cls, left_scale, right_scale, output_scale):
++            return cls(left_scale * right_scale / output_scale)
++
++        def forward(self, left, right):
++            return _s8(super().forward(left, right))
+ 
+ logger = logging.get_logger(__name__)
+ 
+@@ -352,7 +475,7 @@
+         # Note that the only purpose of `config._remove_final_layer_norm` is to keep backward compatibility
+         # with checkpoints that have been fine-tuned before transformers v4.20.1
+         # see https://github.com/facebookresearch/metaseq/pull/164
+-        if config.do_layer_norm_before and not config._remove_final_layer_norm:
++        if config.do_layer_norm_before and not getattr(config, '_remove_final_layer_norm', False):
+             self.final_layer_norm = nn.LayerNorm(config.hidden_size)
+         else:
+             self.final_layer_norm = None
+@@ -372,15 +495,81 @@
+ 
+     get_input_embeddings = OPTDecoder.get_input_embeddings
+     set_input_embeddings = OPTDecoder.set_input_embeddings
+-    _prepare_decoder_attention_mask = OPTDecoder._prepare_decoder_attention_mask
+-    old_forward = OPTDecoder.forward
++    if hasattr(OPTDecoder, '_prepare_decoder_attention_mask'):
++        _prepare_decoder_attention_mask = OPTDecoder._prepare_decoder_attention_mask
++        old_forward = OPTDecoder.forward
++    else:
++        # New OPT decoders use a different layer and cache protocol. Retain
++        # SmoothQuant's tuple-based INT8 layers and their key/value tensors.
++        def old_forward(self, input_ids, attention_mask=None, head_mask=None,
++                        past_key_values=None, inputs_embeds=None, use_cache=None,
++                        output_attentions=None, output_hidden_states=None,
++                        position_ids=None):
++            if inputs_embeds is None:
++                inputs_embeds = self.embed_tokens(input_ids)
++            batch, length = inputs_embeds.shape[:2]
++            device = inputs_embeds.device
++            past_len = 0
++            if past_key_values is not None:
++                if hasattr(past_key_values, 'to_legacy_cache'):
++                    past_key_values = past_key_values.to_legacy_cache()
++                if len(past_key_values):
++                    past_len = past_key_values[0][0].size(2)
++                else:
++                    past_key_values = None
++            total = past_len + length
++            if attention_mask is None:
++                attention_mask = torch.ones((batch, total), dtype=torch.long, device=device)
++            if attention_mask.ndim != 2 or attention_mask.shape != (batch, total):
++                raise ValueError('Expected a 2D OPT attention mask covering all tokens')
++            valid = attention_mask.bool()
++            if position_ids is None:
++                position_ids = (valid.long().cumsum(-1) * valid.long() - 1)[:, past_len:]
++            positions = nn.functional.embedding(
++                position_ids + self.embed_positions.offset, self.embed_positions.weight
++            )
++            if self.project_in is not None:
++                inputs_embeds = self.project_in(inputs_embeds)
++            hidden = inputs_embeds + positions.to(inputs_embeds.dtype)
++            keys = torch.arange(total, device=device)
++            queries = torch.arange(past_len, total, device=device)
++            blocked = (keys[None, :] > queries[:, None])[None, None] | ~valid[:, None, None, :]
++            mask = torch.zeros((batch, 1, length, total), device=device, dtype=torch.float32)
++            mask.masked_fill_(blocked, torch.finfo(mask.dtype).min)
++            use_cache = self.config.use_cache if use_cache is None else use_cache
++            states = () if output_hidden_states else None
++            attentions = () if output_attentions else None
++            cache = () if use_cache else None
++            for index, layer in enumerate(self.layers):
++                if output_hidden_states:
++                    states += (hidden.clone(),)
++                outputs = layer(
++                    hidden, attention_mask=mask,
++                    layer_head_mask=None if head_mask is None else head_mask[index],
++                    past_key_value=None if past_key_values is None else past_key_values[index],
++                    use_cache=use_cache, output_attentions=output_attentions,
++                )
++                hidden = outputs[0]
++                if output_attentions:
++                    attentions += (outputs[1],)
++                if use_cache:
++                    cache += (outputs[-1],)
++            if self.final_layer_norm is not None:
++                hidden = self.final_layer_norm(hidden)
++            if self.project_out is not None:
++                hidden = self.project_out(hidden)
++            if output_hidden_states:
++                states += (hidden,)
++            return BaseModelOutputWithPast(last_hidden_state=hidden, past_key_values=cache,
++                                           hidden_states=states, attentions=attentions)
+ 
+     @staticmethod
+     def from_float(module, decoder_layer_scales):
+         int8_module = Int8OPTDecoder(module.config)
+         int8_module.embed_tokens = module.embed_tokens
+         int8_module.embed_positions = module.embed_positions
+-        int8_module.project_out = module.project_out
++        int8_module.project_in = getattr(module, 'project_in', None)
++        int8_module.project_out = getattr(module, 'project_out', None)
+         int8_module.final_layer_norm = module.final_layer_norm
+         for i, layer in enumerate(module.layers):
+             int8_module.layers[i] = Int8OPTDecoderLayer.from_float(
+@@ -399,7 +588,17 @@
+         output_attentions: Optional[bool] = None,
+         output_hidden_states: Optional[bool] = None,
+         return_dict: Optional[bool] = None,
++        position_ids: Optional[torch.LongTensor] = None,
++        **kwargs,
+     ) -> BaseModelOutputWithPast:
++        if not hasattr(OPTDecoder, '_prepare_decoder_attention_mask'):
++            output = self.old_forward(
++                input_ids=input_ids, attention_mask=attention_mask, head_mask=head_mask,
++                past_key_values=past_key_values, inputs_embeds=inputs_embeds,
++                use_cache=use_cache, output_attentions=output_attentions,
++                output_hidden_states=output_hidden_states, position_ids=position_ids,
++            )
++            return output.to_tuple() if return_dict is False else output
+         # pad the input to the multiple of 16
+         input_len = input_ids.shape[1]
+         from torch.nn.functional import pad
+@@ -435,7 +634,9 @@
+ 
+     get_input_embeddings = OPTModel.get_input_embeddings
+     set_input_embeddings = OPTModel.set_input_embeddings
+-    get_decoder = OPTModel.get_decoder
++    def get_decoder(self):
++        return self.decoder
++
+     forward = OPTModel.forward
+ 
+     @staticmethod
+@@ -473,8 +674,15 @@
+     set_input_embeddings = OPTForCausalLM.set_input_embeddings
+     get_output_embeddings = OPTForCausalLM.get_output_embeddings
+     set_output_embeddings = OPTForCausalLM.set_output_embeddings
+-    set_decoder = OPTForCausalLM.set_decoder
+-    get_decoder = OPTForCausalLM.get_decoder
++
++    def set_decoder(self, decoder):
++        self.model.decoder = decoder
++
++    def get_decoder(self):
++        return self.model.decoder
++
+     forward = OPTForCausalLM.forward
+-    prepare_inputs_for_generation = OPTForCausalLM.prepare_inputs_for_generation
+-    _reorder_cache = OPTForCausalLM._reorder_cache
++    if hasattr(OPTForCausalLM, 'prepare_inputs_for_generation'):
++        prepare_inputs_for_generation = OPTForCausalLM.prepare_inputs_for_generation
++    if hasattr(OPTForCausalLM, '_reorder_cache'):
++        _reorder_cache = OPTForCausalLM._reorder_cache
+--- a/smoothquant/calibration.py
++++ b/smoothquant/calibration.py
+@@ -1,13 +1,32 @@
+ import torch
+ import torch.nn as nn
+ 
+-from datasets import load_dataset
+ import functools
++import json
++from pathlib import Path
+ from collections import defaultdict
+ 
+ from functools import partial
+ import numpy as np
+ from tqdm import tqdm
++
++
++def _calibration_rows(dataset_path):
++    try:
++        from datasets import load_dataset
++    except ModuleNotFoundError as error:
++        if error.name != 'datasets':
++            raise
++        # Support uncompressed local JSON Lines without Hugging Face datasets.
++        path = Path(dataset_path)
++        if path.suffix.lower() not in ('.jsonl', '.ndjson'):
++            raise
++        with path.open('r', encoding='utf-8') as stream:
++            rows = [json.loads(line) for line in stream if line.strip()]
++        order = np.random.default_rng(42).permutation(len(rows))
++        return [rows[i] for i in order]
++    dataset = load_dataset('json', data_files=dataset_path, split='train')
++    return dataset.shuffle(seed=42)
+ 
+ 
+ def get_act_scales(model, tokenizer, dataset_path, num_samples=512, seq_len=512):
+@@ -36,8 +55,7 @@
+                 m.register_forward_hook(functools.partial(stat_input_hook, name=name))
+             )
+ 
+-    dataset = load_dataset("json", data_files=dataset_path, split="train")
+-    dataset = dataset.shuffle(seed=42)
++    dataset = _calibration_rows(dataset_path)
+ 
+     for i in tqdm(range(num_samples)):
+         input_ids = tokenizer(
+@@ -89,8 +107,7 @@
+ 
+     print("Collecting activation scales...")
+     pbar = tqdm(range(num_samples))
+-    dataset = load_dataset("json", data_files=dataset_path, split="train")
+-    dataset = dataset.shuffle(seed=42)
++    dataset = _calibration_rows(dataset_path)
+     for i in pbar:
+         input_ids = tokenizer(
+             dataset[i]["text"], return_tensors="pt", max_length=seq_len, truncation=True

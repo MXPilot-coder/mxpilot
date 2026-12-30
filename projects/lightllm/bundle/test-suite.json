@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository_url": "https://github.com/ModelTC/lightllm",
+    "commit": "0f5d0ccf98b654e77fe9b0d9de81bda19cb907ad",
+    "license": "Apache-2.0"
+  },
+  "evaluator": "squad/evaluate_scope.py",
+  "result": "squad/evaluation.json",
+  "command": "git clone https://github.com/ModelTC/lightllm.git source\ngit -C source checkout --detach 0f5d0ccf98b654e77fe9b0d9de81bda19cb907ad\n(cd source && git apply ../lightllm-prefill.patch ../lightllm-scatter-mask.patch)\n\"$MCPYTHON\" -m pip install --no-deps --target lightllm-deps \\\n    easydict==1.13 rpyc==5.3.1 plumbum==1.8.2 atomics==1.0.3 \\\n    librosa==0.11.0 audioread==3.0.1 joblib==1.4.2 pooch==1.8.2 lazy_loader==0.4 \\\n    scikit-learn==1.6.1 threadpoolctl==3.6.0 soundfile==0.13.1 soxr==0.5.0.post1 \\\n    orjson==3.11.2 gunicorn==23.0.0 ujson==5.10.0\nexport PATH=\"$PWD/lightllm-deps/bin:$(dirname \"$MCPYTHON\"):$PATH\"\nexport PYTHONPATH=\"$PWD/source:$PWD/lightllm-deps\"\nexport MACA_HOME=/opt/maca MACA_PATH=/opt/maca\nexport LD_LIBRARY_PATH=\"/opt/maca/lib:/opt/maca/lib64:${LD_LIBRARY_PATH:-}\"\nexport HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1\ncurl --fail --location https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json --output squad-dev-v1.1.json\n\"$MCPYTHON\" squad/evaluate_scope.py --source source --model \"$SQUAD_MODEL_DIR\" \\\n  --dataset squad-dev-v1.1.json --plan squad/plan.json --out squad-output",
+  "fixtures": [
+    {
+      "type": "pinned_squad_qwen25_and_cpu_reference",
+      "path": "squad/plan.json"
+    }
+  ],
+  "cases": [
+    {
+      "id": "gpu_worker",
+      "en": "Match the model worker PID to the C500 process table.",
+      "zh": "核对模型 worker PID 与 C500 进程表。"
+    },
+    {
+      "id": "quality",
+      "en": "Require at least six of eight normalized exact answers.",
+      "zh": "八条样本至少有六条标准化答案完全匹配。"
+    },
+    {
+      "id": "serial_parallel",
+      "en": "Match outputs, stop reasons and token counts at concurrency two.",
+      "zh": "并发数为二时串并行输出、停止原因和 token 数完全一致。"
+    },
+    {
+      "id": "cpu_reference",
+      "en": "At least 95 percent of served tokens rank in the CPU top three on the same prefix.",
+      "zh": "同前缀 CPU top-3 至少覆盖 95% 的服务输出 token。"
+    },
+    {
+      "id": "invalid_and_recovery",
+      "en": "Reject an invalid limit and replay a successful answer.",
+      "zh": "拒绝非法生成上限并成功重放有效请求。"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+.source-library-summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:21px 24px;border:1px solid #e7ddf1;border-radius:11px;background:linear-gradient(120deg,#f1eafb,#faf8fd);margin:0 0 22px}
+.source-library-summary strong{font-size:27px;font-weight:600;color:#6c438c}
+.source-library-summary strong small{font-size:12px;font-weight:400;margin-left:8px;color:#957ca7}
+.source-library-summary p{font-size:11px;color:#967da5;margin-top:7px;line-height:1.8}
+.source-library-summary>span{display:flex;align-items:center;gap:6px;font-size:11px;line-height:1.8;color:#8c739d}
+.source-library-summary>span svg{width:14px;height:14px}
+.source-library-boundary{font-size:11px;line-height:1.9;color:#957da3;margin:2px 0 16px}
+.source-library-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.source-library-card{min-width:0;border:1px solid #e8dfef;border-radius:11px;background:#fff;padding:20px 21px}
+.source-library-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.source-library-kind{display:flex;align-items:center;gap:6px;color:#9475a4;font-size:10px;line-height:1.7}
+.source-library-kind>svg{width:13px;height:13px}
+.source-library-kind small{font-size:10px;color:#b09aba;margin-left:3px}
+.source-library-card .badge{font-size:9px;white-space:nowrap}
+.source-library-card h3{font-size:15px;font-weight:600;line-height:1.65;color:#61466f;overflow-wrap:anywhere;margin-bottom:8px}
+.source-library-user-title{font-size:10px;color:#a18aad;line-height:1.85;margin:0 0 7px;overflow-wrap:anywhere}
+.source-library-link{font-size:11px;line-height:1.8;color:#856492;overflow-wrap:anywhere;margin-bottom:12px}
+.source-library-link a,.source-library-related a,.source-library-provenance a{display:inline;overflow-wrap:anywhere;color:#79519a}
+.source-library-link svg,.source-library-related a svg,.source-library-provenance a svg{display:inline;vertical-align:middle;width:11px;height:11px;margin-left:4px}
+.source-library-authors,.source-library-description{font-size:11px;line-height:1.9;color:#9b85a7;overflow-wrap:anywhere;margin:7px 0 12px}
+.source-library-description{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.source-library-facts{display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px 12px;color:#9a82a6;font-size:10px;line-height:1.8}
+.source-library-facts code{font-size:10px;color:#866293;overflow-wrap:anywhere}
+.source-library-related{display:flex;gap:5px;align-items:baseline;flex-wrap:wrap;margin-top:13px;font-size:10px;line-height:1.9;color:#94789f;overflow-wrap:anywhere}
+.source-library-related>svg{width:12px;height:12px;align-self:center}
+.source-library-related>span{flex-basis:100%;color:#ac96b6;font-size:10px}
+.source-library-provenance{border-top:1px solid #eee7f3;margin-top:15px;padding-top:12px;font-size:11px;color:#92729f}
+.source-library-provenance>summary{cursor:pointer;line-height:1.8}
+.source-library-provenance>div{padding-top:7px}
+.source-library-provenance p{font-size:10px;line-height:1.9;color:#9e86aa;margin:5px 0;overflow-wrap:anywhere}
+.source-library-provenance code{font-size:10px;color:#8c6a9d}
+.source-library-warnings{padding-left:17px;margin:9px 0;color:#98794f;font-size:10px;line-height:1.9;overflow-wrap:anywhere}
+.source-library-pagination{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:20px;color:#94799f;font-size:11px}
+.source-library-pagination>div{display:flex;gap:9px}
+.source-library-pagination .btn{font-size:11px;min-height:33px}
+.source-library-list>.empty{grid-column:1/-1}
+.source-library-error{font-size:12px;line-height:1.9;color:#98794f;background:#fcf8f1;border:1px solid #ebddc6;border-radius:8px;padding:13px 16px;margin-bottom:18px;overflow-wrap:anywhere}
+@media(max-width:850px){.source-library-list{grid-template-columns:1fr}.source-library-summary{align-items:flex-start;flex-direction:column;gap:10px}}
+@media(max-width:650px){.source-library-summary,.source-library-card{padding:17px}.source-library-card h3{font-size:14px}.source-library-pagination{align-items:flex-start;flex-direction:column}.source-library-pagination>div{align-self:flex-end}.source-library-toolbar .search-box input{font-size:16px}}

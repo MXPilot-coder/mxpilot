@@ -1,0 +1,25 @@
+{
+  "errors": [],
+  "checks": [
+    {
+      "name": "live_candidates",
+      "count": 48
+    },
+    {
+      "name": "candidate_search",
+      "count": 1
+    },
+    {
+      "name": "knowledge_search",
+      "count": 8
+    },
+    {
+      "name": "document_open",
+      "characters": 1133
+    },
+    {
+      "name": "mobile_overflow",
+      "pixels": 0
+    }
+  ]
+}

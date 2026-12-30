@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "empty_asset_registry": true,
+  "weight_files_excluded": true,
+  "cpu_run_completed": true,
+  "full_macawiki_files": 160,
+  "relative_runtime": true
+}

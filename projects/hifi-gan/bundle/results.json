@@ -1,0 +1,46 @@
+{
+  "source": {
+    "repository_url": "https://github.com/jik876/hifi-gan",
+    "commit": "4769534d45265d52a904b850da5a622601885777",
+    "license": "MIT"
+  },
+  "project": "HiFi-GAN",
+  "description": "HiFi-GAN · MetaX C550 | 变长批量上采样、残差融合和 PCM 数值。含补丁、可复现输入、离线校验与本机实测记录。限定范围研究版。",
+  "group": "Audio",
+  "tier": "repeat-local",
+  "execution": "local_on_c550",
+  "snapshot": "2026-12-22",
+  "plan_sha256": null,
+  "original_harness_sha256": "6c8e62c93c2dd6fcb3f7e920f4a2354e4b690f4b07102310dbb389f7dc63889d",
+  "official_e2": false,
+  "official_e3": false,
+  "value": 61.25,
+  "dimensions": [
+    3,
+    2,
+    3,
+    2,
+    2
+  ],
+  "score_kind": "registered",
+  "checks": {
+    "baseline": {
+      "passed": true,
+      "rc": 1,
+      "elements": 24596,
+      "max_abs": 7894.0
+    },
+    "evidence": {
+      "passed": true,
+      "rc": 0,
+      "elements": 49192,
+      "max_abs": 1.0824674490095276e-15
+    },
+    "repeat": {
+      "passed": true,
+      "rc": 0,
+      "elements": 49192,
+      "max_abs": 9.992007221626409e-16
+    }
+  }
+}

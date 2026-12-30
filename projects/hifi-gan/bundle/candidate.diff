@@ -1,0 +1,217 @@
+--- a/models.py
++++ b/models.py
+@@ -6,6 +6,96 @@
+ from utils import init_weights, get_padding
+ 
+ LRELU_SLOPE = 0.1
++
++
++def _c550_double(x):
++    return (x.dtype == torch.float64 and x.is_cuda and
++            torch.cuda.get_device_name(x.device).upper().split()[:2] == ['METAX', 'C550'])
++
++
++@torch.no_grad()
++def _remove_vocoder_weight_norm(layer):
++    v = layer.weight_v
++    if not _c550_double(v):
++        remove_weight_norm(layer)
++        return
++
++    # All generator layers use weight_norm with dim=0, including the
++    # transposed convolutions whose first dimension is the input channel.
++    g = layer.weight_g
++    squared_norm = v.flatten(1).square().sum(1, dtype=torch.float64)
++    scale = g / squared_norm.sqrt().reshape_as(g)
++    weight = v * scale
++    # Keep PyTorch's parameter registration and hook removal semantics.
++    remove_weight_norm(layer)
++    layer.weight.copy_(weight)
++
++
++def _double_filter(x, weight, padding, dilation):
++    # Contract channels and taps together using explicit FP64 products.
++    # Keep batch and time vectorized, bounding the temporary product size.
++    outputs, channels, taps = weight.shape
++    width = 1 + (taps - 1) * dilation
++    padded = F.pad(x, (padding, padding))
++    frames = padded.unfold(-1, width, 1)[..., ::dilation].transpose(1, 2)
++    capacity = max(1, (1 << 22) // (max(1, x.size(0)) * channels * taps))
++    output_tile = min(outputs, capacity)
++    time_tile = max(1, capacity // output_tile)
++    filters = weight.split(output_tile, dim=0)
++    parts = []
++    for segment in frames.split(time_tile, dim=1):
++        bands = []
++        for bank in filters:
++            products = segment[:, None] * bank[:, None]
++            bands.append(products.sum(dim=(-2, -1), dtype=torch.float64))
++            del products
++        parts.append(torch.cat(bands, dim=1))
++    return torch.cat(parts, dim=2)
++
++
++def _vocoder_conv(layer, x):
++    if (layer.training or x.ndim != 3 or not _c550_double(x) or
++            hasattr(layer, 'weight_g') or layer.weight.dtype != x.dtype or
++            layer.groups != 1 or layer.padding_mode != 'zeros'):
++        return layer(x)
++
++    padding = layer.padding[0]
++    stride = layer.stride[0]
++    dilation = layer.dilation[0]
++    weight = layer.weight
++    if isinstance(layer, ConvTranspose1d):
++        if dilation != 1 or layer.output_padding[0] != 0:
++            return layer(x)
++        # Phase r uses taps r, r + stride, ... in reverse correlation
++        # order. Filtering all phases together avoids zero insertion.
++        kernel = weight.size(-1)
++        taps = (kernel + stride - 1) // stride
++        phases = F.pad(weight, (0, taps * stride - kernel))
++        phases = phases.unflatten(-1, (taps, stride))
++        phases = phases.permute(1, 3, 0, 2).flip(-1).flatten(0, 1)
++        y = _double_filter(x, phases, taps - 1, 1)
++        y = y.unflatten(1, (layer.out_channels, stride))
++        y = y.transpose(2, 3).flatten(2)
++        length = (x.size(-1) - 1) * stride + kernel - 2 * padding
++        y = y[..., padding:padding + length]
++    else:
++        if stride != 1:
++            return layer(x)
++        y = _double_filter(x, weight, padding, dilation)
++    if layer.bias is not None:
++        y = y + layer.bias[None, :, None]
++    return y
++
++
++def _padding_mask(x, lengths):
++    positions = torch.arange(x.size(-1), device=x.device)
++    return positions >= lengths[:, None, None]
++
++
++def _mask_padding(x, padding_mask):
++    if padding_mask is None:
++        return x
++    return x.masked_fill(padding_mask, 0.0)
+ 
+ 
+ class ResBlock1(torch.nn.Module):
+@@ -32,20 +122,20 @@
+         ])
+         self.convs2.apply(init_weights)
+ 
+-    def forward(self, x):
++    def forward(self, x, padding_mask=None):
+         for c1, c2 in zip(self.convs1, self.convs2):
+             xt = F.leaky_relu(x, LRELU_SLOPE)
+-            xt = c1(xt)
++            xt = _mask_padding(_vocoder_conv(c1, xt), padding_mask)
+             xt = F.leaky_relu(xt, LRELU_SLOPE)
+-            xt = c2(xt)
+-            x = xt + x
++            xt = _vocoder_conv(c2, xt)
++            x = _mask_padding(xt + x, padding_mask)
+         return x
+ 
+     def remove_weight_norm(self):
+         for l in self.convs1:
+-            remove_weight_norm(l)
++            _remove_vocoder_weight_norm(l)
+         for l in self.convs2:
+-            remove_weight_norm(l)
++            _remove_vocoder_weight_norm(l)
+ 
+ 
+ class ResBlock2(torch.nn.Module):
+@@ -60,16 +150,16 @@
+         ])
+         self.convs.apply(init_weights)
+ 
+-    def forward(self, x):
++    def forward(self, x, padding_mask=None):
+         for c in self.convs:
+             xt = F.leaky_relu(x, LRELU_SLOPE)
+-            xt = c(xt)
+-            x = xt + x
++            xt = _vocoder_conv(c, xt)
++            x = _mask_padding(xt + x, padding_mask)
+         return x
+ 
+     def remove_weight_norm(self):
+         for l in self.convs:
+-            remove_weight_norm(l)
++            _remove_vocoder_weight_norm(l)
+ 
+ 
+ class Generator(torch.nn.Module):
+@@ -97,32 +187,59 @@
+         self.ups.apply(init_weights)
+         self.conv_post.apply(init_weights)
+ 
+-    def forward(self, x):
+-        x = self.conv_pre(x)
++    def forward(self, x, lengths=None):
++        """Generate waveforms from optionally right-padded mel batches.
++
++        lengths is a device-local integer tensor of shape (batch,) giving
++        valid mel frame counts in [1, x.size(-1)]. Output samples beyond
++        each independently upsampled length are zero.
++        """
++        padding_mask = None
++        if lengths is not None:
++            if x.ndim != 3 or lengths.ndim != 1 or lengths.size(0) != x.size(0):
++                raise ValueError('Expected batched mels and one length per sample')
++            if lengths.device != x.device:
++                raise ValueError('lengths and mels must be on the same device')
++            if lengths.dtype not in (torch.int32, torch.int64):
++                raise TypeError('lengths must contain integer frame counts')
++            lengths = lengths.to(dtype=torch.long)
++            padding_mask = _padding_mask(x, lengths)
++            x = _mask_padding(x, padding_mask)
++
++        x = _mask_padding(_vocoder_conv(self.conv_pre, x), padding_mask)
+         for i in range(self.num_upsamples):
+             x = F.leaky_relu(x, LRELU_SLOPE)
+-            x = self.ups[i](x)
++            up = self.ups[i]
++            input_size = x.size(-1)
++            x = _vocoder_conv(up, x)
++            if lengths is not None:
++                # Each omitted input frame removes exactly one output stride.
++                lengths = x.size(-1) - (input_size - lengths) * up.stride[0]
++                padding_mask = _padding_mask(x, lengths)
++                x = _mask_padding(x, padding_mask)
+             xs = None
+             for j in range(self.num_kernels):
++                block = self.resblocks[i*self.num_kernels+j]
++                branch = block(x) if padding_mask is None else block(x, padding_mask)
+                 if xs is None:
+-                    xs = self.resblocks[i*self.num_kernels+j](x)
++                    xs = branch
+                 else:
+-                    xs += self.resblocks[i*self.num_kernels+j](x)
++                    xs += branch
+             x = xs / self.num_kernels
+         x = F.leaky_relu(x)
+-        x = self.conv_post(x)
++        x = _vocoder_conv(self.conv_post, x)
+         x = torch.tanh(x)
+ 
+-        return x
++        return _mask_padding(x, padding_mask)
+ 
+     def remove_weight_norm(self):
+         print('Removing weight norm...')
+         for l in self.ups:
+-            remove_weight_norm(l)
++            _remove_vocoder_weight_norm(l)
+         for l in self.resblocks:
+             l.remove_weight_norm()
+-        remove_weight_norm(self.conv_pre)
+-        remove_weight_norm(self.conv_post)
++        _remove_vocoder_weight_norm(self.conv_pre)
++        _remove_vocoder_weight_norm(self.conv_post)
+ 
+ 
+ class DiscriminatorP(torch.nn.Module):

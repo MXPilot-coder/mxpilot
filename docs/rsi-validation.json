@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "proposal_id": "rsi-4d4a8082",
+  "original_run": "run-e286adc5",
+  "retry_run": "run-2c791b80",
+  "retry_status": "completed",
+  "proposal_status": "proposed",
+  "speedup": 0.9535947767763402,
+  "checks": [
+    "UI hypothesis save",
+    "revision audit preserved",
+    "original evidence immutable",
+    "UI same-contract retry",
+    "repair context preserved",
+    "native C500 evaluation completed",
+    "proposal settled after evaluation"
+  ]
+}

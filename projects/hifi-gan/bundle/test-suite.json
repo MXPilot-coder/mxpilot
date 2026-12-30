@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "project": "hifi-gan",
+  "source": {
+    "repository_url": "https://github.com/jik876/hifi-gan",
+    "commit": "4769534d45265d52a904b850da5a622601885777",
+    "license": "MIT"
+  },
+  "archive_sha256": "58e42a365a23df144797c5816de9b177c7038848d6ede3321377407398e11034",
+  "after": {
+    "stock": {
+      "models.py": "6b2c446e551fa3f0855cf02d4c4dc178d7046aa6f3cda2b42321658b281673b2"
+    },
+    "candidate": {
+      "models.py": "fc2430c49a2087bd995dee68d6c765ecbae78cd408ae36c18a71663b23357dd7"
+    }
+  },
+  "frames": {},
+  "evaluator": "evaluate.py",
+  "result": "results.json",
+  "command": "python3 -IB evaluate.py --run --archive upstream.tar.gz",
+  "entry": "probe.py",
+  "marker": "MXP_PROBE_OK",
+  "fixtures": [
+    {
+      "type": "seeded_python",
+      "path": "tests/case.py",
+      "sha256": "2cbdf5f23bd6f4ca0311ba78326a416aa16c306c4137f34994a75cf7faa63d50"
+    }
+  ],
+  "cases": [
+    {
+      "id": "baseline",
+      "variant": "stock",
+      "driver": "probe",
+      "seed": 1903,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对原版阻塞",
+      "en": "Confirm the original baseline failure",
+      "failure_contains": [
+        "Greatest relative difference"
+      ],
+      "reject": [],
+      "require_over": false
+    },
+    {
+      "id": "evidence",
+      "variant": "candidate",
+      "driver": "probe",
+      "seed": 1903,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [],
+      "require_over": false
+    },
+    {
+      "id": "repeat",
+      "variant": "candidate",
+      "driver": "probe",
+      "seed": 7107,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [],
+      "require_over": false
+    }
+  ]
+}

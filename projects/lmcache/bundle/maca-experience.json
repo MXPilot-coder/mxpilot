@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "device": "MetaX C500",
+  "maca_version": "3.3.0.15",
+  "framework_version": "2.8.0+metax3.3.0.2",
+  "cards": [
+    {
+      "key": "verify-lmcache-transport",
+      "title": "LMCache KV 交接同时核对服务端读写与接收端导入",
+      "observation": "单卡 TCP 回环实测记录 8 次分块写入、8 次读取，接收进程报告导入 128 个 token。端到端序列与冷运行一致。",
+      "suggestion": "按成功完成的数据读写日志计数，并对照 Decode 导入计数和冷运行 token。服务端命令字段可能输出枚举数字，取值需按固定版本核验。",
+      "limit": "适用于已验收的 LMCache 0.3.9 厂商 wheel 和 vLLM 0.12.0 单卡 TCP 复跑。跨节点和其他连接器需复测。",
+      "scope": "project",
+      "families": [
+        "inference-engine",
+        "inference-service"
+      ],
+      "signals": [
+        "kv-cache",
+        "prefill",
+        "decode",
+        "lmcache"
+      ]
+    },
+    {
+      "key": "verified-regression-baseline",
+      "title": "复用本项目通过的回归基线",
+      "observation": "本次固定源提交在实机上通过 5 项独立验收。",
+      "suggestion": "升级该仓库时保留这些对照项：model_snapshot、kv_server、decode_import、token_parity、gpu_execution。详见评测回执和测试清单。",
+      "limit": "范围以原评测回执为准。更换源版本、硬件、模型或传输方式时需要重新实测。",
+      "families": [
+        "inference-engine"
+      ],
+      "signals": [],
+      "scope": "project"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+3d82a26095ee748c49df6b6c4a2ffc7b1f528709315f92c3581b3813242ecffd  cpu-control.cpp
+046301e1f42feb82df4f599eb7e726dee79c0eafd10cb3c5a0e6757da548694d  check-trace.py
+dc445d524c030ea70bbe434467cd51107fc48eecd17722ff6cb628629c278753  run.sh
+2e9ceb2031394f7f489f5888bed43edace28b5f51d219ebe6aea3ea69da69228  ../../faiss-primitives/optdigits.cpp
+e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd  ../../faiss-primitives/optdigits.tra
+6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8  ../../faiss-primitives/optdigits.tes

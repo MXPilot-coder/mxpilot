@@ -1,0 +1,6 @@
+device=MetaX C500 wave=64 threads=128 cases=4
+predicate_groups=0 cuda_mask_errors=0 logical_mask_errors=0
+predicate_groups=1 cuda_mask_errors=64 logical_mask_errors=0
+predicate_groups=2 cuda_mask_errors=64 logical_mask_errors=0
+predicate_groups=3 cuda_mask_errors=0 logical_mask_errors=0
+cuda_mask_errors=128 logical_mask_errors=0

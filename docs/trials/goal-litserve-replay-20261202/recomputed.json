@@ -1,0 +1,15 @@
+{
+  "published_commit": "0a75b512cbc53e2a6149988ab45f255abe088437",
+  "manifest_sha256": "0bc5e27dece5e3c6b31921a53b2845a40e4686a1cc4c5786eb9d1b4f9c844339",
+  "assessment_plan_sha256": "0c969e6d2be5c0ef0e8a42a4b8940001b809665a2d48f642aa16a8980f2465b8",
+  "fixture_sha256": "b3c8e611634fecc87fefd8882fe2b105924305733e94f79da75ceb08b028d1e0",
+  "verified_files": 32,
+  "pairs": 24,
+  "correct": 22,
+  "max_logit_absolute_error": 1.049041748046875e-05,
+  "gpu_worker_ids": [
+    929224
+  ],
+  "mixed_rows": 18,
+  "exit_code": 0
+}

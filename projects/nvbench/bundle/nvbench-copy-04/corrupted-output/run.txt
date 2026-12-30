@@ -1,0 +1,41 @@
+# Command Line
+
+```
+/data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-copy-04/copy-benchmark --stopping-criterion sample-count --min-samples 16 --target-samples 16 --timeout 6 --skip-time 0 --devices 0 --json /data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-copy-04/corrupted-output/result.json --csv /data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-copy-04/corrupted-output/result.csv
+```
+
+# Devices
+
+## [0] `MetaX C500`
+* SM Version: 800 (PTX Version: 100)
+* Number of SMs: 104
+* SM Default Clock Rate: 1600 MHz
+* Global Memory: 63628 MiB Free / 65120 MiB Total
+* Global Memory Bus Peak: 1843 GB/sec (4096-bit DDR @1800MHz)
+* Max Shared Memory: 64 KiB/SM, 64 KiB/Block
+* L2 Cache Size: 8192 KiB
+* Maximum Active Blocks: 16/SM
+* Maximum Active Threads: 2048/SM, 1024/Block
+* Available Registers: 131072/SM, 131072/Block
+* ECC Enabled: Yes
+
+# Log
+
+```
+Run:  [1/2] copy_benchmark [Device=0 Bytes=4096]
+Pass: Cold: 0.012080ms GPU, 0.031793ms CPU, 0.00s total GPU, 0.00s total wall, 16x 
+copy_check phase=nvbench bytes=4096 mismatches=1
+Fail: Unexpected error: Device copy failed byte comparison.
+Run:  [2/2] copy_benchmark [Device=0 Bytes=67108864]
+Pass: Cold: 0.140384ms GPU, 0.166228ms CPU, 0.00s total GPU, 0.00s total wall, 16x 
+copy_check phase=nvbench bytes=67108864 mismatches=1
+Fail: Unexpected error: Device copy failed byte comparison.
+```
+
+# Benchmark Results
+
+## copy_benchmark
+
+### [0] MetaX C500
+
+No data -- check log.

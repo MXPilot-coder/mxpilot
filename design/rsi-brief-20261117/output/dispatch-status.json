@@ -1,0 +1,11 @@
+{
+  "task_kind": "design_only",
+  "status": "timeout",
+  "started_at_unix": 1794916228.9246233,
+  "production_modified": false,
+  "gpu_task_dispatched": false,
+  "model_selection": "existing_configured_default_no_fallback",
+  "max_budget_usd": 3,
+  "exit_code": null,
+  "finished_at_unix": 1794916828.9447837
+}

@@ -1,0 +1,82 @@
+{
+  "plan_sha256": "fc6466ca2a1c3351a06e8375c8db385ef7e18f9c874ef74f15ec99d1f0d7584d",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "reference": "CPU Transformers independent FP32 greedy generation",
+  "cpu_exact": 5,
+  "c500_exact": 5,
+  "same_answers": 8,
+  "rows": [
+    {
+      "case": "57092322efce8f15003a7db0",
+      "input_tokens": 178,
+      "output_tokens": 4,
+      "cpu_answer": "BSkyB",
+      "c500_answer": "BSkyB",
+      "exact_match": true,
+      "same_normalized_answer": true
+    },
+    {
+      "case": "570d2417fed7b91900d45c3d",
+      "input_tokens": 412,
+      "output_tokens": 4,
+      "cpu_answer": "highly diversified",
+      "c500_answer": "highly diversified",
+      "exact_match": true,
+      "same_normalized_answer": true
+    },
+    {
+      "case": "57105da9a58dae1900cd699f",
+      "input_tokens": 204,
+      "output_tokens": 4,
+      "cpu_answer": "one-eighth",
+      "c500_answer": "one-eighth",
+      "exact_match": false,
+      "same_normalized_answer": true
+    },
+    {
+      "case": "57112686b654c5140001fbd4",
+      "input_tokens": 357,
+      "output_tokens": 4,
+      "cpu_answer": "Rankine cycle",
+      "c500_answer": "Rankine cycle",
+      "exact_match": true,
+      "same_normalized_answer": true
+    },
+    {
+      "case": "571a484210f8ca1400304fbe",
+      "input_tokens": 238,
+      "output_tokens": 3,
+      "cpu_answer": "hydrogen",
+      "c500_answer": "hydrogen",
+      "exact_match": false,
+      "same_normalized_answer": true
+    },
+    {
+      "case": "5725b33f6a3fe71400b8952d",
+      "input_tokens": 399,
+      "output_tokens": 7,
+      "cpu_answer": "October 1973",
+      "c500_answer": "October 1973",
+      "exact_match": true,
+      "same_normalized_answer": true
+    },
+    {
+      "case": "5725b41838643c19005acb7f",
+      "input_tokens": 242,
+      "output_tokens": 3,
+      "cpu_answer": "Project Mercury",
+      "c500_answer": "Project Mercury",
+      "exact_match": true,
+      "same_normalized_answer": true
+    },
+    {
+      "case": "5725c3a9ec44d21400f3d506",
+      "input_tokens": 477,
+      "output_tokens": 8,
+      "cpu_answer": "Case law by the Court of Justice",
+      "c500_answer": "Case law by the Court of Justice",
+      "exact_match": false,
+      "same_normalized_answer": true
+    }
+  ]
+}

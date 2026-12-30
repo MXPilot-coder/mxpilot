@@ -1,0 +1,2 @@
+# Extra wheels only. Use the tested MetaX base image.
+accelerate==0.32.1 --hash=sha256:71fcf4be00872194071de561634268b71417d7f5b16b178e2fa76b6f117c52b0

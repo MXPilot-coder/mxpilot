@@ -1,0 +1,19 @@
+{
+  "project": "whisper.cpp",
+  "plan": {
+    "title": "whisper.cpp v1.7.6 · MACA BLAS 语音转录",
+    "source_url": "https://github.com/ggml-org/whisper.cpp",
+    "source_commit": "a8d002cfd879315632a579e73f0148d06959de36",
+    "memory_gib": null,
+    "criteria": "Build whisper-cli with the reviewed MetaX BLAS route. Transcribe a fixed upstream JFK audio fixture with the pinned tiny.en model. Require the expected phrase, CPU/GPU transcript and segment timestamp parity, and observed mcBLAS calls with zero calls in the CPU reference."
+  },
+  "license": "MIT",
+  "timeout_seconds": 900,
+  "environment": {
+    "family": "inference-engine",
+    "device": "MetaX C500",
+    "maca_version": "3.3.0.15",
+    "framework_version": "whisper.cpp-v1.7.6",
+    "signals": ["ggml-blas"]
+  }
+}

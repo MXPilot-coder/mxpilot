@@ -1,0 +1,14 @@
+going to execute cmake from cmake_mock
+dir:/data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/build, transfer param:, cmd:make_maca -j 6 nvbench.example.cpp17.throughput 
+make maca verion:0220 ...
+[  2%] Generate git revision file for nvbench_git_revision
+[  9%] Built target fmt
+[  9%] Built target nvbench_git_revision_compute_git_info
+[ 90%] Built target nvbench
+[ 92%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.main.dir/main.cu.o
+[ 95%] Linking CUDA static library ../../lib/libnvbench_main.a
+[ 95%] Built target nvbench.main
+[ 97%] Building CUDA object nvbench-project/examples/CMakeFiles/nvbench.example.cpp17.throughput.dir/throughput.cu.o
+[100%] Linking CUDA executable ../../bin/nvbench.example.cpp17.throughput
+[100%] Built target nvbench.example.cpp17.throughput
+/data/mxpilot/migration-goal-50/nvbench-public-replay

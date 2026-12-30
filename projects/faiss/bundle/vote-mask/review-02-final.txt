@@ -1,0 +1,105 @@
+{
+  "decision": "hold",
+  "candidate_evidence_level": "E1",
+  "category": "migration",
+  "dimensions": {
+    "user_workload": {
+      "score": 3,
+      "evidence": "Two predefined retrieval workloads use real Optdigits and Letter Recognition features, with explicit exact-search and approximate-search acceptance criteria. No production downstream adoption is demonstrated."
+    },
+    "maca_gap": {
+      "score": 3,
+      "evidence": "The original Optdigits run has 558 incorrect Flat ranking positions and 251 incorrect exhaustive IVFFlat positions. The C500 probe reproduces 128 logical-group vote errors with the original mask and zero with the proposed masks."
+    },
+    "deliverable": {
+      "score": 3,
+      "evidence": "Two substantive patches, build and execution scripts, library identity, successful completion receipts, workload results and corruption controls are supplied. Independent acceptance and the complete delivery artifacts remain missing."
+    },
+    "reuse": {
+      "score": 3,
+      "evidence": "The same patched library passes two datasets with different dimensions and database sizes. The logical-group voting diagnosis is reusable within similar selection paths; other devices and index families remain unverified."
+    },
+    "maintainability": {
+      "score": 2,
+      "evidence": "Changes are conditional and tied to a fixed upstream commit and SDK. MIT licensing is supplied. Reproduction depends on external directory layouts and toolchains, while complete environment, dependency licensing and acceptance artifacts are absent."
+    }
+  },
+  "value_score": 71.25,
+  "threshold_verification": {
+    "calculation": "25*3/4 + 25*3/4 + 20*3/4 + 15*3/4 + 15*2/4 = 71.25",
+    "minimum_total": 70,
+    "total_pass": true,
+    "minimum_dimension_score": 2,
+    "score_floor_pass": true,
+    "conclusion": "The engineering-value threshold passes independently. It does not compensate for missing E2 acceptance evidence."
+  },
+  "technical_findings": {
+    "cpu_reference": "The exhaustive assertions compare each returned distance against both direct per-ID L2 and the CPU distance at the same rank. Valid, unique, sorted IDs plus these comparisons correctly permit tied IDs. Integer-valued inputs keep these distance calculations exactly representable at the supplied sizes. The reported independent integer-reference comparison supports the CPU reference, but its source and execution binding are not supplied.",
+    "root_cause": "The physical-vote probe supports using separate lower and upper 32-lane masks on the observed 64-lane C500 wave. The patch applies this helper to both selection queue checks. Passing exact searches after the change strengthens the diagnosis, although the probe directly implements the mask expression rather than invoking the production helper.",
+    "workload_results": "After the patch, Flat and exhaustive IVFFlat each pass all 17,970 Optdigits and 40,000 Letter ranking positions with zero reported distance error. Four-list tie-aware Recall@10 is 0.997217585 and 0.999050000 respectively, exceeding the frozen 0.90 threshold.",
+    "gpu_path": "GPU index calls, device-resident queries, compiled GPU objects, the physical-vote probe and successful workload receipts provide substantial hardware evidence. They do not supply a FAISS execution trace or equivalent binding of the tested process to the relevant selection kernel. Device residency alone cannot exclude a fallback.",
+    "negative_controls": "Both real-data corruption controls detect exactly one invalid IVFFlat result; the scripts require exit code 2. The original-mask probe and pre-fix workload failures provide useful additional controls. No supplied control demonstrates rejection of CPU fallback or disabling the production selection path.",
+    "license": "The supplied upstream MIT license permits modification and distribution with its notice retained. Both dataset plans identify CC BY 4.0 and source links. Final redistribution must carry the required notices and attribution; licensing or redistribution terms for the MACA/cu-bridge dependencies are not established by the upstream license.",
+    "reproducibility": "Commit, patch, input and library hashes plus fixed scripts provide useful identities. The supplied hashes are declarations, not hashes independently recomputed in this review. Several referenced inputs, source files, manifests and detailed build/environment receipts are not included."
+  },
+  "baselines": {
+    "B1": {
+      "status": "not_run",
+      "evidence": "No equivalent upstream NVIDIA CUDA run is supplied. This prevents E3 and relative CUDA claims, but need not prevent a narrowly scoped E2 functional acceptance."
+    },
+    "B2": {
+      "status": "measured",
+      "evidence": "Limited functional comparison: the build-adaptation-only Optdigits run fails and the added vote-mask run passes on the reported C500 configuration. A fully bound independent feature-off replay is absent. The unmodified-upstream configuration/build failure is referenced but its actual failure log and exit receipt are not supplied."
+    },
+    "B3": {
+      "status": "measured",
+      "evidence": "CPU IndexFlatL2 ranking comparisons and direct per-ID L2 checks are implemented. The independent integer brute-force diagnosis is available only as a summary log."
+    },
+    "B4": {
+      "status": "not_run",
+      "evidence": "No existing MACA alternative, vendor adaptation comparison or adoption-cost assessment is supplied."
+    }
+  },
+  "counterexamples": [
+    "Before the fix, recall near 0.994–0.997 and zero returned-distance error coexist with incorrect exhaustive rankings. Recall and per-ID distance checks alone would have falsely approved these exact-search paths.",
+    "A separate dataset run using the same library and generated harness does not establish independent execution or reviewer-held acceptance samples.",
+    "The original diagnostic log contains messages absent from the supplied optdigits.cpp. Its instrumented source and relationship to the frozen harness are not shown.",
+    "Passing the tested selection paths does not validate the build patch's PQ code loader, bitfield helpers, conversion paths or all Thrust replacements.",
+    "Successful status receipts do not establish complete release readiness or replace missing build logs, acceptance bindings and review artifacts."
+  ],
+  "blockers": [
+    {
+      "issue": "Independent E2 acceptance is absent.",
+      "required": "An independent executor must rerun the frozen patches and representative workloads through a separate acceptance entry point, including reviewer-controlled samples and negative controls. Bind the results to the plan, source, patches, environment, library, device and execution identity. This document review cannot substitute for that execution."
+    },
+    {
+      "issue": "Production GPU-path acceptance is incomplete.",
+      "required": "Supply a process/kernel trace or equivalent evidence for the relevant FAISS selection path, and acceptance assertions that detect disabled execution or CPU fallback."
+    },
+    {
+      "issue": "Referenced evidence cannot be fully audited from the supplied material.",
+      "required": "Provide the original unmodified-upstream failure receipts, the instrumented brute-force diagnosis source and invocation, retrieval.cpp, the frozen generated Letter source and input manifest, and detailed clean-build, input-verification and environment receipts. Make the frozen source archive and rerunnable inputs available for independent acceptance."
+    },
+    {
+      "issue": "Required governance and delivery artifacts are incomplete.",
+      "required": "Supply the assessment and validator result, frozen test-suite and plan/result binding, complete required-case matrix and failure records, bilingual README/EVALUATION, necessary license and attribution files, canonical upstream provenance, deduplication and existing-MACA-solution assessment. Preserve raw samples or complete per-query outputs sufficient to audit the aggregate results."
+    }
+  ],
+  "scope": {
+    "review_type": "Prepublication technical review using only supplied evidence; no tools or independent execution.",
+    "upstream_commit": "e09c72d189af70cdad6015cdd84178c80c2ca77c",
+    "patches": [
+      "maca-build-probe.patch",
+      "vote-mask.patch"
+    ],
+    "environment": "Reported single MetaX C500, physical wave size 64, MACA SDK 3.3.0.15, cu-bridge, xcore1000 target.",
+    "supported_observation": "Functional success for FP32 L2, Top-10 GpuIndexFlatL2 and eight-list interleaved GpuIndexIVFFlat with nprobe 8 and 4 on the supplied Optdigits and Letter splits.",
+    "excluded_claims": [
+      "E2 independent acceptance or project counting",
+      "E3 evidence or relative CUDA performance",
+      "Production latency, throughput, stability or SLO compliance",
+      "Other hardware, SDK versions, metrics, precisions, k values or index families",
+      "Completed publication or release readback"
+    ]
+  }
+}

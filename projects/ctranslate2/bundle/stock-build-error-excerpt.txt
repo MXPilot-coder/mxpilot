@@ -1,0 +1,5 @@
+306: /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/source-stock/third_party/thrust/cub/cub/util_type.cuh:1204:18: error: Int128 or UInt128 is not supported on this target
+309: /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/source-stock/third_party/thrust/cub/cub/util_type.cuh:1210:18: error: Int128 or UInt128 is not supported on this target
+340: /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/source-stock/third_party/thrust/cub/cub/util_ptx.cuh:156:21: error: Int128 or UInt128 is not supported on this target
+343: /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/source-stock/third_party/thrust/cub/cub/util_ptx.cuh:341:34: error: invalid output constraint '=f' in asm
+346: /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/source-stock/third_party/thrust/cub/cub/util_ptx.cuh:351:38: error: invalid output constraint '=f' in asm

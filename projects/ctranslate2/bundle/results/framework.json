@@ -1,0 +1,1 @@
+{"torch": "2.10.0+metax3.10.2.6", "cuda": "11.6", "maca": "3.10.2.6", "cuda_available": true, "device_name": "MetaX C550", "visible_memory_bytes": 33118224384}

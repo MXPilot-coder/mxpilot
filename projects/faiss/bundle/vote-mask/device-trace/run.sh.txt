@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname "$0")"
+out=$PWD/run-03
+mkdir "$out"
+patch_run=$(realpath ../native-run-01)
+fixture=$(realpath ../../faiss-primitives)
+phase=inputs
+finish() {
+    local rc=$?
+    printf '{"task_id":"faiss-c500-20261203","run_id":"faiss-c500-20261203-device-trace-03","phase":"%s","exit_code":%d,"finished_at":"%s"}\n' \
+        "$phase" "$rc" "$(date -u +%FT%TZ)" > "$out/status.tmp"
+    mv "$out/status.tmp" "$out/status.json"
+    exit "$rc"
+}
+trap finish EXIT
+sha256sum -c inputs.sha256 > "$out/inputs.log"
+sha256sum inputs.sha256 "$patch_run/status.json" "$patch_run/library.sha256" > "$out/identity.sha256"
+sha256sum -c "$patch_run/library.sha256" >> "$out/inputs.log"
+export MACA_HOME=/opt/maca MACA_PATH=/opt/maca
+cat "$MACA_HOME/Version.txt" > "$out/environment.log"
+test "$(cat "$out/environment.log")" = Version:3.3.0.15
+export CUBRIDGE_HOME="$patch_run/toolchain" CUCC_TARGETS=xcore1000 CUCC_CMAKE_ENTRY=2
+export LD_LIBRARY_PATH=/opt/maca/lib:/opt/maca/lib64
+export CUDA_VISIBLE_DEVICES=0 MACA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+toolchain=$CUBRIDGE_HOME/cu-bridge
+lib=$patch_run/build/faiss
+phase=compile-traced-workload
+timeout 30 "$toolchain/bin/c++" -std=c++20 -O2 -I"$patch_run/source" -I"$toolchain/CUDA_DIR/include" -I"$fixture" \
+    cpu-control.cpp -L"$lib" -Wl,-rpath,"$lib" -lfaiss -L"$toolchain/CUDA_DIR/lib64" \
+    -Wl,-rpath,"$toolchain/CUDA_DIR/lib64" -lcudart -o "$out/optdigits-trace" > "$out/build.log" 2>&1
+sha256sum "$out/optdigits-trace" >> "$out/identity.sha256"
+phase=gpu-lock
+lock="$HOME/.local/share/mxpilot/ssh-batches/gpu-acceptance.lock"
+test -f "$lock"
+exec 9>>"$lock"
+flock -w 40 9
+
+trace_workload() {
+    local mode=$1
+    shift
+    (
+        cd "$out"
+        timeout -k 5 75 /opt/maca/bin/mcTracer --odname "$mode" --name "$mode" \
+            "$out/optdigits-trace" "$fixture/optdigits.tra" "$fixture/optdigits.tes" "$@" \
+            > "$out/$mode.log" 2>&1
+    )
+    grep -qx 'workload_exit=0' "$out/$mode.log"
+}
+
+phase=device-trace
+trace_workload device
+grep -q '^flat rows=17970 invalid=0 recall_at_10_tie_aware=1.000000000 ' "$out/device.log"
+grep -q '^ivf_all_lists rows=17970 invalid=0 recall_at_10_tie_aware=1.000000000 ' "$out/device.log"
+python3 check-trace.py "$out/device" > "$out/device.json"
+phase=cpu-fallback-control
+trace_workload cpu-only --cpu-only
+grep -q '^cpu_control rows=17970 invalid=0 recall_at_10_tie_aware=1.000000000 ' "$out/cpu-only.log"
+rc=0
+python3 check-trace.py "$out/cpu-only" > "$out/cpu-only.json" || rc=$?
+test "$rc" -eq 2
+phase=complete

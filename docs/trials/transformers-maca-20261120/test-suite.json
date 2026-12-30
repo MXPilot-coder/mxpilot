@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "evaluator": "../../../adapters/transformers-maca/evaluate.py",
+  "launcher": "../../../adapters/transformers-maca/run_trial.py",
+  "result": "attempt-20261120-02/evaluation.json",
+  "model_manifest": "../../../adapters/transformers-maca/model-manifest.json",
+  "cases": [
+    {"id":"health","method":"GET","path":"/health","required_device":"MetaX C500"},
+    {"id":"models","method":"GET","path":"/v1/models","required_model":"Qwen/Qwen2.5-0.5B-Instruct"},
+    {"id":"arithmetic","prompt":"What is 3 + 4? Answer with only the number.","max_tokens":8,"answer":"7","compare_streaming":true},
+    {"id":"english","prompt":"Write one short sentence about a lighthouse.","max_tokens":24,"compare_streaming":true},
+    {"id":"chinese","prompt":"用一句简短的话描述冬天的雪。","max_tokens":24,"compare_streaming":true},
+    {"id":"invalid_model","model":"invalid-model","acceptable_http_status":[400,404]},
+    {"id":"invalid_messages","messages":[],"acceptable_http_status":[400,422]}
+  ]
+}

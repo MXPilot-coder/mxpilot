@@ -1,0 +1,130 @@
+{
+  "decision": "hold",
+  "category": "migration",
+  "evidence_level": "E1",
+  "published_commit": "6fdb314e4b19613842a8b78e5891481af8846795",
+  "manifest_sha256": "16e4721491537734a113ee0401aa50419af7d00484c023655e97330ca48c99be",
+  "plan_sha256": "ea26e64c1027be4cd0eca54bbbbcc17e853fb194c672755655dd89b190bc4d16",
+  "dimensions": {
+    "user_workload": {
+      "score": 3,
+      "evidence": "A defined passage-question HTTP task is exercised on eight labeled, deterministically selected SQuAD examples with pinned dataset and model assets. Recorded answers support 8/8 exact matches. This establishes a measured small workload, not production demand or general QA accuracy."
+    },
+    "maca_gap": {
+      "score": 3,
+      "evidence": "The same-card unpatched control exits with code 1 and records a 98,304-byte shared-memory request against a 65,536-byte limit. The patched configuration serves the frozen workload on C500. This supports a concrete upstream compatibility gap and a bundle-level repair, without separately establishing each patch's necessity."
+    },
+    "deliverable": {
+      "score": 3,
+      "evidence": "Two inspectable core-path source patches, a pinned upstream commit, executable evaluators, bilingual reproduction instructions, raw HTTP evidence, CPU-reference records and a failed unpatched control constitute substantive technical delivery. The supplied verification summary reports 34 verified files. Original contribution relative to existing vendor or upstream adaptations remains unresolved."
+    },
+    "reuse": {
+      "score": 2,
+      "evidence": "The prefill and token-scatter changes address shared LightLLM implementation paths, and the HTTP/reference harness supports both synthetic fixtures and the public QA slice. Reuse beyond the measured model family, C500 and software stack is plausible but unverified."
+    },
+    "maintainability": {
+      "score": 2,
+      "evidence": "The patch surface is small, model and dataset assets are hashed, and many dependency versions are specified. However, reproduction inherits a vLLM-MetaX base environment without an immutable image digest or complete equivalent reconstruction record; the relevant Triton/compiler version is not supplied. The --no-deps overlay preserves that inherited stack but does not reconstruct it."
+    }
+  },
+  "value_score": 67.5,
+  "min_dimension": 2,
+  "blockers": [
+    {
+      "id": "independent_e2_acceptance",
+      "evidence": "The assessment was compiled after execution. Its independent_receipt points to the original workload's status receipt, which establishes task identity and successful execution but not independent executor ownership, evaluator/write separation or reviewer-held regression samples. Independent inspection of these records does not itself constitute an independent acceptance execution.",
+      "required": "Freeze an E2 acceptance round binding the exact published commit, manifest, source patches, evaluator and helpers, environment, and original workload digest. Execute through an independently controlled entry point with independent regression inputs and demonstrated rejection of disabled-path, CPU-fallback and corrupted-result negative controls. Retain the new acceptance receipt and original failures without rewriting their historical bindings."
+    },
+    {
+      "id": "environment_reproducibility_and_value_gate",
+      "evidence": "The inherited base environment is not immutably specified, including the compiler stack relevant to these Triton patches. Maintainability therefore scores 2 rather than the submitted 3, producing 67.5/100, below the v1 threshold of 70 despite every dimension meeting the minimum of 2.",
+      "required": "Provide an immutable base image or equivalent complete, recoverable environment specification, including relevant compiler/runtime versions and dependency artifacts, then demonstrate clean independent reconstruction and rescore the value gate from that evidence."
+    },
+    {
+      "id": "contribution_attribution_and_counting",
+      "evidence": "The assessment explicitly leaves existing vendor LightLLM branch/fork compatibility and attribution for separate assessment. The supplied evidence does not establish whether equivalent fixes already exist or distinguish the delivered increment and adoption cost against those options. Canonical-project deduplication is also not demonstrated.",
+      "required": "Document the relevant vendor/upstream versions, equivalent existing support, patch provenance, reused versus newly delivered work, and practical adoption/maintenance differences. Confirm counting under github.com/modeltc/lightllm without treating this QA extension, model choice or release revision as another migration."
+    }
+  ],
+  "scope": {
+    "upstream_project": "github.com/modeltc/lightllm",
+    "upstream_commit": "0f5d0ccf98b654e77fe9b0d9de81bda19cb907ad",
+    "frozen_workload_sha256": "44bc4828d15a7cf5ffc25d0e86a8c48a01bc48e23747c412e2e19cf30285ee12",
+    "environment": {
+      "device": "One MetaX C500",
+      "driver": "3.8.30",
+      "maca": "3.3.0.15",
+      "framework": "mcPyTorch 2.8.0+metax3.3.0.2",
+      "precision": "BF16 serving; FP32 CPU reference",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    },
+    "workload": {
+      "samples": 8,
+      "input_token_range": [
+        156,
+        386
+      ],
+      "max_new_tokens": 24,
+      "observed_generated_id_range": [
+        3,
+        9
+      ],
+      "concurrency": [
+        1,
+        2
+      ],
+      "interface": "Non-streaming /generate",
+      "dynamic_prompt_cache": "Disabled",
+      "penalty_counter": "Existing upstream CPU-counter option"
+    },
+    "supported_observations": [
+      "The original frozen workload specifies the same five checks later represented in assessment.json: worker identity, at least 6/8 exact answers, serial/concurrent agreement, at least 95% same-prefix CPU top-3 coverage, and invalid-request rejection with recovery.",
+      "The raw HTTP projection and answer labels support 8/8 exact answers, matching serial/concurrent token IDs, prompt-token counts and stop reasons, HTTP 417 for max_new_tokens=-1, and recovery reproducing the first answer.",
+      "The CPU-reference records support 33/33 served token IDs within the same-prefix FP32 CPU top three. This denominator includes eight end-of-sequence tokens and is evaluated on serial outputs, not 33 independent questions.",
+      "Serial plus concurrent requests account for 4,424 input tokens and 66 generated token IDs. Those totals exclude the recovery request and are accounting totals, not throughput measurements.",
+      "Worker PID 941928 is associated with the recorded model worker and the C500 LightLLM process. This supports accelerator-backed service execution but is not a per-kernel execution trace."
+    ],
+    "baselines": {
+      "B1": {
+        "status": "not_run",
+        "interpretation": "No CUDA comparison or relative performance conclusion is supported. This does not block narrowly scoped E2 functional acceptance."
+      },
+      "B2": {
+        "status": "measured",
+        "interpretation": "The later same-card control removes both patches collectively and reproduces the shared-memory startup failure. Together with patched success, it supports the bundle's compatibility contribution under the recorded same-environment conditions. Failure before serving prevents performance ratios and masks any separate scatter-mask failure; it does not prove both patches individually necessary."
+      },
+      "B3": {
+        "status": "measured",
+        "interpretation": "The implementation evaluates FP32 eager CPU logits on each served prefix, including preceding served tokens. This is a teacher-forced top-3 membership control, not an independently generated CPU sequence, a full-logit error bound or proof of numerical equivalence."
+      },
+      "B4": {
+        "status": "not_run",
+        "interpretation": "No alternative-service performance or adoption-cost advantage is established. A B4 throughput benchmark is not required without such a claim, but vendor/upstream attribution and alternative availability still require documentation."
+      }
+    },
+    "public_counting": {
+      "ready": false,
+      "normalized_project_id": "github.com/modeltc/lightllm",
+      "permitted_current_claim": "Published E1 evidence of limited single-card compatibility and functional success.",
+      "counting_boundary": "The QA extension supplies verification evidence for the existing migration; it is not independently countable as another migration."
+    },
+    "excluded_claims": [
+      "Stable throughput, latency distributions, SLO goodput or production reliability",
+      "CUDA performance or performance improvement ratios",
+      "Other accelerator models, multiple cards or distributed execution",
+      "Long-context, long-output, streaming or cache-path acceptance",
+      "General model-family compatibility or broad QA quality"
+    ]
+  },
+  "notes": [
+    "The original QA evaluation and successful status receipt bind to workload digest 44bc4828d15a7cf5ffc25d0e86a8c48a01bc48e23747c412e2e19cf30285ee12. The later unpatched-control receipt also names that digest. The post-execution assessment digest ea26e64c1027be4cd0eca54bbbbcc17e853fb194c672755655dd89b190bc4d16 cannot retroactively make the assessment an independently preregistered acceptance plan. The original thresholds nevertheless remain supported by the original workload plan.",
+    "The frozen workload names earlier public commit 0f4586235c16c08c06f8e7ec28e9a885e3f7211b. The supplied manifest-verification summary supports review of the requested final release, but the original run receipt is not an execution attestation of final commit 6fdb314e4b19613842a8b78e5891481af8846795.",
+    "The two synthetic runs bind to a different plan digest, acbba4263d9b711fe75aa28597fc9a0793487cb77ad2dedc346a414d3ae2036a, and each reports 32/32 CPU top-3 coverage. They are separate supporting observations, not two independent repetitions of the eight-question QA workload.",
+    "The submitted dimension scores imply 71.25/100. This review lowers maintainability from 3 to 2 because complete environment reconstruction is not established, yielding 67.5/100.",
+    "The supplied Apache-2.0 source header and model-card declaration, plus bilingual SQuAD attribution, dataset digest and CC BY-SA 4.0 link, reveal no demonstrated licensing blocker. Published records omit dataset passages. This is not a complete dependency-license audit; applicable notices and attribution/share-alike obligations must remain preserved for redistributed material.",
+    "The existing vendor runtime, model capability and upstream CPU frequency-counter path are reused dependencies or capabilities, not newly implemented MXPilot functionality. Technical delivery is demonstrated without establishing original authorship or novelty of the two fixes.",
+    "The control's preserved exit code and public shared-memory excerpt support the reported startup failure. Full logs retained locally should remain available for independent acceptance; the excerpt alone does not document every intermediate failure or source-state detail.",
+    "This is a technical success within its small measured slice, not evidence of a correctness failure warranting rejection. Missing independent acceptance, reproducibility/value-gate evidence and contribution/counting attribution justify hold. No tools, network access, execution or additional models were used for this review."
+  ]
+}

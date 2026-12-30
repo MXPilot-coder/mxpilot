@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "project": "longformer",
+  "source": {
+    "repository_url": "https://github.com/allenai/longformer",
+    "commit": "caefee668e39cacdece7dd603a0bebf24df6d8ca",
+    "license": "Apache-2.0"
+  },
+  "archive_sha256": "8865ae4b701347b5670c5eb7fa27c51e8370d1450f861a8fbc66b57dda080d39",
+  "after": {
+    "stock": {
+      "longformer/longformer.py": "8e9e76b4dbae20cc97f726fdc112491db0e4a214146933f7303e8aa676f35282",
+      "longformer/diagonaled_mm_tvm.py": "70c3008f0d39624daf9fb85b29e67519f5ceaab492627882b7e863f510b2b130"
+    },
+    "candidate": {
+      "longformer/longformer.py": "bc1e833a52b424dc74cac940fa030f2a91334a18480bb9dcf8262bf30dafb5ed",
+      "longformer/diagonaled_mm_tvm.py": "28d9bdfc357caf0ec68c6ac068f632002090b9cc5c0a8b5cd9d9b9a70e2a0d2b"
+    },
+    "imports": {
+      "longformer/longformer.py": "00351c89f8979d00c73ab86dd4a382cb9c6aa8dbf7d812da4c8fc50196ba7e65",
+      "longformer/diagonaled_mm_tvm.py": "70c3008f0d39624daf9fb85b29e67519f5ceaab492627882b7e863f510b2b130"
+    }
+  },
+  "frames": {},
+  "evaluator": "evaluate.py",
+  "result": "results.json",
+  "command": "python3 -IB evaluate.py --run --archive upstream.tar.gz",
+  "entry": "judge.py",
+  "marker": "INDEPENDENT_OK",
+  "fixtures": [
+    {
+      "type": "seeded_python",
+      "path": "tests/holdout.py",
+      "sha256": "43e90ef657a740b00605fecb6fa5b7a21bc7e3ca8246d7d0b10a125d625ea24d"
+    },
+    {
+      "type": "seeded_python",
+      "path": "tests/regression.py",
+      "sha256": "7460bebab53bec8fa42cb3022a33fe045e3eca21b8c5e1607af3ae2b07f5cdf8"
+    }
+  ],
+  "cases": [
+    {
+      "id": "b2-upstream",
+      "variant": "stock",
+      "driver": "regression",
+      "seed": 2829251,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对原版阻塞",
+      "en": "Confirm the original baseline failure",
+      "failure_contains": [
+        "transformers.modeling_roberta"
+      ],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "b2-imports",
+      "variant": "imports",
+      "driver": "regression",
+      "seed": 2829251,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对只修导入时的预期失败",
+      "en": "Confirm the expected failure with imports fixed only",
+      "failure_contains": [
+        "libcudart.so.10.0"
+      ],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "regression-1",
+      "variant": "candidate",
+      "driver": "regression",
+      "seed": 2829251,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "regression-2",
+      "variant": "candidate",
+      "driver": "regression",
+      "seed": 2829379,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "independent-1",
+      "variant": "candidate",
+      "driver": "holdout",
+      "seed": 2826073,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan",
+        "wrong dilation",
+        "short sequence",
+        "mismatched heads"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "independent-2",
+      "variant": "candidate",
+      "driver": "holdout",
+      "seed": 2827181,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan",
+        "wrong dilation",
+        "short sequence",
+        "mismatched heads"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "package-import",
+      "variant": "candidate",
+      "driver": "public",
+      "seed": 2829251,
+      "expected_rc": 1,
+      "required": false,
+      "zh": "可选整包导入，已知失败",
+      "en": "Optional package import, known failure",
+      "failure_contains": [],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "independent-3",
+      "variant": "candidate",
+      "driver": "holdout",
+      "seed": 2843823,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan",
+        "wrong dilation",
+        "short sequence",
+        "mismatched heads"
+      ],
+      "require_over": false
+    }
+  ]
+}

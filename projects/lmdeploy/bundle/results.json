@@ -1,0 +1,40 @@
+{
+  "source": {
+    "repository_url": "https://github.com/InternLM/lmdeploy",
+    "commit": "ac6932f514661a842ea5a4c8f16a287fc8f9a6ca",
+    "license": "Apache-2.0"
+  },
+  "project": "LMDeploy",
+  "description": "LMDeploy · MetaX C550 | 因果注意力的分页缓存写入、预填与解码。含补丁、可复现输入、离线校验与本机实测记录。限定范围研究版。",
+  "group": "Attention",
+  "tier": "paired-local",
+  "execution": "local_on_c550",
+  "snapshot": "2026-12-22",
+  "plan_sha256": "8d310867fef566427df5f51d2c04790a15c538db219fba71f9e60eb8f5381186",
+  "original_harness_sha256": "1f3aedb0fdbb3e34bdd893cc30f908e20c073ffefb36ea7f137c657c5c8986d0",
+  "official_e2": false,
+  "official_e3": false,
+  "value": 61.25,
+  "dimensions": [
+    2,
+    3,
+    3,
+    2,
+    2
+  ],
+  "score_kind": "registered",
+  "checks": {
+    "stock": {
+      "passed": true,
+      "rc": 1,
+      "elements": 0,
+      "max_abs": null
+    },
+    "patched": {
+      "passed": true,
+      "rc": 0,
+      "elements": 7441836,
+      "max_abs": 0.0002398364688911414
+    }
+  }
+}

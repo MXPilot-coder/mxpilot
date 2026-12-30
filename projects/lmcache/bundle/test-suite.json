@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository_url": "https://github.com/LMCache/LMCache",
+    "commit": "0b4c03720a3e04accfcb2283fc3c22c55581776a",
+    "license": "Apache-2.0"
+  },
+  "evaluator": "evaluate_lmcache.py",
+  "result": "evaluation.json",
+  "command": "bash install-vllm.sh.txt ./vllm-runtime\nbash install-lmcache.sh.txt ./lmcache-runtime ./vllm-runtime/venv/bin/python\n./vllm-runtime/venv/bin/python download_model.py ./model\nMACA_HOME=/opt/maca MACA_PATH=/opt/maca LD_LIBRARY_PATH=/opt/maca/lib:/opt/maca/lib64 \\\nPYTHONPATH=\"$PWD/lmcache-runtime/wheel:$PWD/lmcache-runtime/deps\" LMCACHE_TRACK_USAGE=false \\\n./vllm-runtime/venv/bin/python evaluate_lmcache.py --model-dir ./model --out ./trial",
+  "fixtures": [
+    {
+      "type": "pinned Qwen3 snapshot",
+      "path": "model-manifest.json"
+    },
+    {
+      "type": "fixed greedy prompt",
+      "path": "evaluate_lmcache.py"
+    }
+  ],
+  "cases": [
+    {
+      "id": "model_snapshot",
+      "en": "Verify the pinned Qwen3-0.6B weights and tokenizer hashes.",
+      "zh": "校验固定 Qwen3-0.6B 权重、分词器与配置摘要。"
+    },
+    {
+      "id": "kv_server",
+      "en": "The loopback LMCache server completes eight stores and eight reads.",
+      "zh": "LMCache 回环服务完成 8 次写入和 8 次读取。"
+    },
+    {
+      "id": "decode_import",
+      "en": "Decode imports 128 tokens from the cache and starts with a 130-token prompt.",
+      "zh": "Decode 在 130 个输入 token 中导入 128 个已缓存 token。"
+    },
+    {
+      "id": "token_parity",
+      "en": "The one-token Prefill result plus eight Decode tokens exactly match cold generation.",
+      "zh": "Prefill 的首个 token 与 Decode 的八个 token 拼接后，逐项匹配冷运行。"
+    },
+    {
+      "id": "gpu_execution",
+      "en": "All three independent vLLM processes use the MetaX backend and allocate GPU memory.",
+      "zh": "三次独立 vLLM 进程均使用沐曦后端并实际占用显存。"
+    }
+  ]
+}

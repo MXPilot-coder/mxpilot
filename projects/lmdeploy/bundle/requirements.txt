@@ -1,0 +1,6 @@
+# Extra wheels only. Use the tested MetaX base image.
+addict==2.4.0 --hash=sha256:249bb56bbfd3cdc2a004ea0ff4c2b6ddc84d53bc2194761636eb314d5cfa5dfc
+mmengine-lite==0.10.7 --hash=sha256:2d05ab34aa3a0ce13a4f922ded1b066fbda91e0e49be786b786c024c1d6044d5
+pybase64==1.4.2 --hash=sha256:ace8b23093a6bb862477080d9059b784096ab2f97541e8bfc40d42f062875149
+shortuuid==1.0.13 --hash=sha256:a482a497300b49b4953e15108a7913244e1bb0d41f9d332f5e9925dba33a3c5a
+yapf==0.43.0 --hash=sha256:224faffbc39c428cb095818cf6ef5511fdab6f7430a10783fdfb292ccf2852ca

@@ -1,0 +1,70 @@
+[
+  {
+    "path": "EVALUATION.md",
+    "sha256": "10a3d0fcfb3f5d2c405a4b2d9affa68d06377139cc880ad06ca917d2934c5b22"
+  },
+  {
+    "path": "EVALUATION.zh-CN.md",
+    "sha256": "b9ff0080faf557d39a8a2e120a8ca48ab819f7aef7d33c84c9639a9e2a3b427f"
+  },
+  {
+    "path": "LICENSE",
+    "sha256": "9e45e856bedccee9f67254082ca11851d954de2fed7448c4bed19ad9aab99a91"
+  },
+  {
+    "path": "README.md",
+    "sha256": "668e89fe7ab87bf6739955de16b1922ed3d51b83f34f163c5964457086ce16ce"
+  },
+  {
+    "path": "README.zh-CN.md",
+    "sha256": "967063f1f091662a63a4b90fc2c0eea6d64bb22de803bb7074aad8f24809e99b"
+  },
+  {
+    "path": "consumer.CMakeLists.txt",
+    "sha256": "cfe59447708e4db7d4be90bc89ec011ebf898075f57bf5172db3e64ca5a5b0d3"
+  },
+  {
+    "path": "copy-benchmark.cu",
+    "sha256": "4306351137ff3416f85dc9b43d9c03b345d6f5315d097afe504888c555822633"
+  },
+  {
+    "path": "evaluate.py",
+    "sha256": "47de63d4decd6631a0e22a80710df485d0755e33a62f5335544110d7cbcb28ab"
+  },
+  {
+    "path": "evaluation.json",
+    "sha256": "d698416ca8839a22b14e987a4aafe20524d100570cde47ff5d6825b52e9feba0"
+  },
+  {
+    "path": "fetch-inputs.sh.txt",
+    "sha256": "e7ff6eea840d5e8b370ed57d1eb6c86e29f6e365d37b41e631aded2ac20e5ff3"
+  },
+  {
+    "path": "independent-technical-review.json",
+    "sha256": "bf6ffeacbbe823ee30b43f69ed39dd1e64b2756d88e82a6e50712b06692c6dc3"
+  },
+  {
+    "path": "maca-clock.patch",
+    "sha256": "4c27ed7519e2e214c5954cc2818d1e8c813106346c1efb4987d76ede35a91790"
+  },
+  {
+    "path": "maca-filesystem.patch",
+    "sha256": "b798eff96836e80f0bf58b0280fab552a74127ca0c66f078457812b5b2083156"
+  },
+  {
+    "path": "plan.json",
+    "sha256": "f85b7233374d2057be27b331161f2a8b22234ae0797a1a6f297bd44d7ac05d22"
+  },
+  {
+    "path": "run-copy-benchmark.sh.txt",
+    "sha256": "f5ad2b2b81a2d8334428f13d15fb50f4c333d435d5b9c9b00cef97b3bdd60474"
+  },
+  {
+    "path": "run-maca-build.sh.txt",
+    "sha256": "6df33c4c899307a304bdbc3c361a50dc9823d19732f71e1c148441eda17f2c73"
+  },
+  {
+    "path": "test-suite.json",
+    "sha256": "4fc9bc42a0894b8b4f0543210d68e56308c9a81a1d28259b63e2a3ffbc167f2b"
+  }
+]

@@ -1,0 +1,10 @@
+/data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/build/nvbench-project/nvbench/CMakeFiles/nvbench.dir/option_parser.cu.o
+/data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/build/nvbench-project/nvbench/CMakeFiles/nvbench.dir/device_manager.cu.o
+/data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/build/nvbench-project/nvbench/CMakeFiles/nvbench.dir/json_printer.cu.o
+/data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/build/nvbench-project/nvbench/CMakeFiles/nvbench.dir/device_info.cu.o
+/data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/build/nvbench-project/nvbench/CMakeFiles/nvbench.dir/blocking_kernel.cu.o
+/data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/build/nvbench-project/nvbench/CMakeFiles/nvbench.dir/csv_printer.cu.o
+/data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/build/nvbench-project/nvbench/CMakeFiles/nvbench.dir/detail/measure_cold.cu.o
+/data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/build/nvbench-project/nvbench/CMakeFiles/nvbench.dir/detail/measure_hot.cu.o
+/data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/build/nvbench-project/nvbench/CMakeFiles/nvbench.dir/cuda_call.cu.o
+/data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/build/nvbench-project/nvbench/CMakeFiles/nvbench.dir/markdown_printer.cu.o

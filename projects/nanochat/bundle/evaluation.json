@@ -1,0 +1,34 @@
+{
+  "device": "MetaX C500",
+  "visible_vram_bytes": 68283269120,
+  "framework": "2.8.0+metax3.3.0.2",
+  "dtype": "float32",
+  "seed": 212,
+  "correctness_tolerance": {
+    "atol": 0.001,
+    "rtol": 0.01
+  },
+  "cases": [
+    {
+      "name": "prefill_gqa_cpu_reference",
+      "max_abs_error": 1.30385160446167e-08
+    },
+    {
+      "name": "chunk_and_single_token_decode",
+      "max_abs_error": 1.30385160446167e-08
+    },
+    {
+      "name": "two_sample_greedy_engine",
+      "generated_per_sample": 4,
+      "tokens": [
+        12,
+        79,
+        25,
+        76
+      ]
+    }
+  ],
+  "cases_passed": 3,
+  "peak_allocated_bytes": 67649024,
+  "performance": "not_measured"
+}

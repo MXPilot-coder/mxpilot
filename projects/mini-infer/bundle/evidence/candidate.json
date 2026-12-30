@@ -1,0 +1,184 @@
+{
+  "engine": "mini-infer",
+  "stage": "continuous_model_reference",
+  "torch": "2.10.0+metax3.8.4.1",
+  "transformers": "4.57.3",
+  "model_files": {
+    "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd"
+  },
+  "accelerate": true,
+  "passed": true,
+  "fixture_sha256": "d2dca2bdd81998d2054bbe531541e1c4ebdfd8c9af1366b702964571b25d2098",
+  "device": "MetaX C500",
+  "worker_pids": [
+    242763,
+    242764
+  ],
+  "workers_seen_on_device": [
+    242763,
+    242764
+  ],
+  "worker_outputs": [
+    {
+      "request_id": "8bb768d6-fc26-44c1-b072-a413978dc32c",
+      "output_text": " 32, 64, 128",
+      "prefill_time": 0.7381003880873322,
+      "decode_time": 1.0543990014120936,
+      "transfer_time": 0.0
+    },
+    {
+      "request_id": "e9d43746-f6f2-4c16-977b-4f21a8682db0",
+      "output_text": "雨伞。这属于______。 A. 一般",
+      "prefill_time": 0.07454782724380493,
+      "decode_time": 0.26811468973755836,
+      "transfer_time": 0.0
+    },
+    {
+      "request_id": "87567f1c-bfb7-44e9-b282-6ca71ea3a9de",
+      "output_text": " \n\nThe heading should be in English, and should be concise",
+      "prefill_time": 0.04173338878899813,
+      "decode_time": 0.2652773791924119,
+      "transfer_time": 0.0
+    },
+    {
+      "request_id": "d738cde8-a609-4035-9493-8b7f983484c4",
+      "output_text": "把车钥匙交给______。______，司机应该",
+      "prefill_time": 0.028364738449454308,
+      "decode_time": 0.2671836242079735,
+      "transfer_time": 0.0
+    },
+    {
+      "request_id": "37671cb7-5fe3-408f-8be7-2f520dbf8d5d",
+      "output_text": " ___________.\nAnswer:\nThe last ingredient in the recipe",
+      "prefill_time": 0.03028889838606119,
+      "decode_time": 0.2671594098210335,
+      "transfer_time": 0.0
+    },
+    {
+      "request_id": "1e5f1556-9987-42c5-9a30-4fbda85cd6bd",
+      "output_text": " ___________.\nAnswer:\n\nThe first action is to **",
+      "prefill_time": 0.07819977775216103,
+      "decode_time": 0.2670806376263499,
+      "transfer_time": 0.0
+    }
+  ],
+  "reference": [
+    {
+      "input_tokens": 21,
+      "token_ids": [
+        220,
+        18,
+        17,
+        11,
+        220,
+        21,
+        19,
+        11,
+        220,
+        16,
+        17,
+        23
+      ],
+      "text": " 32, 64, 128"
+    },
+    {
+      "input_tokens": 11,
+      "token_ids": [
+        100029,
+        106691,
+        1773,
+        43288,
+        100409,
+        2130,
+        563,
+        1773,
+        362,
+        13,
+        220,
+        100141
+      ],
+      "text": "雨伞。这属于______。 A. 一般"
+    },
+    {
+      "input_tokens": 13,
+      "token_ids": [
+        4710,
+        785,
+        14496,
+        1265,
+        387,
+        304,
+        6364,
+        11,
+        323,
+        1265,
+        387,
+        63594
+      ],
+      "text": " \n\nThe heading should be in English, and should be concise"
+    },
+    {
+      "input_tokens": 21,
+      "token_ids": [
+        99360,
+        39953,
+        107605,
+        105734,
+        2130,
+        563,
+        1773,
+        2130,
+        563,
+        3837,
+        104582,
+        99730
+      ],
+      "text": "把车钥匙交给______。______，司机应该"
+    },
+    {
+      "input_tokens": 21,
+      "token_ids": [
+        1304,
+        3979,
+        62,
+        624,
+        16141,
+        510,
+        785,
+        1537,
+        24763,
+        304,
+        279,
+        11116
+      ],
+      "text": " ___________.\nAnswer:\nThe last ingredient in the recipe"
+    },
+    {
+      "input_tokens": 41,
+      "token_ids": [
+        1304,
+        3979,
+        62,
+        624,
+        16141,
+        1447,
+        785,
+        1156,
+        1917,
+        374,
+        311,
+        3070
+      ],
+      "text": " ___________.\nAnswer:\n\nThe first action is to **"
+    }
+  ],
+  "checks": {
+    "two_workers_on_device": true,
+    "matching_texts": true,
+    "positive_stage_times": true,
+    "repeat_request": true
+  }
+}

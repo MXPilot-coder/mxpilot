@@ -1,0 +1,46 @@
+{
+  "id": "regression-2",
+  "variant": "candidate",
+  "seed": 2812379,
+  "rc": 0,
+  "comparisons": [
+    {
+      "count": 534162,
+      "max_abs": 2.5502771960894677e-07,
+      "over": 0,
+      "actual": "d1eb0a761fa6408736a00ce0e4968a8244e331882b3bf4fff12ea471ab88b619",
+      "reference": "3a12242d5f5ca3eaeb81edb8a702562b59def8456b735380a8013ce52e0e20a3",
+      "field": "regression",
+      "exact": false,
+      "shape": [
+        534162
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    },
+    {
+      "count": 1,
+      "max_abs": 0.0,
+      "over": 0,
+      "actual": "829f14aeeba2d084489beb864110fdba470a1b20118aef849bf0610b1f34f519",
+      "reference": "829f14aeeba2d084489beb864110fdba470a1b20118aef849bf0610b1f34f519",
+      "field": "final-token",
+      "exact": true,
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float64",
+      "device": "cuda:0"
+    }
+  ],
+  "original_log_sha256": "22d1d95080163865e57528dc20efe01740b32f05b9b9352fc1ce7168767263a8",
+  "original_receipt_sha256": "3a2bd4d4be173011e247af38b0dda8992a3273c2db1bdbebdf87238707e2f43c",
+  "rejections": [
+    "cpu-substitution",
+    "damaged-shape",
+    "one-bad-value",
+    "nan"
+  ],
+  "start": "MetaX C550",
+  "failure": ""
+}

@@ -1,0 +1,90 @@
+{
+  "id": "patched",
+  "variant": "candidate",
+  "seed": 231219,
+  "rc": 0,
+  "comparisons": [
+    {
+      "count": 36,
+      "max_abs": 0.0,
+      "over": 0,
+      "reference": "489050f697dfb71e5f532af7ef0199c003e11d692edb69db7d96a4614652e64c",
+      "actual": "489050f697dfb71e5f532af7ef0199c003e11d692edb69db7d96a4614652e64c",
+      "device": "cuda:0",
+      "negative": [
+        true,
+        true,
+        true
+      ],
+      "seed": 1903,
+      "shape": [
+        4,
+        9
+      ]
+    },
+    {
+      "count": 36,
+      "max_abs": 0.0,
+      "over": 0,
+      "reference": "fa1a0a3a5befec2fcf11340c753c602749fb584fe8c6b475da6b2b871ed646b0",
+      "actual": "fa1a0a3a5befec2fcf11340c753c602749fb584fe8c6b475da6b2b871ed646b0",
+      "device": "cuda:0",
+      "negative": [
+        true,
+        true,
+        true
+      ],
+      "seed": 7107,
+      "shape": [
+        4,
+        9
+      ]
+    },
+    {
+      "count": 36,
+      "max_abs": 0.0,
+      "over": 0,
+      "reference": "9cce145a81d20a12a8e5d7f4f17471b8672cbe707b7914fb88717f370d2f46bd",
+      "actual": "9cce145a81d20a12a8e5d7f4f17471b8672cbe707b7914fb88717f370d2f46bd",
+      "device": "cuda:0",
+      "negative": [
+        true,
+        true,
+        true
+      ],
+      "seed": 231219,
+      "shape": [
+        4,
+        9
+      ]
+    },
+    {
+      "count": 36,
+      "max_abs": 0.0,
+      "over": 0,
+      "reference": "b4db957f2929d40279689b9b2e2fffadfc9b68f92521b14d677fc57941393a7b",
+      "actual": "b4db957f2929d40279689b9b2e2fffadfc9b68f92521b14d677fc57941393a7b",
+      "device": "cuda:0",
+      "negative": [
+        true,
+        true,
+        true
+      ],
+      "seed": 231290,
+      "shape": [
+        4,
+        9
+      ]
+    }
+  ],
+  "original_log_sha256": "50210fc7a7de1320cdf1326aa4623343b69966daec3e2f8e6ce43b98ade8f18c",
+  "original_receipt_sha256": "8699f01a2a1ce2b240d4ce5a95cc12f392d297d3bc426372979ac8c60f9d45a0",
+  "seeds": [
+    1903,
+    7107,
+    231219,
+    231290
+  ],
+  "start": "2026-12-22T05:45:03+00:00",
+  "end": "2026-12-22T05:45:26+00:00"
+}

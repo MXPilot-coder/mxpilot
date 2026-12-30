@@ -1,0 +1,52 @@
+{
+  "run_id": "nvbench-c500-20261203-copy-04",
+  "device": "MetaX C500",
+  "maca_version": "3.3.0.15",
+  "passed": true,
+  "checks": {
+    "baseline-build": {
+      "passed": true,
+      "record": "baseline/configure.txt"
+    },
+    "core-build": {
+      "passed": true,
+      "record": "nvbench-build-10/status.json"
+    },
+    "device-path": {
+      "passed": true,
+      "record": "nvbench-copy-04/positive/run.txt"
+    },
+    "manual-events": {
+      "passed": true,
+      "record": "nvbench-copy-04/evaluation.json"
+    },
+    "report-formats": {
+      "passed": true,
+      "record": "nvbench-copy-04/positive/result.csv"
+    },
+    "negative": {
+      "passed": true,
+      "record": "nvbench-copy-04/corrupted-output/result.json"
+    },
+    "independent-replay": {
+      "passed": true,
+      "record": "nvbench-copy-04/status.json"
+    }
+  },
+  "timings": [
+    {
+      "bytes": 4096,
+      "samples": 16,
+      "gpu_seconds": 0.00001779200043529272,
+      "manual_gpu_seconds": 0.0000148640002,
+      "relative_difference": 0.19698601963774998
+    },
+    {
+      "bytes": 67108864,
+      "samples": 16,
+      "gpu_seconds": 0.00013920000102370976,
+      "manual_gpu_seconds": 0.000141215999,
+      "relative_difference": -0.01427598848973366
+    }
+  ]
+}

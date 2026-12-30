@@ -1,0 +1,145 @@
+going to execute cmake from cmake_mock
+dir:/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/maca, transfer param:, cmd:make_maca -j 6 faiss_gpu_objs 
+make maca verion:0220 ...
+[  0%] Building CXX object faiss/gpu/CMakeFiles/faiss_gpu_objs.dir/GpuAutoTune.cpp.o
+[  4%] Building CXX object faiss/gpu/CMakeFiles/faiss_gpu_objs.dir/GpuCloner.cpp.o
+[  4%] Building CUDA object faiss/gpu/CMakeFiles/faiss_gpu_objs.dir/GpuDistance.cu.o
+[  4%] Building CUDA object faiss/gpu/CMakeFiles/faiss_gpu_objs.dir/GpuIcmEncoder.cu.o
+[  4%] Building CUDA object faiss/gpu/CMakeFiles/faiss_gpu_objs.dir/GpuIndex.cu.o
+[  4%] Building CUDA object faiss/gpu/CMakeFiles/faiss_gpu_objs.dir/GpuIndexBinaryFlat.cu.o
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/GpuIndexBinaryFlat.cu:8:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/GpuIndexBinaryFlat.h:10:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/IndexBinaryFlat.h:17:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/approx_topk/approx_topk.h:90:
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/simd_dispatch.h:208:22: warning: explicit template parameter list for lambdas is a C++20 extension [-Wc++20-extensions]
+  208 |             [&action]<SIMDLevel SL>() {
+      |                      ^
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/GpuIndexBinaryFlat.cu:8:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/GpuIndexBinaryFlat.h:10:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/IndexBinaryFlat.h:17:
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/approx_topk/approx_topk.h:208:35: warning: explicit template parameter list for lambdas is a C++20 extension [-Wc++20-extensions]
+  208 |         with_simd_level_256bit([&]<SIMDLevel SL>() {
+      |                                   ^
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/approx_topk/approx_topk.h:232:22: warning: explicit template parameter list for lambdas is a C++20 extension [-Wc++20-extensions]
+  232 |     auto approx = [&]<uint32_t NB, uint32_t ND>() {
+      |                      ^
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/approx_topk/approx_topk.h:270:31: warning: explicit template parameter list for lambdas is a C++20 extension [-Wc++20-extensions]
+  270 |     with_simd_level_256bit([&]<SIMDLevel SL>() {
+      |                               ^
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/GpuIndex.cu:8:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/IndexFlat.h:16:
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/Panorama.h:373:56: warning: explicit template parameter list for lambdas is a C++20 extension [-Wc++20-extensions]
+  373 |                     level == 0 && first_level_full, [&]<bool AllActive>() {
+      |                                                        ^
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/Panorama.h:375:56: warning: explicit template parameter list for lambdas is a C++20 extension [-Wc++20-extensions]
+  375 |                                 actual_level_width, [&]<size_t LevelWidth>() {
+      |                                                        ^
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/GpuIcmEncoder.cu:8:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/GpuIcmEncoder.h:10:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/LocalSearchQuantizer.h:17:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/AdditiveQuantizer.h:15:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/IndexFlat.h:16:
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/Panorama.h:373:56: warning: explicit template parameter list for lambdas is a C++20 extension [-Wc++20-extensions]
+  373 |                     level == 0 && first_level_full, [&]<bool AllActive>() {
+      |                                                        ^
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/Panorama.h:375:56: warning: explicit template parameter list for lambdas is a C++20 extension [-Wc++20-extensions]
+  375 |                                 actual_level_width, [&]<size_t LevelWidth>() {
+      |                                                        ^
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/GpuDistance.cu:29:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/impl/Distance.cuh:10:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/impl/GeneralDistance.cuh:12:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/utils/BlockSelectKernel.cuh:10:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/utils/Select.cuh:12:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/utils/MergeNetworkBlock.cuh:15:
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/utils/PtxUtils.cuh:75:37: error: invalid output constraint '=l' in asm
+   75 |     asm("bfe.u64 %0, %1, %2, %3;" : "=l"(ret) : "l"(val), "r"(pos), "r"(len));
+      |                                     ^
+[  4%] Building CUDA object faiss/gpu/CMakeFiles/faiss_gpu_objs.dir/GpuIndexFlat.cu.o
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/GpuIndexBinaryFlat.cu:13:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/impl/BinaryFlatIndex.cuh:11:
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/utils/DeviceVector.cuh:150:29: error: no member named 'cuda' in namespace 'thrust'
+  150 |                     thrust::cuda::par.on(stream), data(), data() + num_, value);
+      |                     ~~~~~~~~^
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/GpuIndexBinaryFlat.cu:14:
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/utils/ConversionOperators.cuh:120:21: error: no member named 'cuda' in namespace 'thrust'
+  120 |             thrust::cuda::par.on(stream),
+      |             ~~~~~~~~^
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/GpuDistance.cu:29:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/impl/Distance.cuh:10:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/impl/GeneralDistance.cuh:12:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/utils/BlockSelectKernel.cuh:10:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/utils/Select.cuh:15:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/utils/ReductionOperators.cuh:11:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/utils/Limits.cuh:10:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/utils/Pair.cuh:11:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/utils/MathOperators.cuh:10:
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/utils/ConversionOperators.cuh:120:21: error: no member named 'cuda' in namespace 'thrust'
+  120 |             thrust::cuda::par.on(stream),
+      |             ~~~~~~~~^
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/GpuDistance.cu:29:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/impl/Distance.cuh:10:
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/impl/GeneralDistance.cuh:290:25: error: no member named 'cuda' in namespace 'thrust'
+  290 |                 thrust::cuda::par.on(stream),
+      |                 ~~~~~~~~^
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/impl/GeneralDistance.cuh:296:25: error: no member named 'cuda' in namespace 'thrust'
+  296 |                 thrust::cuda::par.on(stream),
+      |                 ~~~~~~~~^
+4 warnings and 2 errors generated when compiling for xcore1000.
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/GpuIndex.cu:18:
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/utils/ConversionOperators.cuh:120:21: error: no member named 'cuda' in namespace 'thrust'
+  120 |             thrust::cuda::par.on(stream),
+      |             ~~~~~~~~^
+make[3]: *** [faiss/gpu/CMakeFiles/faiss_gpu_objs.dir/build.make:153: faiss/gpu/CMakeFiles/faiss_gpu_objs.dir/GpuIndexBinaryFlat.cu.o] Error 1
+make[3]: *** Waiting for unfinished jobs....
+2 warnings generated when compiling for xcore1000.
+2 warnings and 1 error generated when compiling for xcore1000.
+make[3]: *** [faiss/gpu/CMakeFiles/faiss_gpu_objs.dir/build.make:138: faiss/gpu/CMakeFiles/faiss_gpu_objs.dir/GpuIndex.cu.o] Error 1
+4 errors generated when compiling for xcore1000.
+make[3]: *** [faiss/gpu/CMakeFiles/faiss_gpu_objs.dir/build.make:108: faiss/gpu/CMakeFiles/faiss_gpu_objs.dir/GpuDistance.cu.o] Error 1
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/GpuIcmEncoder.cu:8:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/GpuIcmEncoder.h:10:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/LocalSearchQuantizer.h:17:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/AdditiveQuantizer.h:15:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/IndexFlat.h:16:
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/Panorama.h:373:56: warning: explicit template parameter list for lambdas is a C++20 extension [-Wc++20-extensions]
+  373 |                     level == 0 && first_level_full, [&]<bool AllActive>() {
+      |                                                        ^
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/Panorama.h:375:56: warning: explicit template parameter list for lambdas is a C++20 extension [-Wc++20-extensions]
+  375 |                                 actual_level_width, [&]<size_t LevelWidth>() {
+      |                                                        ^
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/GpuIndexFlat.cu:8:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/IndexFlat.h:16:
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/Panorama.h:373:56: warning: explicit template parameter list for lambdas is a C++20 extension [-Wc++20-extensions]
+  373 |                     level == 0 && first_level_full, [&]<bool AllActive>() {
+      |                                                        ^
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/Panorama.h:375:56: warning: explicit template parameter list for lambdas is a C++20 extension [-Wc++20-extensions]
+  375 |                                 actual_level_width, [&]<size_t LevelWidth>() {
+      |                                                        ^
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/GpuIndexFlat.cu:15:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/impl/FlatIndex.cuh:30:
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/utils/DeviceVector.cuh:150:29: error: no member named 'cuda' in namespace 'thrust'
+  150 |                     thrust::cuda::par.on(stream), data(), data() + num_, value);
+      |                     ~~~~~~~~^
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/GpuIndexFlat.cu:16:
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/utils/ConversionOperators.cuh:120:21: error: no member named 'cuda' in namespace 'thrust'
+  120 |             thrust::cuda::par.on(stream),
+      |             ~~~~~~~~^
+2 warnings generated when compiling for xcore1000.
+2 warnings and 2 errors generated when compiling for xcore1000.
+make[3]: *** [faiss/gpu/CMakeFiles/faiss_gpu_objs.dir/build.make:168: faiss/gpu/CMakeFiles/faiss_gpu_objs.dir/GpuIndexFlat.cu.o] Error 1
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/GpuIcmEncoder.cu:8:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/gpu/GpuIcmEncoder.h:10:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/LocalSearchQuantizer.h:17:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/AdditiveQuantizer.h:15:
+In file included from /data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/IndexFlat.h:16:
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/Panorama.h:373:56: warning: explicit template parameter list for lambdas is a C++20 extension [-Wc++20-extensions]
+  373 |                     level == 0 && first_level_full, [&]<bool AllActive>() {
+      |                                                        ^
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/run-01/source/faiss/impl/Panorama.h:375:56: warning: explicit template parameter list for lambdas is a C++20 extension [-Wc++20-extensions]
+  375 |                                 actual_level_width, [&]<size_t LevelWidth>() {
+      |                                                        ^
+2 warnings generated when compiling for host.
+make[2]: *** [CMakeFiles/Makefile2:293: faiss/gpu/CMakeFiles/faiss_gpu_objs.dir/all] Error 2
+make[1]: *** [CMakeFiles/Makefile2:300: faiss/gpu/CMakeFiles/faiss_gpu_objs.dir/rule] Error 2
+make: *** [Makefile:234: faiss_gpu_objs] Error 2
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp

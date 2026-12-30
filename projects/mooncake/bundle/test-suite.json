@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository_url": "https://github.com/MetaX-MACA/Mooncake",
+    "commit": "3e626f202eeeabf6ee542f43f07e2e9b1f43068b",
+    "license": "Apache-2.0"
+  },
+  "evaluator": "evaluate_tcp.py",
+  "result": "evaluation.json",
+  "command": "export MXPILOT_CMAKE=\"$(command -v cmake)\" MXPILOT_PYTHON=\"$(command -v python3)\"\nbash build.sh.txt ./work\nwork=\"$(realpath ./work)\"\nLD_LIBRARY_PATH=\"$work/sysroot/usr/lib/x86_64-linux-gnu:$work/build/mooncake-common:/opt/maca/lib:/opt/maca/lib64\" \\\nPYTHONPATH=\"$work/build/mooncake-integration\" \"$MXPILOT_PYTHON\" evaluate_tcp.py --host-staging --out ./raw-tcp-evaluation.json",
+  "fixtures": [
+    {
+      "type": "deterministic FP16 tensor [2,128,8,128]",
+      "path": "evaluate_tcp.py"
+    }
+  ],
+  "cases": [
+    {
+      "id": "maca_engine",
+      "en": "Build the pinned Mooncake extension against MACA 3.3.0.15.",
+      "zh": "使用 MACA 3.3.0.15 编译固定版本的 Mooncake 扩展。"
+    },
+    {
+      "id": "isolated_gpu_processes",
+      "en": "Both independent processes operate on C500 device tensors.",
+      "zh": "两个独立进程都使用 C500 显存张量。"
+    },
+    {
+      "id": "tcp_tensor_parity",
+      "en": "Check the entire received 512 KiB FP16 buffer against the fixture.",
+      "zh": "逐项校验收到的 512 KiB FP16 缓冲区。"
+    },
+    {
+      "id": "worker_shutdown",
+      "en": "Both worker processes exit with code zero.",
+      "zh": "两个进程均以退出码 0 结束。"
+    }
+  ]
+}

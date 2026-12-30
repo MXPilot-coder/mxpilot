@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "fixture_kind": "fixed_original_development",
+  "fixture_origin": "Eight generic prompts and their FP32 reference IDs are reused as a frozen model baseline. Their legacy project metadata was removed because those prompts do not originate in Optimum Quanto. Only these prompts and expected IDs are reused.",
+  "project": "huggingface/optimum-quanto",
+  "commit": "d0b252b64a93df68594cf8674818df509737c77b",
+  "license": "Apache-2.0",
+  "device": "MetaX C500",
+  "maca_sdk": "3.8.4.9",
+  "framework": "torch 2.10.0+metax3.8.4.1; transformers 4.57.3",
+  "model": "Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca",
+  "assets": {
+    "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+    "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+  },
+  "prompts": [
+    "Summarize this incident: the primary replica restarted during the morning deploy.",
+    "请根据描述归类工单：服务在高并发时出现排队。类别是",
+    "Classify this support ticket: my order still has not arrived. Category:",
+    "Translate to English: 今天的推理工作由同一张加速卡完成。",
+    "The capital of France is",
+    "Complete the sequence: 1, 2, 3, 4,",
+    "Return a JSON key for a customer's billing address: {\"",
+    "Complete this Python expression: len([1, 2, 3]) =="
+  ],
+  "long_prefix": "The serving worker batches requests while retaining response ownership. ",
+  "long_repeat": 42,
+  "parallel_requests": 8,
+  "max_batch_size": 4,
+  "batch_wait_seconds": 0.2,
+  "reference_argmax_ids": [576, 2073, 1304, 220, 12095, 220, 11049, 2422],
+  "minimum_reference_top5_per_suite": 6,
+  "maximum_cpu_gpu_logit_error": 0.05,
+  "gate": "Historical eight-prompt FP32 development baseline. The independently frozen holdout and independent suites each require six of eight CPU reference top-five hits for the mixed attention-INT8/MLP-INT4 profile. Uniform INT4 retains its five-of-eight negative quality control. Every GPU profile must match CPU argmax exactly and stay within the logit error threshold. No generation-quality, throughput or performance claim."
+}

@@ -1,0 +1,11 @@
+{
+  "scores": [3, 3, 3, 2, 2],
+  "value_score": 67.5,
+  "evidence": {
+    "user_workload": "Two independent Worker PIDs were observed in mx-smi, and Qwen3-0.6B matched the same-card no-cache reference on all six frozen heldout responses across repeated passes.",
+    "maca_gap": "Disabling the patch produced 0/6 passes with a cache IndexError, while CPU execution with cache and C500 execution without cache agreed on top-1 output, supporting a MACA cache-path gap.",
+    "actual_source_delta": "The source changes avoid optional-import failures and restrict the first-KV insertion workaround to MACA CUDA while preserving later DynamicLayer updates, with patch-off failure supporting the delta's functional effect.",
+    "demonstrated_reuse": "Hash-bound reproduction documents repeatable use within the single tested mini-infer engine, but no second engine has been validated.",
+    "maintainability": "Pinning Transformers 4.57.3 and binding reproduction to source-archive, patch, and fixture hashes improve reproducibility, while dependence on private Cache internals limits maintainability."
+  }
+}

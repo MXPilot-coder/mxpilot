@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "project": "github.com/opennmt/ctranslate2",
+  "run_id": "ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e",
+  "delivery_manifest_path": "delivery-manifest-r3.json",
+  "delivery_manifest_sha256": "361040bc668bbf0c13082b52e0504e14e1fd224c9d48687790da1f03830774fb",
+  "assessment_plan_sha256": "50dbf979dbde7c1d1206ba6df8f0d7b4805e9ac2935026e7c80ab1a409b9fe7e",
+  "artifacts_checked": 134,
+  "result_binding": true,
+  "checks": {
+    "manifest_identity": true,
+    "all_artifact_hashes_and_sizes_match": true,
+    "assessment_result_binds_manifest": true,
+    "no_recursive_manifest_reference": true
+  },
+  "errors": [],
+  "passed": true
+}

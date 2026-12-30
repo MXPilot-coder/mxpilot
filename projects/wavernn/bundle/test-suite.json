@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "project": "wavernn",
+  "source": {
+    "repository_url": "https://github.com/fatchord/WaveRNN",
+    "commit": "83c08fdcd625be56244f4145f41500468974b144",
+    "license": "MIT"
+  },
+  "archive_sha256": "174b04bd8d1c0ce850bd7a003fd4e6d328cd095f6cb612c4796b871a1988fb3e",
+  "after": {
+    "stock": {
+      "models/fatchord_version.py": "7ddd0b53708d344cd2029de4fd9b8befe2dd979b84ff909a4cfd35c15b31fcb0"
+    },
+    "candidate": {
+      "models/fatchord_version.py": "15aac67ba85b5d0d4904109eb609fc1ac973d52cd60afa50fa74fd80ce30ffbc"
+    }
+  },
+  "frames": {},
+  "evaluator": "evaluate.py",
+  "result": "results.json",
+  "command": "python3 -IB evaluate.py --run --archive upstream.tar.gz",
+  "entry": "probe.py",
+  "marker": "MXP_PROBE_OK",
+  "fixtures": [
+    {
+      "type": "seeded_python",
+      "path": "tests/case.py",
+      "sha256": "e061e8029ab6cab35ff6728de3f110846ce30003623dc0948d8c07796313e73b"
+    }
+  ],
+  "cases": [
+    {
+      "id": "baseline",
+      "variant": "stock",
+      "driver": "probe",
+      "seed": 1903,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对原版阻塞",
+      "en": "Confirm the original baseline failure",
+      "failure_contains": [
+        "Greatest relative difference"
+      ],
+      "reject": [],
+      "require_over": false
+    },
+    {
+      "id": "evidence",
+      "variant": "candidate",
+      "driver": "probe",
+      "seed": 1903,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [],
+      "require_over": false
+    },
+    {
+      "id": "repeat",
+      "variant": "candidate",
+      "driver": "probe",
+      "seed": 7107,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [],
+      "require_over": false
+    }
+  ]
+}

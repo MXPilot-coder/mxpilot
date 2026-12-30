@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "plan": {
+    "project_id": "github.com/lightning-ai/litserve",
+    "upstream_url": "https://github.com/Lightning-AI/LitServe",
+    "upstream_commit": "68c4943be1eeabd18561ac6704b6043459d6fa40",
+    "license": "Apache-2.0",
+    "category": "migration",
+    "user_workload": "Batched Banking77 support-ticket routing through real LitServe HTTP workers.",
+    "maca_gap": "Without NVIDIA management tools, the original LitServe automatic selector ignores an available C500.",
+    "delta": "Restore automatic C500 worker scheduling through mcPyTorch device enumeration.",
+    "value": {
+      "user_workload": {
+        "score": 3,
+        "evidence": "Fixed public Banking77 test inputs, label annotations, and batched online inference for a documented support-ticket routing workload."
+      },
+      "maca_gap": {
+        "score": 3,
+        "evidence": "Same node and same code revision show unmodified auto selects CPU while the patched worker produces C500 tensors and a matching MX-SMI PID."
+      },
+      "deliverable": {
+        "score": 3,
+        "evidence": "One source patch, independent evaluation entry point, fixed assets and results for both classifier and next-token workload."
+      },
+      "reuse": {
+        "score": 2,
+        "evidence": "The same patch covers the two evaluated model classes. Different releases and multiple cards remain to be verified."
+      },
+      "maintainability": {
+        "score": 3,
+        "evidence": "Small additive device detection change, pinned dependencies and reproducible commands, with explicit CPU and hidden-device controls."
+      }
+    },
+    "environment": "Single C500, MACA 3.3.0.15, mcPyTorch 2.8.0+metax3.3.0.2, Linux driver 3.8.30, FP32. Immutable source, model, dataset and thresholds in the SHA-bound Banking77 plan.",
+    "fixture": {
+      "path": "test-suite.json",
+      "sha256": "4e7e466aacd47f7bd71abb8165b7d801134d61ee0860ee714b188a7617184ade"
+    },
+    "command": "git init upstream\ngit -C upstream fetch --depth 1 https://github.com/Lightning-AI/LitServe.git 68c4943be1eeabd18561ac6704b6043459d6fa40\ngit -C upstream checkout --detach FETCH_HEAD\ntest \"$(git -C upstream rev-parse HEAD)\" = 68c4943be1eeabd18561ac6704b6043459d6fa40\nmkdir original banking77/local\ngit -C upstream archive HEAD | tar -x -C original\ncp -a original patched\nsed -i 's/\\r$//' patched/src/litserve/connector.py\n(cd patched && git apply ../litserve-maca.patch)\nMACA_HOME=/opt/maca MACA_PATH=/opt/maca \\\nLD_LIBRARY_PATH=\"/opt/maca/lib:/opt/maca/lib64:${LD_LIBRARY_PATH:-}\" \\\nHF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONPATH=\"$PWD/patched/src\" \\\n\"$MCPYTHON\" banking77/evaluate-classifier.py --plan banking77/litserve-classifier-plan.json \\\n  --data \"$BANKING77_TEST_PARQUET\" --model \"$CLASSIFIER_MODEL_DIR\" --fixture workload.json \\\n  --patch litserve-maca.patch --original original/src --patched patched/src \\\n  --existing-evaluator evaluate.py --out banking77/local/evaluation.json",
+    "performance_claim": false,
+    "baselines": {
+      "B1": "Unmodified upstream Nvidia CUDA one-card run on the same fixture, not executed.",
+      "B2": "Unmodified same-card auto device probe.",
+      "B3": "Patched LitServe CPU run with the same model, batching and requests.",
+      "B4": "Explicit device selection or direct PyTorch would change the serving path; no alternative performance claim."
+    },
+    "cases": [
+      {
+        "id": "core",
+        "kind": "core",
+        "required": true,
+        "criterion": "Verify default device selection, tensor device and the real C500 worker PID."
+      },
+      {
+        "id": "workload",
+        "kind": "workload",
+        "required": true,
+        "criterion": "Require 24/24 CPU/C500 labels to agree, all 77 raw logits within 0.03, at least 18/24 correct, and mixed-length batches."
+      },
+      {
+        "id": "negative",
+        "kind": "negative",
+        "required": true,
+        "criterion": "Hide the GPU and check CPU selection. Reject missing and empty text, then process a valid request."
+      }
+    ]
+  },
+  "result": {
+    "plan_sha256": "0c969e6d2be5c0ef0e8a42a4b8940001b809665a2d48f642aa16a8980f2465b8",
+    "value": {
+      "user_workload": {
+        "score": 3,
+        "evidence": "Fixed public Banking77 test inputs, label annotations, and batched online inference for a documented support-ticket routing workload."
+      },
+      "maca_gap": {
+        "score": 3,
+        "evidence": "Same node and same code revision show unmodified auto selects CPU while the patched worker produces C500 tensors and a matching MX-SMI PID."
+      },
+      "deliverable": {
+        "score": 3,
+        "evidence": "One source patch, independent evaluation entry point, fixed assets and results for both classifier and next-token workload."
+      },
+      "reuse": {
+        "score": 2,
+        "evidence": "The same patch covers the two evaluated model classes. Different releases and multiple cards remain to be verified."
+      },
+      "maintainability": {
+        "score": 3,
+        "evidence": "Small additive device detection change, pinned dependencies and reproducible commands, with explicit CPU and hidden-device controls."
+      }
+    },
+    "execution": "direct_ssh",
+    "identity": "maca-infra-expansion-20261202-a/litserve/banking77-classifier-01",
+    "raw": {
+      "path": "evaluation.json",
+      "sha256": "1add28730634446fe173e07e1e5fe0e9f625b85d19f29ceb340a3b9649e80f06"
+    },
+    "cases": [
+      {
+        "id": "core",
+        "status": "passed",
+        "record": "evaluation.json#checks/core"
+      },
+      {
+        "id": "workload",
+        "status": "passed",
+        "record": "evaluation.json#checks/workload"
+      },
+      {
+        "id": "negative",
+        "status": "passed",
+        "record": "evaluation.json#checks/negative"
+      }
+    ],
+    "baselines": {
+      "B1": {
+        "status": "not_run",
+        "reason": "No comparable CUDA hardware measurement in this scope."
+      },
+      "B2": {
+        "status": "measured",
+        "evidence": {
+          "path": "evaluation.json",
+          "sha256": "1add28730634446fe173e07e1e5fe0e9f625b85d19f29ceb340a3b9649e80f06"
+        }
+      },
+      "B3": {
+        "status": "measured",
+        "evidence": {
+          "path": "banking77/cpu-http.json",
+          "sha256": "b24a697f84ddb92bdbbc80bb7ff343763259f1b313082037f6c63a2ff6cd638b"
+        }
+      },
+      "B4": {
+        "status": "not_run",
+        "reason": "No comparative performance claim."
+      }
+    },
+    "independent_receipt": {
+      "path": "banking77/status.json",
+      "sha256": "a2de38611a41059d420a03374cb2066569f06638b1537c056b16577f44e1e438"
+    },
+    "delivery": {
+      "path": "test-suite.json",
+      "sha256": "4e7e466aacd47f7bd71abb8165b7d801134d61ee0860ee714b188a7617184ade"
+    }
+  }
+}

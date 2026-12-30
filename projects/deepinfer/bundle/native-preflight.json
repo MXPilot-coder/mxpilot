@@ -1,0 +1,21 @@
+{
+  "arch": "x86_64",
+  "device": "MetaX C500",
+  "torch": "2.8.0+metax3.3.0.2",
+  "visible_memory_bytes": 68283269120,
+  "cuda_reported": "11.6",
+  "python": "3.10.10",
+  "system_python": "Python 3.12.3",
+  "system_python_torch": false,
+  "nvcc_available": false,
+  "maca": "Version:3.3.0.15",
+  "modules": {
+    "flash_mla": true,
+    "deep_gemm": false,
+    "deep_ep": false,
+    "tilelang": false,
+    "xgrammar": true
+  },
+  "upstream_maca_build_exit": 1,
+  "upstream_entry_help_exit": 0
+}

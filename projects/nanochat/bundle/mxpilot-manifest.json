@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "run_id": "nanochat-maca-20261123-reviewed-source-bilingual",
+  "source": {
+    "repository_url": "https://github.com/karpathy/nanochat",
+    "commit": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+    "license": "MIT"
+  },
+  "evidence": {
+    "status": "measured",
+    "outcome": "bounded_inference_passed",
+    "cases_passed": 3,
+    "execution": "direct_ssh",
+    "performance": "not_measured",
+    "image_digest": null,
+    "original_run_id": "nanochat-maca-20261123-reviewed",
+    "original_manifest_sha256": "3428799eb9bfade068399971db6378b6cc492d5195b8ae13ae05b15b3d9b7f09",
+    "previous_publication_commit": "3e8e2a7b5276122d753f3982307e802d51804a88"
+  },
+  "files": [
+    {
+      "path": "migration.patch",
+      "kind": "source_diff",
+      "sha256": "5e8f922b5352305aacc489ce3df3ac0e265eeb43f78dff1e2eb88a655c44997f",
+      "size_bytes": 3221
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "8b0173a40c3e6de3adfdc53943f430dcd135e03b981d0f638b3527c729285686",
+      "size_bytes": 3509
+    },
+    {
+      "path": "evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "7c7bf9f4d4c0bef54aa65ab58b8dbef4eefcd766f32e9bf91c0a09581898452e",
+      "size_bytes": 682
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "01b2c7f41eae028197cd39e53ac52c43dcb1eabe42dfa69f11551313c499414a",
+      "size_bytes": 1093
+    },
+    {
+      "path": "ORIGINAL-REPORT.md",
+      "kind": "report",
+      "sha256": "83c9c2a59ed7b6ce5a470a72daa3534c77a7bcd0d95f274a560401a4df0f0905",
+      "size_bytes": 2156
+    },
+    {
+      "path": "nanochat/gpt.py",
+      "kind": "source_code",
+      "sha256": "db027bc12c16434537e6665937cdf13a8163fd49d43c920ef9293a1c1cfc1408",
+      "size_bytes": 29546
+    },
+    {
+      "path": "nanochat/tokenizer.py",
+      "kind": "source_code",
+      "sha256": "90953cb4a391764b62a455ab4e31b99da5b96600f224b5d45ef889172b654f56",
+      "size_bytes": 13469
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "d0c74f7fb2dd935620d8fda23176b2dae934ec751a129ea25b889dcfc379df85",
+      "size_bytes": 885
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "07ca4d64d1ed334447808955a33fca540bc8d07901b8ffc4d2c70587ac00ac9d",
+      "size_bytes": 818
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "9c218a2d78417b7f8cc8691dde180090b36b91f58fd96fd06107282f8d032353",
+      "size_bytes": 1347
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "9d8c8261242177c509955eea2c39683b6e67ebcadd465815c469e891698fed25",
+      "size_bytes": 1249
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "5edb09bde73fd2f80a93e47b4ddd36b4a487c7d19a4800ec3a06046fa634fec2",
+      "size_bytes": 1957
+    }
+  ],
+  "manifest_sha256": "0c965558ea8b9c554c563073f1b1b2203243aadbd34f48853e587fb87e86da27"
+}

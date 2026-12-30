@@ -1,0 +1,29 @@
+{
+  "task_id": "maca-infra-expansion-20261202-a/litserve",
+  "attempt": "banking77-02",
+  "project_commit": "68c4943be1eeabd18561ac6704b6043459d6fa40",
+  "patch_sha256": "70c12ab0707b18b8dd8b8b522b3763d394365e370a6f3f99fb487776202d4643",
+  "base_fixture_sha256": "8b7052d3fee7b3d276ebcba0053347e1dc27406a4788b9358e30912d7047bea5",
+  "dataset": {
+    "url": "https://huggingface.co/datasets/PolyAI/banking77",
+    "revision": "1846984189f2bc0ac51c6fc3a600fa9e1714e0c6",
+    "license": "CC-BY-4.0",
+    "test_parquet_sha256": "1f40f777c33f0edfa6c530ff84fe2878db6490838c12d22d036f626948905341"
+  },
+  "categories": [
+    {"key": "A", "label": "card_arrival", "meaning": "waiting for a bank card to arrive by post"},
+    {"key": "B", "label": "exchange_rate", "meaning": "currency conversion rates and exchange rates"},
+    {"key": "C", "label": "beneficiary_not_allowed", "meaning": "the recipient or beneficiary of a bank transfer is not allowed"},
+    {"key": "D", "label": "declined_cash_withdrawal", "meaning": "an ATM declined an attempt to withdraw cash"}
+  ],
+  "selection": "Group the fixed test split by the four labels. For each class, sort rows by word count and UTF-8 SHA-256 of the original text. Select sorted indices floor(k*n/7) for k=1..6, then interleave classes.",
+  "samples_per_category": 6,
+  "num_requests": 24,
+  "minimum_accuracy": 0.75,
+  "max_logit_abs_error": 0.03,
+  "gates": {
+    "core": "Original auto selects CPU. Patched auto selects C500, the serving worker PID is visible to mx-smi, and every valid response shows cuda:0 for model and tensors.",
+    "workload": "Both CPU and GPU process all 24 selected Banking77 samples, choose the same label for each, and match four candidate logits within absolute tolerance 0.03. GPU accuracy is at least 75 percent. Observe mixed-length device batches.",
+    "negative": "Hide visible GPU and verify auto selects CPU. Both HTTP servers reject missing or empty text with 422 and the GPU service handles a subsequent valid request."
+  }
+}

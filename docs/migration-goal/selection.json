@@ -1,0 +1,53 @@
+{
+  "minimum_dimension": 2,
+  "candidates": [
+    {
+      "project": "facebookresearch/faiss",
+      "upstream_commit": "e09c72d189af70cdad6015cdd84178c80c2ca77c",
+      "scores": [4, 2, 2, 2, 2],
+      "evidence": "trials/goal-faiss-preflight-20261203/README.md"
+    },
+    {
+      "project": "modelcloud/gptqmodel",
+      "upstream_commit": "287cbc6fc08c3fcf812a78669fb2bb864611dd6c",
+      "scores": [3, 2, 2, 3, 1],
+      "evidence": "migration-goal/selection-20261203.md"
+    },
+    {
+      "project": "mit-han-lab/llm-awq",
+      "upstream_commit": "d6e797a42b9ef7778de8ee2352116e0f48a78d61",
+      "scores": [3, 2, 2, 2, 2],
+      "evidence": "migration-goal/selection-20261203.md"
+    },
+    {
+      "project": "nvidia/nvbench",
+      "upstream_commit": "ee1dbedefbf892a63244b9fa17b5c06d61188d96",
+      "scores": [3, 2, 2, 3, 3],
+      "evidence": "trials/goal-selection-wave-20261203/README.md"
+    },
+    {
+      "project": "cgtuebingen/ggnn",
+      "upstream_commit": "2d03b36362bc824e37099092eabb95172ec18b64",
+      "scores": [3, 2, 2, 3, 2],
+      "evidence": "trials/goal-selection-wave-20261203/README.md"
+    },
+    {
+      "project": "ai-dynamo/nixl",
+      "upstream_commit": "08d6094ab1e49240bcc6476be42ea1b04925ba06",
+      "scores": [4, 2, 2, 3, 2],
+      "evidence": "trials/goal-selection-wave-20261203/README.md"
+    },
+    {
+      "project": "nvidia/matx",
+      "upstream_commit": "5a6a42bdc28f35fe19033c8ead46d963c1310735",
+      "scores": [3, 2, 2, 3, 1],
+      "evidence": "trials/goal-selection-wave-20261203/README.md"
+    },
+    {
+      "project": "turboderp-org/exllamav3",
+      "upstream_commit": "b92508bcaaecab0a680acc1161488446446c1d7a",
+      "scores": [3, 2, 2, 3, 1],
+      "evidence": "trials/goal-selection-wave-20261203/README.md"
+    }
+  ]
+}

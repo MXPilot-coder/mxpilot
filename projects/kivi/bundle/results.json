@@ -1,0 +1,40 @@
+{
+  "source": {
+    "repository_url": "https://github.com/jy-yuan/KIVI",
+    "commit": "876b4d2d08e3b1d5f70d0969c299d8c7c42ddfb6",
+    "license": "MIT"
+  },
+  "project": "KIVI",
+  "description": "KIVI · MetaX C550 | Llama 注意力中的 2 位 KV 缓存更新与连续解码。含补丁、可复现输入、离线校验与本机实测记录。限定范围研究版。",
+  "group": "Attention",
+  "tier": "paired-local",
+  "execution": "local_on_c550",
+  "snapshot": "2026-12-22",
+  "plan_sha256": "60c959215a9713fb598abaf3c2fa423d0dadaec233378e96f25912a7836cbd8c",
+  "original_harness_sha256": "1f3aedb0fdbb3e34bdd893cc30f908e20c073ffefb36ea7f137c657c5c8986d0",
+  "official_e2": false,
+  "official_e3": false,
+  "value": 72.5,
+  "dimensions": [
+    3,
+    3,
+    4,
+    2,
+    2
+  ],
+  "score_kind": "registered",
+  "checks": {
+    "stock": {
+      "passed": true,
+      "rc": 1,
+      "elements": 0,
+      "max_abs": null
+    },
+    "patched": {
+      "passed": true,
+      "rc": 0,
+      "elements": 210592,
+      "max_abs": 6.103515625e-05
+    }
+  }
+}

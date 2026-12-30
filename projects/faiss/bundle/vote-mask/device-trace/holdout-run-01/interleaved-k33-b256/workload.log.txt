@@ -1,0 +1,13 @@
+(Tracer): 08:43:41 [INFO ] Tracer startup
+(Tracer): 08:43:41 [INFO ] =====Name Enable=====
+(Tracer): 08:43:42 [INFO ] Rpc connection established!
+(Tracer): 08:43:45 [INFO ] Output file: 	/data/mxpilot/migration-goal-50/faiss-vote-mask/device-trace/holdout-run-01/interleaved-k33-b256/trace/interleaved-1109953.json
+mctxAutoStart called! 
+mcToolsExtPid_UsedPort:1109953-33641
+device=MetaX C500 memory=device wave_size=64
+batch_start=0 batch_size=256
+batch_start=256 batch_size=256
+batch_start=512 batch_size=1
+workload_exit=0
+(Tracer): 08:43:47 [INFO ] User process ends execution.
+(Tracer): 08:43:47 [INFO ] Tracer ends execution.

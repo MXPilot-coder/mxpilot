@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "claude_version": "2.1.322",
+  "capture": "native PTY, 100x28",
+  "no_prompt_submitted": true,
+  "original_clawd_color": "d77757",
+  "purple_clawd_color": "b79af7",
+  "purple_input_border": "9570d9",
+  "theme": "custom:metax-purple",
+  "captured_at": "2026-11-13T07:45:47.266634+00:00",
+  "launcher": "python claude_purple.py",
+  "launcher_native_startup_verified": true,
+  "standalone_package_install_restore": true
+}

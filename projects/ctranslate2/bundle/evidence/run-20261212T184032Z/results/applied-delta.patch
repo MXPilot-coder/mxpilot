@@ -1,0 +1,731 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 48bdc22..4532341 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -620,6 +620,17 @@ if (WITH_CUDA)
+     ${CMAKE_CURRENT_SOURCE_DIR}/third_party/thrust/thrust
+     ${CMAKE_CURRENT_SOURCE_DIR}/third_party/thrust/libcudacxx/include
+     )
++  # On MACA, prefer the SDK's device-portable CUB and Thrust headers.
++  set(CT2_MACA_SDK_ROOT "" CACHE PATH "Optional MACA SDK root for CUB/Thrust")
++  if(CT2_MACA_SDK_ROOT)
++    set(CT2_MACA_CUB_HEADER "${CT2_MACA_SDK_ROOT}/include/cub/cub.cuh")
++    set(CT2_MACA_THRUST_HEADER "${CT2_MACA_SDK_ROOT}/include/thrust/version.h")
++    if(NOT EXISTS "${CT2_MACA_CUB_HEADER}" OR NOT EXISTS "${CT2_MACA_THRUST_HEADER}")
++      message(FATAL_ERROR "CT2_MACA_SDK_ROOT does not contain MACA CUB/Thrust headers")
++    endif()
++    set(THRUST_INCLUDE_DIRS "${CT2_MACA_SDK_ROOT}/include")
++    add_definitions(-DCT2_USE_MACA_CCCL)
++  endif()
+   list(APPEND PRIVATE_INCLUDE_DIRECTORIES ${THRUST_INCLUDE_DIRS})
+ 
+   set(CUTLASS_INCLUDE_DIRS
+diff --git a/src/cuda/helpers.h b/src/cuda/helpers.h
+index 7b99149..1be2503 100644
+--- a/src/cuda/helpers.h
++++ b/src/cuda/helpers.h
+@@ -115,7 +115,7 @@ namespace ctranslate2 {
+       repeat_vec(T size)
+         : _size(size) {
+       }
+-      __device__
++      __host__ __device__
+       T operator()(const T i) const {
+         return i % _size;
+       }
+@@ -129,7 +129,7 @@ namespace ctranslate2 {
+       repeat_vec_depth(T size)
+         : _size(size) {
+       }
+-      __device__
++      __host__ __device__
+       T operator()(const T i) const {
+         return i / _size;
+       }
+@@ -145,7 +145,7 @@ namespace ctranslate2 {
+         : _block(block)
+         , _size(size) {
+       }
+-      __device__
++      __host__ __device__
+       T operator()(const T i) const {
+         return (i / _block) % _size;
+       }
+@@ -161,7 +161,7 @@ namespace ctranslate2 {
+       bind_right(const T& y)
+         : _y(y) {
+       }
+-      __device__ T operator()(const T& x) const {
++      __host__ __device__ T operator()(const T& x) const {
+         return _op(x, _y);
+       }
+     };
+@@ -170,35 +170,35 @@ namespace ctranslate2 {
+ 
+     template <typename T>
+     struct plus {
+-      __device__ T operator()(const T& lhs, const T& rhs) const {
++      __host__ __device__ T operator()(const T& lhs, const T& rhs) const {
+         return lhs + rhs;
+       }
+     };
+ 
+     template <typename T>
+     struct minus {
+-      __device__ T operator()(const T& lhs, const T& rhs) const {
++      __host__ __device__ T operator()(const T& lhs, const T& rhs) const {
+         return lhs - rhs;
+       }
+     };
+ 
+     template <typename T>
+     struct multiplies {
+-      __device__ T operator()(const T& lhs, const T& rhs) const {
++      __host__ __device__ T operator()(const T& lhs, const T& rhs) const {
+         return lhs * rhs;
+       }
+     };
+ 
+     template <typename T>
+     struct maximum {
+-      __device__ T operator()(const T& lhs, const T& rhs) const {
++      __host__ __device__ T operator()(const T& lhs, const T& rhs) const {
+         return lhs < rhs ? rhs : lhs;
+       }
+     };
+ 
+     template <typename T>
+     struct minimum {
+-      __device__ T operator()(const T& lhs, const T& rhs) const {
++      __host__ __device__ T operator()(const T& lhs, const T& rhs) const {
+         return lhs < rhs ? lhs : rhs;
+       }
+     };
+@@ -206,35 +206,35 @@ namespace ctranslate2 {
+ #if !CUDA_CAN_USE_HALF
+     template<>
+     struct plus<__half> {
+-      __device__ __half operator()(const __half& lhs, const __half& rhs) const {
++      __host__ __device__ __half operator()(const __half& lhs, const __half& rhs) const {
+         return __half(float(lhs) + float(rhs));
+       }
+     };
+ 
+     template<>
+     struct minus<__half> {
+-      __device__ __half operator()(const __half& lhs, const __half& rhs) const {
++      __host__ __device__ __half operator()(const __half& lhs, const __half& rhs) const {
+         return __half(float(lhs) - float(rhs));
+       }
+     };
+ 
+     template<>
+     struct multiplies<__half> {
+-      __device__ __half operator()(const __half& lhs, const __half& rhs) const {
++      __host__ __device__ __half operator()(const __half& lhs, const __half& rhs) const {
+         return __half(float(lhs) * float(rhs));
+       }
+     };
+ 
+     template<>
+     struct maximum<__half> {
+-      __device__ __half operator()(const __half& lhs, const __half& rhs) const {
++      __host__ __device__ __half operator()(const __half& lhs, const __half& rhs) const {
+         return float(lhs) < float(rhs) ? rhs : lhs;
+       }
+     };
+ 
+     template<>
+     struct minimum<__half> {
+-      __device__ __half operator()(const __half& lhs, const __half& rhs) const {
++      __host__ __device__ __half operator()(const __half& lhs, const __half& rhs) const {
+         return float(lhs) < float(rhs) ? lhs : rhs;
+       }
+     };
+@@ -242,7 +242,7 @@ namespace ctranslate2 {
+ 
+     template <typename T>
+     struct relu_func {
+-      __device__ T operator()(T x) const {
++      __host__ __device__ T operator()(T x) const {
+         return x > T(0.f) ? x : T(0.f);
+       }
+     };
+@@ -250,7 +250,7 @@ namespace ctranslate2 {
+ #if !CUDA_CAN_USE_HALF
+     template<>
+     struct relu_func<__half> {
+-      __device__ __half operator()(__half x) const {
++      __host__ __device__ __half operator()(__half x) const {
+         return float(x) > float(0) ? x : __half(0);
+       }
+     };
+@@ -259,7 +259,7 @@ namespace ctranslate2 {
+     template <typename T>
+     struct gelu_func {
+       // Implicitly promote half to float in this function.
+-      __device__ float operator()(float x) const {
++      __host__ __device__ float operator()(float x) const {
+         return 0.5f * x * (1 + erff(0.7071067811865475f * x));
+       }
+     };
+@@ -267,7 +267,7 @@ namespace ctranslate2 {
+     template <typename T>
+     struct gelu_tanh_func {
+       // Implicitly promote half to float in this function.
+-      __device__ float operator()(float x) const {
++      __host__ __device__ float operator()(float x) const {
+         return 0.5f * x * (1.f + tanhf(0.7978845608028654f * (x + 0.044715f * powf(x, 3.f))));
+       }
+     };
+@@ -275,7 +275,7 @@ namespace ctranslate2 {
+     template <typename T>
+     struct gelu_sigmoid_func {
+       // Implicitly promote half to float in this function.
+-      __device__ float operator()(float x) const {
++      __host__ __device__ float operator()(float x) const {
+         return x / (1.f + expf(-1.702f * x));
+       }
+     };
+@@ -283,7 +283,7 @@ namespace ctranslate2 {
+     template <typename T>
+     struct sigmoid_func {
+       // Implicitly promote half to float in this function.
+-      __device__ float operator()(float x) const {
++      __host__ __device__ float operator()(float x) const {
+         return 1.f / (1.f + expf(-x));
+       }
+     };
+@@ -291,7 +291,7 @@ namespace ctranslate2 {
+     template <typename T>
+     struct swish_func {
+       // Implicitly promote half to float in this function.
+-      __device__ float operator()(float x) const {
++      __host__ __device__ float operator()(float x) const {
+         return x / (1.f + expf(-x));
+       }
+     };
+@@ -299,35 +299,35 @@ namespace ctranslate2 {
+     template <typename T>
+     struct tanh_func {
+       // Implicitly promote half to float in this function.
+-      __device__ float operator()(float x) const {
++      __host__ __device__ float operator()(float x) const {
+         return tanhf(x);
+       }
+     };
+ 
+     template <typename T>
+     struct sin_func {
+-      __device__ T operator()(T x) const {
++      __host__ __device__ T operator()(T x) const {
+         return sinf(x);
+       }
+     };
+ 
+     template <typename T>
+     struct cos_func {
+-      __device__ T operator()(T x) const {
++      __host__ __device__ T operator()(T x) const {
+         return cosf(x);
+       }
+     };
+ 
+     template <typename T>
+     struct exp_func {
+-      __device__ T operator()(T x) const {
++      __host__ __device__ T operator()(T x) const {
+         return expf(x);
+       }
+     };
+ 
+     template <typename T>
+     struct log_func {
+-      __device__ T operator()(T x) const {
++      __host__ __device__ T operator()(T x) const {
+         return logf(x);
+       }
+     };
+@@ -335,28 +335,28 @@ namespace ctranslate2 {
+ #if CUDA_CAN_USE_HALF
+     template<>
+     struct sin_func<__half> {
+-      __device__ __half operator()(__half x) const {
++      __host__ __device__ __half operator()(__half x) const {
+         return hsin(x);
+       }
+     };
+ 
+     template<>
+     struct cos_func<__half> {
+-      __device__ __half operator()(__half x) const {
++      __host__ __device__ __half operator()(__half x) const {
+         return hcos(x);
+       }
+     };
+ 
+     template<>
+     struct exp_func<__half> {
+-      __device__ __half operator()(__half x) const {
++      __host__ __device__ __half operator()(__half x) const {
+         return hexp(x);
+       }
+     };
+ 
+     template<>
+     struct log_func<__half> {
+-      __device__ __half operator()(__half x) const {
++      __host__ __device__ __half operator()(__half x) const {
+         return hlog(x);
+       }
+     };
+@@ -365,28 +365,28 @@ namespace ctranslate2 {
+ #if CUDA_CAN_USE_BF16_MATH
+     template<>
+     struct sin_func<__nv_bfloat16> {
+-      __device__ __nv_bfloat16 operator()(__nv_bfloat16 x) const {
++      __host__ __device__ __nv_bfloat16 operator()(__nv_bfloat16 x) const {
+         return hsin(x);
+       }
+     };
+ 
+     template<>
+     struct cos_func<__nv_bfloat16> {
+-      __device__ __nv_bfloat16 operator()(__nv_bfloat16 x) const {
++      __host__ __device__ __nv_bfloat16 operator()(__nv_bfloat16 x) const {
+         return hcos(x);
+       }
+     };
+ 
+     template<>
+     struct exp_func<__nv_bfloat16> {
+-      __device__ __nv_bfloat16 operator()(__nv_bfloat16 x) const {
++      __host__ __device__ __nv_bfloat16 operator()(__nv_bfloat16 x) const {
+         return hexp(x);
+       }
+     };
+ 
+     template<>
+     struct log_func<__nv_bfloat16> {
+-      __device__ __nv_bfloat16 operator()(__nv_bfloat16 x) const {
++      __host__ __device__ __nv_bfloat16 operator()(__nv_bfloat16 x) const {
+         return hlog(x);
+       }
+     };
+diff --git a/src/cuda/primitives.cu b/src/cuda/primitives.cu
+index bd52800..8a1a5ab 100644
+--- a/src/cuda/primitives.cu
++++ b/src/cuda/primitives.cu
+@@ -274,7 +274,7 @@ namespace ctranslate2 {
+       : _rows(rows)
+       , _cols(cols) {
+     }
+-    __device__
++    __host__ __device__
+     T operator()(const T i) const {
+       const T i0 = i / _rows;
+       const T i1 = i % _rows;
+@@ -375,7 +375,7 @@ namespace ctranslate2 {
+       _b_s1 = _b_d2;
+       _b_s2 = 1;
+     }
+-    __device__
++    __host__ __device__
+     T operator()(const T i) const {
+       const T i0 = i / _b_s0;
+       const T i1 = i / _b_s1 % _b_d1;
+@@ -413,7 +413,7 @@ namespace ctranslate2 {
+       _b_s2 = _b_d3;
+       _b_s3 = 1;
+     }
+-    __device__
++    __host__ __device__
+     T operator()(const T i) const {
+       const T i0 = i / _b_s0;
+       const T i1 = i / _b_s1 % _b_d1;
+@@ -693,7 +693,7 @@ namespace ctranslate2 {
+     {
+     }
+ 
+-    __device__ float operator()(T x) {
++    __host__ __device__ float operator()(T x) {
+       return expf(float(x) - _max_value);
+     }
+   };
+diff --git a/src/cuda/utils.h b/src/cuda/utils.h
+index 51407f7..a5e7b5f 100644
+--- a/src/cuda/utils.h
++++ b/src/cuda/utils.h
+@@ -137,6 +137,8 @@ namespace ctranslate2 {
+ // Convenience macro to call Thrust functions with a default execution policy.
+ #ifdef CT2_USE_HIP
+ #define THRUST_CALL(FUN, ...) FUN(thrust::hip::par_nosync.on(ctranslate2::cuda::get_cuda_stream()), __VA_ARGS__)
++#elif defined(CT2_USE_MACA_CCCL)
++#define THRUST_CALL(FUN, ...) FUN(thrust::mc::par_nosync.on(ctranslate2::cuda::get_cuda_stream()), __VA_ARGS__)
+ #else
+ #define THRUST_CALL(FUN, ...) FUN(thrust::cuda::par_nosync.on(ctranslate2::cuda::get_cuda_stream()), __VA_ARGS__)
+ #endif
+diff --git a/src/ops/awq/dequantize_gpu.cu b/src/ops/awq/dequantize_gpu.cu
+index f633610..b362a4c 100644
+--- a/src/ops/awq/dequantize_gpu.cu
++++ b/src/ops/awq/dequantize_gpu.cu
+@@ -1,3 +1,28 @@
++#if defined(CT2_USE_MACA_CCCL)
++#include <ctranslate2/ops/awq/dequantize_awq.h>
++#include <stdexcept>
++namespace ctranslate2 { namespace ops {
++template <Device D, typename InT, typename OutT>
++     void DequantizeAwq::dequantize(const StorageView& input,
++                                 const StorageView& scale,
++                                 const StorageView& zero,
++                                 StorageView& output) const {
++  throw std::runtime_error("AWQ CUDA PTX is unavailable in the MACA build");
++}
++#define DECLARE_IMPL(T)                                                 \
++    template void                                                       \
++    DequantizeAwq::dequantize<Device::CUDA, int, T>(                    \
++      const StorageView&,                                               \
++      const StorageView&,                                               \
++      const StorageView&,                                               \
++      StorageView&) const;
++
++    DECLARE_IMPL(float16_t)
++
++   }
++}
++
++#else
+ #include <ctranslate2/ops/awq/dequantize_awq.h>
+ #include "dequantize.cuh"
+ #include "cuda/helpers.h"
+@@ -113,3 +138,5 @@ namespace ctranslate2 {
+ 
+    }
+ }
++
++#endif
+diff --git a/src/ops/awq/gemm_gpu.cu b/src/ops/awq/gemm_gpu.cu
+index 544ce85..bc4e035 100644
+--- a/src/ops/awq/gemm_gpu.cu
++++ b/src/ops/awq/gemm_gpu.cu
+@@ -1,3 +1,28 @@
++#if defined(CT2_USE_MACA_CCCL)
++#include <ctranslate2/ops/awq/gemm.h>
++#include <stdexcept>
++namespace ctranslate2 { namespace ops {
++template <Device D, typename In, typename Out>
++    void GemmAwq::compute(const StorageView& a,
++                          const StorageView& b,
++                          const StorageView& scale,
++                          const StorageView& zero,
++                          StorageView& c) const {
++  throw std::runtime_error("AWQ CUDA PTX is unavailable in the MACA build");
++}
++#define DECLARE_IMPL(T)                                                 \
++    template void                                                       \
++    GemmAwq::compute<Device::CUDA, T, int>(                             \
++      const StorageView&,                                               \
++      const StorageView&,                                               \
++      const StorageView&,                                               \
++      const StorageView&,                                               \
++      StorageView&) const;
++
++    DECLARE_IMPL(float16_t)
++  }
++}
++#else
+ #include "cuda/utils.h"
+ #include "dequantize.cuh"
+ #include <cublas_v2.h>
+@@ -540,4 +565,5 @@ namespace ctranslate2 {
+ 
+     DECLARE_IMPL(float16_t)
+   }
+-}
+\ No newline at end of file
++}
++#endif
+diff --git a/src/ops/awq/gemv_gpu.cu b/src/ops/awq/gemv_gpu.cu
+index a24b927..cc2b3de 100644
+--- a/src/ops/awq/gemv_gpu.cu
++++ b/src/ops/awq/gemv_gpu.cu
+@@ -1,3 +1,43 @@
++#if defined(CT2_USE_MACA_CCCL)
++#include <ctranslate2/ops/awq/gemv.h>
++#include <stdexcept>
++namespace ctranslate2 { namespace ops {
++template <Device D, typename In, typename Out>
++    void GemvAwq::compute_gemv(const StorageView& a,
++                                const StorageView& b,
++                                const StorageView& scale,
++                                const StorageView& zero,
++                                StorageView& c) const {
++  throw std::runtime_error("AWQ CUDA PTX is unavailable in the MACA build");
++}
++template <Device D, typename In, typename Out>
++    void GemvAwq::compute_gemv2(const StorageView& a,
++                          const StorageView& b,
++                          const StorageView& scale,
++                          const StorageView& zero,
++                          StorageView& c) const {
++  throw std::runtime_error("AWQ CUDA PTX is unavailable in the MACA build");
++}
++#define DECLARE_IMPL(T)                                                 \
++    template void                                                       \
++    GemvAwq::compute_gemv2<Device::CUDA, T, int>(                       \
++      const StorageView&,                                               \
++      const StorageView&,                                               \
++      const StorageView&,                                               \
++      const StorageView&,                                               \
++      StorageView&) const;                                              \
++    template void                                                       \
++    GemvAwq::compute_gemv<Device::CUDA, T, int>(                        \
++      const StorageView&,                                               \
++      const StorageView&,                                               \
++      const StorageView&,                                               \
++      const StorageView&,                                               \
++      StorageView&) const;
++
++    DECLARE_IMPL(float16_t)
++  }
++}
++#else
+ #include "cuda/utils.h"
+ #include "dequantize.cuh"
+ #include <cublas_v2.h>
+@@ -545,4 +585,5 @@ Notes:
+ 
+     DECLARE_IMPL(float16_t)
+   }
+-}
+\ No newline at end of file
++}
++#endif
+diff --git a/src/ops/bias_add_gpu.cu b/src/ops/bias_add_gpu.cu
+index 0f2a90f..9f19895 100644
+--- a/src/ops/bias_add_gpu.cu
++++ b/src/ops/bias_add_gpu.cu
+@@ -8,7 +8,7 @@ namespace ctranslate2 {
+ 
+     template <typename T>
+     struct plus3 {
+-        __device__
++        __host__ __device__
+         T operator()(const T& a, const thrust::tuple<T, T>& bc) const {
+             return a + thrust::get<0>(bc) + thrust::get<1>(bc);
+         }
+@@ -19,7 +19,7 @@ namespace ctranslate2 {
+       Op op;
+       Epilogue epilogue;
+ 
+-      __device__ T operator()(const T& lhs, const T& rhs) const {
++      __host__ __device__ T operator()(const T& lhs, const T& rhs) const {
+         return epilogue(op(lhs, rhs));
+       }
+     };
+diff --git a/src/ops/concat_split_slide_gpu.cu b/src/ops/concat_split_slide_gpu.cu
+index 0e24f6e..4b8804e 100644
+--- a/src/ops/concat_split_slide_gpu.cu
++++ b/src/ops/concat_split_slide_gpu.cu
+@@ -27,7 +27,7 @@ namespace ctranslate2 {
+         , _input_depth(input_depth)
+         , _output_depth(output_depth) {
+       }
+-      __device__
++      __host__ __device__
+       T operator()(const T i) const {
+         const T row = i / _input_depth;
+         const T col = i % _input_depth;
+@@ -53,7 +53,7 @@ namespace ctranslate2 {
+         , _output_dim(output_dim)
+         , _inner_size(inner_size) {
+       }
+-      __device__
++      __host__ __device__
+       T operator()(const T i) const {
+         const T i0 = i / (_input_dim * _inner_size);
+         const T i1 = (i / _inner_size) % _input_dim;
+diff --git a/src/ops/drama/grouped_moe_gpu.cu b/src/ops/drama/grouped_moe_gpu.cu
+index 067364f..d159629 100644
+--- a/src/ops/drama/grouped_moe_gpu.cu
++++ b/src/ops/drama/grouped_moe_gpu.cu
+@@ -25,7 +25,7 @@ namespace ctranslate2 {
+ #ifdef CT2_USE_HIP
+             value = amd_mixed_dot(reinterpret_cast<const char4*>(x)[i],
+                                   reinterpret_cast<const char4*>(w)[i], value, false);
+-#elif defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 610
++#elif defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 610 && !defined(CT2_USE_MACA_CCCL)
+             value = __dp4a(reinterpret_cast<const int*>(x)[i], reinterpret_cast<const int*>(w)[i],
+                            value);
+ #else
+diff --git a/src/ops/gather_gpu.cu b/src/ops/gather_gpu.cu
+index 863ed28..a08a0c3 100644
+--- a/src/ops/gather_gpu.cu
++++ b/src/ops/gather_gpu.cu
+@@ -30,7 +30,7 @@ namespace ctranslate2 {
+         , _axis_stride(axis_stride)
+       {
+       }
+-      __device__
++      __host__ __device__
+       T operator()(const T i) const {
+         const T inner_index = i % _axis_stride;
+         const T outer_index = i / _axis_stride;
+diff --git a/src/ops/gumbel_max_gpu.cu b/src/ops/gumbel_max_gpu.cu
+index 160390c..64893d5 100644
+--- a/src/ops/gumbel_max_gpu.cu
++++ b/src/ops/gumbel_max_gpu.cu
+@@ -15,7 +15,7 @@ namespace ctranslate2 {
+       }
+ 
+       template <typename DataType, typename IndexType>
+-      __device__ DataType operator()(DataType value, IndexType id) const {
++      __host__ __device__ DataType operator()(DataType value, IndexType id) const {
+         const float z = -logf(curand_uniform(_states + id));
+         return float(value) + z;
+       }
+diff --git a/src/ops/moe_topk_gpu.cu b/src/ops/moe_topk_gpu.cu
+index d966c74..d8ed206 100644
+--- a/src/ops/moe_topk_gpu.cu
++++ b/src/ops/moe_topk_gpu.cu
+@@ -18,7 +18,7 @@ namespace ctranslate2 {
+       };
+ 
+       struct RoutingMaximum {
+-        __device__ RoutingCandidate operator()(RoutingCandidate a, RoutingCandidate b) const {
++        __host__ __device__ RoutingCandidate operator()(RoutingCandidate a, RoutingCandidate b) const {
+           if (isnan(a.value))
+             return !isnan(b.value) || b.index < a.index ? b : a;
+           return !isnan(b.value)
+diff --git a/src/ops/multinomial_gpu.cu b/src/ops/multinomial_gpu.cu
+index cd84051..956d363 100644
+--- a/src/ops/multinomial_gpu.cu
++++ b/src/ops/multinomial_gpu.cu
+@@ -21,7 +21,7 @@ namespace ctranslate2 {
+     struct BlockPrefixSum {
+       T prefix_sum = 0;
+ 
+-      __device__ T operator()(T block_aggregate) {
++      __host__ __device__ T operator()(T block_aggregate) {
+         T old_prefix = prefix_sum;
+         prefix_sum += block_aggregate;
+         return old_prefix;
+diff --git a/src/ops/quantize_gpu.cu b/src/ops/quantize_gpu.cu
+index a48ef70..15b7e1e 100644
+--- a/src/ops/quantize_gpu.cu
++++ b/src/ops/quantize_gpu.cu
+@@ -7,7 +7,7 @@ namespace ctranslate2 {
+ 
+     template <typename T>
+     struct absolute_maximum_func {
+-      __device__ __forceinline__ T operator()(T a, T b) const {
++      __host__ __device__ __forceinline__ T operator()(T a, T b) const {
+         return fmaxf(fabsf(a), fabsf(b));
+       }
+     };
+@@ -15,7 +15,7 @@ namespace ctranslate2 {
+ #if CUDA_CAN_USE_HALF
+     template<>
+     struct absolute_maximum_func<__half> {
+-      __device__ __forceinline__ __half operator()(__half a, __half b) const {
++      __host__ __device__ __forceinline__ __half operator()(__half a, __half b) const {
+         a = __habs(a);
+         b = __habs(b);
+         return a > b ? a : b;
+@@ -26,7 +26,7 @@ namespace ctranslate2 {
+ #if CUDA_CAN_USE_BF16_MATH
+     template<>
+     struct absolute_maximum_func<__nv_bfloat16> {
+-      __device__ __forceinline__ __nv_bfloat16 operator()(__nv_bfloat16 a, __nv_bfloat16 b) const {
++      __host__ __device__ __forceinline__ __nv_bfloat16 operator()(__nv_bfloat16 a, __nv_bfloat16 b) const {
+         return __hmax(__habs(a), __habs(b));
+       }
+     };
+@@ -36,7 +36,7 @@ namespace ctranslate2 {
+       __device__ __forceinline__ rescale_func(float scale)
+         : _scale(scale) {
+       }
+-      __device__ __forceinline__ float operator()(float v) const {
++      __host__ __device__ __forceinline__ float operator()(float v) const {
+         return v * _scale;
+       }
+     private:
+@@ -47,7 +47,7 @@ namespace ctranslate2 {
+       __device__ __forceinline__ rescale_and_round_func(float scale)
+         : _scale(scale) {
+       }
+-      __device__ __forceinline__ float operator()(float v) const {
++      __host__ __device__ __forceinline__ float operator()(float v) const {
+         return nearbyintf(v * _scale);
+       }
+     private:
+diff --git a/src/ops/softmax_gpu.cu b/src/ops/softmax_gpu.cu
+index abee00f..e36b402 100644
+--- a/src/ops/softmax_gpu.cu
++++ b/src/ops/softmax_gpu.cu
+@@ -130,7 +130,7 @@ namespace at {
+       __device__ __forceinline__ LogSoftMaxForwardEpilogue(AccumT max_input, AccumT sum)
+         : max_input(max_input),  logsum(std::log(sum)) {}
+ 
+-      __device__ __forceinline__ OutT operator()(T input) const {
++      __host__ __device__ __forceinline__ OutT operator()(T input) const {
+         return static_cast<OutT>(static_cast<AccumT>(input) - max_input - logsum);
+       }
+ 
+@@ -144,7 +144,7 @@ namespace at {
+         : max_input(max_input)
+         , sum(sum) {}
+ 
+-      __device__ __forceinline__ OutT operator()(T input) const {
++      __host__ __device__ __forceinline__ OutT operator()(T input) const {
+         return static_cast<OutT>(std::exp(static_cast<AccumT>(input) - max_input) / sum);
+       }
+ 
+@@ -158,7 +158,7 @@ namespace at {
+       __device__ __forceinline__ SumExpFloat(AccumT v)
+         : max_k(v) {}
+ 
+-      __device__ __forceinline__ AccumT operator()(AccumT sum, T v) const {
++      __host__ __device__ __forceinline__ AccumT operator()(AccumT sum, T v) const {
+         return sum + std::exp(static_cast<AccumT>(v) - max_k);
+       }
+ 
+@@ -167,7 +167,7 @@ namespace at {
+ 
+     template<typename T>
+     struct Max {
+-      __device__ __forceinline__ T operator()(T a, T b) const {
++      __host__ __device__ __forceinline__ T operator()(T a, T b) const {
+         return a < b ? b : a;
+       }
+     };
+@@ -175,14 +175,14 @@ namespace at {
+     template <typename T, typename AccumT>
+     struct MaxFloat
+     {
+-      __device__ __forceinline__ AccumT operator()(AccumT max, T v) const {
++      __host__ __device__ __forceinline__ AccumT operator()(AccumT max, T v) const {
+         return ::max(max, (AccumT)v);
+       }
+     };
+ 
+     template<typename T>
+     struct Add {
+-      __device__ __forceinline__ T operator()(T a, T b) const {
++      __host__ __device__ __forceinline__ T operator()(T a, T b) const {
+         return a + b;
+       }
+     };
+diff --git a/src/ops/tile_gpu.cu b/src/ops/tile_gpu.cu
+index ea4068e..ebb313a 100644
+--- a/src/ops/tile_gpu.cu
++++ b/src/ops/tile_gpu.cu
+@@ -24,7 +24,7 @@ namespace ctranslate2 {
+         , _num_tiles(num_tiles)
+       {
+       }
+-      __device__
++      __host__ __device__
+       T operator()(const T i) const {
+         const T r = i / (_inner_size * _num_tiles);
+         const T c = i % _inner_size;

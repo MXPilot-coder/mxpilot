@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "run_id": "ssh_b5d510d6-314c-434f-8e13-5c2ec35a914c",
+  "source": {
+    "repository_url": "https://github.com/noamgat/lm-format-enforcer",
+    "commit": "29514a40ccc64bdb7fc07b970cd31e5f53d1564e",
+    "license": "MIT"
+  },
+  "evidence": {
+    "execution": "direct_ssh",
+    "status": "measured",
+    "outcome": "passed",
+    "device": "MetaX C500",
+    "maca_version": "3.3.0.15",
+    "framework_version": "2.8.0+metax3.3.0.2",
+    "recipe_sha256": "f57cd037a354e0ea1af6d353cea93ee7854a89e1418128a19618903cba726de4",
+    "checks_passed": 4
+  },
+  "files": [
+    {
+      "path": "migration.patch",
+      "kind": "source_diff",
+      "sha256": "8bf7781a0ededb1ea4bc43c240723680ced3ae77d60ba3ac631c6e4a51add3d6",
+      "size_bytes": 4705
+    },
+    {
+      "path": "self-review.json",
+      "kind": "report",
+      "sha256": "dd4a88ae2c866e1c96f61fc1b8021c964f6b35c68ddd40b00ba1b26deaf9ed23",
+      "size_bytes": 778
+    },
+    {
+      "path": "evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "8c13bee69c2393f85a69fdf467a2c3db3266fa3fb64aa36dd5f1d92972bd05ab",
+      "size_bytes": 1424
+    },
+    {
+      "path": "REPORT.md",
+      "kind": "report",
+      "sha256": "669df33ef6e412671de95dc40e86f5b17ddecb8450f0b2ad47e22ae95915fe79",
+      "size_bytes": 94
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "8854255ffe766f8a4945c30e0addef82515f4b8b006a609d1c0d160ca59756a6",
+      "size_bytes": 6591
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "d1c02373f9da54abb40fb9fa5ca6c19136d10da76a1054ff1ee2528221ae1bfe",
+      "size_bytes": 1065
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "c95bab6e07eddfce9aeb82b1976d9f9a5d46030832e44ddefdc44fa49a5178bf",
+      "size_bytes": 233
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "8f67611ae58a3925ee27ac4286de6436cd7f8af94000cca8a449e174788b3e4b",
+      "size_bytes": 263
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "f0a49dd792a14c7e4385d2f4f34a1dd86b811a4dae9eaa1562e44b1af429c0cb",
+      "size_bytes": 839
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "aead5431238595eaf768841eb7b9296d649af3d7781d8490bd87619ce4d0098f",
+      "size_bytes": 760
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "45747051b28e25eb0dda8e1794208761f207a6ad9ce2a89cb0bd61638cbf3eda",
+      "size_bytes": 1475
+    },
+    {
+      "path": "model-manifest.json",
+      "kind": "manifest",
+      "sha256": "e4ba6f57237be2ca5ba206dcd27218c498cdccc59b253e7ec5f977864960fa9d",
+      "size_bytes": 1123
+    },
+    {
+      "path": "download_model.py",
+      "kind": "source_code",
+      "sha256": "6dc6a97370fff27a3c01741c79d30c1342b82a249ae72d8ff97420ff8a9362a6",
+      "size_bytes": 1490
+    },
+    {
+      "path": "run_trial.py",
+      "kind": "source_code",
+      "sha256": "a865cc29eae1a7b3157e5909c20e1f09bc9e1e0e455705069cfd18412d5c2832",
+      "size_bytes": 6277
+    },
+    {
+      "path": "evaluate_structured.py",
+      "kind": "source_code",
+      "sha256": "a682fb33edd122174dba98d2eba755617c2f25e4ed472c8ba792b82cc27ded48",
+      "size_bytes": 4453
+    },
+    {
+      "path": "install-decode.sh.txt",
+      "kind": "environment",
+      "sha256": "2b50d09dacd6b336008b3da0be303c9183957aa4c662d70c86c428a290d132fc",
+      "size_bytes": 418
+    },
+    {
+      "path": "maca-experience.json",
+      "kind": "report",
+      "sha256": "c0d0a2696ac9268114a822c3af9ee34da48cebf4bc7e2f6bc8e1baa14e145ee8",
+      "size_bytes": 731
+    },
+    {
+      "path": "maca-rsi.json",
+      "kind": "report",
+      "sha256": "01421ccb115f83c2d881a0f50b975c9f5d41ea1bfa6038d7445f958a0a54e695",
+      "size_bytes": 455
+    }
+  ],
+  "manifest_sha256": "e43ab0b4f896ded6244614f90b29c65351b10880255091f94f362951747faad1"
+}

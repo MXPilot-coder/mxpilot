@@ -1,0 +1,90 @@
+--- a/models/fatchord_version.py
++++ b/models/fatchord_version.py
+@@ -10,11 +10,26 @@
+ from typing import Union
+ 
+ 
++class _AuxConv1d(nn.Conv1d):
++    def forward(self, input):
++        if (self.training or not input.is_cuda or
++                'metax' not in torch.__version__.lower() or
++                input.dtype != torch.float32 or self.weight.dtype != torch.float32 or
++                (self.bias is not None and self.bias.dtype != torch.float32) or
++                torch.is_autocast_enabled('cuda')):
++            return super().forward(input)
++
++        bias = self.bias.double() if self.bias is not None else None
++        out = F.conv1d(input.double(), self.weight.double(), bias,
++                       self.stride, self.padding, self.dilation, self.groups)
++        return out.to(dtype=input.dtype)
++
++
+ class ResBlock(nn.Module):
+     def __init__(self, dims):
+         super().__init__()
+-        self.conv1 = nn.Conv1d(dims, dims, kernel_size=1, bias=False)
+-        self.conv2 = nn.Conv1d(dims, dims, kernel_size=1, bias=False)
++        self.conv1 = _AuxConv1d(dims, dims, kernel_size=1, bias=False)
++        self.conv2 = _AuxConv1d(dims, dims, kernel_size=1, bias=False)
+         self.batch_norm1 = nn.BatchNorm1d(dims)
+         self.batch_norm2 = nn.BatchNorm1d(dims)
+ 
+@@ -32,12 +47,12 @@
+     def __init__(self, res_blocks, in_dims, compute_dims, res_out_dims, pad):
+         super().__init__()
+         k_size = pad * 2 + 1
+-        self.conv_in = nn.Conv1d(in_dims, compute_dims, kernel_size=k_size, bias=False)
++        self.conv_in = _AuxConv1d(in_dims, compute_dims, kernel_size=k_size, bias=False)
+         self.batch_norm = nn.BatchNorm1d(compute_dims)
+         self.layers = nn.ModuleList()
+         for i in range(res_blocks):
+             self.layers.append(ResBlock(compute_dims))
+-        self.conv_out = nn.Conv1d(compute_dims, res_out_dims, kernel_size=1)
++        self.conv_out = _AuxConv1d(compute_dims, res_out_dims, kernel_size=1)
+ 
+     def forward(self, x):
+         x = self.conv_in(x)
+@@ -59,6 +74,30 @@
+         x = x.unsqueeze(-1).unsqueeze(3)
+         x = x.repeat(1, 1, 1, self.y_scale, 1, self.x_scale)
+         return x.view(b, c, h * self.y_scale, w * self.x_scale)
++
++
++class _UpsampleConv2d(nn.Conv2d):
++    def __init__(self, scale):
++        width = 2 * scale + 1
++        super().__init__(1, 1, (1, width), padding=(0, scale), bias=False)
++        nn.init.constant_(self.weight, 1. / width)
++
++    def forward(self, x):
++        if (self.training or not x.is_cuda or
++                'metax' not in torch.__version__.lower() or
++                x.dtype != torch.float32 or self.weight.dtype != torch.float32 or
++                torch.is_autocast_enabled('cuda')):
++            return super().forward(x)
++
++        # Keep smoothing taps in FP32 across successive upsampling stages.
++        radius = self.padding[1]
++        width = x.size(-1)
++        padded = F.pad(x, (radius, radius))
++        taps = self.weight[0, 0, 0]
++        out = padded[..., :width] * taps[0]
++        for k in range(1, taps.numel()):
++            out = torch.addcmul(out, padded[..., k:k + width], taps[k])
++        return out
+ 
+ 
+ class UpsampleNetwork(nn.Module):
+@@ -71,11 +110,8 @@
+         self.resnet_stretch = Stretch2d(total_scale, 1)
+         self.up_layers = nn.ModuleList()
+         for scale in upsample_scales:
+-            k_size = (1, scale * 2 + 1)
+-            padding = (0, scale)
+             stretch = Stretch2d(scale, 1)
+-            conv = nn.Conv2d(1, 1, kernel_size=k_size, padding=padding, bias=False)
+-            conv.weight.data.fill_(1. / k_size[1])
++            conv = _UpsampleConv2d(scale)
+             self.up_layers.append(stretch)
+             self.up_layers.append(conv)
+ 

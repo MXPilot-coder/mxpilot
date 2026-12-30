@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-20T04:04:31.072698+00:00",
+  "base_url": "http://127.0.0.1:36003",
+  "passed": true,
+  "checks": {
+    "health": {
+      "passed": true,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "gpu": {
+        "name": "MetaX C500",
+        "maca": "3.3.0.15",
+        "visible_memory_bytes": 68316823552,
+        "model_device": "cuda:0",
+        "model_dtype": "torch.float16",
+        "torch_version": "2.8.0+metax3.3.0.2",
+        "transformers_version": "4.57.3"
+      }
+    },
+    "models": {
+      "passed": true,
+      "model_ids": [
+        "Qwen/Qwen2.5-0.5B-Instruct"
+      ]
+    },
+    "arithmetic": {
+      "passed": true,
+      "prompt": "What is 3 + 4? Answer with only the number.",
+      "completion": "7",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 43,
+        "completion_tokens": 2,
+        "total_tokens": 45
+      },
+      "greedy_stream_match": true,
+      "timings_ms": {
+        "non_stream_total": 646.762,
+        "stream_first_text_delta": 57.105,
+        "stream_total": 57.392
+      }
+    },
+    "english": {
+      "passed": true,
+      "prompt": "Write one short sentence about a lighthouse.",
+      "completion": "A lighthouse is a beacon of hope and navigation for ships at sea, providing crucial light and safety guidance to sailors navigating",
+      "finish_reason": "length",
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 24,
+        "total_tokens": 62
+      },
+      "greedy_stream_match": true,
+      "timings_ms": {
+        "non_stream_total": 652.307,
+        "stream_first_text_delta": 57.593,
+        "stream_total": 599.223
+      }
+    },
+    "chinese": {
+      "passed": true,
+      "prompt": "用一句简短的话描述冬天的雪。",
+      "completion": "冬天的雪，如白练飞舞，银装素裹，宛如仙境，给大地披上了一层",
+      "finish_reason": "length",
+      "usage": {
+        "prompt_tokens": 39,
+        "completion_tokens": 24,
+        "total_tokens": 63
+      },
+      "greedy_stream_match": true,
+      "timings_ms": {
+        "non_stream_total": 693.774,
+        "stream_first_text_delta": 31.316,
+        "stream_total": 684.934
+      }
+    },
+    "invalid_model": {
+      "passed": true,
+      "status_code": 400,
+      "error": {
+        "message": "model must be Qwen/Qwen2.5-0.5B-Instruct.",
+        "type": "invalid_request_error",
+        "code": "invalid_request"
+      }
+    },
+    "invalid_messages": {
+      "passed": true,
+      "status_code": 400,
+      "error": {
+        "message": "messages must contain from 1 to 32 messages.",
+        "type": "invalid_request_error",
+        "code": "invalid_request"
+      }
+    }
+  },
+  "timings_scope": "Client-observed wall time. Single requests, no CUDA baseline."
+}

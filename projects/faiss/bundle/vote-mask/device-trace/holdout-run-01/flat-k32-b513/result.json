@@ -1,0 +1,23 @@
+{
+  "mode": "flat",
+  "k": 32,
+  "requested_batch": 513,
+  "rows": 16416,
+  "errors": {
+    "shape": 0,
+    "id": 0,
+    "duplicate": 0,
+    "rank": 0,
+    "distance": 0,
+    "order": 0
+  },
+  "trace_files": {
+    "flat-1109683.json": "9b72e951a1f572ecafcaa609dca01afea01ffb0696347a0e58a8f65265414619"
+  },
+  "completed_device_kernels": {
+    "l2SelectMinK<int, float, 32,": 1
+  },
+  "raw_sha256": "dd416c659901cb9a3382c05bd21f6223c613388db2a9466fb4e29bb149e79889",
+  "correctness_passed": true,
+  "gpu_path_passed": true
+}

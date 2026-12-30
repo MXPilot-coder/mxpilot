@@ -1,0 +1,32 @@
+--- a/duo_attn/patch/llama.py
++++ b/duo_attn/patch/llama.py
+@@ -33,7 +33,12 @@
+ from .tuple_kv_cache import enable_tuple_kv_cache_for_llama
+ from .flashinfer_utils import apply_rope_inplace, enable_flashinfer_rmsnorm
+ 
+-from tensor_parallel.pretrained_model import TensorParallelPreTrainedModel
++try:
++    from tensor_parallel.pretrained_model import TensorParallelPreTrainedModel
++except ModuleNotFoundError as exc:
++    if exc.name != 'tensor_parallel':
++        raise
++    TensorParallelPreTrainedModel = ()  # No tensor-parallel instances.
+ from flash_attn import flash_attn_func, flash_attn_with_kvcache
+ from duo_attn.ulysses import UlyssesAttention
+ 
+--- a/duo_attn/patch/mistral.py
++++ b/duo_attn/patch/mistral.py
+@@ -33,7 +33,12 @@
+ from .tuple_kv_cache import enable_tuple_kv_cache_for_mistral
+ from .flashinfer_utils import apply_rope_inplace, enable_flashinfer_rmsnorm
+ 
+-from tensor_parallel.pretrained_model import TensorParallelPreTrainedModel
++try:
++    from tensor_parallel.pretrained_model import TensorParallelPreTrainedModel
++except ModuleNotFoundError as exc:
++    if exc.name != 'tensor_parallel':
++        raise
++    TensorParallelPreTrainedModel = ()  # No tensor-parallel instances.
+ from flash_attn import flash_attn_func, flash_attn_with_kvcache
+ from duo_attn.ulysses import UlyssesAttention
+ 

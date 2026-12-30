@@ -1,0 +1,96 @@
+--- a/longformer/longformer.py
++++ b/longformer/longformer.py
+@@ -6,7 +6,13 @@
+ from longformer.diagonaled_mm_tvm import diagonaled_mm as diagonaled_mm_tvm, mask_invalid_locations
+ from longformer.sliding_chunks import sliding_chunks_matmul_qk, sliding_chunks_matmul_pv
+ from longformer.sliding_chunks import sliding_chunks_no_overlap_matmul_qk, sliding_chunks_no_overlap_matmul_pv
+-from transformers.modeling_roberta import RobertaConfig, RobertaModel, RobertaForMaskedLM
++from longformer.diagonaled_mm_tvm import _is_metax_tensor
++try:
++    from transformers.modeling_roberta import RobertaConfig, RobertaModel, RobertaForMaskedLM
++except ModuleNotFoundError as exc:
++    if exc.name != 'transformers.modeling_roberta':
++        raise
++    from transformers import RobertaConfig, RobertaModel, RobertaForMaskedLM
+ 
+ 
+ class Longformer(RobertaModel):
+@@ -144,8 +150,9 @@
+         k = k.view(seq_len, bsz, self.num_heads, self.head_dim).transpose(0, 1)
+         # attn_weights = (bsz, seq_len, num_heads, window*2+1)
+         if self.attention_mode == 'tvm':
+-            q = q.float().contiguous()
+-            k = k.float().contiguous()
++            diagonal_dtype = q.dtype if _is_metax_tensor(q) and q.dtype == torch.float64 else torch.float32
++            q = q.to(dtype=diagonal_dtype).contiguous()
++            k = k.to(dtype=diagonal_dtype).contiguous()
+             attn_weights = diagonaled_mm_tvm(q, k, self.attention_window, self.attention_dilation, False, 0, False)
+         elif self.attention_mode == "sliding_chunks":
+             attn_weights = sliding_chunks_matmul_qk(q, k, self.attention_window, padding_value=0)
+@@ -203,7 +210,7 @@
+             attn_probs = attn_probs.narrow(-1, max_num_extra_indices_per_batch, attn_probs.size(-1) - max_num_extra_indices_per_batch).contiguous()
+ 
+         if self.attention_mode == 'tvm':
+-            v = v.float().contiguous()
++            v = v.to(dtype=diagonal_dtype).contiguous()
+             attn += diagonaled_mm_tvm(attn_probs, v, self.attention_window, self.attention_dilation, True, 0, False)
+         elif self.attention_mode == "sliding_chunks":
+             attn += sliding_chunks_matmul_pv(attn_probs, v, self.attention_window)
+--- a/longformer/diagonaled_mm_tvm.py
++++ b/longformer/diagonaled_mm_tvm.py
+@@ -3,6 +3,44 @@
+ 
+ import torch
+ import os.path
++
++
++def _is_metax_tensor(tensor):
++    return tensor.is_cuda and 'metax' in torch.__version__.lower()
++
++
++def _metax_diagonaled_mm(t1, t2, result, w, w_upper, dilation,
++                         is_t1_diagonaled, transpose_t1, padding):
++    # Gather only the dilated neighbours of a bounded block of queries.
++    b, n, h, m = t2.shape
++    c = w + w_upper + 1
++    device = t2.device
++    slots = torch.arange(c, device=device, dtype=torch.long)
++    heads = torch.arange(h, device=device, dtype=torch.long)[:, None]
++    dilation = dilation.to(device=device, dtype=torch.long).reshape(h, 1)
++    offsets = dilation * (slots - (w_upper if transpose_t1 else w))
++    block = max(1, min(256, (1 << 22) // max(1, b * h * c * m)))
++    for start in range(0, n, block):
++        end = min(start + block, n)
++        rows = torch.arange(start, end, device=device, dtype=torch.long)
++        indices = rows[:, None, None] + offsets[None, :, :]
++        invalid = (indices < 0) | (indices >= n)
++        indices = indices.clamp(0, n - 1)
++        neighbours = t2[:, indices, heads, :]
++        if is_t1_diagonaled:
++            if transpose_t1:
++                weights = t1[:, indices, heads, c - 1 - slots]
++            else:
++                weights = t1[:, start:end, :, :]
++            products = weights.unsqueeze(-1) * neighbours
++            products.masked_fill_(invalid[None, :, :, :, None], padding)
++            result[:, start:end] = products.sum(dim=3)
++        else:
++            products = t1[:, start:end].unsqueeze(3) * neighbours
++            scores = products.sum(dim=-1)
++            scores.masked_fill_(invalid.unsqueeze(0), padding * m)
++            result[:, start:end] = scores
++    return result
+ 
+ 
+ class DiagonaledMM(torch.autograd.Function):
+@@ -187,6 +225,10 @@
+             assert t1.shape[3] == m
+             r = t1.new_empty(b, n, h, c)  # allocate spase for the result tensor
+ 
++        if _is_metax_tensor(t1):
++            return _metax_diagonaled_mm(t1, t2, r, w, w_upper, d,
++                                        is_t1_diagonaled, transpose_t1, padding)
++
+         # gets function from memory, from disk or compiles it from scratch
+         _diagonaled_mm_function = DiagonaledMM._get_function(dtype=dtype, device=device)
+ 

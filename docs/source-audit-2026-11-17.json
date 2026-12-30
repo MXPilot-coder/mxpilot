@@ -1,0 +1,2060 @@
+{
+  "audit_version": 1,
+  "started_at": "2026-11-17T06:44:20.087Z",
+  "completed_at": "2026-11-17T06:45:53.141Z",
+  "source": {
+    "endpoint": "http://127.0.0.1:48173/api/discovery",
+    "method": "GET",
+    "fetched_at": "2026-11-17T06:44:20.087Z",
+    "reported_candidate_count": 74
+  },
+  "methodology": {
+    "max_concurrency": 3,
+    "per_request_timeout_ms": 12000,
+    "methods": "HEAD; GET only after 405/501",
+    "redirects": "Manual, allowlisted public source hosts only",
+    "commit_validation": "Presence only; commit existence and source tree contents were not checked",
+    "execution": "No code execution, SSH change, remote POST, or task-state mutation"
+  },
+  "summary": {
+    "candidate_count": 74,
+    "unique_source_url_count": 74,
+    "kinds": {
+      "repository": 59,
+      "paper": 15
+    },
+    "source_results": {
+      "reachable": 73,
+      "timeout": 1
+    },
+    "http_200": 73,
+    "redirected_urls": 0,
+    "missing_commit_all": 63,
+    "missing_commit_repositories": 48,
+    "missing_commit_papers": 15,
+    "not_checked_candidates": 0
+  },
+  "limitations": [
+    "HTTP 200 establishes that the source URL responds, not that metadata, identity, CUDA relevance, quality, licensing, or migration results are verified.",
+    "Repository commit values are reported metadata; commit objects were not fetched or validated.",
+    "Paper entries are literature candidates, not executable CUDA projects.",
+    "All candidate metadata remains source-reported. No repository code or benchmark was executed.",
+    "403/429/timeout/network errors leave source existence unverified; they do not prove a source is fabricated."
+  ],
+  "candidates": [
+    {
+      "id": "repo-3c348c8f910743a6",
+      "kind": "repository",
+      "title": "RightNow-AI/autokernel",
+      "repository": "RightNow-AI/autokernel",
+      "url": "https://github.com/RightNow-AI/autokernel",
+      "commit": "77bfaa4b2d45ec19f33d6582080b44c3784929b7",
+      "commit_url": "https://github.com/RightNow-AI/autokernel/commit/77bfaa4b2d45ec19f33d6582080b44c3784929b7",
+      "observed_at": "2026-11-17T01:33:35.651951+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "triton kernel in:name,description stars:>100 archived:false",
+          "category": "kernels"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/RightNow-AI/autokernel",
+        "checked_at": "2026-11-17T06:44:20.435Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/RightNow-AI/autokernel",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-ef75e7f162578c5c",
+      "kind": "repository",
+      "title": "linkedin/Liger-Kernel",
+      "repository": "linkedin/Liger-Kernel",
+      "url": "https://github.com/linkedin/Liger-Kernel",
+      "commit": "83746f4007d18a8ecc16786e9848cc1e5fc4eae0",
+      "commit_url": "https://github.com/linkedin/Liger-Kernel/commit/83746f4007d18a8ecc16786e9848cc1e5fc4eae0",
+      "observed_at": "2026-11-17T01:33:35.651951+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "triton kernel in:name,description stars:>100 archived:false",
+          "category": "kernels"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/linkedin/Liger-Kernel",
+        "checked_at": "2026-11-17T06:44:20.451Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/linkedin/Liger-Kernel",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-0425572cc2bc3093",
+      "kind": "repository",
+      "title": "Gxj230958/TritonAscendBench",
+      "repository": "Gxj230958/TritonAscendBench",
+      "url": "https://github.com/Gxj230958/TritonAscendBench",
+      "commit": "8a395c87f60a5e0e97f4a48cb16dcc6129e7e850",
+      "commit_url": "https://github.com/Gxj230958/TritonAscendBench/commit/8a395c87f60a5e0e97f4a48cb16dcc6129e7e850",
+      "observed_at": "2026-11-17T01:33:35.651951+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "triton kernel in:name,description stars:>100 archived:false",
+          "category": "kernels"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/Gxj230958/TritonAscendBench",
+        "checked_at": "2026-11-17T06:44:20.451Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/Gxj230958/TritonAscendBench",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-12677c6e31745e9b",
+      "kind": "repository",
+      "title": "flashinfer-ai/flashinfer",
+      "repository": "flashinfer-ai/flashinfer",
+      "url": "https://github.com/flashinfer-ai/flashinfer",
+      "commit": "a0b040ea9d490530a5020fc182adc4c7b95e2389",
+      "commit_url": "https://github.com/flashinfer-ai/flashinfer/commit/a0b040ea9d490530a5020fc182adc4c7b95e2389",
+      "observed_at": "2026-11-17T01:33:42.023197+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "watchlist-refresh",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/flashinfer-ai/flashinfer",
+        "checked_at": "2026-11-17T06:44:22.835Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/flashinfer-ai/flashinfer",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-ad32ba2ebec974f3",
+      "kind": "repository",
+      "title": "pegainfer-project/pegainfer",
+      "repository": "pegainfer-project/pegainfer",
+      "url": "https://github.com/pegainfer-project/pegainfer",
+      "commit": "af149335429d21fedcd08b57027b278db6b18933",
+      "commit_url": "https://github.com/pegainfer-project/pegainfer/commit/af149335429d21fedcd08b57027b278db6b18933",
+      "observed_at": "2026-11-14T13:32:37.778575+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM inference engine in:name,description stars:>200 archived:false",
+          "category": "inference"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/pegainfer-project/pegainfer",
+        "checked_at": "2026-11-17T06:44:22.842Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/pegainfer-project/pegainfer",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-42b8262937e42cb4",
+      "kind": "repository",
+      "title": "sgl-project/SpecForge",
+      "repository": "sgl-project/SpecForge",
+      "url": "https://github.com/sgl-project/SpecForge",
+      "commit": "9f8daeb06aa9a423e8b3cd3a14c381b039353b4e",
+      "commit_url": "https://github.com/sgl-project/SpecForge/commit/9f8daeb06aa9a423e8b3cd3a14c381b039353b4e",
+      "observed_at": "2026-11-17T01:33:34.639003+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "\"speculative decoding\" in:name,description stars:>50 archived:false",
+          "category": "speculative"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/sgl-project/SpecForge",
+        "checked_at": "2026-11-17T06:44:24.315Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/sgl-project/SpecForge",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-113e8679b99260bd",
+      "kind": "repository",
+      "title": "flashrt-project/FlashRT",
+      "repository": "flashrt-project/FlashRT",
+      "url": "https://github.com/flashrt-project/FlashRT",
+      "commit": "f4fb66355a2c6fd43a67e02f7dc93ed70fa58c9d",
+      "commit_url": "https://github.com/flashrt-project/FlashRT/commit/f4fb66355a2c6fd43a67e02f7dc93ed70fa58c9d",
+      "observed_at": "2026-11-16T13:33:36.705020+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM inference engine in:name,description stars:>200 archived:false",
+          "category": "inference"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/flashrt-project/FlashRT",
+        "checked_at": "2026-11-17T06:44:26.398Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/flashrt-project/FlashRT",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-14d6fbcdb3300e23",
+      "kind": "repository",
+      "title": "vllm-project/speculators",
+      "repository": "vllm-project/speculators",
+      "url": "https://github.com/vllm-project/speculators",
+      "commit": "86641afa66b1b4d8b3a28126b1789430ba891555",
+      "commit_url": "https://github.com/vllm-project/speculators/commit/86641afa66b1b4d8b3a28126b1789430ba891555",
+      "observed_at": "2026-11-16T19:33:33.084512+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "\"speculative decoding\" in:name,description stars:>50 archived:false",
+          "category": "speculative"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/vllm-project/speculators",
+        "checked_at": "2026-11-17T06:44:27.094Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/vllm-project/speculators",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-9b0a648a077f7ec5",
+      "kind": "repository",
+      "title": "Leonccaa/ReVolta",
+      "repository": "Leonccaa/ReVolta",
+      "url": "https://github.com/Leonccaa/ReVolta",
+      "commit": "ea26a47a6cf92955e035a5bb64ba3457cdc8b48a",
+      "commit_url": "https://github.com/Leonccaa/ReVolta/commit/ea26a47a6cf92955e035a5bb64ba3457cdc8b48a",
+      "observed_at": "2026-11-17T01:33:34.639003+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "\"speculative decoding\" in:name,description stars:>50 archived:false",
+          "category": "speculative"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/Leonccaa/ReVolta",
+        "checked_at": "2026-11-17T06:44:28.296Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/Leonccaa/ReVolta",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "paper-a8c6a5da871fd83f",
+      "kind": "paper",
+      "title": "An Empirical Study of Issues in GPU Kernel Libraries for LLM Systems",
+      "repository": null,
+      "url": "https://arxiv.org/abs/2611.09280v1",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-15T19:33:14.622602+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "arxiv-api",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://arxiv.org/abs/2611.09280v1",
+        "checked_at": "2026-11-17T06:44:30.283Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://arxiv.org/abs/2611.09280v1",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-56f00c27767cf965",
+      "kind": "repository",
+      "title": "meta-pytorch/tritonparse",
+      "repository": "meta-pytorch/tritonparse",
+      "url": "https://github.com/meta-pytorch/tritonparse",
+      "commit": "3b431df38b53f509610f349f58f8cb4a1688fcbb",
+      "commit_url": "https://github.com/meta-pytorch/tritonparse/commit/3b431df38b53f509610f349f58f8cb4a1688fcbb",
+      "observed_at": "2026-11-17T01:33:35.651951+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "triton kernel in:name,description stars:>100 archived:false",
+          "category": "kernels"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/meta-pytorch/tritonparse",
+        "checked_at": "2026-11-17T06:44:30.410Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/meta-pytorch/tritonparse",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-10839bccf3a6bf88",
+      "kind": "repository",
+      "title": "zengxiao-he/tessera",
+      "repository": "zengxiao-he/tessera",
+      "url": "https://github.com/zengxiao-he/tessera",
+      "commit": "70a7533df11a538042a6cb2468fec7ff4bbef4f8",
+      "commit_url": "https://github.com/zengxiao-he/tessera/commit/70a7533df11a538042a6cb2468fec7ff4bbef4f8",
+      "observed_at": "2026-11-17T01:33:35.651951+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "triton kernel in:name,description stars:>100 archived:false",
+          "category": "kernels"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/zengxiao-he/tessera",
+        "checked_at": "2026-11-17T06:44:30.440Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/zengxiao-he/tessera",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-b0c9659bf6e19858",
+      "kind": "repository",
+      "title": "NVIDIA/Model-Optimizer",
+      "repository": "NVIDIA/Model-Optimizer",
+      "url": "https://github.com/NVIDIA/Model-Optimizer",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-16T19:33:37.220519+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM quantization inference in:name,description stars:>100 archived:false",
+          "category": "quantization"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/NVIDIA/Model-Optimizer",
+        "checked_at": "2026-11-17T06:44:32.510Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/NVIDIA/Model-Optimizer",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-a878b520e48b8e0c",
+      "kind": "repository",
+      "title": "inclusionAI/ASpec",
+      "repository": "inclusionAI/ASpec",
+      "url": "https://github.com/inclusionAI/ASpec",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-16T07:33:07.259052+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "\"speculative decoding\" in:name,description stars:>50 archived:false",
+          "category": "speculative"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/inclusionAI/ASpec",
+        "checked_at": "2026-11-17T06:44:34.242Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/inclusionAI/ASpec",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "paper-1502b08c6e750fb0",
+      "kind": "paper",
+      "title": "ForeSpark: Joint Draft and Verification Budget Scheduling for Parallel Speculative Decoding",
+      "repository": null,
+      "url": "https://arxiv.org/abs/2611.13442v2",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:54.867519+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "arxiv-api",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://arxiv.org/abs/2611.13442v2",
+        "checked_at": "2026-11-17T06:44:35.807Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://arxiv.org/abs/2611.13442v2",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "paper-5c6f479f369ef615",
+      "kind": "paper",
+      "title": "ForeSpark: Joint Draft and Verification Budget Scheduling for Parallel Speculative Decoding",
+      "repository": null,
+      "url": "https://arxiv.org/abs/2611.13442v1",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-15T19:33:14.622602+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "arxiv-api",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://arxiv.org/abs/2611.13442v1",
+        "checked_at": "2026-11-17T06:44:36.682Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://arxiv.org/abs/2611.13442v1",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-25a4b9bf30700aa1",
+      "kind": "repository",
+      "title": "lightseekorg/TorchSpec",
+      "repository": "lightseekorg/TorchSpec",
+      "url": "https://github.com/lightseekorg/TorchSpec",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-15T13:33:00.340148+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "\"speculative decoding\" in:name,description stars:>50 archived:false",
+          "category": "speculative"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/lightseekorg/TorchSpec",
+        "checked_at": "2026-11-17T06:44:36.762Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/lightseekorg/TorchSpec",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-26b9dfcbf780fcdd",
+      "kind": "repository",
+      "title": "harleyszhang/rapid_llm",
+      "repository": "harleyszhang/rapid_llm",
+      "url": "https://github.com/harleyszhang/rapid_llm",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:35.651951+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "triton kernel in:name,description stars:>100 archived:false",
+          "category": "kernels"
+        },
+        {
+          "type": "github-search",
+          "query": "LLM quantization inference in:name,description stars:>100 archived:false",
+          "category": "quantization"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/harleyszhang/rapid_llm",
+        "checked_at": "2026-11-17T06:44:37.052Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/harleyszhang/rapid_llm",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-1c77f637b132ee6e",
+      "kind": "repository",
+      "title": "MetaX-MACA/mcoplib",
+      "repository": "MetaX-MACA/mcoplib",
+      "url": "https://github.com/MetaX-MACA/mcoplib",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-16T19:33:38.255412+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "org:MetaX-MACA archived:false",
+          "category": "metax"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/MetaX-MACA/mcoplib",
+        "checked_at": "2026-11-17T06:44:39.715Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/MetaX-MACA/mcoplib",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-7b835f50e4cc936d",
+      "kind": "repository",
+      "title": "dphnAI/sonar",
+      "repository": "dphnAI/sonar",
+      "url": "https://github.com/dphnAI/sonar",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-15T01:33:00.277209+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM inference engine in:name,description stars:>200 archived:false",
+          "category": "inference"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/dphnAI/sonar",
+        "checked_at": "2026-11-17T06:44:40.233Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/dphnAI/sonar",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-330ba99d58eb6a2d",
+      "kind": "repository",
+      "title": "turboderp-org/exllamav3",
+      "repository": "turboderp-org/exllamav3",
+      "url": "https://github.com/turboderp-org/exllamav3",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-16T19:33:37.220519+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM quantization inference in:name,description stars:>100 archived:false",
+          "category": "quantization"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/turboderp-org/exllamav3",
+        "checked_at": "2026-11-17T06:44:41.475Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/turboderp-org/exllamav3",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-ad5152875fc9f00d",
+      "kind": "repository",
+      "title": "alibaba/rtp-llm",
+      "repository": "alibaba/rtp-llm",
+      "url": "https://github.com/alibaba/rtp-llm",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-16T13:33:36.705020+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM inference engine in:name,description stars:>200 archived:false",
+          "category": "inference"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/alibaba/rtp-llm",
+        "checked_at": "2026-11-17T06:44:41.985Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/alibaba/rtp-llm",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-d57ebc826561fd3e",
+      "kind": "repository",
+      "title": "jmaczan/tiny-vllm",
+      "repository": "jmaczan/tiny-vllm",
+      "url": "https://github.com/jmaczan/tiny-vllm",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-15T19:33:03.323394+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM inference engine in:name,description stars:>200 archived:false",
+          "category": "inference"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/jmaczan/tiny-vllm",
+        "checked_at": "2026-11-17T06:44:44.021Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/jmaczan/tiny-vllm",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-8d5490de58c11c78",
+      "kind": "repository",
+      "title": "vllm-project/vllm",
+      "repository": "vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:36.615998+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM inference engine in:name,description stars:>200 archived:false",
+          "category": "inference"
+        },
+        {
+          "type": "watchlist-refresh",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/vllm-project/vllm",
+        "checked_at": "2026-11-17T06:44:44.613Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/vllm-project/vllm",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-4c98d0ffeb47d92f",
+      "kind": "repository",
+      "title": "MetaX-MACA/vLLM-metax",
+      "repository": "MetaX-MACA/vLLM-metax",
+      "url": "https://github.com/MetaX-MACA/vLLM-metax",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-16T19:33:38.255412+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "org:MetaX-MACA archived:false",
+          "category": "metax"
+        },
+        {
+          "type": "watchlist-refresh",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/MetaX-MACA/vLLM-metax",
+        "checked_at": "2026-11-17T06:44:45.212Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/MetaX-MACA/vLLM-metax",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-41e38ee9e66628e7",
+      "kind": "repository",
+      "title": "sgl-project/sglang",
+      "repository": "sgl-project/sglang",
+      "url": "https://github.com/sgl-project/sglang",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:39.860924+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "watchlist-refresh",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/sgl-project/sglang",
+        "checked_at": "2026-11-17T06:44:47.550Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/sgl-project/sglang",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-86ec764c80ebbd23",
+      "kind": "repository",
+      "title": "wangmiaozero/pi-harness",
+      "repository": "wangmiaozero/pi-harness",
+      "url": "https://github.com/wangmiaozero/pi-harness",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:37.580737+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "agent evaluation harness in:name,description stars:>50 archived:false",
+          "category": "agent-harness"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/wangmiaozero/pi-harness",
+        "checked_at": "2026-11-17T06:44:47.836Z",
+        "result": "timeout",
+        "http_status": null,
+        "final_url": "https://github.com/wangmiaozero/pi-harness",
+        "redirects": [],
+        "method": "HEAD",
+        "error_code": "TimeoutError"
+      }
+    },
+    {
+      "id": "repo-32d7b13965c64833",
+      "kind": "repository",
+      "title": "Picovoice/picollm",
+      "repository": "Picovoice/picollm",
+      "url": "https://github.com/Picovoice/picollm",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-16T19:33:37.220519+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM quantization inference in:name,description stars:>100 archived:false",
+          "category": "quantization"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/Picovoice/picollm",
+        "checked_at": "2026-11-17T06:44:51.387Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/Picovoice/picollm",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "paper-00fe71c5da14ef9f",
+      "kind": "paper",
+      "title": "MMFlash: Faster Speculative Decoding for Vision-Language Models",
+      "repository": null,
+      "url": "https://arxiv.org/abs/2611.18482v1",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:54.867519+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "arxiv-api",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://arxiv.org/abs/2611.18482v1",
+        "checked_at": "2026-11-17T06:44:52.364Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://arxiv.org/abs/2611.18482v1",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "paper-537e46537246dcbd",
+      "kind": "paper",
+      "title": "Callo: Serving Cache-Miss Requests with Speculative Decoding on Invalidated KV under Prefill-Decode Disaggregation",
+      "repository": null,
+      "url": "https://arxiv.org/abs/2611.18459v1",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:54.867519+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "arxiv-api",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://arxiv.org/abs/2611.18459v1",
+        "checked_at": "2026-11-17T06:44:54.364Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://arxiv.org/abs/2611.18459v1",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-78f4522ceac641c4",
+      "kind": "repository",
+      "title": "mlc-ai/web-llm",
+      "repository": "mlc-ai/web-llm",
+      "url": "https://github.com/mlc-ai/web-llm",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:36.615998+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM inference engine in:name,description stars:>200 archived:false",
+          "category": "inference"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/mlc-ai/web-llm",
+        "checked_at": "2026-11-17T06:44:55.598Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/mlc-ai/web-llm",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-00482189d942b7e0",
+      "kind": "repository",
+      "title": "alibaba/MNN",
+      "repository": "alibaba/MNN",
+      "url": "https://github.com/alibaba/MNN",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-16T13:33:36.705020+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM inference engine in:name,description stars:>200 archived:false",
+          "category": "inference"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/alibaba/MNN",
+        "checked_at": "2026-11-17T06:44:56.513Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/alibaba/MNN",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-a2ee740faca6d297",
+      "kind": "repository",
+      "title": "jayleaton/deepseek-v41-tensorfold-spark",
+      "repository": "jayleaton/deepseek-v41-tensorfold-spark",
+      "url": "https://github.com/jayleaton/deepseek-v41-tensorfold-spark",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-16T19:33:33.084512+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "\"speculative decoding\" in:name,description stars:>50 archived:false",
+          "category": "speculative"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/jayleaton/deepseek-v41-tensorfold-spark",
+        "checked_at": "2026-11-17T06:44:59.848Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/jayleaton/deepseek-v41-tensorfold-spark",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-70891060af4ba44f",
+      "kind": "repository",
+      "title": "rpamis/comet",
+      "repository": "rpamis/comet",
+      "url": "https://github.com/rpamis/comet",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:37.580737+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "agent evaluation harness in:name,description stars:>50 archived:false",
+          "category": "agent-harness"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/rpamis/comet",
+        "checked_at": "2026-11-17T06:45:00.099Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/rpamis/comet",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-11f37262b35ba98f",
+      "kind": "repository",
+      "title": "spiceai/spiceai",
+      "repository": "spiceai/spiceai",
+      "url": "https://github.com/spiceai/spiceai",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:36.615998+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM inference engine in:name,description stars:>200 archived:false",
+          "category": "inference"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/spiceai/spiceai",
+        "checked_at": "2026-11-17T06:45:00.514Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/spiceai/spiceai",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-a7f53bf8f6ab209c",
+      "kind": "repository",
+      "title": "warpfront/hipfire",
+      "repository": "warpfront/hipfire",
+      "url": "https://github.com/warpfront/hipfire",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-16T07:33:09.354333+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM inference engine in:name,description stars:>200 archived:false",
+          "category": "inference"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/warpfront/hipfire",
+        "checked_at": "2026-11-17T06:45:01.893Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/warpfront/hipfire",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-cdd649ed7d0d116a",
+      "kind": "repository",
+      "title": "ashhart/TensorFold",
+      "repository": "ashhart/TensorFold",
+      "url": "https://github.com/ashhart/TensorFold",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:36.615998+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM inference engine in:name,description stars:>200 archived:false",
+          "category": "inference"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/ashhart/TensorFold",
+        "checked_at": "2026-11-17T06:45:03.393Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/ashhart/TensorFold",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-8aff01eaef5521bd",
+      "kind": "repository",
+      "title": "xLLM-AI/xllm",
+      "repository": "xLLM-AI/xllm",
+      "url": "https://github.com/xLLM-AI/xllm",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-16T19:33:35.197143+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM inference engine in:name,description stars:>200 archived:false",
+          "category": "inference"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/xLLM-AI/xllm",
+        "checked_at": "2026-11-17T06:45:04.287Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/xLLM-AI/xllm",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-3451b3467d9e505a",
+      "kind": "repository",
+      "title": "ZHangZHengEric/Sage",
+      "repository": "ZHangZHengEric/Sage",
+      "url": "https://github.com/ZHangZHengEric/Sage",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:37.580737+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "agent evaluation harness in:name,description stars:>50 archived:false",
+          "category": "agent-harness"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/ZHangZHengEric/Sage",
+        "checked_at": "2026-11-17T06:45:04.672Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/ZHangZHengEric/Sage",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-cef351b4537b7740",
+      "kind": "repository",
+      "title": "Epistates/pmetal",
+      "repository": "Epistates/pmetal",
+      "url": "https://github.com/Epistates/pmetal",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-16T19:33:37.220519+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM quantization inference in:name,description stars:>100 archived:false",
+          "category": "quantization"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/Epistates/pmetal",
+        "checked_at": "2026-11-17T06:45:07.680Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/Epistates/pmetal",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-5fc3af1fa0848438",
+      "kind": "repository",
+      "title": "claw-eval/claw-eval",
+      "repository": "claw-eval/claw-eval",
+      "url": "https://github.com/claw-eval/claw-eval",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:37.580737+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "agent evaluation harness in:name,description stars:>50 archived:false",
+          "category": "agent-harness"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/claw-eval/claw-eval",
+        "checked_at": "2026-11-17T06:45:09.237Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/claw-eval/claw-eval",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-98b15819ca12f375",
+      "kind": "repository",
+      "title": "RustingStudio/RustingStrata",
+      "repository": "RustingStudio/RustingStrata",
+      "url": "https://github.com/RustingStudio/RustingStrata",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:34.639003+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "\"speculative decoding\" in:name,description stars:>50 archived:false",
+          "category": "speculative"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/RustingStudio/RustingStrata",
+        "checked_at": "2026-11-17T06:45:10.863Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/RustingStudio/RustingStrata",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-fa1a4a39ad5e4951",
+      "kind": "repository",
+      "title": "zhongkaifu/TensorSharp",
+      "repository": "zhongkaifu/TensorSharp",
+      "url": "https://github.com/zhongkaifu/TensorSharp",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-15T13:33:02.284271+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM inference engine in:name,description stars:>200 archived:false",
+          "category": "inference"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/zhongkaifu/TensorSharp",
+        "checked_at": "2026-11-17T06:45:11.938Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/zhongkaifu/TensorSharp",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-68427e3cea4f64ae",
+      "kind": "repository",
+      "title": "lucasjinreal/Crane",
+      "repository": "lucasjinreal/Crane",
+      "url": "https://github.com/lucasjinreal/Crane",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-16T19:33:35.197143+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM inference engine in:name,description stars:>200 archived:false",
+          "category": "inference"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/lucasjinreal/Crane",
+        "checked_at": "2026-11-17T06:45:13.187Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/lucasjinreal/Crane",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-8c531307710be8e0",
+      "kind": "repository",
+      "title": "zolotukhin/zinc",
+      "repository": "zolotukhin/zinc",
+      "url": "https://github.com/zolotukhin/zinc",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:36.615998+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM inference engine in:name,description stars:>200 archived:false",
+          "category": "inference"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/zolotukhin/zinc",
+        "checked_at": "2026-11-17T06:45:13.709Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/zolotukhin/zinc",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-d7d62bd320efbbc0",
+      "kind": "repository",
+      "title": "responsibleai/ASSERT",
+      "repository": "responsibleai/ASSERT",
+      "url": "https://github.com/responsibleai/ASSERT",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-16T01:33:05.557305+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "agent evaluation harness in:name,description stars:>50 archived:false",
+          "category": "agent-harness"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/responsibleai/ASSERT",
+        "checked_at": "2026-11-17T06:45:15.309Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/responsibleai/ASSERT",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-d029587ba24a8123",
+      "kind": "repository",
+      "title": "RobTand/prismaquant",
+      "repository": "RobTand/prismaquant",
+      "url": "https://github.com/RobTand/prismaquant",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:34.639003+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "\"speculative decoding\" in:name,description stars:>50 archived:false",
+          "category": "speculative"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/RobTand/prismaquant",
+        "checked_at": "2026-11-17T06:45:15.863Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/RobTand/prismaquant",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "paper-077f6b0b86ae2916",
+      "kind": "paper",
+      "title": "KernelAudit: Contract-Aware Auditing of Validators for LLM-Generated GPU Kernels",
+      "repository": null,
+      "url": "https://arxiv.org/abs/2611.15506v1",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:54.867519+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "arxiv-api",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://arxiv.org/abs/2611.15506v1",
+        "checked_at": "2026-11-17T06:45:16.290Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://arxiv.org/abs/2611.15506v1",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "paper-994bfd29495566c5",
+      "kind": "paper",
+      "title": "KernelMutate: Mutation-Guided Validation of Generated GPU Kernels",
+      "repository": null,
+      "url": "https://arxiv.org/abs/2611.15441v1",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:54.867519+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "arxiv-api",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://arxiv.org/abs/2611.15441v1",
+        "checked_at": "2026-11-17T06:45:18.344Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://arxiv.org/abs/2611.15441v1",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "paper-b1754af9b4e92424",
+      "kind": "paper",
+      "title": "Phrase-Level Speculative Decoding on a Frozen Target",
+      "repository": null,
+      "url": "https://arxiv.org/abs/2611.12464v1",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:54.867519+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "arxiv-api",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://arxiv.org/abs/2611.12464v1",
+        "checked_at": "2026-11-17T06:45:19.815Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://arxiv.org/abs/2611.12464v1",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "paper-bbef0199efa37746",
+      "kind": "paper",
+      "title": "Reconstructing Fine-grained Memory Reuse Structure in GPU Kernels",
+      "repository": null,
+      "url": "https://arxiv.org/abs/2611.14741v1",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:54.867519+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "arxiv-api",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://arxiv.org/abs/2611.14741v1",
+        "checked_at": "2026-11-17T06:45:19.987Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://arxiv.org/abs/2611.14741v1",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-214978fdb0174ff4",
+      "kind": "repository",
+      "title": "Mercor-Intelligence/archipelago",
+      "repository": "Mercor-Intelligence/archipelago",
+      "url": "https://github.com/Mercor-Intelligence/archipelago",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:37.580737+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "agent evaluation harness in:name,description stars:>50 archived:false",
+          "category": "agent-harness"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/Mercor-Intelligence/archipelago",
+        "checked_at": "2026-11-17T06:45:20.513Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/Mercor-Intelligence/archipelago",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-c563c2bed4a78e28",
+      "kind": "repository",
+      "title": "paper-instruments/feather-train",
+      "repository": "paper-instruments/feather-train",
+      "url": "https://github.com/paper-instruments/feather-train",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-15T01:33:01.218753+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "agent evaluation harness in:name,description stars:>50 archived:false",
+          "category": "agent-harness"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/paper-instruments/feather-train",
+        "checked_at": "2026-11-17T06:45:22.227Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/paper-instruments/feather-train",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-dc44d12343e5cb3a",
+      "kind": "repository",
+      "title": "StargazerX0/SpecPilot",
+      "repository": "StargazerX0/SpecPilot",
+      "url": "https://github.com/StargazerX0/SpecPilot",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:34.639003+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "\"speculative decoding\" in:name,description stars:>50 archived:false",
+          "category": "speculative"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/StargazerX0/SpecPilot",
+        "checked_at": "2026-11-17T06:45:23.708Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/StargazerX0/SpecPilot",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-1465be453d456fc1",
+      "kind": "repository",
+      "title": "katopz/katgpt-rs",
+      "repository": "katopz/katgpt-rs",
+      "url": "https://github.com/katopz/katgpt-rs",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:34.639003+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "\"speculative decoding\" in:name,description stars:>50 archived:false",
+          "category": "speculative"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/katopz/katgpt-rs",
+        "checked_at": "2026-11-17T06:45:25.732Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/katopz/katgpt-rs",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-a54ab412d0c58583",
+      "kind": "repository",
+      "title": "Jit-Roy/WeeLLM",
+      "repository": "Jit-Roy/WeeLLM",
+      "url": "https://github.com/Jit-Roy/WeeLLM",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-16T19:33:37.220519+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM quantization inference in:name,description stars:>100 archived:false",
+          "category": "quantization"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/Jit-Roy/WeeLLM",
+        "checked_at": "2026-11-17T06:45:26.183Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/Jit-Roy/WeeLLM",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "paper-2d51a45b336acada",
+      "kind": "paper",
+      "title": "Correct First, Fast Second: What a Local 7B Code Model Can and Cannot Do for GPU Kernel Optimization",
+      "repository": null,
+      "url": "https://arxiv.org/abs/2611.12079v2",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:54.867519+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "arxiv-api",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://arxiv.org/abs/2611.12079v2",
+        "checked_at": "2026-11-17T06:45:28.751Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://arxiv.org/abs/2611.12079v2",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "paper-3e9a1cdf809cd86f",
+      "kind": "paper",
+      "title": "Towards Green Text Generation: Memory-Based Speculative Decoding",
+      "repository": null,
+      "url": "https://arxiv.org/abs/2611.16714v1",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:54.867519+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "arxiv-api",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://arxiv.org/abs/2611.16714v1",
+        "checked_at": "2026-11-17T06:45:31.024Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://arxiv.org/abs/2611.16714v1",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "paper-7a5a59616000aec5",
+      "kind": "paper",
+      "title": "D-REAL: Acceptance-Length Optimization with Unbiased Gradients for Speculative Decoding",
+      "repository": null,
+      "url": "https://arxiv.org/abs/2611.10432v1",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-15T19:33:14.622602+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "arxiv-api",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://arxiv.org/abs/2611.10432v1",
+        "checked_at": "2026-11-17T06:45:31.655Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://arxiv.org/abs/2611.10432v1",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "paper-8f4d8283cd1cfd60",
+      "kind": "paper",
+      "title": "Multi-Future Drafting: Mixture Block Drafters for Tree-Verified Speculative Decoding",
+      "repository": null,
+      "url": "https://arxiv.org/abs/2611.13017v1",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:54.867519+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "arxiv-api",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://arxiv.org/abs/2611.13017v1",
+        "checked_at": "2026-11-17T06:45:31.884Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://arxiv.org/abs/2611.13017v1",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-f3a0ce5980886792",
+      "kind": "repository",
+      "title": "JeiKeiLim/tenet",
+      "repository": "JeiKeiLim/tenet",
+      "url": "https://github.com/JeiKeiLim/tenet",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:37.580737+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "agent evaluation harness in:name,description stars:>50 archived:false",
+          "category": "agent-harness"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/JeiKeiLim/tenet",
+        "checked_at": "2026-11-17T06:45:32.240Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/JeiKeiLim/tenet",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-8878ed1394d95074",
+      "kind": "repository",
+      "title": "King-ty/speculators",
+      "repository": "King-ty/speculators",
+      "url": "https://github.com/King-ty/speculators",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:34:13.789623+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "paper-code-link",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/King-ty/speculators",
+        "checked_at": "2026-11-17T06:45:33.332Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/King-ty/speculators",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-ecc8ccea19ecaebe",
+      "kind": "repository",
+      "title": "lightseekorg/tokenspeed",
+      "repository": "lightseekorg/tokenspeed",
+      "url": "https://github.com/lightseekorg/tokenspeed",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:36.615998+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "LLM inference engine in:name,description stars:>200 archived:false",
+          "category": "inference"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/lightseekorg/tokenspeed",
+        "checked_at": "2026-11-17T06:45:34.224Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/lightseekorg/tokenspeed",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "paper-8d975cefce443f48",
+      "kind": "paper",
+      "title": "DForkTree: Accelerating Speculative Decoding with Fork-Aware Block Diffusion Draft Trees",
+      "repository": null,
+      "url": "https://arxiv.org/abs/2611.12356v2",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:54.867519+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "arxiv-api",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://arxiv.org/abs/2611.12356v2",
+        "checked_at": "2026-11-17T06:45:34.887Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://arxiv.org/abs/2611.12356v2",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "paper-e26c6306d5c6c9aa",
+      "kind": "paper",
+      "title": "REAL Loss: Optimizing Real Expected Acceptance Length for Speculative Decoding",
+      "repository": "King-ty/speculators",
+      "url": "https://arxiv.org/abs/2611.14399v1",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:54.867519+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "arxiv-api",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://arxiv.org/abs/2611.14399v1",
+        "checked_at": "2026-11-17T06:45:35.933Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://arxiv.org/abs/2611.14399v1",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-fab6dbdbadd5e0ce",
+      "kind": "repository",
+      "title": "Dao-AILab/flash-attention",
+      "repository": "Dao-AILab/flash-attention",
+      "url": "https://github.com/Dao-AILab/flash-attention",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:42.744014+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "watchlist-refresh",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/Dao-AILab/flash-attention",
+        "checked_at": "2026-11-17T06:45:38.019Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/Dao-AILab/flash-attention",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-3b1937dc4f37d0fc",
+      "kind": "repository",
+      "title": "SafeAILab/EAGLE",
+      "repository": "SafeAILab/EAGLE",
+      "url": "https://github.com/SafeAILab/EAGLE",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-15T07:33:06.485398+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "watchlist-refresh",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/SafeAILab/EAGLE",
+        "checked_at": "2026-11-17T06:45:38.558Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/SafeAILab/EAGLE",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-36b28cd3773ab673",
+      "kind": "repository",
+      "title": "harbor-framework/harbor",
+      "repository": "harbor-framework/harbor",
+      "url": "https://github.com/harbor-framework/harbor",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:45.594689+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "watchlist-refresh",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/harbor-framework/harbor",
+        "checked_at": "2026-11-17T06:45:41.201Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/harbor-framework/harbor",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-744e8a952fb187d4",
+      "kind": "repository",
+      "title": "z-lab/dflash",
+      "repository": "z-lab/dflash",
+      "url": "https://github.com/z-lab/dflash",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-16T13:33:46.413999+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "watchlist-refresh",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/z-lab/dflash",
+        "checked_at": "2026-11-17T06:45:41.344Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/z-lab/dflash",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-4333cfc87ba47261",
+      "kind": "repository",
+      "title": "karpathy/autoresearch",
+      "repository": "karpathy/autoresearch",
+      "url": "https://github.com/karpathy/autoresearch",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-17T01:33:44.171531+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "watchlist-refresh",
+          "query": null,
+          "category": null
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/karpathy/autoresearch",
+        "checked_at": "2026-11-17T06:45:42.216Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/karpathy/autoresearch",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-4fdefdf82bcf3cbc",
+      "kind": "repository",
+      "title": "MetaX-MACA/Physics",
+      "repository": "MetaX-MACA/Physics",
+      "url": "https://github.com/MetaX-MACA/Physics",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-16T19:33:38.255412+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "org:MetaX-MACA archived:false",
+          "category": "metax"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/MetaX-MACA/Physics",
+        "checked_at": "2026-11-17T06:45:43.982Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/MetaX-MACA/Physics",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-19a0a8ed86543e6c",
+      "kind": "repository",
+      "title": "MetaX-MACA/goutils",
+      "repository": "MetaX-MACA/goutils",
+      "url": "https://github.com/MetaX-MACA/goutils",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-16T19:33:38.255412+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "org:MetaX-MACA archived:false",
+          "category": "metax"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/MetaX-MACA/goutils",
+        "checked_at": "2026-11-17T06:45:44.754Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/MetaX-MACA/goutils",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-1769d87790c0d1b1",
+      "kind": "repository",
+      "title": "MetaX-MACA/verl-metax",
+      "repository": "MetaX-MACA/verl-metax",
+      "url": "https://github.com/MetaX-MACA/verl-metax",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-16T19:33:38.255412+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "org:MetaX-MACA archived:false",
+          "category": "metax"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/MetaX-MACA/verl-metax",
+        "checked_at": "2026-11-17T06:45:45.307Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/MetaX-MACA/verl-metax",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "repo-9a0b27bdf02b3140",
+      "kind": "repository",
+      "title": "MetaX-MACA/WeatherForecast",
+      "repository": "MetaX-MACA/WeatherForecast",
+      "url": "https://github.com/MetaX-MACA/WeatherForecast",
+      "commit": null,
+      "commit_url": null,
+      "observed_at": "2026-11-16T19:33:38.255412+00:00",
+      "reported_evidence_status": "source-reported",
+      "origins": [
+        {
+          "type": "github-search",
+          "query": "org:MetaX-MACA archived:false",
+          "category": "metax"
+        }
+      ],
+      "source_check": {
+        "url": "https://github.com/MetaX-MACA/WeatherForecast",
+        "checked_at": "2026-11-17T06:45:46.016Z",
+        "result": "reachable",
+        "http_status": 200,
+        "final_url": "https://github.com/MetaX-MACA/WeatherForecast",
+        "redirects": [],
+        "method": "HEAD"
+      }
+    }
+  ]
+}

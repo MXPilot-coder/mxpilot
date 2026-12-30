@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "task_id": "transformers-maca-serving",
+  "attempt_id": "attempt-20261120-02",
+  "started_at": "2026-11-20T04:04:17.270439+00:00",
+  "provenance": "direct_ssh",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "sources": {
+    "serve.py": {
+      "sha256": "e9bea7fd1d6ac0b5040f292b0e651211231730ee8a7922960595ae4257771941",
+      "bytes": 12839
+    },
+    "evaluate.py": {
+      "sha256": "767e38eb30367565a472269e1e50fb4f9027bad3074e6b895eafd1eda0c6352e",
+      "bytes": 9088
+    },
+    "run_trial.py": {
+      "sha256": "521d0fd4bb0bfec9aa2d2e3cc87a2b7c32492d891c813bec9aef61f2cabd5671",
+      "bytes": 5222
+    },
+    "model-manifest.json": {
+      "sha256": "29ba50b7e5d8dbab5ceb5eba8b0cfbad8141388ecb4f168166a876e198928ceb",
+      "bytes": 1519
+    }
+  },
+  "checks": {
+    "model_snapshot": "passed",
+    "service_start": "passed",
+    "http_evaluation": "passed"
+  },
+  "performance": {
+    "status": "not_measured",
+    "reason": "No comparable CUDA baseline"
+  },
+  "image_digest": null,
+  "outcome": "success",
+  "finished_at": "2026-11-20T04:04:31.509695+00:00",
+  "artifacts": {
+    "service.log": {
+      "sha256": "c5f136d202edb3cc19e31a5ff291d2618313e5fd60bc01011480031a8e6375a6",
+      "bytes": 366
+    },
+    "evaluation.json": {
+      "sha256": "5a6b40e90d4ac6862aae35344f8bbe59c1782965646cb88cde16ccacca9ab3e3",
+      "bytes": 2872
+    },
+    "evaluation.log": {
+      "sha256": "d4195fb1bde81abb7c897999b1ece57fdf0cf75035f54f3958565c1fcef44cb6",
+      "bytes": 107
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "project": "quarot",
+  "source": {
+    "repository_url": "https://github.com/spcl/QuaRot",
+    "commit": "5008669b08c1f11f9b64d52d16fddd47ca754c5a",
+    "license": "Apache-2.0"
+  },
+  "archive_sha256": "4350ca6743d387bad8599e32a42a616b49e7d2be2cead38e96cb847fe45a84ef",
+  "after": {
+    "stock": {
+      "fake_quant/hadamard_utils.py": "dd3596b49fae635be59398bebb4a87ede2f0b7a72a7b461752fce799262b2d2f",
+      "fake_quant/quant_utils.py": "de0aa3a7abf0acb6371beadae16cb7dfa5cbdb9db7e3872da41670cfa5dee57e"
+    },
+    "candidate": {
+      "fake_quant/hadamard_utils.py": "338f05fb937ab0f5c05044c79186674ad26040fde9c3e2a39cbb6953a79c5d29",
+      "fake_quant/quant_utils.py": "78bf690ddac1f125377486ce88540da905a007b5b4d235d76bfc85682ef9b999"
+    }
+  },
+  "frames": {},
+  "evaluator": "evaluate.py",
+  "result": "results.json",
+  "command": "python3 -IB evaluate.py --run --archive upstream.tar.gz",
+  "entry": "verify.py",
+  "marker": "ACCEPTANCE_CHECKS_OK",
+  "fixtures": [
+    {
+      "type": "seeded_python",
+      "path": "tests/case.py",
+      "sha256": "c4d432601caef579218ca208ccbaab502e3823aef87d441d42b3eeb85727e10a"
+    }
+  ],
+  "cases": [
+    {
+      "id": "stock",
+      "variant": "stock",
+      "driver": "paired",
+      "seed": 231219,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对原版阻塞",
+      "en": "Confirm the original baseline failure",
+      "failure_contains": [
+        "ModuleNotFoundError: No module named 'fast_hadamard_transform'"
+      ],
+      "reject": [],
+      "require_over": false
+    },
+    {
+      "id": "patched",
+      "variant": "candidate",
+      "driver": "paired",
+      "seed": 231219,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [],
+      "require_over": false
+    }
+  ]
+}

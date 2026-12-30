@@ -1,0 +1,5 @@
+
+NVBench encountered an error:
+
+/data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/source/nvbench/option_parser.cu:1013: Error handling option --devices `99`:
+vector::_M_range_check: __n (which is 99) >= this->size() (which is 1)

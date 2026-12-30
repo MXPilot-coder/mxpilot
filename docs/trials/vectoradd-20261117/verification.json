@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-11-17T13:03:42.673Z",
+  "source_blob_verified": true,
+  "frozen_manifest_equal": true,
+  "artifact_count": 14,
+  "all_artifact_hashes_match": true,
+  "evaluator_matches_frozen_bytes": true,
+  "result_sha256": "f032b435d9f96b656d883be5edf2a713ac7d7a29cd03a533908578733365ec56",
+  "environment_sha256": "ed055e0f47e80304ce97a087d94c7b4caca08a68a45b252ebbac85e86804c1fb",
+  "correctness": {
+    "cases_passed": 6,
+    "cases_total": 6,
+    "elements_checked": 67330,
+    "max_abs_error": 0,
+    "device_count": 1
+  },
+  "scope": "bounded_vectoradd_maca_gpu_trial",
+  "automated_agent": false,
+  "image_identity_verified": false,
+  "performance": "not_measured",
+  "cuda_baseline": "not_available"
+}

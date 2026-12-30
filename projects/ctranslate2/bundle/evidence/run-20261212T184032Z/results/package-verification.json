@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "inventory_files": 12314,
+  "inventory_errors": [],
+  "upstream_blob_count": 677,
+  "upstream_blob_errors": [],
+  "model_asset_errors": [],
+  "patch_sha256": "731b4bbfd888e022e17d6d4d40fde2621b1c63d7e31610037698ff93323b564d",
+  "acceptance_runner_sha256": "d5b80780a1f05ea07c7c7a565912c6caf00240c9e30d7969e49c97ddb852f7f0",
+  "fixture_source_sha256": "16ab164245e6b9046863eeb3dc97cf6180f6315326335cc879a1dc10ae58b7eb",
+  "executing_runner_sha256": "d5b80780a1f05ea07c7c7a565912c6caf00240c9e30d7969e49c97ddb852f7f0",
+  "test_suite_sha256": "7c59ced8f9d1b5e40c75fb829df9a6048509e88ad888041ce874586460fab4af",
+  "runtime_plan_sha256": "f6ba0cfb11d13b1aa77c73431ba9384464db19466af6603ae0ec519a4c93aee5",
+  "suite_run_label": "ctranslate2-c550-e2-20261212-r2",
+  "plan_run_label": "ctranslate2-c550-e2-20261212-r2",
+  "holdout_generator_sha256": "b04cfeac927855c01ad11a548050d75ac3c4155d4a7fb01b4d5fcfc8a3a0f876",
+  "holdout_selection": {
+    "schema_version": 1,
+    "source_commit": "af9cb4e85b0a25f9e8fcf743fca1d3675be4cb3f",
+    "source_vocabulary_sha256": "c8148dcb5cee44e84ea3b53c97d0517dece1b2e0733c39f34e9f5a1d4ef8bee5",
+    "selection_identity": "github.com/opennmt/ctranslate2|af9cb4e85b0a25f9e8fcf743fca1d3675be4cb3f|c8148dcb5cee44e84ea3b53c97d0517dece1b2e0733c39f34e9f5a1d4ef8bee5|mxpilot-ctranslate2-independent-holdout-v1",
+    "selection_seed_sha256": "d8485ebf8a1c39da74db33062fed7e6dc80b0d89847c1d31267ca91a56befd26",
+    "seed_integer": 15584810687264471514,
+    "eligible_token_count": 41,
+    "prompts": [
+      [
+        "\u0626"
+      ],
+      [
+        "\u0641"
+      ],
+      [
+        "\u0649"
+      ],
+      [
+        "\u202c"
+      ],
+      [
+        "\u0651"
+      ],
+      [
+        "\u062e"
+      ],
+      [
+        "\u063a"
+      ],
+      [
+        "."
+      ]
+    ],
+    "matches_frozen_holdout": true
+  },
+  "holdout_fixture_matches_selection": true,
+  "source_commit": "af9cb4e85b0a25f9e8fcf743fca1d3675be4cb3f",
+  "source_tree_sha1": "8c0d01306fbd9b5686bebc7433dfba24b1711a22"
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "outcome": "accepted",
+  "evaluation_sha256": "f486514faa89e0431d775458182a3d8516ef949ce13590b79b2816de0252b83c",
+  "reused_experience_ids": [
+    "9b1f5373da27bd9b187fc4617140875ef8aef2676d00de3c9b3cac4284f3f2ab:tcp-host-staging-integrity",
+    "3cdc6251856d803792b3e6beadf74cd1eafbdcdb9e7c520d7779930afd731035:verify-external-kv-handoff",
+    "nanochat-maca-20261123:chunked-kv-state"
+  ],
+  "evaluated_checks": 5,
+  "lesson_keys": [
+    "verify-lmcache-transport",
+    "verified-regression-baseline"
+  ],
+  "origin": "remote_observation_and_acceptance"
+}

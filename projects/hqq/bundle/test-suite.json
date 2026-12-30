@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "project": "hqq",
+  "source": {
+    "repository_url": "https://github.com/mobiusml/hqq",
+    "commit": "a658cda516b2f755d7afef848b58651202eb2a48",
+    "license": "Apache-2.0"
+  },
+  "archive_sha256": "a208f7ab3326cfea362e3352ec06f73d6b1265ab92fd3e014ae25900031e58bc",
+  "after": {
+    "stock": {
+      "hqq/core/quantize.py": "dfdecb5eca4b15b2533eac5f1637b04fb7c80c3319639c00b4b00c00e71798fb"
+    },
+    "candidate": {
+      "hqq/core/quantize.py": "e2e4c069aeda4592dd0d30cacc4fb05e57a879c2c75cbc34c1fa673dabd39e8a"
+    }
+  },
+  "frames": {},
+  "evaluator": "evaluate.py",
+  "result": "results.json",
+  "command": "python3 -IB evaluate.py --run --archive upstream.tar.gz",
+  "entry": "probe.py",
+  "marker": "MXP_PROBE_OK",
+  "fixtures": [
+    {
+      "type": "seeded_python",
+      "path": "tests/case.py",
+      "sha256": "6925a5c7a66b5ac4db72bba016c9ceb3e2099a4ef3395a57ba07ef46c6dc8ce7"
+    }
+  ],
+  "cases": [
+    {
+      "id": "baseline",
+      "variant": "stock",
+      "driver": "probe",
+      "seed": 1903,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对原版阻塞",
+      "en": "Confirm the original baseline failure",
+      "failure_contains": [
+        "Greatest relative difference"
+      ],
+      "reject": [],
+      "require_over": false
+    },
+    {
+      "id": "evidence",
+      "variant": "candidate",
+      "driver": "probe",
+      "seed": 1903,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [],
+      "require_over": false
+    },
+    {
+      "id": "repeat",
+      "variant": "candidate",
+      "driver": "probe",
+      "seed": 7107,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [],
+      "require_over": false
+    }
+  ]
+}

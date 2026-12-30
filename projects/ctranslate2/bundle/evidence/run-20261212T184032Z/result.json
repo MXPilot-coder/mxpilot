@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "project": "opennmt/ctranslate2",
+  "run_id": "ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e",
+  "provenance": {
+    "plan_run_label": "ctranslate2-c550-e2-20261212-r2",
+    "test_suite_run_label": "ctranslate2-c550-e2-20261212-r2",
+    "executing_run_id_source": "remote_work_directory_parent_basename",
+    "executing_runner_sha256": "d5b80780a1f05ea07c7c7a565912c6caf00240c9e30d7969e49c97ddb852f7f0",
+    "packaged_runner_sha256": "d5b80780a1f05ea07c7c7a565912c6caf00240c9e30d7969e49c97ddb852f7f0",
+    "test_suite_sha256": "7c59ced8f9d1b5e40c75fb829df9a6048509e88ad888041ce874586460fab4af",
+    "runtime_plan_sha256": "f6ba0cfb11d13b1aa77c73431ba9384464db19466af6603ae0ec519a4c93aee5",
+    "holdout_fixture_matches_selection": true
+  },
+  "source_commit": "af9cb4e85b0a25f9e8fcf743fca1d3675be4cb3f",
+  "source_tree_sha1": "8c0d01306fbd9b5686bebc7433dfba24b1711a22",
+  "frozen_bundle_sha256": "1358225e684d183fa4590e484da1325231b9389e81435530e85a6ce133154fbb",
+  "holdout_selection": {
+    "schema_version": 1,
+    "source_commit": "af9cb4e85b0a25f9e8fcf743fca1d3675be4cb3f",
+    "source_vocabulary_sha256": "c8148dcb5cee44e84ea3b53c97d0517dece1b2e0733c39f34e9f5a1d4ef8bee5",
+    "selection_identity": "github.com/opennmt/ctranslate2|af9cb4e85b0a25f9e8fcf743fca1d3675be4cb3f|c8148dcb5cee44e84ea3b53c97d0517dece1b2e0733c39f34e9f5a1d4ef8bee5|mxpilot-ctranslate2-independent-holdout-v1",
+    "selection_seed_sha256": "d8485ebf8a1c39da74db33062fed7e6dc80b0d89847c1d31267ca91a56befd26",
+    "seed_integer": 15584810687264471514,
+    "eligible_token_count": 41,
+    "prompts": [
+      [
+        "ئ"
+      ],
+      [
+        "ف"
+      ],
+      [
+        "ى"
+      ],
+      [
+        "‬"
+      ],
+      [
+        "ّ"
+      ],
+      [
+        "خ"
+      ],
+      [
+        "غ"
+      ],
+      [
+        "."
+      ]
+    ],
+    "matches_frozen_holdout": true
+  },
+  "source_archive_sha256": "9b697316274923f9226960e44848fe8776451c1e1422a4bcff69c18534732521",
+  "device": "MetaX C550 sGPU 1 (50% allocation)",
+  "visible_memory_bytes": 33118224384,
+  "maca_version": "Version:3.10.2.6",
+  "framework": {
+    "torch": "2.10.0+metax3.10.2.6",
+    "cuda": "11.6",
+    "maca": "3.10.2.6",
+    "cuda_available": true,
+    "device_name": "MetaX C550",
+    "visible_memory_bytes": 33118224384
+  },
+  "visible_device_list": "mx-smi  version: 3.100.1\nGPU#0    MXC550      0000:4d:00.0   Available (UUID: GPU-667167d2-9a98-c347-1adb-d166fe681db1)\n  SGPU#1   50% 31.25gb    Available (UUID: GPU-38eeb047-8fc3-18c9-88c2-50b1a91de8d3) sgpu-1796798583\nGPU#1    MXC550      0000:2b:00.0   Not Available(MetaX Sysfs File Unaccessible)\nGPU#2    MXC550      0000:3a:00.0   Not Available(MetaX Sysfs File Unaccessible)\nGPU#3    MXC550      0000:5c:00.0   Not Available(MetaX Sysfs File Unaccessible)\nGPU#4    MXC550      0000:aa:00.0   Not Available(MetaX Sysfs File Unaccessible)\nGPU#5    MXC550      0000:ba:00.0   Not Available(MetaX Sysfs File Unaccessible)\nGPU#6    MXC550      0000:ca:00.0   Not Available(MetaX Sysfs File Unaccessible)\nGPU#7    MXC550      0000:da:00.0   Not Available(MetaX Sysfs File Unaccessible)\n\n",
+  "stock_gpu": {
+    "configure_exit": 0,
+    "build_exit": 1,
+    "bridge_reported_build_exit": 0,
+    "recognized_compatibility_failure": true,
+    "log_sha256": {
+      "stock-configure.log": "85cc7e9792e04cb3a5523084e784c53d077f86ec9564975845750ff50893d1ab",
+      "stock-build.log": "48bdff93bdc7c4e14324bca818ebd384d2d267b0aeabdb22db62a991a47ae198"
+    }
+  },
+  "patch": {
+    "check_exit": 0,
+    "apply_exit": 0,
+    "patch_sha256": "731b4bbfd888e022e17d6d4d40fde2621b1c63d7e31610037698ff93323b564d",
+    "applied_delta_sha256": "c2896a99b9118baae2e9395cad1d4d88a2f5816c509958fdd6d78a0d9d8e23d9"
+  },
+  "build": {
+    "candidate_configure_exit": 0,
+    "candidate_build_exit": 0,
+    "bridge_reported_candidate_build_exit": 0,
+    "candidate_library_sha256": "1f17d420a8c2e86ea18f9a5dc9384f89c444b006ec729f3f3b48648066821821",
+    "candidate_fixture_sha256": "56f6f19a97dc07bb1a60914bcf03ce1fe3a7cc3c9fe330a44455e812d4ba54eb",
+    "cpu_configure_exit": 0,
+    "cpu_build_exit": 0,
+    "cpu_test_exit": 0,
+    "cpu_test_filter": "OpTest.Transpose1D:OpTest.Squeeze:OpTest.Unsqueeze:OpTest.GemmInt16:OpTest.QuantizeINT16:TranslatorTest/ModelVariantTest.Transliteration/v2_aren_transliteration:TranslatorTest/SearchVariantTest.TranslateBatch/GreedySearch",
+    "cpu_test_log_sha256": "00c50d7969d51c002d682c815c1765a19e2745a03d6d8a8097736f27c7406720"
+  },
+  "reference": {
+    "cpu_exit": 0,
+    "gpu_exit": 0,
+    "exact_cpu_gpu_match": true,
+    "cases": 8
+  },
+  "holdout": {
+    "fixture_sha256": "13e4c29688c12033569944d07fabb9b9fbbdbc682121d04b29d21655a3e4bf20",
+    "cpu_exit": 0,
+    "gpu_exit": 0,
+    "exact_cpu_gpu_match": true,
+    "case_count": 8,
+    "distinct_outputs": 8
+  },
+  "upstream_golden": {
+    "cpu_exit": 0,
+    "gpu_exit": 0,
+    "expected_output_match": true,
+    "exact_cpu_gpu_match": true,
+    "expected_output_sha256": "6957bddfa3bf0e3c3c794d7c5a54361154561a3fb1cac42bcaf948481a878dc1"
+  },
+  "batch": {
+    "cpu_exit": 0,
+    "gpu_exit": 0,
+    "expected_output_match": true,
+    "exact_cpu_gpu_match": true,
+    "expected_output_sha256": "e7dfeca1f07e20659b3d6b52e3deeee568aaf96927cc5b5b11add7008895c931"
+  },
+  "gpu_process_observed": true,
+  "negative_control": {
+    "exit": 5,
+    "model_bin_open_error": true,
+    "log_sha256": "158f5c7912f7b5680c5c139947e24e8fa3fb40a1d53b767b7d04087b112c7218"
+  },
+  "observed_inference_tokens": {
+    "coverage": "gpu_runs_only",
+    "runs": {
+      "reference": {
+        "input_tokens": 25,
+        "output_tokens": 29
+      },
+      "holdout": {
+        "input_tokens": 8,
+        "output_tokens": 25
+      }
+    }
+  },
+  "fixture_linkage": {
+    "cpu_fixture_ldd": "\tlinux-vdso.so.1 (0x00007ffc54fc3000)\n\tlibctranslate2.so.4 => /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/cpu/libctranslate2.so.4 (0x00007f911631b000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f9116098000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f911606a000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f9115e57000)\n\tlibgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007f9115dff000)\n\tlibopenblas.so.0 => /lib/x86_64-linux-gnu/libopenblas.so.0 (0x00007f9113a20000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f9113937000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f91166b9000)\n\tlibgfortran.so.5 => /lib/x86_64-linux-gnu/libgfortran.so.5 (0x00007f9113619000)\n",
+    "gpu_fixture_ldd": "\tlinux-vdso.so.1 (0x00007ffe68b92000)\n\tlibctranslate2.so.4 => /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/candidate-gpu/libctranslate2.so.4 (0x00007fa7c8a86000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fa7c8803000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fa7c87d5000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fa7c85c2000)\n\tlibmxomp.so => /opt/maca/mxgpu_llvm/lib/libmxomp.so (0x00007fa7c8200000)\n\tlibopenblas.so.0 => /lib/x86_64-linux-gnu/libopenblas.so.0 (0x00007fa7c5e20000)\n\tlibmcruntime.so => /opt/maca/lib/libmcruntime.so (0x00007fa7c5000000)\n\tlibmcblas.so => /opt/maca/lib/libmcblas.so (0x00007fa7c1400000)\n\tlibmcblasLt.so => /opt/maca/lib/libmcblasLt.so (0x00007fa76e800000)\n\tlibmaca_mathlib_host.so => /opt/maca/lib/libmaca_mathlib_host.so (0x00007fa76e400000)\n\tlibruntime_cu.so => /opt/maca/lib/libruntime_cu.so (0x00007fa76e000000)\n\tlibToolsExt_cu.so => /opt/maca/lib/libToolsExt_cu.so (0x00007fa76dc00000)\n\tlibmcToolsExt.so => /opt/maca/lib/libmcToolsExt.so (0x00007fa76cc00000)\n\tlibmccompiler.so => /opt/maca/lib/libmccompiler.so (0x00007fa76c600000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fa7c5d37000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fa7c979b000)\n\tlibpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007fa7c85b7000)\n\tlibrt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007fa7c85b2000)\n\tlibdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007fa7c85ad000)\n\tlibgfortran.so.5 => /lib/x86_64-linux-gnu/libgfortran.so.5 (0x00007fa76c2e2000)\n\tlibmcanalyzer.so.1.10 => /opt/maca/lib/libmcanalyzer.so.1.10 (0x00007fa76be00000)\n\tlibmxc-runtime64.so.1 => /opt/maca/lib/libmxc-runtime64.so.1 (0x00007fa76ba00000)\n\tlibmcpti.so => /opt/maca/lib/libmcpti.so (0x00007fa76b400000)\n\tlibmchotspot_host.so => /opt/maca/lib/libmchotspot_host.so (0x00007fa76ae00000)\n\tlibmchotspot_target.so => /opt/maca/lib/libmchotspot_target.so (0x00007fa76aa00000)\n\tlibelf.so.1 => /lib/x86_64-linux-gnu/libelf.so.1 (0x00007fa7c858a000)\n\tlibnuma.so.1 => /lib/x86_64-linux-gnu/libnuma.so.1 (0x00007fa7c857c000)\n\tlibmxkw.so.1 => /opt/maca/lib/libmxkw.so.1 (0x00007fa76a600000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007fa7c8560000)\n\tlibzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00007fa7c4f46000)\n",
+    "cpu_uses_stock_cpu_library": true,
+    "gpu_uses_patched_gpu_library": true
+  },
+  "evidence_hashes": {
+    "device.txt": "ac1c94d9a81e2c23aed7b0182c5275631cfcd3bdbaede51a2b567b249c25e160",
+    "framework.json": "d92b27b991d7b5276d593fa715123765c756340d314e3dc715dd7a8a62186c1a",
+    "maca-version.txt": "3284af08239a894351b89e42f03cf65f7a555c34375e48778b48306d451bbb05",
+    "gpu-process.txt": "d13bb8f3325438d1a700adf52eca720f5756bd3cfe11d85b2e32760d4f768f83",
+    "reference-cpu.tsv": "8a989f3fbcc0eb0892729b884dd829e691c9c3d5aa533ff7e6058022461c9e64",
+    "reference-gpu.tsv": "8a989f3fbcc0eb0892729b884dd829e691c9c3d5aa533ff7e6058022461c9e64",
+    "holdout-cpu.tsv": "ccd09556bb4fb4d4796c59eef9571f37fb4cdc020bd792d0fd714c0067bc5b18",
+    "holdout-gpu.tsv": "ccd09556bb4fb4d4796c59eef9571f37fb4cdc020bd792d0fd714c0067bc5b18",
+    "gold-cpu.tsv": "6957bddfa3bf0e3c3c794d7c5a54361154561a3fb1cac42bcaf948481a878dc1",
+    "gold-gpu.tsv": "6957bddfa3bf0e3c3c794d7c5a54361154561a3fb1cac42bcaf948481a878dc1",
+    "batch-cpu.tsv": "e7dfeca1f07e20659b3d6b52e3deeee568aaf96927cc5b5b11add7008895c931",
+    "batch-gpu.tsv": "e7dfeca1f07e20659b3d6b52e3deeee568aaf96927cc5b5b11add7008895c931",
+    "cpu-fixture-ldd.txt": "a636676564a036d5bac9f3de16283235b8a8289aa71491cfb05df2cd477fb2e1",
+    "gpu-fixture-ldd.txt": "32f4c54e6f003ac00011f91308bbb994b4300f816c405ad005592322231db8fa",
+    "library-sections.txt": "b4bc06b1459608713fcc946c49141feee5aad081df61faf8f3327975833d06db",
+    "library-dynamic.txt": "47e8bbcd1f0ea849bab78e40565b0eea5630527d1861baa4348c8e1220c8fc93",
+    "binary-sha256.txt": "6660bdbd6e8abb1061c332509b8c99acbc28082c7f6873e9dda6cb6e4c329291"
+  },
+  "checks": {
+    "package_verified": true,
+    "c550_device_visible": true,
+    "expected_framework": true,
+    "sdk_version_pinned": true,
+    "holdout_generation_reproducible": true,
+    "runtime_plan_bound": true,
+    "executing_runner_bound": true,
+    "holdout_fixture_matches_selection": true,
+    "run_labels_bound": true,
+    "stock_gpu_gap_captured": true,
+    "complete_port_patch_applied": true,
+    "candidate_gpu_build": true,
+    "candidate_contains_maca_fatbin": true,
+    "cpu_regression_tests": true,
+    "original_cpu_gpu_parity": true,
+    "independent_holdout_cpu_gpu_parity": true,
+    "upstream_known_translation": true,
+    "upstream_batch_translation": true,
+    "correct_library_pairing": true,
+    "gpu_process_observed": true,
+    "missing_model_control": true
+  },
+  "passed": true
+}

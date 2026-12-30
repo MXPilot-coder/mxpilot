@@ -1,0 +1,67 @@
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/rapids/rapids-cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "filesystem_links"
+      cached: false
+      stdout: |
+        Change Dir: '/data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/build/CMakeFiles/CMakeScratch/TryCompile-PsKTRJ'
+        
+        Run Build Command(s): /data/mxpilot/vllm-metax-0120-repro/venv/lib/python3.10/site-packages/cmake/data/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_40814/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_40814.dir/build.make CMakeFiles/cmTC_40814.dir/build
+        gmake[1]: Entering directory '/data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/build/CMakeFiles/CMakeScratch/TryCompile-PsKTRJ'
+        Building CUDA object CMakeFiles/cmTC_40814.dir/filesystem.cu.o
+        /data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/toolchain/cu-bridge/CUDA_DIR/bin/nvcc -forward-unknown-to-host-compiler   -std=c++17 "--generate-code=arch=compute_80,code=[compute_80,sm_80]" -Xcompiler=-fPIE -MD -MT CMakeFiles/cmTC_40814.dir/filesystem.cu.o -MF CMakeFiles/cmTC_40814.dir/filesystem.cu.o.d -x cu -c /data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/build/CMakeFiles/CMakeScratch/TryCompile-PsKTRJ/filesystem.cu -o CMakeFiles/cmTC_40814.dir/filesystem.cu.o
+        Building CXX object CMakeFiles/cmTC_40814.dir/main.cxx.o
+        /data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/toolchain/cu-bridge/bin/c++   -fPIE -o CMakeFiles/cmTC_40814.dir/main.cxx.o -c /data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/build/CMakeFiles/CMakeScratch/TryCompile-PsKTRJ/main.cxx
+        Linking CXX executable cmTC_40814
+        /data/mxpilot/vllm-metax-0120-repro/venv/lib/python3.10/site-packages/cmake/data/bin/cmake -E cmake_link_script CMakeFiles/cmTC_40814.dir/link.txt --verbose=1
+        /usr/bin/ld: cannot find CMakeFiles/cmTC_40814.dir/filesystem.cu.o: No such file or directory
+        collect2: error: ld returned 1 exit status
+        /data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/toolchain/cu-bridge/bin/c++ CMakeFiles/cmTC_40814.dir/filesystem.cu.o CMakeFiles/cmTC_40814.dir/main.cxx.o -o cmTC_40814   -L/data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/toolchain/cu-bridge/CUDA_DIR/targets/x86_64-linux/lib/stubs  -L/data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/toolchain/cu-bridge/CUDA_DIR/targets/x86_64-linux/lib  -lstdc++fs -lcudadevrt -lcudart_static -lrt -lpthread -ldl
+        gmake[1]: *** [CMakeFiles/cmTC_40814.dir/build.make:118: cmTC_40814] Error 1
+        gmake[1]: Leaving directory '/data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/build/CMakeFiles/CMakeScratch/TryCompile-PsKTRJ'
+        gmake: *** [Makefile:134: cmTC_40814/fast] Error 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "source/cmake/NVBenchConfigTarget.cmake:138 (try_compile)"
+      - "source/CMakeLists.txt:62 (include)"
+    directories:
+      source: "/data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/build/CMakeFiles/CMakeScratch/TryCompile-wvDJBP"
+      binary: "/data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/build/CMakeFiles/CMakeScratch/TryCompile-wvDJBP"
+    cmakeVariables:
+      CMAKE_CUDA_ARCHITECTURES: "80"
+      CMAKE_CUDA_FLAGS: ""
+      CMAKE_CUDA_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/rapids/rapids-cmake"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "filesystem_links"
+      cached: false
+      stdout: |
+        Change Dir: '/data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/build/CMakeFiles/CMakeScratch/TryCompile-wvDJBP'
+        
+        Run Build Command(s): /data/mxpilot/vllm-metax-0120-repro/venv/lib/python3.10/site-packages/cmake/data/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_b08ee/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_b08ee.dir/build.make CMakeFiles/cmTC_b08ee.dir/build
+        gmake[1]: Entering directory '/data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/build/CMakeFiles/CMakeScratch/TryCompile-wvDJBP'
+        Building CUDA object CMakeFiles/cmTC_b08ee.dir/filesystem.cu.o
+        /data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/toolchain/cu-bridge/CUDA_DIR/bin/nvcc -forward-unknown-to-host-compiler   -std=c++17 "--generate-code=arch=compute_80,code=[compute_80,sm_80]" -Xcompiler=-fPIE -MD -MT CMakeFiles/cmTC_b08ee.dir/filesystem.cu.o -MF CMakeFiles/cmTC_b08ee.dir/filesystem.cu.o.d -x cu -c /data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/build/CMakeFiles/CMakeScratch/TryCompile-wvDJBP/filesystem.cu -o CMakeFiles/cmTC_b08ee.dir/filesystem.cu.o
+        Building CXX object CMakeFiles/cmTC_b08ee.dir/main.cxx.o
+        /data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/toolchain/cu-bridge/bin/c++   -fPIE -o CMakeFiles/cmTC_b08ee.dir/main.cxx.o -c /data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/build/CMakeFiles/CMakeScratch/TryCompile-wvDJBP/main.cxx
+        Linking CXX executable cmTC_b08ee
+        /data/mxpilot/vllm-metax-0120-repro/venv/lib/python3.10/site-packages/cmake/data/bin/cmake -E cmake_link_script CMakeFiles/cmTC_b08ee.dir/link.txt --verbose=1
+        /usr/bin/ld: cannot find CMakeFiles/cmTC_b08ee.dir/filesystem.cu.o: No such file or directory
+        collect2: error: ld returned 1 exit status
+        /data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/toolchain/cu-bridge/bin/c++ CMakeFiles/cmTC_b08ee.dir/filesystem.cu.o CMakeFiles/cmTC_b08ee.dir/main.cxx.o -o cmTC_b08ee   -L/data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/toolchain/cu-bridge/CUDA_DIR/targets/x86_64-linux/lib/stubs  -L/data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/toolchain/cu-bridge/CUDA_DIR/targets/x86_64-linux/lib  -lcudadevrt -lcudart_static -lrt -lpthread -ldl
+        gmake[1]: *** [CMakeFiles/cmTC_b08ee.dir/build.make:118: cmTC_b08ee] Error 1
+        gmake[1]: Leaving directory '/data/mxpilot/migration-goal-50/selection-wave/nvbench-run-05/build/CMakeFiles/CMakeScratch/TryCompile-wvDJBP'
+        gmake: *** [Makefile:134: cmTC_b08ee/fast] Error 2
+        
+      exitCode: 2

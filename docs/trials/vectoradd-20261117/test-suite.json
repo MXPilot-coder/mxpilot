@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "source_commit": "0ec046d5e99d7214cc8e9fbac2cc1e66f3019878",
+  "evaluator": "evaluator.cpp",
+  "candidate": "vectorAdd.maca.cpp",
+  "result": "run_evaluator.stdout.log",
+  "reference": "CPU elementwise FP32 addition",
+  "absolute_tolerance": 0.000001,
+  "cases": [
+    {"length":1}, {"length":255}, {"length":256}, {"length":257}, {"length":1024}, {"length":65537}
+  ]
+}

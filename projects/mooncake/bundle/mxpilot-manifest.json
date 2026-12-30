@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "run_id": "mooncake-maca-tcp-c500-20261130",
+  "source": {
+    "repository_url": "https://github.com/MetaX-MACA/Mooncake",
+    "commit": "3e626f202eeeabf6ee542f43f07e2e9b1f43068b",
+    "license": "Apache-2.0"
+  },
+  "evidence": {
+    "execution": "direct_ssh",
+    "status": "measured",
+    "outcome": "passed",
+    "device": "MetaX C500",
+    "maca_version": "3.3.0.15",
+    "framework_version": "2.8.0+metax3.3.0.2",
+    "checks_passed": 4
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "49bbe9114e49214df2ccc324cb3ac8d1d1aa1c3a0947f94c286765e86647b32e",
+      "size_bytes": 11558
+    },
+    {
+      "path": "build.sh.txt",
+      "kind": "environment",
+      "sha256": "cf512ce14502d2f144db56f47e70ff3785581db4ed0f5b641779b8fc68e23587",
+      "size_bytes": 2825
+    },
+    {
+      "path": "evaluate_tcp.py",
+      "kind": "source_code",
+      "sha256": "9f095c762240dbd628b12c6944a470eff8063bb6e89fd3dac22982fdc0378756",
+      "size_bytes": 5603
+    },
+    {
+      "path": "raw-tcp-evaluation.json",
+      "kind": "report",
+      "sha256": "a9833d065e72628429b150914b1e0cd7ecd7dcd3c109a21d4be426d90bcc9298",
+      "size_bytes": 883
+    },
+    {
+      "path": "evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "3118a65740aeb043019408a36445801ccf9cb83d015f1325ca75e0fbf1beeaf3",
+      "size_bytes": 1123
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "0da58a0075e3db0eae514c4a29bceef18d9006929308683f9bbea2457167e32c",
+      "size_bytes": 1533
+    },
+    {
+      "path": "maca-experience.json",
+      "kind": "report",
+      "sha256": "95f7fd4754674d720bbeb8125c016e4091dd724196290a2504cfbc07771e3c35",
+      "size_bytes": 1001
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "ef62668701521b1e69ea57138a5d6eb7714b7130f8dd32cdafcb15f62424cfd2",
+      "size_bytes": 822
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "f3108ffcdf5f9bb90b9dfa861f1dfd9476935a333d0e044e5bdcac0d4921e6d5",
+      "size_bytes": 1393
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "9313655b42361f109ec6c7c45a231694720439a37c45366b27531154c45fce8d",
+      "size_bytes": 741
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "3b6e2c405042142954addbe3e5f8ce7c611c8461f3fdc001531cf4d81b4fd7f3",
+      "size_bytes": 1305
+    }
+  ],
+  "manifest_sha256": "9b1f5373da27bd9b187fc4617140875ef8aef2676d00de3c9b3cac4284f3f2ab"
+}

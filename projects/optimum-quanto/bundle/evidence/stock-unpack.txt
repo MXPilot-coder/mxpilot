@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "/data/mxpilot/release-wave-20261208/quanto-clean-r3/quanto-unpack.py", line 41, in <module>
+    raise SystemExit(main(*sys.argv[1:]))
+                     ^^^^^^^^^^^^^^^^^^^
+  File "/data/mxpilot/release-wave-20261208/quanto-clean-r3/quanto-unpack.py", line 26, in main
+    result = torch.ops.quanto.unpack(packed, bits)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/mxpilot/release-wave-20261208/quanto-clean-r3-result/stock/optimum/quanto/library/extensions/cuda/__init__.py", line 79, in unpack_cuda
+    return ext.lib.unpack(t, bits)
+           ^^^^^^^
+  File "/data/mxpilot/release-wave-20261208/quanto-clean-r3-result/stock/optimum/quanto/library/extensions/extension.py", line 44, in lib
+    self._lib = load(
+                ^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 1871, in load
+    return _jit_compile(
+           ^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 2337, in _jit_compile
+    return _import_module_from_library(name, build_directory, is_python_module)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 2847, in _import_module_from_library
+    module = importlib.util.module_from_spec(spec)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 813, in module_from_spec
+  File "<frozen importlib._bootstrap_external>", line 1293, in create_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+ImportError: /data/mxpilot/release-wave-20261208/quanto-clean-r3-result/stock/optimum/quanto/library/extensions/cuda/build/quanto_cuda.so: cannot open shared object file: No such file or directory

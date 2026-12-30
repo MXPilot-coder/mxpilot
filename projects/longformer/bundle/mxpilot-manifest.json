@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "run_id": "c550-longformer-20261228",
+  "source": {
+    "repository_url": "https://github.com/allenai/longformer",
+    "commit": "caefee668e39cacdece7dd603a0bebf24df6d8ca",
+    "license": "Apache-2.0"
+  },
+  "evidence": {
+    "execution": "local_on_c550",
+    "status": "measured",
+    "outcome": "bounded_local_pass",
+    "review": "independent-local",
+    "formal_e2": false,
+    "performance_claim": false
+  },
+  "files": [
+    {
+      "path": "candidate.diff",
+      "kind": "source_diff",
+      "sha256": "d12ad385e4c4cf5f03c98ad63ac8acf1454039d38821038f61f1ecf05e41c03c",
+      "size_bytes": 4588
+    },
+    {
+      "path": "environment.json",
+      "kind": "environment",
+      "sha256": "eaaaf1c5fef1e9bad4ada5be8515baa6acfe002e93f8125ac8839342c2b6e42f",
+      "size_bytes": 813
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "3ea1c0fc782939639c1fe82814b3be5a7ad4ceca48ead8fbb0ee96954d1b3c65",
+      "size_bytes": 7558
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "c65bc1583978f2de169f491530d0e639d39e7a895857652d97c4c7f7555d6d52",
+      "size_bytes": 2693
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "5c9efd0d42e9bb325764461d5a66da507ff3cdb230a3bf05fb3b19de8c7b3aca",
+      "size_bytes": 2666
+    },
+    {
+      "path": "imports.diff",
+      "kind": "source_diff",
+      "sha256": "a635c1f9504c1a4e2f003338dc1024c88a14f8d6c9f1ea5b5011dc7690adf7e9",
+      "size_bytes": 583
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size_bytes": 11358
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "39bb99867cad933ca47b5397b3398a7cc43495f3e3e7299be0b32818b8d9a849",
+      "size_bytes": 2761
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "4d33d48053a6373fbff323da40808e07797e049c15ed5b2fce85cbc3fae14464",
+      "size_bytes": 2692
+    },
+    {
+      "path": "records/b2-imports.json",
+      "kind": "correctness_report",
+      "sha256": "fabcdd958a37188944550f6aca57b8a0f972e6713f1527f7d544d857cf9bca0d",
+      "size_bytes": 352
+    },
+    {
+      "path": "records/b2-upstream.json",
+      "kind": "correctness_report",
+      "sha256": "3f95795b8ea27e7a94ef1ce4dfde40996933c23468bc4b4f3c5bf093fc715e48",
+      "size_bytes": 351
+    },
+    {
+      "path": "records/independent-1.json",
+      "kind": "correctness_report",
+      "sha256": "75d37038e6af12b535481f8ee644a4bff0759d0baa67d4ce0f4d57eb1fb63744",
+      "size_bytes": 6106
+    },
+    {
+      "path": "records/independent-2.json",
+      "kind": "correctness_report",
+      "sha256": "5ee021254272eaf80473a53b1da77f17373be27583c7d00e7361e5953060f3ac",
+      "size_bytes": 6107
+    },
+    {
+      "path": "records/independent-3.json",
+      "kind": "correctness_report",
+      "sha256": "a74d69c4417c6a67daecbe34867c235dd34d8f5956f7e3269fb863971c0af768",
+      "size_bytes": 6108
+    },
+    {
+      "path": "records/package-import.json",
+      "kind": "correctness_report",
+      "sha256": "79683a405319f2ed03a0c86831f5be8938e0d383fce86eba4bc6c72bb996d27f",
+      "size_bytes": 423
+    },
+    {
+      "path": "records/regression-1.json",
+      "kind": "correctness_report",
+      "sha256": "e35277471bb9a16e0c91af9e51a62934fd82beac0a178793f76b604f587ab0ad",
+      "size_bytes": 852
+    },
+    {
+      "path": "records/regression-2.json",
+      "kind": "correctness_report",
+      "sha256": "cb59889a8a87e624469e663a41f0ccfe624222f64b3668c5a9efd51334d1858d",
+      "size_bytes": 852
+    },
+    {
+      "path": "requirements.txt",
+      "kind": "environment",
+      "sha256": "4178602ea0ecba8bad546820fa78f39599d4c49adb7538d84ea86a0dcf0fd280",
+      "size_bytes": 55
+    },
+    {
+      "path": "results.json",
+      "kind": "correctness_report",
+      "sha256": "7923b18b4eae8ef9c95fe5c1f3228897fe509ed23583533561d93b93c6db64e3",
+      "size_bytes": 1858
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "f09436134d24248a6b166e1347a95cea74b7faf2ce079863d2381dfd2e2600a7",
+      "size_bytes": 5637
+    },
+    {
+      "path": "tests/holdout.py",
+      "kind": "source_code",
+      "sha256": "43e90ef657a740b00605fecb6fa5b7a21bc7e3ca8246d7d0b10a125d625ea24d",
+      "size_bytes": 3305
+    },
+    {
+      "path": "tests/judge.py",
+      "kind": "source_code",
+      "sha256": "648cab9f428844eef14dba5a66360080c0ed00086d2170f5215b39db2d470e5c",
+      "size_bytes": 3771
+    },
+    {
+      "path": "tests/regression.py",
+      "kind": "source_code",
+      "sha256": "7460bebab53bec8fa42cb3022a33fe045e3eca21b8c5e1607af3ae2b07f5cdf8",
+      "size_bytes": 6422
+    }
+  ],
+  "manifest_sha256": "db9dbb68b103bba8f7839ec3818d848a25ac83e19f9a595487db6cd5607b1b8b"
+}

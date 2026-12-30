@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "notice": "合成的清单格式示例，不是可执行任务、真实镜像或已核验兼容矩阵。example.invalid、摘要与证据ID均为占位。请由受信 Runner 替换成实际核验数据；不能只修改 synthetic 标记。",
+  "project": {
+    "id": "synthetic-rmsnorm",
+    "source_commit": "1111111111111111111111111111111111111111",
+    "target_backend": "maca",
+    "baseline_required": false,
+    "adapter": { "id": "synthetic-rmsnorm-adapter", "version": "0.1.0", "scope": "forward-fp32" },
+    "requirements": {
+      "os": ["linux"],
+      "architecture": ["amd64"],
+      "maca_sdk": ["3.3.0.15"],
+      "python": ["3.10.10"],
+      "frameworks": { "torch": ["2.8.0+metax3.3.0.2"] },
+      "dependencies": { "cmake": ["3.28.1"] },
+      "device_models": ["MetaX C500"],
+      "minimum_visible_memory_gib": 8,
+      "minimum_gpu_count": 1
+    }
+  },
+  "image": {
+    "reference": "example.invalid/mxpilot/synthetic-maca@sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "backend": "maca",
+    "source": {
+      "verified": false,
+      "evidence_id": "synthetic-image-inspection",
+      "subject_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "os": "linux",
+    "architecture": "amd64",
+    "maca_sdk": "3.3.0.15",
+    "python": "3.10.10",
+    "frameworks": { "torch": "2.8.0+metax3.3.0.2" },
+    "dependencies": { "cmake": "3.28.1" },
+    "adapters": [
+      { "id": "synthetic-rmsnorm-adapter", "version": "0.1.0", "project_ids": ["synthetic-rmsnorm"], "scopes": ["forward-fp32"] }
+    ]
+  },
+  "worker": {
+    "backend": "maca",
+    "os": "linux",
+    "architecture": "x86_64",
+    "driver_version": "3.8.30",
+    "captured_at": "2026-11-17T00:00:00Z",
+    "environment_fingerprint": "synthetic-environment-v1",
+    "evidence": { "verified": false, "evidence_id": "synthetic-worker-snapshot", "environment_fingerprint": "synthetic-environment-v1" },
+    "gpus": [ { "id": "synthetic-slice-0", "model": "MetaX C500", "backend": "maca", "visible_quota_gib": 15.625, "available_gib": 15.25 } ]
+  },
+  "compatibility_rules": [
+    {
+      "id": "synthetic-pair-not-a-vendor-rule",
+      "maca_sdk": "3.3.0.15",
+      "driver_versions": ["3.8.30"],
+      "os": "linux",
+      "architecture": "amd64",
+      "device_models": ["MetaX C500"],
+      "status": "supported",
+      "source": { "verified": false, "evidence_id": "synthetic-matrix-placeholder" }
+    }
+  ]
+}

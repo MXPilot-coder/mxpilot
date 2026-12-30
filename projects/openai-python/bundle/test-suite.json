@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository_url": "https://github.com/openai/openai-python",
+    "commit": "a1493f92a7cd4399d57046aadc943aeadda5b8e7",
+    "license": "Apache-2.0"
+  },
+  "evaluator": "evaluate_harness.py",
+  "result": "evaluation.json",
+  "command": "python download_model.py ./model\nbash install-harness.sh.txt ./runtime openai python\nMACA_HOME=/opt/maca MACA_PATH=/opt/maca HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONPATH=\"$PWD/runtime/packages\" python evaluate_harness.py --project openai --model-dir ./model --out ./trial",
+  "fixtures": [
+    {
+      "type": "pinned model",
+      "path": "model-manifest.json"
+    },
+    {
+      "type": "fixed test inputs",
+      "path": "evaluate_harness.py"
+    }
+  ],
+  "cases": [
+    {
+      "id": "model_list",
+      "en": "Discover the exact model through the SDK.",
+      "zh": "通过 SDK 发现固定模型。"
+    },
+    {
+      "id": "chat",
+      "en": "Return the expected arithmetic result from the model.",
+      "zh": "模型返回预期的算术结果。"
+    },
+    {
+      "id": "stream",
+      "en": "Compare streamed and non-streamed answers.",
+      "zh": "比对流式和非流式回复。"
+    },
+    {
+      "id": "invalid_model",
+      "en": "Reject an unknown model through the SDK's typed error.",
+      "zh": "通过 SDK 的错误类型识别未知模型。"
+    },
+    {
+      "id": "gpu_execution",
+      "en": "Verify that mx-smi reports VRAM for the engine's PID.",
+      "zh": "通过 mx-smi 核验本次推理进程的显存用量。"
+    }
+  ]
+}

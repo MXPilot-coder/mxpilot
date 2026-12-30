@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "run_id": "c550-squeezellm-20261228",
+  "source": {
+    "repository_url": "https://github.com/SqueezeAILab/SqueezeLLM",
+    "commit": "a5fd71f353bf569feb7b55737c1c1493e78e8f31",
+    "license": "MIT"
+  },
+  "evidence": {
+    "execution": "local_on_c550",
+    "status": "measured",
+    "outcome": "bounded_local_pass",
+    "review": "paired-local",
+    "formal_e2": false,
+    "performance_claim": false
+  },
+  "files": [
+    {
+      "path": "candidate.diff",
+      "kind": "source_diff",
+      "sha256": "00b013c9edc0d843528ea8357f1f08d6c368b27846c285a706ec7b73bc711883",
+      "size_bytes": 2797
+    },
+    {
+      "path": "environment.json",
+      "kind": "environment",
+      "sha256": "8549bf95557c5e694639845fb7c1caf369b918f694ac7ad6a31d72a37725af5f",
+      "size_bytes": 595
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "3ea1c0fc782939639c1fe82814b3be5a7ad4ceca48ead8fbb0ee96954d1b3c65",
+      "size_bytes": 7558
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "f6d86e8838996ee840f16fd0204bd4b4cc0161431b67c03587ffcda35dedf1ec",
+      "size_bytes": 2043
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "23811aaccc095970663e524c69c900793d926f8314f36dd294fe49dc9ba64e36",
+      "size_bytes": 2004
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "19c89b769031ae7a27997f264ea003cce6c2e8d8351411fa00ef7cafe52f814e",
+      "size_bytes": 1069
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "edc58000343f017a9e00043f6da067917a0423d138fcadffd5f9d881a6dfdc3f",
+      "size_bytes": 2502
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "13878e91f7b3ae2e28a98e2fd5451e57eda3aa6941fa9d650697382628139817",
+      "size_bytes": 2451
+    },
+    {
+      "path": "records/patched.json",
+      "kind": "correctness_report",
+      "sha256": "57f5023a4f2fabff8c718ad9af4d2a8c020bf2d5b1270812adf7dc786e7e0946",
+      "size_bytes": 2142
+    },
+    {
+      "path": "records/stock.json",
+      "kind": "correctness_report",
+      "sha256": "77d035e2f2133286296669c81e8405d8e6b1fc8f835aa50ba002c6768de89c61",
+      "size_bytes": 421
+    },
+    {
+      "path": "requirements.txt",
+      "kind": "environment",
+      "sha256": "4178602ea0ecba8bad546820fa78f39599d4c49adb7538d84ea86a0dcf0fd280",
+      "size_bytes": 55
+    },
+    {
+      "path": "results.json",
+      "kind": "correctness_report",
+      "sha256": "51e2437eb426eafbc734e703e920aa9e7f5af69cccd0f3b6be68708a444594ac",
+      "size_bytes": 1078
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "ef07e922f9352da62e93d76363b725313773625634404a07f5105555103c19a7",
+      "size_bytes": 1721
+    },
+    {
+      "path": "tests/case.py",
+      "kind": "source_code",
+      "sha256": "881b2cee514f70d50b9a0e025a919b63b26fc8506fa90e3eea6cc3de36dee738",
+      "size_bytes": 4866
+    },
+    {
+      "path": "tests/verify.py",
+      "kind": "source_code",
+      "sha256": "90c9f057f9e9babe1e646100a58c167304615b81c5b0ba288776bd01675436f2",
+      "size_bytes": 2705
+    }
+  ],
+  "manifest_sha256": "9fee68d59ad4c812d171f5b42d884b09bc498968b175368f42b19053cf5b694f"
+}

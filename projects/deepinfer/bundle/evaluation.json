@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "checks": {
+    "handoff": {
+      "passed": true
+    },
+    "continuation": {
+      "passed": true
+    },
+    "negative": {
+      "passed": true
+    }
+  },
+  "task_id": "maca-deepinfer-20261202-a/yoco-replay",
+  "device": "MetaX C500",
+  "visible_vram_bytes": 68283269120,
+  "framework": "2.8.0+metax3.3.0.2",
+  "maca_version": "3.3.0.15",
+  "scope": "DeepInfer-inspired bounded consumer replay on Qwen3; upstream DeepInfer full runtime not executed",
+  "results": [
+    "evaluation-first.json",
+    "evaluation-repeat.json"
+  ],
+  "plan_sha256": "8e48f3e185ec771ebf226559033d24b897b03d954656f16a9a8c283bb3ee214e"
+}

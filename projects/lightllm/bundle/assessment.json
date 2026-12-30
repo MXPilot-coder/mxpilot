@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "plan": {
+    "project_id": "github.com/modeltc/lightllm",
+    "upstream_url": "https://github.com/ModelTC/lightllm",
+    "upstream_commit": "0f5d0ccf98b654e77fe9b0d9de81bda19cb907ad",
+    "license": "Apache-2.0",
+    "category": "migration",
+    "user_workload": "Single-card serving of public passage-question workloads through LightLLM HTTP.",
+    "maca_gap": "Unmodified upstream prefill kernel requests 98,304 bytes of shared memory on a C500 limited to 65,536 bytes.",
+    "delta": "Apply the published tile-64 prefill and token-scatter-mask fixes, then execute SQuAD through a real C500 worker.",
+    "value": {
+      "user_workload": {
+        "score": 3,
+        "evidence": "Frozen public SQuAD v1.1 QA inputs, eight labeled examples, real single-card HTTP generation and normalized exact-match scoring."
+      },
+      "maca_gap": {
+        "score": 3,
+        "evidence": "Without the two patches the same C500 prefill kernel requests 98,304 bytes against the 65,536-byte hardware limit. Patched C500 inference passes."
+      },
+      "deliverable": {
+        "score": 3,
+        "evidence": "Two source patches, upstream version pin, separate evaluator, HTTP/device evidence, CPU same-prefix logits reference and reproducible runner."
+      },
+      "reuse": {
+        "score": 2,
+        "evidence": "The patches repair common LightLLM prefill scheduling and token-scatter behavior. Separate SQuAD prompts and prior bilingual HTTP cases pass; additional model families remain unmeasured."
+      },
+      "maintainability": {
+        "score": 3,
+        "evidence": "Small source patches, pinned inputs and hashes, preserved upstream dependency paths and explicit failed feature-off record. Only the measured C500 software stack is covered."
+      }
+    },
+    "environment": "Single MetaX C500, MACA 3.3.0.15, driver 3.8.30, mcPyTorch 2.8.0+metax3.3.0.2, BF16 inference and a pinned Python 3.10 environment.",
+    "fixture": {
+      "path": "test-suite.json",
+      "sha256": "65b8687c7ffecbdfa5361e8ebd608fcd5100afa1bde40b1dcc1a27de487e3f37"
+    },
+    "command": "git clone https://github.com/ModelTC/lightllm.git source\ngit -C source checkout --detach 0f5d0ccf98b654e77fe9b0d9de81bda19cb907ad\n(cd source && git apply ../lightllm-prefill.patch ../lightllm-scatter-mask.patch)\n\"$MCPYTHON\" -m pip install --no-deps --target lightllm-deps \\\n    easydict==1.13 rpyc==5.3.1 plumbum==1.8.2 atomics==1.0.3 \\\n    librosa==0.11.0 audioread==3.0.1 joblib==1.4.2 pooch==1.8.2 lazy_loader==0.4 \\\n    scikit-learn==1.6.1 threadpoolctl==3.6.0 soundfile==0.13.1 soxr==0.5.0.post1 \\\n    orjson==3.11.2 gunicorn==23.0.0 ujson==5.10.0\nexport PATH=\"$PWD/lightllm-deps/bin:$(dirname \"$MCPYTHON\"):$PATH\"\nexport PYTHONPATH=\"$PWD/source:$PWD/lightllm-deps\"\nexport MACA_HOME=/opt/maca MACA_PATH=/opt/maca\nexport LD_LIBRARY_PATH=\"/opt/maca/lib:/opt/maca/lib64:${LD_LIBRARY_PATH:-}\"\nexport HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1\ncurl --fail --location https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json --output squad-dev-v1.1.json\n\"$MCPYTHON\" squad/evaluate_scope.py --source source --model \"$SQUAD_MODEL_DIR\" \\\n  --dataset squad-dev-v1.1.json --plan squad/plan.json --out squad-output",
+    "performance_claim": false,
+    "baselines": {
+      "B1": "Not run. No comparable CUDA card is available; no CUDA performance claim is made.",
+      "B2": "Measured feature-off C500 control using the same upstream commit and environment. The original prefill allocation fails at 98,304 bytes versus a 65,536-byte limit. See squad/without-patches-status.json and squad/without-patches.txt.",
+      "B3": "Measured FP32 CPU Transformers teacher-forced logits on every generated prefix. See squad/evaluation.json#cpu_reference.",
+      "B4": "No comparative throughput or adoption-cost claim. Existing vendor LightLLM branch/fork compatibility requires separate attribution and broader assessment."
+    },
+    "cases": [
+      {
+        "id": "gpu_worker",
+        "kind": "core",
+        "required": true,
+        "criterion": "Match the model worker PID to the C500 process table."
+      },
+      {
+        "id": "quality",
+        "kind": "workload",
+        "required": true,
+        "criterion": "Require at least six of eight normalized exact answers."
+      },
+      {
+        "id": "serial_parallel",
+        "kind": "core",
+        "required": true,
+        "criterion": "Match outputs, stop reasons and token counts at concurrency two."
+      },
+      {
+        "id": "cpu_reference",
+        "kind": "workload",
+        "required": true,
+        "criterion": "At least 95 percent of served tokens rank in the CPU top three on the same prefix."
+      },
+      {
+        "id": "invalid_and_recovery",
+        "kind": "negative",
+        "required": true,
+        "criterion": "Reject an invalid limit and replay a successful answer."
+      }
+    ]
+  },
+  "result": {
+    "plan_sha256": "ea26e64c1027be4cd0eca54bbbbcc17e853fb194c672755655dd89b190bc4d16",
+    "value": {
+      "user_workload": {
+        "score": 3,
+        "evidence": "Frozen public SQuAD v1.1 QA inputs, eight labeled examples, real single-card HTTP generation and normalized exact-match scoring."
+      },
+      "maca_gap": {
+        "score": 3,
+        "evidence": "Without the two patches the same C500 prefill kernel requests 98,304 bytes against the 65,536-byte hardware limit. Patched C500 inference passes."
+      },
+      "deliverable": {
+        "score": 3,
+        "evidence": "Two source patches, upstream version pin, separate evaluator, HTTP/device evidence, CPU same-prefix logits reference and reproducible runner."
+      },
+      "reuse": {
+        "score": 2,
+        "evidence": "The patches repair common LightLLM prefill scheduling and token-scatter behavior. Separate SQuAD prompts and prior bilingual HTTP cases pass; additional model families remain unmeasured."
+      },
+      "maintainability": {
+        "score": 3,
+        "evidence": "Small source patches, pinned inputs and hashes, preserved upstream dependency paths and explicit failed feature-off record. Only the measured C500 software stack is covered."
+      }
+    },
+    "execution": "direct_ssh",
+    "identity": "maca-infra-expansion-20261202-a/lightllm/lightllm-squad-20261202-01",
+    "raw": {
+      "path": "squad/evaluation.json",
+      "sha256": "9bc6afa5c4eb3bc77b9db328d6e3fd4cd6766853638f3f3f5ce65735e4d8cdae"
+    },
+    "independent_receipt": {
+      "path": "squad/status.json",
+      "sha256": "55bff41aca9ca5c635129d3c555e8d409a1d47b3615ee2dc68bb7939fa1ba6ba"
+    },
+    "delivery": {
+      "path": "test-suite.json",
+      "sha256": "65b8687c7ffecbdfa5361e8ebd608fcd5100afa1bde40b1dcc1a27de487e3f37"
+    },
+    "cases": [
+      {
+        "id": "gpu_worker",
+        "status": "passed",
+        "record": "squad/evaluation.json#checks/gpu_worker"
+      },
+      {
+        "id": "quality",
+        "status": "passed",
+        "record": "squad/evaluation.json#checks/quality"
+      },
+      {
+        "id": "serial_parallel",
+        "status": "passed",
+        "record": "squad/evaluation.json#checks/serial_parallel"
+      },
+      {
+        "id": "cpu_reference",
+        "status": "passed",
+        "record": "squad/evaluation.json#checks/cpu_reference"
+      },
+      {
+        "id": "invalid_and_recovery",
+        "status": "passed",
+        "record": "squad/evaluation.json#checks/invalid_and_recovery"
+      }
+    ],
+    "baselines": {
+      "B1": {
+        "status": "not_run",
+        "reason": "No comparable CUDA device was available and there is no performance claim."
+      },
+      "B2": {
+        "status": "measured",
+        "evidence": {
+          "path": "squad/without-patches.txt",
+          "sha256": "7a9004ca88b4316b5742f28f1c3246f37a93fb29b806044a72bf891f19a8a0fb"
+        }
+      },
+      "B3": {
+        "status": "measured",
+        "evidence": {
+          "path": "squad/evaluation.json",
+          "sha256": "9bc6afa5c4eb3bc77b9db328d6e3fd4cd6766853638f3f3f5ce65735e4d8cdae"
+        }
+      },
+      "B4": {
+        "status": "not_run",
+        "reason": "No throughput or adoption-cost claim."
+      }
+    }
+  }
+}

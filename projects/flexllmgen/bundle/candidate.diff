@@ -1,0 +1,24 @@
+--- a/flexllmgen/flex_opt.py
++++ b/flexllmgen/flex_opt.py
+@@ -615,9 +615,18 @@
+             raise NotImplementedError()
+ 
+         # CUDA streams
+-        self.load_weight_stream = torch.cuda.Stream()
+-        self.load_cache_stream = torch.cuda.Stream()
+-        self.store_cache_stream = torch.cuda.Stream()
++        if ("metax" in torch.__version__.lower() and
++                "C550" in torch.cuda.get_device_name(self.env.gpu.dev)):
++            # Avoid auxiliary stream creation during C550 model initialization.
++            # Transfers remain on the GPU compute stream in submission order.
++            stream = torch.cuda.current_stream(self.env.gpu.dev)
++            self.load_weight_stream = stream
++            self.load_cache_stream = stream
++            self.store_cache_stream = stream
++        else:
++            self.load_weight_stream = torch.cuda.Stream()
++            self.load_cache_stream = torch.cuda.Stream()
++            self.store_cache_stream = torch.cuda.Stream()
+ 
+         # Intermediate tensors
+         # The following buffers store values used

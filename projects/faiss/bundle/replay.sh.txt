@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+set -euo pipefail
+release=$(cd -- "$(dirname "$0")" && pwd)
+work=$(realpath -m "$1")
+upstream=$(realpath "$2")
+optdigits=$(realpath "$3")
+train=$(realpath "$4")
+test_queries=$(realpath "$5")
+commit=e09c72d189af70cdad6015cdd84178c80c2ca77c
+test "$(cat /opt/maca/Version.txt)" = Version:3.3.0.15
+command -v cmake >/dev/null
+python3 -c 'import numpy'
+mkdir "$work"
+mkdir "$work/faiss-preflight-openmp" "$work/faiss-primitives" "$work/vote-mask" "$work/vote-mask/device-trace"
+cp "$release"/faiss-primitives/{CMakeLists.txt,maca-build-probe.patch,retrieval.cpp,optdigits.cpp} "$work/faiss-primitives/"
+cp "$release"/vote-mask/{inputs.sha256.txt,probe.cu,run-faiss.sh.txt,run-probe.sh.txt,vote-mask.patch} "$work/vote-mask/"
+cp "$release"/vote-mask/device-trace/{check-pendigits.py,check-trace.py,cpu-control.cpp,holdout-design.json,holdout-fixture.json,holdout-inputs.sha256.txt,inputs.sha256.txt,pendigits.cpp,prepare-pendigits.py,run-pendigits.sh.txt,run.sh.txt} "$work/vote-mask/device-trace/"
+source_archive=$work/faiss-preflight-openmp/source.tar.gz
+if [[ -d "$upstream" ]]; then
+    test "$(git -C "$upstream" rev-parse "$commit^{commit}")" = "$commit"
+    git -C "$upstream" archive --format=tar "$commit" | gzip -n > "$source_archive"
+else
+    printf '%s  %s\n' bc7cf3acedbbe079a5b3fb721613e920b4d667882a00403a4de2f5145fbb50f8 \
+        "$upstream" | sha256sum -c -
+    cp "$upstream" "$source_archive"
+fi
+printf '%s  %s\n' 0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0 "$optdigits" | sha256sum -c -
+python3 - "$optdigits" "$work/faiss-primitives" <<'PY'
+import sys
+import zipfile
+from pathlib import Path
+with zipfile.ZipFile(sys.argv[1]) as archive:
+    for name in ("optdigits.tra", "optdigits.tes"):
+        (Path(sys.argv[2]) / name).write_bytes(archive.read(name))
+PY
+cd "$work/vote-mask"
+run=run-faiss.sh
+cp "$run.txt" "$run"
+sed '/  \.\.\/faiss-preflight-openmp\/source\.tar\.gz$/d; /  run-faiss\.sh$/d' inputs.sha256.txt > inputs.sha256
+sha256sum "$run" ../faiss-preflight-openmp/source.tar.gz >> inputs.sha256
+sha256sum -c inputs.sha256
+bash run-probe.sh.txt
+bash "$run"
+cd device-trace
+cp run.sh.txt run.sh
+cp run-pendigits.sh.txt run-pendigits.sh
+cp inputs.sha256.txt inputs.sha256
+cp holdout-inputs.sha256.txt holdout-inputs.sha256
+printf '%s  %s\n%s  %s\n' \
+    e2b9eb9f0d0467e2b64a4816a3420edf2b8043447576f4b84337aba44a9f97d3 "$train" \
+    8bd03229c5c5291fefe43e45465dd948d2645bf23328b9d993e0b777666b2015 "$test_queries" | sha256sum -c -
+test "$(basename "$train")" = pendigits.tra
+test "$(basename "$test_queries")" = pendigits.tes
+python3 prepare-pendigits.py "$train" "$test_queries" holdout-design.json holdout
+cmp holdout/fixture.json holdout-fixture.json
+sha256sum -c holdout-inputs.sha256
+bash run.sh
+bash run-pendigits.sh

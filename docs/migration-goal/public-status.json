@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "scope": "dated_public_snapshot",
+  "as_of": "2026-12-03",
+  "target": 50,
+  "confirmed": 2,
+  "published_measured": 23,
+  "value_gate": {
+    "minimum_value_score": 60,
+    "minimum_dimension": 2
+  },
+  "project_pool": {
+    "target": 100,
+    "minimum_value_score": 60,
+    "count": 10,
+    "confirmed": 2,
+    "projects": [
+      "facebookresearch/faiss",
+      "lightning-ai/litserve",
+      "ggml-org/llama.cpp",
+      "modeltc/lightllm",
+      "sgl-project/sglang",
+      "ggml-org/whisper.cpp",
+      "karpathy/nanochat",
+      "kvcache-ai/mooncake",
+      "mlc-ai/xgrammar",
+      "huggingface/transformers"
+    ]
+  },
+  "track_counts": {
+    "priority_review": 6,
+    "check_or_develop": 8,
+    "hold": 7,
+    "exclude_current_scope": 10
+  },
+  "projects": [
+    {
+      "project": "ai-dynamo/dynamo",
+      "value_score": null,
+      "in_project_pool": false,
+      "qualification": "check_or_develop",
+      "publication": null
+    },
+    {
+      "project": "ai-dynamo/nixl",
+      "value_score": null,
+      "in_project_pool": false,
+      "qualification": "check_or_develop",
+      "publication": null
+    },
+    {
+      "project": "cgtuebingen/ggnn",
+      "value_score": null,
+      "in_project_pool": false,
+      "qualification": "hold",
+      "publication": null
+    },
+    {
+      "project": "deepseek-ai/deepinfer",
+      "value_score": null,
+      "in_project_pool": false,
+      "qualification": "check_or_develop",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-deepinfer-5c74adfc",
+        "commit": "01f3e52e4faf1abd9ab1950eef7bb6d7a9beb19d",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "dottxt-ai/outlines",
+      "value_score": 43.75,
+      "in_project_pool": false,
+      "qualification": "exclude_current_scope",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-outlines-9bd220e9",
+        "commit": "d57d395e2148c79ade2526433c855e2ae1690811",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "facebookresearch/faiss",
+      "value_score": 71.25,
+      "in_project_pool": true,
+      "qualification": "confirmed",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-faiss-fcf34f80",
+        "commit": "9fc19fb3954b75489b11eb382f2c235c283f7f4b",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "ggml-org/llama.cpp",
+      "value_score": 67.5,
+      "in_project_pool": true,
+      "qualification": "priority_review",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-llama-cpp-1850b235",
+        "commit": "e503bbacbbeaa882af60f54b682648d1c0b7a60e",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "ggml-org/whisper.cpp",
+      "value_score": 62.5,
+      "in_project_pool": true,
+      "qualification": "hold",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-whisper-cpp-b3f9f8da",
+        "commit": "18debe4c376151178fa37ca6500bc860890e54cb",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "guidance-ai/guidance",
+      "value_score": 50,
+      "in_project_pool": false,
+      "qualification": "exclude_current_scope",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-guidance-11f2950f",
+        "commit": "ace0d44c94ee737862c0fdfe97467043905678bb",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "huggingface/optimum-quanto",
+      "value_score": null,
+      "in_project_pool": false,
+      "qualification": "check_or_develop",
+      "publication": null
+    },
+    {
+      "project": "huggingface/sentence-transformers",
+      "value_score": 50,
+      "in_project_pool": false,
+      "qualification": "hold",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-sentence-transformers-28f400cd",
+        "commit": "f06ce9e45f429ba62b80327b560c846f58f2384b",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "huggingface/text-embeddings-inference",
+      "value_score": null,
+      "in_project_pool": false,
+      "qualification": "check_or_develop",
+      "publication": null
+    },
+    {
+      "project": "huggingface/transformers",
+      "value_score": 60,
+      "in_project_pool": true,
+      "qualification": "hold",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-transformers-e5346d3a",
+        "commit": "c176b73fa96355dc74be755609eda220caf00d91",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "instructor-ai/instructor",
+      "value_score": 37.5,
+      "in_project_pool": false,
+      "qualification": "exclude_current_scope",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-instructor-4febaa47",
+        "commit": "2fd3c022a2a3421019b85d94328564e3001a00b9",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "karpathy/nanochat",
+      "value_score": 61.25,
+      "in_project_pool": true,
+      "qualification": "priority_review",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-nanochat-f0a12fb0",
+        "commit": "3632f90d06444fd9648355c34832550ff6460175",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "kvcache-ai/mooncake",
+      "value_score": 61.25,
+      "in_project_pool": true,
+      "qualification": "priority_review",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-mooncake-12beffaa",
+        "commit": "dba101237a0b5a45aa8fc878c231659f3a5c6661",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "langchain-ai/langchain",
+      "value_score": 37.5,
+      "in_project_pool": false,
+      "qualification": "exclude_current_scope",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-langchain-b2e91015",
+        "commit": "7ef69043feabf3a2e63824c74b317338b7b1fe20",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "lightning-ai/litserve",
+      "value_score": 71.25,
+      "in_project_pool": true,
+      "qualification": "confirmed",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-litserve-32d71703",
+        "commit": "0a75b512cbc53e2a6149988ab45f255abe088437",
+        "evidence_level": "E2"
+      }
+    },
+    {
+      "project": "lmcache/lmcache",
+      "value_score": 43.75,
+      "in_project_pool": false,
+      "qualification": "exclude_current_scope",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-lmcache-516adbd3",
+        "commit": "d6c379cfe4549ac2d9f8f42392c91d01c8dcbf91",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "michaelfeil/infinity",
+      "value_score": null,
+      "in_project_pool": false,
+      "qualification": "check_or_develop",
+      "publication": null
+    },
+    {
+      "project": "microsoft/llguidance",
+      "value_score": 43.75,
+      "in_project_pool": false,
+      "qualification": "hold",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-llguidance-a8facc25",
+        "commit": "2f82248c52474ff5228805f0e75c815dc1e8f4a3",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "mlc-ai/xgrammar",
+      "value_score": 61.25,
+      "in_project_pool": true,
+      "qualification": "priority_review",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-xgrammar-6e37fb36",
+        "commit": "04a0faa164fdb9e8b178e7f7613675c095082b42",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "modeltc/lightllm",
+      "value_score": 67.5,
+      "in_project_pool": true,
+      "qualification": "exclude_current_scope",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-lightllm-d6cedf65",
+        "commit": "b5c4ad590c6be2e0c81df1aeca12d4b2cd465e0e",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "noamgat/lm-format-enforcer",
+      "value_score": 43.75,
+      "in_project_pool": false,
+      "qualification": "exclude_current_scope",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-lm-format-enforcer-0e075ecf",
+        "commit": "d34ef7c8a950cb73ebfbc5302a082ef5d83e6d46",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "nvidia/matx",
+      "value_score": null,
+      "in_project_pool": false,
+      "qualification": "hold",
+      "publication": null
+    },
+    {
+      "project": "nvidia/nvbench",
+      "value_score": null,
+      "in_project_pool": false,
+      "qualification": "check_or_develop",
+      "publication": null
+    },
+    {
+      "project": "openai/openai-agents-python",
+      "value_score": 37.5,
+      "in_project_pool": false,
+      "qualification": "exclude_current_scope",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-openai-agents-python-788131d4",
+        "commit": "834a619c74e28ecd7fe9cb59eb7ddd6f00d8141a",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "openai/openai-python",
+      "value_score": 37.5,
+      "in_project_pool": false,
+      "qualification": "exclude_current_scope",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-openai-python-478b5bc7",
+        "commit": "d59bdc8efd22f3c812bdd06e9a49d9add3b094f3",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "opennmt/ctranslate2",
+      "value_score": null,
+      "in_project_pool": false,
+      "qualification": "check_or_develop",
+      "publication": null
+    },
+    {
+      "project": "pydantic/pydantic-ai",
+      "value_score": 43.75,
+      "in_project_pool": false,
+      "qualification": "exclude_current_scope",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-pydantic-ai-d7df01fd",
+        "commit": "0c6c35a95b4bcf3ba952a4b363b9780503eab569",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "sgl-project/sglang",
+      "value_score": 65,
+      "in_project_pool": true,
+      "qualification": "priority_review",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-sglang-5c52ca40",
+        "commit": "2b7c3b1c0631c5d98a7c21a4493cb3c0d2b8cd94",
+        "evidence_level": "E1"
+      }
+    },
+    {
+      "project": "turboderp-org/exllamav3",
+      "value_score": null,
+      "in_project_pool": false,
+      "qualification": "hold",
+      "publication": null
+    },
+    {
+      "project": "vllm-project/vllm",
+      "value_score": 48.75,
+      "in_project_pool": false,
+      "qualification": "priority_review",
+      "publication": {
+        "repository": "https://www.gitlink.org.cn/MXPilot/maca-vllm-590a2bad",
+        "commit": "8c8c9f09fad5b9b0102892a1960e8cab0b9d9cd5",
+        "evidence_level": "E1"
+      }
+    }
+  ]
+}

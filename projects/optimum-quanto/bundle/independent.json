@@ -1,0 +1,16 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "minimum_reference_top5_per_suite": 6,
+  "maximum_cpu_gpu_logit_error": 0.05,
+  "prompts": [
+    "Translate to English: 我们需要在会议之前确认交付日期。",
+    "Complete the sequence: 2, 4, 8, 16,",
+    "The largest ocean on Earth is the",
+    "请给这条工单填写类别：账单上出现了一次重复扣款。类别：",
+    "Complete this Python expression: max([2, 9, 4]) ==",
+    "Return a JSON key for a package tracking number: {\"",
+    "Summarize this notice: the library will close two hours early for equipment maintenance.",
+    "请用一句话补全：停电恢复后，管理员先检查了"
+  ]
+}

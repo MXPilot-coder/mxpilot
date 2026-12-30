@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "run_id": "c550-hqq-20261228",
+  "source": {
+    "repository_url": "https://github.com/mobiusml/hqq",
+    "commit": "a658cda516b2f755d7afef848b58651202eb2a48",
+    "license": "Apache-2.0"
+  },
+  "evidence": {
+    "execution": "local_on_c550",
+    "status": "measured",
+    "outcome": "bounded_local_pass",
+    "review": "repeat-local",
+    "formal_e2": false,
+    "performance_claim": false
+  },
+  "files": [
+    {
+      "path": "candidate.diff",
+      "kind": "source_diff",
+      "sha256": "0478d5f08352755120e51030c526ad7c765a2a88c7be718a773474b79094b8d7",
+      "size_bytes": 3063
+    },
+    {
+      "path": "environment.json",
+      "kind": "environment",
+      "sha256": "8549bf95557c5e694639845fb7c1caf369b918f694ac7ad6a31d72a37725af5f",
+      "size_bytes": 595
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "3ea1c0fc782939639c1fe82814b3be5a7ad4ceca48ead8fbb0ee96954d1b3c65",
+      "size_bytes": 7558
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "c3f21dd7b4afea26f6706a6ca19a78cade55faf9bcac6fc98c6bf65c7cfc7e2d",
+      "size_bytes": 2059
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "8d4d62be7948965ddbbe8076d862d04329795b73473463a170f98a26d3eab208",
+      "size_bytes": 2042
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "2d0157263453efd7eb4c4f996a8ed8051ea72ddce9057c2520a0e45d776dde35",
+      "size_bytes": 11360
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "20cee59678fcd2a71e944b838171464ecf8e74fc9888f03e1ac6f8061ccbeb1f",
+      "size_bytes": 2415
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "5d4a3ce8e72c4d1b2af0d7691fb4ff30ce87b4005f877a1f2f595c4d12f9c137",
+      "size_bytes": 2362
+    },
+    {
+      "path": "records/baseline.json",
+      "kind": "correctness_report",
+      "sha256": "cd0dd34baeb3b106d4a220603cde96733484a5aa1ad9a7e418820a7565a892d2",
+      "size_bytes": 491
+    },
+    {
+      "path": "records/evidence.json",
+      "kind": "correctness_report",
+      "sha256": "28214e073bb2f683339f7831200cf513552ebe512f1f86c35f01292071bd17e4",
+      "size_bytes": 661
+    },
+    {
+      "path": "records/repeat.json",
+      "kind": "correctness_report",
+      "sha256": "9f2db5922179e030fbc9fe5295c3313caaa5acd18660a41d1f1cf54000c7f115",
+      "size_bytes": 656
+    },
+    {
+      "path": "requirements.txt",
+      "kind": "environment",
+      "sha256": "4178602ea0ecba8bad546820fa78f39599d4c49adb7538d84ea86a0dcf0fd280",
+      "size_bytes": 55
+    },
+    {
+      "path": "results.json",
+      "kind": "correctness_report",
+      "sha256": "b68180fff9307acaf7ffc7ab113adbcf48499dd85daa992aad94bcf055f90628",
+      "size_bytes": 1127
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "ff462dd883d42f97f57c8103ba02197b9fc19c908a89802ff6f0a8ad432d8dcf",
+      "size_bytes": 2044
+    },
+    {
+      "path": "tests/case.py",
+      "kind": "source_code",
+      "sha256": "6925a5c7a66b5ac4db72bba016c9ceb3e2099a4ef3395a57ba07ef46c6dc8ce7",
+      "size_bytes": 7536
+    },
+    {
+      "path": "tests/probe.py",
+      "kind": "source_code",
+      "sha256": "6c8e62c93c2dd6fcb3f7e920f4a2354e4b690f4b07102310dbb389f7dc63889d",
+      "size_bytes": 1803
+    }
+  ],
+  "manifest_sha256": "9e7e5582a55f7efe4b63fb7494ede3d2e9c12cb4ddd1e496e671a76a7f907475"
+}

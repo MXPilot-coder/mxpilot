@@ -1,0 +1,32 @@
+{
+  "task_id": "nixl-c500-20261203",
+  "run_id": "nixl-c500-20261203-stock-path-01",
+  "scope": "One C500, two processes, stock NIXL UCX WRITE, 262144 bytes per direction.",
+  "archive_sha256": "285aae09beec624c8c712895d8aebdeaddaf7747c38950de883e907199058f73",
+  "runner_sha256": "e3dc5b40e1dfea4632cff956ce6224fae704f7f18c283dc34640d0ed0d46041b",
+  "matrix_sha256": "7302bdb24f5ee1617ead18fac6ee4d66813e99cd9138285e0255f66859b9e9c5",
+  "cases": {
+    "proto-v2": {
+      "exits": [0, 0],
+      "mismatches": [0, 0],
+      "payload_transport": "tcp/lo",
+      "ipc_endpoint_lane": "rma_bw",
+      "rank_logs_sha256": ["9984381f1b90bc59f45391367dcbf5e1235b39bbc2bdb222a317b9691ebea2a8", "7eb26400bac7d0d219edf597794fce5fbfacdcb7967638f993cae67587022c08"]
+    },
+    "proto-v2-put": {
+      "exits": [0, 0],
+      "mismatches": [0, 0],
+      "payload_transport": "tcp/lo",
+      "ipc_endpoint_lane": "rma_bw",
+      "rank_logs_sha256": ["9d7fa5b6781e0dc8926b6422351c07ef891ad4356c554d04844c489f9fb92e85", "25af6a1ab0289d1502c47f188b574d01cad26df0a061765d961cad73c246f9e5"]
+    },
+    "proto-v1": {
+      "exits": [139, 139],
+      "mismatches": null,
+      "payload_transport": null,
+      "failure": "Both processes received SIGSEGV. Both backtraces contain uct_tcp_ep_am_bcopy.",
+      "rank_logs_sha256": ["25a06f4b6bdb73cddbceaf8af0dd5605a0a98e13d3557da33ac5ecccc299bf81", "75fb784b19aa0f5c1060bb7f43051a105484e3be9529a8e753cc09f61a74d3cb"]
+    }
+  },
+  "direct_ipc_gate_passed": false
+}

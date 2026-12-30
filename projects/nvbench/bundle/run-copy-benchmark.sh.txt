@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname "$0")"
+build=$(realpath "${1:?Supply the completed build directory}")
+attempt=${2:?Supply a new run ID suffix}
+[[ "$attempt" =~ ^[a-zA-Z0-9-]+$ ]]
+out="$PWD/nvbench-copy-$attempt"
+mkdir "$out"
+phase=inputs
+finish() {
+    local rc=$?
+    printf '{"task_id":"nvbench-c500-20261203","run_id":"nvbench-c500-20261203-copy-%s","phase":"%s","exit_code":%d,"finished_at":"%s"}\n' \
+        "$attempt" "$phase" "$rc" "$(date -u +%FT%TZ)" > "$out/status.tmp"
+    mv "$out/status.tmp" "$out/status.json"
+    exit "$rc"
+}
+trap finish EXIT
+sha256sum -c "$build/library.sha256" > "$out/inputs.log"
+sha256sum "$build/status.json" copy-benchmark.cu run-copy-benchmark.sh.txt plan.json >> "$out/inputs.log"
+grep -q '"phase":"complete","exit_code":0' "$build/status.json"
+export MACA_HOME=/opt/maca MACA_PATH=/opt/maca CUCC_PATH=/opt/maca/tools/cu-bridge
+export CUCC_TARGETS=xcore1000 CUBRIDGE_HOME="$build/toolchain"
+export LD_LIBRARY_PATH="/opt/maca/lib:/opt/maca/lib64:$build/build/lib"
+export MACA_VISIBLE_DEVICES=0 CUDA_VISIBLE_DEVICES=0
+export CUDA_PATH="$build/toolchain/cu-bridge/CUDA_DIR"
+cat /opt/maca/Version.txt > "$out/environment.txt"
+test "$(cat "$out/environment.txt")" = Version:3.3.0.15
+unset MXPILOT_CORRUPT_COPY
+phase=compile
+timeout -k 5 60 "$CUCC_PATH/bin/cucc" -std=c++17 -O2 \
+    -I"$build/source" -I"$build/build/nvbench-project" copy-benchmark.cu \
+    -L"$build/build/lib" -Wl,-rpath,"$build/build/lib" -lnvbench -o "$out/copy-benchmark" > "$out/compile.log" 2>&1
+test -x "$out/copy-benchmark"
+ldd "$out/copy-benchmark" > "$out/linked.txt"
+grep -Fq "libnvbench.so => $build/build/lib/libnvbench.so" "$out/linked.txt"
+if grep -q 'not found' "$out/linked.txt"; then exit 1; fi
+phase=gpu-lock
+lock="${MXPILOT_GPU_LOCK:-$HOME/.local/share/mxpilot/ssh-batches/gpu-acceptance.lock}"
+test -f "$lock"
+exec 9>>"$lock"
+flock -w 45 9
+common=(--stopping-criterion sample-count --min-samples 16 --target-samples 16 --timeout 6 --skip-time 0)
+run_case() {
+    local case_id=$1
+    shift
+    local path="$out/$case_id"
+    mkdir "$path"
+    local rc=0
+    timeout -k 3 30 "$out/copy-benchmark" "${common[@]}" "$@" --json "$path/result.json" --csv "$path/result.csv" > "$path/run.log" 2>&1 || rc=$?
+    printf '%d\n' "$rc" > "$path/exit.txt"
+    test "$rc" -ne 124
+    test "$rc" -ne 137
+}
+phase=run-matrix
+run_case positive --devices 0
+run_case invalid-device --devices 99
+run_case invalid-throttle --devices 0 --throttle-threshold 75
+MXPILOT_CORRUPT_COPY=1 run_case corrupted-output --devices 0
+phase=complete

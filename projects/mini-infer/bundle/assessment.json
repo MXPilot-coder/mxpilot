@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "plan": {
+    "project_id": "github.com/psmarter/mini-infer",
+    "upstream_url": "https://github.com/psmarter/mini-infer",
+    "upstream_commit": "85a4bd2a2b40cf593bad325b8ea634f3e734c4a2",
+    "license": "MIT",
+    "category": "migration",
+    "user_workload": "Single-C500 FP16 two-worker Prefill/Decode with host-staged KV for Qwen3-0.6B.",
+    "maca_gap": "Disable the MACA cache patch and reproduce IndexError with no successful request.",
+    "delta": "Guard optional MoE imports and seed the first cache update on MACA.",
+    "value": {
+      "user_workload": {
+        "score": 3,
+        "evidence": "Single-C500 FP16 two-worker Prefill/Decode with host-staged KV for Qwen3-0.6B."
+      },
+      "maca_gap": {
+        "score": 3,
+        "evidence": "Disable the MACA cache patch and reproduce IndexError with no successful request."
+      },
+      "deliverable": {
+        "score": 3,
+        "evidence": "Guard optional MoE imports and seed the first cache update on MACA."
+      },
+      "reuse": {
+        "score": 2,
+        "evidence": "Pinned workloads and native validation can be repeated in the declared scope."
+      },
+      "maintainability": {
+        "score": 2,
+        "evidence": "The bounded source changes have replay scripts and fixed dependencies. Broader compatibility needs separate tests."
+      }
+    },
+    "environment": "One MetaX C500, MACA SDK 3.8.4.9 and mcPyTorch 2.10.0+metax3.8.4.1",
+    "fixture": {
+      "path": "test-suite.json",
+      "sha256": "b96a50dff56b02b56dcb1830fe5d452c436463e687a64c83704f7bebd12773c9"
+    },
+    "command": "PATH=\"/opt/conda/bin:$PATH\" python3 evaluate.py mini-infer --source /path/to/pinned-upstream.tar.gz --model /path/to/Qwen3-0.6B --python /path/to/mcPyTorch/python --out ./replay --dependencies /path/to/pinned/overlays",
+    "performance_claim": false,
+    "baselines": {
+      "B1": "NVIDIA replay unavailable.",
+      "B2": "Stock or patch-off on the same C500.",
+      "B3": "Fixed numerical or same-card reference.",
+      "B4": "Other implementations were not measured."
+    },
+    "cases": [
+      {
+        "id": "two_workers_on_device",
+        "kind": "core",
+        "required": true,
+        "criterion": "Both real workers are visible on the C500."
+      },
+      {
+        "id": "matching_texts",
+        "kind": "workload",
+        "required": true,
+        "criterion": "All six held-out outputs exactly match same-card no-cache reference."
+      },
+      {
+        "id": "positive_stage_times",
+        "kind": "core",
+        "required": true,
+        "criterion": "Each measured prefill and decode stage records a positive duration."
+      },
+      {
+        "id": "repeat_request",
+        "kind": "workload",
+        "required": true,
+        "criterion": "Repeat the first case and match its output."
+      },
+      {
+        "id": "patch_off",
+        "kind": "negative",
+        "required": true,
+        "criterion": "Disable the MACA cache patch and reproduce IndexError with no successful request."
+      }
+    ]
+  },
+  "result": {
+    "plan_sha256": "7d7db7907364b7800980c6b05ab8b78f40482b4624fd3d444ac957045ab820ca",
+    "execution": "direct_ssh",
+    "identity": "release-wave-20261208/mini-infer",
+    "value": {
+      "user_workload": {
+        "score": 3,
+        "evidence": "Single-C500 FP16 two-worker Prefill/Decode with host-staged KV for Qwen3-0.6B."
+      },
+      "maca_gap": {
+        "score": 3,
+        "evidence": "Disable the MACA cache patch and reproduce IndexError with no successful request."
+      },
+      "deliverable": {
+        "score": 3,
+        "evidence": "Guard optional MoE imports and seed the first cache update on MACA."
+      },
+      "reuse": {
+        "score": 2,
+        "evidence": "Pinned workloads and native validation can be repeated in the declared scope."
+      },
+      "maintainability": {
+        "score": 2,
+        "evidence": "The bounded source changes have replay scripts and fixed dependencies. Broader compatibility needs separate tests."
+      }
+    },
+    "raw": {
+      "path": "evidence/result.json",
+      "sha256": "1a705965a0221e04cc47ee5e92c624a0523e95bde6877a36b3a7631e4d355725"
+    },
+    "cases": [
+      {
+        "id": "two_workers_on_device",
+        "status": "passed",
+        "record": "result.json#checks.two_workers_on_device"
+      },
+      {
+        "id": "matching_texts",
+        "status": "passed",
+        "record": "result.json#checks.matching_texts"
+      },
+      {
+        "id": "positive_stage_times",
+        "status": "passed",
+        "record": "result.json#checks.positive_stage_times"
+      },
+      {
+        "id": "repeat_request",
+        "status": "passed",
+        "record": "result.json#checks.repeat_request"
+      },
+      {
+        "id": "patch_off",
+        "status": "passed",
+        "record": "result.json#checks.patch_off"
+      }
+    ],
+    "baselines": {
+      "B1": {
+        "status": "not_run",
+        "reason": "NVIDIA node unavailable."
+      },
+      "B2": {
+        "status": "measured",
+        "evidence": {
+          "path": "evidence/patch-off.json",
+          "sha256": "b3c9cb3c58d5b160459f09a5f805c73baf862234974293632b97ca49d32ef8a3"
+        }
+      },
+      "B3": {
+        "status": "measured",
+        "evidence": {
+          "path": "evidence/candidate.json",
+          "sha256": "9f242abb8db1f92310546ec5eadb741bc3189819fb1f3a829f37a827dd60965c"
+        }
+      },
+      "B4": {
+        "status": "not_run",
+        "reason": "No alternative comparison claimed."
+      }
+    },
+    "independent_receipt": {
+      "path": "evidence/prior-independent-review.json",
+      "sha256": "69e198497a5a0b819db73ec423c1b029bad791046e940c60d16c71229ef0dea5"
+    },
+    "delivery": {
+      "path": "delivery.json",
+      "sha256": "cdc596f77451df245e6a102001d52c8d974aba2a23fb5458ed21e32ff089101f"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "project": "flexllmgen",
+  "source": {
+    "repository_url": "https://github.com/FMInference/FlexLLMGen",
+    "commit": "004ffef82b46e8dc8685c55d0cdda650bdaf1269",
+    "license": "Apache-2.0"
+  },
+  "archive_sha256": "1fbab67f3775961ec31b928037b98020e5b92e682a27418a2ea65908fa04a87c",
+  "after": {
+    "stock": {
+      "flexllmgen/flex_opt.py": "6647bf88683bb4b81761a8ba5a1fc37370750f1a81d3e9e619946f67b2424776"
+    },
+    "candidate": {
+      "flexllmgen/flex_opt.py": "c9990fca10218d30363a122f96cf2d277bcc944980eafc98900252c566a2bd55"
+    }
+  },
+  "frames": {},
+  "evaluator": "evaluate.py",
+  "result": "results.json",
+  "command": "python3 -IB evaluate.py --run --archive upstream.tar.gz",
+  "entry": "verify.py",
+  "marker": "ACCEPTANCE_CHECKS_OK",
+  "fixtures": [
+    {
+      "type": "seeded_python",
+      "path": "tests/case.py",
+      "sha256": "56987e2d13b8d04cd5e483d57e5c5e68e10b7a11ff1aa6799627ce11159fb5fb"
+    }
+  ],
+  "cases": [
+    {
+      "id": "stock",
+      "variant": "stock",
+      "driver": "paired",
+      "seed": 231219,
+      "expected_rc": 124,
+      "required": true,
+      "zh": "核对原版阻塞",
+      "en": "Confirm the original baseline failure",
+      "failure_contains": [
+        "GPU model initialization"
+      ],
+      "reject": [],
+      "require_over": false
+    },
+    {
+      "id": "patched",
+      "variant": "candidate",
+      "driver": "paired",
+      "seed": 231219,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [],
+      "require_over": false
+    }
+  ]
+}

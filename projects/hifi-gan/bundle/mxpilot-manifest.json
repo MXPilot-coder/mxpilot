@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "run_id": "c550-hifi-gan-20261228",
+  "source": {
+    "repository_url": "https://github.com/jik876/hifi-gan",
+    "commit": "4769534d45265d52a904b850da5a622601885777",
+    "license": "MIT"
+  },
+  "evidence": {
+    "execution": "local_on_c550",
+    "status": "measured",
+    "outcome": "bounded_local_pass",
+    "review": "repeat-local",
+    "formal_e2": false,
+    "performance_claim": false
+  },
+  "files": [
+    {
+      "path": "candidate.diff",
+      "kind": "source_diff",
+      "sha256": "23d45f89274a24c2801ad82754b764948ee133ed1f11c61ccfed3c33a486a09d",
+      "size_bytes": 7985
+    },
+    {
+      "path": "environment.json",
+      "kind": "environment",
+      "sha256": "d498412dbcc76c289d68443b7b2911db0c9328356f03b1c795a3ca3c411ded01",
+      "size_bytes": 1727
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "3ea1c0fc782939639c1fe82814b3be5a7ad4ceca48ead8fbb0ee96954d1b3c65",
+      "size_bytes": 7558
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "9b9772e07ebc398b242363570dd6e9cc8c22ceb453b993d84f68b04922499e6f",
+      "size_bytes": 2081
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "da30deb8cd67249791fe77b1b0a61a6d40615eaa3b1b508043fd9d46b0d13459",
+      "size_bytes": 2048
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "5eec017ce442989e01a46cd9cd6aeb13cd0aa3b3943f681577bda00475afaa23",
+      "size_bytes": 1067
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "d767674ea878431f26de0dc1f8f23d228224f3307f3270c00b2ac8c3bfd38db2",
+      "size_bytes": 2423
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "d76d58fe86dff0e8d30cc80b2706eb34bef21b0002cf7e20ac0f23fd63999a48",
+      "size_bytes": 2365
+    },
+    {
+      "path": "records/baseline.json",
+      "kind": "correctness_report",
+      "sha256": "c232e47387cedd92b2b38ead17eadaf95e0ca149037be667952b602037e0725f",
+      "size_bytes": 485
+    },
+    {
+      "path": "records/evidence.json",
+      "kind": "correctness_report",
+      "sha256": "bd2b46b3c8aecf08c5d280cc82f7ab983bfabd7a7c0aae16c80965da003d0d65",
+      "size_bytes": 678
+    },
+    {
+      "path": "records/repeat.json",
+      "kind": "correctness_report",
+      "sha256": "58b926d1b961b41a20bd548d598053bea1c0751860d27eec0d88cad2634a64e0",
+      "size_bytes": 674
+    },
+    {
+      "path": "requirements.txt",
+      "kind": "environment",
+      "sha256": "897ef618ce1aa3c08ed89752303f236fa109cfeb5d363ad3d6644606bd121a34",
+      "size_bytes": 632
+    },
+    {
+      "path": "results.json",
+      "kind": "correctness_report",
+      "sha256": "018355e3ca07cc95aa10942a06b9b58366a53b2d691e2d07bd347cca9a4e89ac",
+      "size_bytes": 1134
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "d16e607ac09046418a142f09e942b28a25a9e12d71c71af64d5f5ac0a3e55c0f",
+      "size_bytes": 2023
+    },
+    {
+      "path": "tests/case.py",
+      "kind": "source_code",
+      "sha256": "2cbdf5f23bd6f4ca0311ba78326a416aa16c306c4137f34994a75cf7faa63d50",
+      "size_bytes": 8207
+    },
+    {
+      "path": "tests/probe.py",
+      "kind": "source_code",
+      "sha256": "6c8e62c93c2dd6fcb3f7e920f4a2354e4b690f4b07102310dbb389f7dc63889d",
+      "size_bytes": 1803
+    }
+  ],
+  "manifest_sha256": "07d56e8341ac4b6aec356f6fbd9184cd58f993205e3a079560e0544c7d52b84f"
+}

@@ -1,0 +1,104 @@
+{
+  "captured_at": "2026-11-13T04:19:58.334297+00:00",
+  "unit_tests": {
+    "passed": true,
+    "count": 25,
+    "command": "python -m unittest discover -s tests -v"
+  },
+  "browser": {
+    "passed": true,
+    "checks": [
+      "desktop navigation",
+      "task creation",
+      "mode constraints",
+      "live logs",
+      "CPU result",
+      "JSON export",
+      "artifact ZIP and evaluator integrity",
+      "RSI hypothesis editor",
+      "search",
+      "mobile navigation",
+      "no horizontal overflow",
+      "no JS errors"
+    ],
+    "browser_errors": []
+  },
+  "rsi": {
+    "passed": true,
+    "proposal_id": "rsi-4d4a8082",
+    "original_run": "run-e286adc5",
+    "retry_run": "run-2c791b80",
+    "retry_status": "completed",
+    "proposal_status": "proposed",
+    "speedup": 0.9535947767763402,
+    "checks": [
+      "UI hypothesis save",
+      "revision audit preserved",
+      "original evidence immutable",
+      "UI same-contract retry",
+      "repair context preserved",
+      "native C500 evaluation completed",
+      "proposal settled after evaluation"
+    ]
+  },
+  "gpu": {
+    "run_id": "run-45bed394",
+    "status": "completed",
+    "correctness": true,
+    "geometric_mean_speedup": 2.166837879316406,
+    "environment_fingerprint": "85068273314e343a",
+    "artifact_hashes_match": true,
+    "reviewed": false
+  },
+  "model": {
+    "requested": "gpt-6.1",
+    "executor": "Codex CLI",
+    "last_status": "failed",
+    "last_error_category": "model_gateway",
+    "http_status": 503,
+    "substituted": false
+  },
+  "server_health": {
+    "ok": true,
+    "version": "0.1.0"
+  },
+  "package": {
+    "passed": true,
+    "checks": [
+      "ZIP integrity",
+      "no live runtime data in package",
+      "fresh state server startup",
+      "relative runtime path",
+      "real CPU task",
+      "downloadable evaluator source hashes"
+    ],
+    "tokens_checked": 3072
+  },
+  "native_claude_theme": {
+    "passed": true,
+    "claude_version": "2.1.322",
+    "capture": "native PTY, 100x28",
+    "no_prompt_submitted": true,
+    "original_clawd_color": "d77757",
+    "purple_clawd_color": "b79af7",
+    "purple_input_border": "9570d9",
+    "theme": "custom:metax-purple",
+    "captured_at": "2026-11-13T07:45:47.266634+00:00",
+    "launcher": "python claude_purple.py",
+    "launcher_native_startup_verified": true,
+    "standalone_package_install_restore": true
+  },
+  "theme_browser": {
+    "passed": true,
+    "checks": [
+      "offline HTML",
+      "served HTML",
+      "native before/after toggle",
+      "theme JSON download",
+      "workbench entry",
+      "mobile layout",
+      "no document overflow",
+      "no JavaScript errors"
+    ]
+  }
+}

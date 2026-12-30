@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "project": "github.com/opennmt/ctranslate2",
+  "run_id": "ctranslate2-c550-independent-review-r7",
+  "phase": "review",
+  "provider": "opencode",
+  "requested_model": "openai/gpt-6.1-sol",
+  "capture": "cli",
+  "usage_source": "opencode.run.step_finish.part.tokens",
+  "source_sha256": "a20082eb89f3de4b810334b0fa7125a588a1875e40ca7800d36ee4edbeafafb0",
+  "started_at": "2026-12-12T20:49:44.856529+00:00",
+  "recorded_at": "2026-12-12T20:51:39.077649+00:00",
+  "exit_code": 0,
+  "counts_status": "complete",
+  "usage_events": 1,
+  "non_json_lines": 0,
+  "provider_session_id": "ses_d93fb2b41ffe0k1nJH7eT8FYqx",
+  "tokens": {
+    "input_tokens": 296618,
+    "cached_input_tokens": 3968,
+    "cache_creation_input_tokens": 0,
+    "output_tokens": 7277,
+    "total_tokens": 303895
+  },
+  "outcome": "success"
+}

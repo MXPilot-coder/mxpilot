@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": [
+    "desktop navigation",
+    "task creation",
+    "mode constraints",
+    "live logs",
+    "CPU result",
+    "JSON export",
+    "artifact ZIP and evaluator integrity",
+    "RSI hypothesis editor",
+    "search",
+    "mobile navigation",
+    "no horizontal overflow",
+    "no JS errors"
+  ],
+  "browser_errors": []
+}

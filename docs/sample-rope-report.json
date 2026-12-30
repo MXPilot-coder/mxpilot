@@ -1,0 +1,586 @@
+{
+  "run": {
+    "id": "run-d9230c62",
+    "title": "C500 RoPE · split-half 融合适配",
+    "method": "rope",
+    "mode": "gpu_rope",
+    "objective": "",
+    "status": "completed",
+    "stage": "complete",
+    "created_at": "2026-11-16T07:35:08.180579+00:00",
+    "started_at": "2026-11-16T07:35:08.299676+00:00",
+    "finished_at": "2026-11-16T07:35:20.595939+00:00",
+    "result": {
+      "scope": "measured-gpu",
+      "benchmark_type": "rope",
+      "environment": {
+        "python": "3.10.10",
+        "os": "Linux",
+        "packages": {
+          "torch": "2.8.0+metax3.3.0.2",
+          "transformers": "4.57.3",
+          "vllm": null,
+          "sglang": null,
+          "triton": "3.0.0+metax3.3.0.2",
+          "flash_attn": "2.6.3+metax3.3.0.2torch2.8",
+          "flashinfer": "0.2.6+metax3.3.0.2torch2.8",
+          "tilelang": null
+        },
+        "captured_at": "2026-11-16T07:35:10.042322+00:00",
+        "devices": [
+          {
+            "index": 0,
+            "name": "MetaX C500",
+            "memory_gib": 15.25,
+            "capability": [
+              8,
+              0
+            ]
+          }
+        ],
+        "maca": "3.3.0.15",
+        "driver": "3.8.30",
+        "codex_installed": true,
+        "cuda_namespace": "11.6",
+        "fingerprint": "85068273314e343a",
+        "is_metax": true
+      },
+      "correctness": true,
+      "boundary_checks": [
+        {
+          "shape": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "seed": 7,
+          "position_offset": 0,
+          "zero": false,
+          "correctness": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "shape": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "seed": 41,
+          "position_offset": 0,
+          "zero": true,
+          "correctness": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "shape": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "seed": 7,
+          "position_offset": 65536,
+          "zero": false,
+          "correctness": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "shape": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "seed": 41,
+          "position_offset": 65536,
+          "zero": true,
+          "correctness": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "shape": [
+            2,
+            3,
+            3,
+            66
+          ],
+          "seed": 7,
+          "position_offset": 0,
+          "zero": false,
+          "correctness": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "shape": [
+            2,
+            3,
+            3,
+            66
+          ],
+          "seed": 41,
+          "position_offset": 0,
+          "zero": true,
+          "correctness": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "shape": [
+            2,
+            3,
+            3,
+            66
+          ],
+          "seed": 7,
+          "position_offset": 65536,
+          "zero": false,
+          "correctness": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "shape": [
+            2,
+            3,
+            3,
+            66
+          ],
+          "seed": 41,
+          "position_offset": 65536,
+          "zero": true,
+          "correctness": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "shape": [
+            1,
+            17,
+            5,
+            128
+          ],
+          "seed": 7,
+          "position_offset": 0,
+          "zero": false,
+          "correctness": true,
+          "max_abs_error": 0.001953125
+        },
+        {
+          "shape": [
+            1,
+            17,
+            5,
+            128
+          ],
+          "seed": 41,
+          "position_offset": 0,
+          "zero": true,
+          "correctness": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "shape": [
+            1,
+            17,
+            5,
+            128
+          ],
+          "seed": 7,
+          "position_offset": 65536,
+          "zero": false,
+          "correctness": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "shape": [
+            1,
+            17,
+            5,
+            128
+          ],
+          "seed": 41,
+          "position_offset": 65536,
+          "zero": true,
+          "correctness": true,
+          "max_abs_error": 0.0
+        }
+      ],
+      "cases": [
+        {
+          "case_id": "rope-1x32x8x64",
+          "shape": [
+            1,
+            32,
+            8,
+            64
+          ],
+          "dtype": "float16",
+          "correctness": true,
+          "seed": 42,
+          "atol": 0.003,
+          "rtol": 0.003,
+          "max_abs_error": 6.103515625e-05,
+          "baseline_median_ms": 0.165826,
+          "candidate_median_ms": 0.0941925,
+          "speedup": 1.760501101467739,
+          "warmup": 10,
+          "iterations": 30,
+          "baseline_ms": [
+            0.252835,
+            0.193415,
+            0.187477,
+            0.301775,
+            0.38449,
+            0.215071,
+            0.17214,
+            0.162014,
+            0.166919,
+            0.160661,
+            0.167652,
+            0.159666,
+            0.164837,
+            0.157529,
+            0.16712,
+            0.155901,
+            0.179579,
+            0.16328,
+            0.153374,
+            0.157828,
+            0.166815,
+            0.157425,
+            0.169013,
+            0.156979,
+            0.163456,
+            0.156496,
+            0.168363,
+            0.155838,
+            0.167801,
+            0.1562
+          ],
+          "candidate_ms": [
+            0.125728,
+            0.091128,
+            0.10403,
+            0.093154,
+            0.171199,
+            0.1032,
+            0.102148,
+            0.086766,
+            0.097929,
+            0.097322,
+            0.097812,
+            0.080666,
+            0.098763,
+            0.084953,
+            0.093104,
+            0.081053,
+            0.099022,
+            0.079944,
+            0.097227,
+            0.079414,
+            0.095317,
+            0.079191,
+            0.093775,
+            0.078018,
+            0.095627,
+            0.079103,
+            0.09461,
+            0.079376,
+            0.098443,
+            0.080123
+          ]
+        },
+        {
+          "case_id": "rope-1x128x16x128",
+          "shape": [
+            1,
+            128,
+            16,
+            128
+          ],
+          "dtype": "float16",
+          "correctness": true,
+          "seed": 42,
+          "atol": 0.003,
+          "rtol": 0.003,
+          "max_abs_error": 0.0009765625,
+          "baseline_median_ms": 0.1766375,
+          "candidate_median_ms": 0.08878749999999999,
+          "speedup": 1.989441081233282,
+          "warmup": 10,
+          "iterations": 30,
+          "baseline_ms": [
+            0.26277,
+            0.181141,
+            0.18514,
+            0.18132,
+            0.186953,
+            0.182435,
+            0.193621,
+            0.176511,
+            0.193081,
+            0.163088,
+            0.171142,
+            0.169152,
+            0.175328,
+            0.166951,
+            0.173602,
+            0.187727,
+            0.188445,
+            0.165404,
+            0.178207,
+            0.220128,
+            0.173563,
+            0.161422,
+            0.173909,
+            0.167899,
+            0.17516,
+            0.239022,
+            0.186447,
+            0.162342,
+            0.176764,
+            0.167757
+          ],
+          "candidate_ms": [
+            0.104835,
+            0.087222,
+            0.099372,
+            0.082734,
+            0.102283,
+            0.082556,
+            0.095261,
+            0.082782,
+            0.098878,
+            0.082949,
+            0.091194,
+            0.075714,
+            0.092955,
+            0.075199,
+            0.093065,
+            0.085306,
+            0.09644,
+            0.082616,
+            0.09115,
+            0.075871,
+            0.093633,
+            0.077824,
+            0.091769,
+            0.07675,
+            0.090353,
+            0.077656,
+            0.094688,
+            0.07914,
+            0.091359,
+            0.076142
+          ]
+        },
+        {
+          "case_id": "rope-1x256x16x128",
+          "shape": [
+            1,
+            256,
+            16,
+            128
+          ],
+          "dtype": "float16",
+          "correctness": true,
+          "seed": 42,
+          "atol": 0.003,
+          "rtol": 0.003,
+          "max_abs_error": 0.0009765625,
+          "baseline_median_ms": 0.18400450000000002,
+          "candidate_median_ms": 0.088804,
+          "speedup": 2.072029413089501,
+          "warmup": 10,
+          "iterations": 30,
+          "baseline_ms": [
+            0.276811,
+            0.18683,
+            0.195635,
+            0.188142,
+            0.19794,
+            0.190377,
+            0.192038,
+            0.186319,
+            0.19039,
+            0.185196,
+            0.196515,
+            0.189796,
+            0.169853,
+            0.187059,
+            0.197024,
+            0.175283,
+            0.182544,
+            0.176497,
+            0.182813,
+            0.174555,
+            0.1798,
+            0.174666,
+            0.179523,
+            0.170143,
+            0.185476,
+            0.172639,
+            0.182038,
+            0.173446,
+            0.179603,
+            0.17331
+          ],
+          "candidate_ms": [
+            0.107124,
+            0.087047,
+            0.100144,
+            0.086293,
+            0.09884,
+            0.084673,
+            0.098049,
+            0.085552,
+            0.103868,
+            0.085786,
+            0.097702,
+            0.085219,
+            0.093569,
+            0.080916,
+            0.090561,
+            0.076667,
+            0.091453,
+            0.07673,
+            0.091815,
+            0.079353,
+            0.091523,
+            0.076641,
+            0.0941,
+            0.076699,
+            0.090817,
+            0.081071,
+            0.091513,
+            0.075251,
+            0.09131,
+            0.078535
+          ]
+        }
+      ],
+      "baseline": "PyTorch split-half RoPE FP32 expression with FP16 cast",
+      "candidate": "MetaX Triton fused split-half RoPE",
+      "port": {
+        "adapter": "rope-v1",
+        "config": {
+          "block": 256,
+          "num_warps": 4
+        },
+        "source_sha256": "80b0b0aac300e5ae14ba1fca87781fe825f4e0e9e54c05f7d612a093b0fb6413",
+        "contract": "contiguous [B,S,H,D] FP16 Q, even D; FP32 precomputed cos/sin [B,S,D/2]; full split-half rotation; no in-place; sin/cos generation excluded on both sides"
+      },
+      "speedup": 1.9360701968210927,
+      "reviewed": false,
+      "evidence_status": "recorded",
+      "timing": "synchronized host wall time; allocations included; precomputed cos/sin; 30 alternating A/B samples",
+      "conclusion": "RoPE 算子本机编译、正确性和计时通过；结果仅相对本轮 PyTorch 表达式，不代表已接入模型或优于框架最优融合实现。"
+    },
+    "error": null,
+    "model": null,
+    "parent_id": null,
+    "scope": "measured-gpu",
+    "budget_seconds": 240,
+    "reviewed": false,
+    "repair_context": "",
+    "rope_config": {
+      "block": 256,
+      "num_warps": 4
+    }
+  },
+  "events": [
+    {
+      "at": "2026-11-16T07:35:08.297654+00:00",
+      "stage": "queued",
+      "message": "任务已进入单槽队列；同一设备串行执行",
+      "level": "info",
+      "seq": 184
+    },
+    {
+      "at": "2026-11-16T07:35:08.303091+00:00",
+      "stage": "environment",
+      "message": "冻结任务契约并记录评测器哈希",
+      "level": "info",
+      "seq": 185
+    },
+    {
+      "at": "2026-11-16T07:35:14.801017+00:00",
+      "stage": "correctness",
+      "message": "RoPE 12 组边界回归通过：多 batch、非整块尺寸、零值与大 position",
+      "level": "info",
+      "seq": 186
+    },
+    {
+      "at": "2026-11-16T07:35:14.823211+00:00",
+      "stage": "timing",
+      "message": "RoPE (1, 32, 8, 64) · 1.761× relative to FP32 PyTorch expression",
+      "level": "info",
+      "seq": 187
+    },
+    {
+      "at": "2026-11-16T07:35:14.844691+00:00",
+      "stage": "timing",
+      "message": "RoPE (1, 128, 16, 128) · 1.989× relative to FP32 PyTorch expression",
+      "level": "info",
+      "seq": 188
+    },
+    {
+      "at": "2026-11-16T07:35:14.866078+00:00",
+      "stage": "timing",
+      "message": "RoPE (1, 256, 16, 128) · 2.072× relative to FP32 PyTorch expression",
+      "level": "info",
+      "seq": 189
+    },
+    {
+      "at": "2026-11-16T07:35:14.868721+00:00",
+      "stage": "complete",
+      "message": "实验完成，原始证据已落盘",
+      "level": "info",
+      "seq": 190
+    },
+    {
+      "at": "2026-11-16T07:35:20.598641+00:00",
+      "stage": "complete",
+      "message": "原始证据已保存；不会自动升级为 verified",
+      "level": "info",
+      "seq": 191
+    }
+  ],
+  "evaluator_integrity": {
+    "before": {
+      "harness/catalog.py": "37d4a3a69a2455189d4e41221583b3b6f3080ca99b6ebed9937b03bb02d75754",
+      "harness/store.py": "7cc454c4f2f1a714b30a9bacf35246bee9f4ae534040fe19461b23a74bac59e9",
+      "harness/rope.py": "80b0b0aac300e5ae14ba1fca87781fe825f4e0e9e54c05f7d612a093b0fb6413",
+      "harness/kernel_template.py": "e5d97b843231b0ac30bf9c4b1fa9ba7b9b915b03aea98ac0602ae9fbc0d24bf4",
+      "harness/evaluate.py": "10b9ad360a2e07d131534d2006c3b4174552c2425adcf3eb7b193f482283a2a6",
+      "harness/triton_rmsnorm.py": "c2eb0cf473dc50708c63d5614f2aae4acd62cf9a8dbc73d752aa6bb14d7d7136",
+      "harness/llm_benchmark.py": "a2f63c4131fd52b60517386d7556a1fb55d0e85b468ded81f0b1b092180e300f",
+      "harness/research_http.py": "7dccdec8a40279f54446dd8db865a97dfe6776c39f5bf43b36e16de7037da92b",
+      "harness/laboratory.py": "3e2e1a63d7c28e9c73f5618d04e619c255f047145666218c7a65ad6f2b179e46",
+      "harness/patches.py": "859f49b7696eba04d732db7f1a8141c17b0d2e437fd5d5251e7c5f55b0aa0cee",
+      "harness/assets.py": "5afc33313d0b5ccea4cc220d207cc90a6419a8c3dacdd1cd110f94f001745d9c",
+      "harness/runner.py": "50f23a74ddb61d699640adf469e48291bc75f83a4598232e1ceed5542aac26f1",
+      "harness/discovery.py": "e9c8290a9ce14e769fcaf78262b6c0dad69459c246f6373b1abb18fcec265551",
+      "harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "harness/knowledge.py": "b1ce44e74b439044c1a6d564bb1ca873172ce3d4e7d1ec0d1448d6fa8fc1f6dd"
+    },
+    "after": {
+      "harness/catalog.py": "37d4a3a69a2455189d4e41221583b3b6f3080ca99b6ebed9937b03bb02d75754",
+      "harness/store.py": "7cc454c4f2f1a714b30a9bacf35246bee9f4ae534040fe19461b23a74bac59e9",
+      "harness/rope.py": "80b0b0aac300e5ae14ba1fca87781fe825f4e0e9e54c05f7d612a093b0fb6413",
+      "harness/kernel_template.py": "e5d97b843231b0ac30bf9c4b1fa9ba7b9b915b03aea98ac0602ae9fbc0d24bf4",
+      "harness/evaluate.py": "10b9ad360a2e07d131534d2006c3b4174552c2425adcf3eb7b193f482283a2a6",
+      "harness/triton_rmsnorm.py": "c2eb0cf473dc50708c63d5614f2aae4acd62cf9a8dbc73d752aa6bb14d7d7136",
+      "harness/llm_benchmark.py": "a2f63c4131fd52b60517386d7556a1fb55d0e85b468ded81f0b1b092180e300f",
+      "harness/research_http.py": "7dccdec8a40279f54446dd8db865a97dfe6776c39f5bf43b36e16de7037da92b",
+      "harness/laboratory.py": "3e2e1a63d7c28e9c73f5618d04e619c255f047145666218c7a65ad6f2b179e46",
+      "harness/patches.py": "859f49b7696eba04d732db7f1a8141c17b0d2e437fd5d5251e7c5f55b0aa0cee",
+      "harness/assets.py": "5afc33313d0b5ccea4cc220d207cc90a6419a8c3dacdd1cd110f94f001745d9c",
+      "harness/runner.py": "50f23a74ddb61d699640adf469e48291bc75f83a4598232e1ceed5542aac26f1",
+      "harness/discovery.py": "e9c8290a9ce14e769fcaf78262b6c0dad69459c246f6373b1abb18fcec265551",
+      "harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "harness/knowledge.py": "b1ce44e74b439044c1a6d564bb1ca873172ce3d4e7d1ec0d1448d6fa8fc1f6dd"
+    },
+    "unchanged": true
+  },
+  "proposals": []
+}

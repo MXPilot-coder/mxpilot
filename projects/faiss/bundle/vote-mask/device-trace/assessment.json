@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "plan": {
+    "project_id": "github.com/facebookresearch/faiss",
+    "upstream_url": "https://github.com/facebookresearch/faiss",
+    "upstream_commit": "e09c72d189af70cdad6015cdd84178c80c2ca77c",
+    "license": "MIT",
+    "category": "migration",
+    "user_workload": "Single-card dense vector retrieval with native Flat and IVFFlat, batch and tail queries, and exact CPU comparison.",
+    "maca_gap": "Unmodified CUDA source hits PTX and Thrust build failures. Device runtime has a 64-lane wave. The original CUDA vote mask caused false exact-ranking results using logical groups of 32.",
+    "delta": "Conditional MACA build and device path changes, including portable bitfields, Thrust stream policy, logical lane layout, and separate vote masks for both halves of the wave.",
+    "value": {
+      "user_workload": {"score": 3, "evidence": "Two real retrieval datasets and an additional independently selected public dataset fixture."},
+      "maca_gap": {"score": 3, "evidence": "Preserved SDK build failure, Optdigits failure and reproducer of half-wave vote leakage."},
+      "deliverable": {"score": 3, "evidence": "Portable builds, two candidate patches, native C500 kernels and separately runnable verification fixtures."},
+      "reuse": {"score": 3, "evidence": "Same backend exercised on public datasets of different widths and sizes."},
+      "maintainability": {"score": 2, "evidence": "Changes are enabled explicitly for MACA and bound to a verifiable upstream and SDK."}
+    },
+    "environment": "MetaX C500 single card, MACA 3.3.0.15, xcore1000 cu-bridge, FP32 L2, cuVS disabled, libfaiss and profiler receipts bound to a fixed source archive and patches.",
+    "fixture": {"path": "test-suite.json", "sha256": "3991807ca0e5cb6058fd1d4a37d231bb5bff541028d937d396cfc2614506dbbe"},
+    "command": "Run the fixed upstream patch build with vote-mask/run-faiss.sh. Run device-trace/run.sh and device-trace/run-pendigits.sh against its verified binary and manifests. See test-suite.json and its referenced runner inputs.",
+    "performance_claim": false,
+    "baselines": {
+      "B1": "Unmodified NVIDIA CUDA baseline pending compatible hardware. No CUDA performance comparison claimed.",
+      "B2": "Compare initial unmodified MACA configuration, first cu-bridge build failure and the reproducible vote-mask-off ranking failure. Apply noninterleaved IVF as a separately traced same-device control in the reviewer fixture.",
+      "B3": "CPU IndexFlatL2 and direct fixed-integer L2 oracle. Ties accept alternate IDs at identical rank distance.",
+      "B4": "Equivalent vendor-native FAISS backend or a replacement index was not measured in this correctness trial."
+    },
+    "cases": [
+      {"id": "gpu-flat-and-ivf", "kind": "core", "required": true, "criterion": "Rankings pass and completed device events include l2SelectMinK, ivfInterleavedScan and ivfInterleavedScan2."},
+      {"id": "optdigits-regression", "kind": "workload", "required": true, "criterion": "All 17,970 exact positions agree on both paths, and four-list tie-aware recall meets 0.90 as frozen."},
+      {"id": "pendigits-holdout", "kind": "workload", "required": true, "criterion": "Every frozen Flat and interleaved GPU case passes integer rank, finite direct L2 with 0.001 tolerance, legal unique IDs, ordering and device dispatch."},
+      {"id": "ivf-feature-off", "kind": "negative", "required": true, "criterion": "The noninterleaved path keeps correctness and uses its corresponding GPU scan with the same CPU-trained centroids and index assignments."},
+      {"id": "reject-cpu-only", "kind": "negative", "required": true, "criterion": "The CPU reference passes integer correctness but fails the native GPU trace requirement."},
+      {"id": "reject-corrupted-id", "kind": "negative", "required": true, "criterion": "The Optdigits workload rejects exactly one deliberately corrupted IVF result."}
+    ]
+  },
+  "result": {
+    "plan_sha256": "179990a88d663ec654f0330eeeb655ca1fa95fd5c56f44f67923d0fa3fbf590a",
+    "execution": "direct_ssh",
+    "identity": "faiss-c500-20261203-pendigits-01",
+    "value": {
+      "user_workload": {"score": 3, "evidence": "Two prior public retrieval workloads and the reviewed Pendigits holdout returned by the actual C500 run."},
+      "maca_gap": {"score": 3, "evidence": "Preserved PTX/Thrust failure, failed native ranking and direct 64-lane vote test."},
+      "deliverable": {"score": 3, "evidence": "Compiled scoped GPU patch, profiler trace, raw query outputs and frozen integer oracle."},
+      "reuse": {"score": 3, "evidence": "Same library covers both IVF layouts, three retrieval corpora and k=1,32,33 on Pendigits."},
+      "maintainability": {"score": 2, "evidence": "Conditional backend code and fixed upstream. Evaluation still depends on the SDK and its supplied profiler."}
+    },
+    "raw": {"path": "holdout-run-01/matrix.csv", "sha256": "9853857c63eec8914c50b6435a9a8c0df33c65dca9891f5b7f2be772928875fd"},
+    "cases": [
+      {"id": "gpu-flat-and-ivf", "status": "passed", "record": "run-03/device.json and raw trace."},
+      {"id": "optdigits-regression", "status": "passed", "record": "../vote-mask/native-run-01/optdigits.log and status.json."},
+      {"id": "pendigits-holdout", "status": "passed", "record": "holdout-run-01/matrix.csv, per-case results.csv, result.json and traces."},
+      {"id": "ivf-feature-off", "status": "passed", "record": "holdout-run-01/noninterleaved-k*/result.json and traces."},
+      {"id": "reject-cpu-only", "status": "passed", "record": "run-03/cpu-only.json and holdout-run-01/cpu-k32-b256/result.json."},
+      {"id": "reject-corrupted-id", "status": "passed", "record": "../vote-mask/native-run-01/optdigits-negative.log."}
+    ],
+    "baselines": {
+      "B1": {"status": "not_run", "reason": "No equivalent NVIDIA CUDA device run during the functional trial."},
+      "B2": {"status": "measured", "evidence": {"path": "holdout-run-01/noninterleaved-k33-b256/result.json", "sha256": "2b76a0c04d5dc2b59df74d9dbe09a3ae30f33ca4a91e2764b74633378b5f5089"}},
+      "B3": {"status": "measured", "evidence": {"path": "holdout-fixture.json", "sha256": "d4f8f5e689363d85ea01dbe72f6957147c01484acb16e68e432e48730a0701ec"}},
+      "B4": {"status": "not_run", "reason": "No replacement index evaluated on this same workload."}
+    },
+    "independent_receipt": {"path": "holdout-run-01/status.json", "sha256": "4b88555bfacb3336bf831bc4494cadf548d19b37b092953b1902f76cb6a5c752"},
+    "delivery": null,
+    "comparison": null
+  }
+}

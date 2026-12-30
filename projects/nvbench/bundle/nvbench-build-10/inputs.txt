@@ -1,0 +1,10 @@
+nvbench.tar.gz: OK
+rapids.tar.gz: OK
+fmt.tar.gz: OK
+json-include.zip: OK
+CPM_0.42.0.cmake: OK
+b798eff96836e80f0bf58b0280fab552a74127ca0c66f078457812b5b2083156  maca-filesystem.patch
+4c27ed7519e2e214c5954cc2818d1e8c813106346c1efb4987d76ede35a91790  maca-clock.patch
+f85b7233374d2057be27b331161f2a8b22234ae0797a1a6f297bd44d7ac05d22  plan.json
+cfe59447708e4db7d4be90bc89ec011ebf898075f57bf5172db3e64ca5a5b0d3  consumer.CMakeLists.txt
+6df33c4c899307a304bdbc3c361a50dc9823d19732f71e1c148441eda17f2c73  run-maca-build.sh.txt

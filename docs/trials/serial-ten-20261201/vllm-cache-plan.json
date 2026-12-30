@@ -1,0 +1,29 @@
+{
+  "id": "c500-long-prefix",
+  "upstream_vllm": "4fd9d6a85c00ac0186aa9abbeff73fc2ac6c721e",
+  "lmcache": "0.3.9+maca3.3.0.204",
+  "model": "Qwen/Qwen3-0.6B",
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "device": "MetaX C500",
+  "maca": "3.3.0.15",
+  "prompt_lengths": [
+    1025,
+    1537
+  ],
+  "concurrency": [
+    1,
+    4
+  ],
+  "inputs_per_cell": 4,
+  "new_tokens": 16,
+  "ttft_limit_ms": 1000,
+  "tpot_limit_ms": 100,
+  "request_timeout_s": 20,
+  "criteria": {
+    "correctness": "All planned HTTP requests complete and exact output token IDs match cache-off for each key.",
+    "hit": "Cache-on repeats report positive vLLM cache import counts and increased successful TCP GET logs. Cold and feature-off logs are retained.",
+    "fallback": "After stopping only the test cache subprocess, one previously measured input returns the cache-off token sequence before the timeout.",
+    "performance": "Report descriptive per-cell medians, errors and SLO goodput. No production SLO or speed target is claimed."
+  },
+  "scope": "longer synthetic same-C500 cache comparison"
+}

@@ -1,0 +1,86 @@
+{
+  "id": "patched",
+  "variant": "candidate",
+  "seed": 231219,
+  "rc": 0,
+  "comparisons": [
+    {
+      "count": 21351,
+      "max_abs": 8.15125484443513e-07,
+      "over": 0,
+      "reference": "746783c22d8f0e231ed9850e576ff299ea13f1b9ef4a98e26eeba44f07a658c3",
+      "actual": "bb8701b5efd75cf3e90917f210eb4b76e62411c0ea51e673913484a8dbd298e7",
+      "device": "cuda:0",
+      "negative": [
+        true,
+        true,
+        true
+      ],
+      "seed": 1903,
+      "shape": [
+        21351
+      ]
+    },
+    {
+      "count": 21351,
+      "max_abs": 6.574855970775673e-07,
+      "over": 0,
+      "reference": "fc19e916e0f7f6b84c34a79f1d9f0385122c524dbfda450dcf7e926ed7fa55c2",
+      "actual": "626b8b22272f51c7f79cb738cbf0d685864accb71cd3c76145e20745adba818f",
+      "device": "cuda:0",
+      "negative": [
+        true,
+        true,
+        true
+      ],
+      "seed": 7107,
+      "shape": [
+        21351
+      ]
+    },
+    {
+      "count": 21351,
+      "max_abs": 8.756504721318947e-07,
+      "over": 0,
+      "reference": "e6937e9a4fbcd2c504d749a039a56521ba1d375aa0f973e454a2bea312ce7c1f",
+      "actual": "1871c5461622e2cd34c4cdfdd8352b594d6ade13b6dc6ad6e82e1d2bf06ecbe0",
+      "device": "cuda:0",
+      "negative": [
+        true,
+        true,
+        true
+      ],
+      "seed": 231219,
+      "shape": [
+        21351
+      ]
+    },
+    {
+      "count": 21351,
+      "max_abs": 9.930405022728905e-07,
+      "over": 0,
+      "reference": "f62a629d1a52ee324c2859b2cdd4504d316a83d950a7e598bf52cf00a2aa79bf",
+      "actual": "60b5370965cf40d366b93c532e818c7d0ba3eaeac211cad3c85d27ef12af4ea0",
+      "device": "cuda:0",
+      "negative": [
+        true,
+        true,
+        true
+      ],
+      "seed": 231290,
+      "shape": [
+        21351
+      ]
+    }
+  ],
+  "original_log_sha256": "cdbf2c9fa50e5fee63f6b48f2d34a2e606e9bebc5f3f86700709a9330c06250e",
+  "original_receipt_sha256": "4fcb23e4e85e094784bb303a8636187a4d3f07e85c3764bd890286ac9ccac054",
+  "seeds": [
+    1903,
+    7107,
+    231219,
+    231290
+  ],
+  "start": "2026-12-22T05:41:37+00:00",
+  "end": "2026-12-22T05:42:00+00:00"
+}

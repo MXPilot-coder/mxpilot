@@ -1,0 +1,24 @@
+going to execute cmake from cmake_mock
+-- The CXX compiler identification is GNU 13.3.0
+-- The CUDA compiler identification is NVIDIA 11.6.55
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /data/mxpilot/migration-goal-50/selection-wave/ggnn-run-01/toolchain/cu-bridge/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /data/mxpilot/migration-goal-50/selection-wave/ggnn-run-01/toolchain/cu-bridge/CUDA_DIR/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+CMake Error at /data/mxpilot/vllm-metax-0120-repro/venv/lib/python3.10/site-packages/cmake/data/share/cmake-3.31/Modules/FindPackageHandleStandardArgs.cmake:233 (message):
+  Could NOT find CUDAToolkit: Found unsuitable version "11.6.55", but
+  required is at least "12" (found
+  /data/mxpilot/migration-goal-50/selection-wave/ggnn-run-01/toolchain/cu-bridge/CUDA_DIR/targets/x86_64-linux/include)
+Call Stack (most recent call first):
+  /data/mxpilot/vllm-metax-0120-repro/venv/lib/python3.10/site-packages/cmake/data/share/cmake-3.31/Modules/FindPackageHandleStandardArgs.cmake:601 (_FPHSA_FAILURE_MESSAGE)
+  /data/mxpilot/vllm-metax-0120-repro/venv/lib/python3.10/site-packages/cmake/data/share/cmake-3.31/Modules/FindCUDAToolkit.cmake:1070 (find_package_handle_standard_args)
+  CMakeLists.txt:13 (find_package)
+
+
+-- Configuring incomplete, errors occurred!

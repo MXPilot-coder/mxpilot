@@ -1,0 +1,62 @@
+{
+  "id": "independent-1",
+  "variant": "candidate",
+  "seed": 2826073,
+  "rc": 0,
+  "comparisons": [
+    {
+      "count": 1032192,
+      "max_abs": 5.784632610417173e-07,
+      "over": 0,
+      "actual": "70e7c7d0b0d9211c698ced01910cd5b64205c57a25edd4becf2a7eab98b1bb4d",
+      "reference": "27d338e93ab94e14c08cd57f9eec58558a9e089a230242d87de7a8d55d3b7a90",
+      "field": "clip",
+      "exact": false,
+      "shape": [
+        1,
+        3,
+        3,
+        256,
+        448
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0"
+    },
+    {
+      "count": 995328,
+      "max_abs": 6.125783874044721e-07,
+      "over": 0,
+      "actual": "5441e7492a4cc99619d7e63b20fee15ba75d16b2685440ce23f47fd2540ada19",
+      "reference": "ee969e674513b99ad335c3c9aaf49be3017e7f0d86a93fadc226c0f4ddf34c0d",
+      "field": "clip",
+      "exact": false,
+      "shape": [
+        1,
+        4,
+        3,
+        256,
+        324
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0"
+    }
+  ],
+  "original_log_sha256": "3a9b2285ed08a49225fb1dae466beec28734c332474554db01942d984c6ccab1",
+  "original_receipt_sha256": "a0bedf6da5d92281b05eb1da89060e8a03555b164370ab80df9156fcd53ae90a",
+  "rejections": [
+    "inner failure",
+    "interpolation only",
+    "cpu-substitution",
+    "damaged-shape",
+    "one-bad-value",
+    "nan",
+    "interpolation only",
+    "cpu-substitution",
+    "damaged-shape",
+    "one-bad-value",
+    "nan",
+    "gradient path unchanged"
+  ],
+  "start": "MetaX C550",
+  "failure": ""
+}

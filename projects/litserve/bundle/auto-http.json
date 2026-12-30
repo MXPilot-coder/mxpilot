@@ -1,0 +1,251 @@
+{
+  "replies": [
+    [
+      200,
+      {
+        "token_id": 576,
+        "logit_ids": [
+          576,
+          279,
+          1096,
+          1084,
+          4710
+        ],
+        "logits": [
+          16.33740997314453,
+          15.805267333984375,
+          14.179433822631836,
+          14.161865234375,
+          13.78590202331543
+        ],
+        "input_tokens": 15,
+        "batch_size": 4,
+        "batch_width": 436,
+        "worker_pid": 897567,
+        "tensor_device": "cuda:0",
+        "model_device": "cuda:0",
+        "gpu_memory_bytes": 2454307328
+      }
+    ],
+    [
+      200,
+      {
+        "token_id": 2073,
+        "logit_ids": [
+          2073,
+          2130,
+          44636,
+          10904,
+          47874
+        ],
+        "logits": [
+          13.849525451660156,
+          13.661195755004883,
+          13.531389236450195,
+          13.25219440460205,
+          13.214999198913574
+        ],
+        "input_tokens": 18,
+        "batch_size": 4,
+        "batch_width": 18,
+        "worker_pid": 897567,
+        "tensor_device": "cuda:0",
+        "model_device": "cuda:0",
+        "gpu_memory_bytes": 2454267392
+      }
+    ],
+    [
+      200,
+      {
+        "token_id": 1304,
+        "logit_ids": [
+          1304,
+          9186,
+          12277,
+          220,
+          508
+        ],
+        "logits": [
+          16.35898208618164,
+          15.642977714538574,
+          15.261368751525879,
+          14.872928619384766,
+          14.715261459350586
+        ],
+        "input_tokens": 15,
+        "batch_size": 4,
+        "batch_width": 436,
+        "worker_pid": 897567,
+        "tensor_device": "cuda:0",
+        "model_device": "cuda:0",
+        "gpu_memory_bytes": 2454307328
+      }
+    ],
+    [
+      200,
+      {
+        "token_id": 220,
+        "logit_ids": [
+          220,
+          4710,
+          698,
+          1837,
+          785
+        ],
+        "logits": [
+          12.11913013458252,
+          12.110172271728516,
+          12.100615501403809,
+          12.094895362854004,
+          11.59068489074707
+        ],
+        "input_tokens": 15,
+        "batch_size": 4,
+        "batch_width": 18,
+        "worker_pid": 897567,
+        "tensor_device": "cuda:0",
+        "model_device": "cuda:0",
+        "gpu_memory_bytes": 2454267392
+      }
+    ],
+    [
+      200,
+      {
+        "token_id": 12095,
+        "logit_ids": [
+          12095,
+          7407,
+          279,
+          1112,
+          30743
+        ],
+        "logits": [
+          17.49885368347168,
+          14.337196350097656,
+          14.169288635253906,
+          13.766039848327637,
+          13.634657859802246
+        ],
+        "input_tokens": 5,
+        "batch_size": 4,
+        "batch_width": 18,
+        "worker_pid": 897567,
+        "tensor_device": "cuda:0",
+        "model_device": "cuda:0",
+        "gpu_memory_bytes": 2454267392
+      }
+    ],
+    [
+      200,
+      {
+        "token_id": 220,
+        "logit_ids": [
+          220,
+          2503,
+          60353,
+          12236,
+          22473
+        ],
+        "logits": [
+          23.22705841064453,
+          19.201780319213867,
+          19.060550689697266,
+          17.559587478637695,
+          17.173583984375
+        ],
+        "input_tokens": 16,
+        "batch_size": 4,
+        "batch_width": 18,
+        "worker_pid": 897567,
+        "tensor_device": "cuda:0",
+        "model_device": "cuda:0",
+        "gpu_memory_bytes": 2454267392
+      }
+    ],
+    [
+      200,
+      {
+        "token_id": 11049,
+        "logit_ids": [
+          11049,
+          4995,
+          38637,
+          606,
+          27351
+        ],
+        "logits": [
+          19.424631118774414,
+          19.309106826782227,
+          18.839632034301758,
+          18.205249786376953,
+          17.6390323638916
+        ],
+        "input_tokens": 12,
+        "batch_size": 4,
+        "batch_width": 436,
+        "worker_pid": 897567,
+        "tensor_device": "cuda:0",
+        "model_device": "cuda:0",
+        "gpu_memory_bytes": 2454307328
+      }
+    ],
+    [
+      200,
+      {
+        "token_id": 220,
+        "logit_ids": [
+          220,
+          508,
+          2422,
+          320,
+          1304
+        ],
+        "logits": [
+          17.25542449951172,
+          16.658809661865234,
+          16.565916061401367,
+          16.081401824951172,
+          15.927397727966309
+        ],
+        "input_tokens": 436,
+        "batch_size": 4,
+        "batch_width": 436,
+        "worker_pid": 897567,
+        "tensor_device": "cuda:0",
+        "model_device": "cuda:0",
+        "gpu_memory_bytes": 2454307328
+      }
+    ]
+  ],
+  "rejected": [
+    422,
+    422
+  ],
+  "recovery": [
+    200,
+    {
+      "token_id": 576,
+      "logit_ids": [
+        576,
+        279,
+        1096,
+        1084,
+        4710
+      ],
+      "logits": [
+        16.3374080657959,
+        15.805266380310059,
+        14.179429054260254,
+        14.161871910095215,
+        13.785900115966797
+      ],
+      "input_tokens": 15,
+      "batch_size": 1,
+      "batch_width": 15,
+      "worker_pid": 897567,
+      "tensor_device": "cuda:0",
+      "model_device": "cuda:0",
+      "gpu_memory_bytes": 2452442624
+    }
+  ]
+}

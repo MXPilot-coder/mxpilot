@@ -1,0 +1,4 @@
+ERROR 12-02 07:56:54 [registry.py:76] out of resource: shared memory, Required: 98304, Hardware limit: 65536. Reducing block sizes or `num_stages` may help.
+ERROR 12-02 07:56:54 [registry.py:76] triton.runtime.errors.OutOfResources: out of resource: shared memory, Required: 98304, Hardware limit: 65536. Reducing block sizes or `num_stages` may help.
+ERROR 12-02 07:56:54 [model_rpc.py:97] out of resource: shared memory, Required: 98304, Hardware limit: 65536. Reducing block sizes or `num_stages` may help.
+ERROR 12-02 07:56:54 [model_rpc.py:97] triton.runtime.errors.OutOfResources: out of resource: shared memory, Required: 98304, Hardware limit: 65536. Reducing block sizes or `num_stages` may help.

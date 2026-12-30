@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "project": "squeezellm",
+  "source": {
+    "repository_url": "https://github.com/SqueezeAILab/SqueezeLLM",
+    "commit": "a5fd71f353bf569feb7b55737c1c1493e78e8f31",
+    "license": "MIT"
+  },
+  "archive_sha256": "233cead13e5f88ea038febf328b83830a41a6bd148103480dc477ef5ae26e3e7",
+  "after": {
+    "stock": {
+      "squeezellm/quant.py": "0633ea78a13f49eaa2a583b19ffc6a233fd70b90fdffbfb9803d550615071aae"
+    },
+    "candidate": {
+      "squeezellm/quant.py": "cdc751132b8e071cb9681ae4b9d84ae35ace83b34ccfcbfd846fdaaa8551415f"
+    }
+  },
+  "frames": {},
+  "evaluator": "evaluate.py",
+  "result": "results.json",
+  "command": "python3 -IB evaluate.py --run --archive upstream.tar.gz",
+  "entry": "verify.py",
+  "marker": "ACCEPTANCE_CHECKS_OK",
+  "fixtures": [
+    {
+      "type": "seeded_python",
+      "path": "tests/case.py",
+      "sha256": "881b2cee514f70d50b9a0e025a919b63b26fc8506fa90e3eea6cc3de36dee738"
+    }
+  ],
+  "cases": [
+    {
+      "id": "stock",
+      "variant": "stock",
+      "driver": "paired",
+      "seed": 231219,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对原版阻塞",
+      "en": "Confirm the original baseline failure",
+      "failure_contains": [
+        "ModuleNotFoundError: No module named 'quant_cuda'"
+      ],
+      "reject": [],
+      "require_over": false
+    },
+    {
+      "id": "patched",
+      "variant": "candidate",
+      "driver": "paired",
+      "seed": 231219,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [],
+      "require_over": false
+    }
+  ]
+}

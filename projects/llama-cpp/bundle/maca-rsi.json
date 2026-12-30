@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "outcome": "accepted",
+  "evaluation_sha256": "7e320d36605e5266ac359a8ead08f847a9b6c907a0ed9984ac23238badd3a67c",
+  "reused_experience_ids": [
+    "01514bf992ba9fe0b486d905e821466289ebf8c021a8019498d19aa32b5f3054:ggml-mcblas-prefill",
+    "nanochat-maca-20261123:chunked-kv-state",
+    "llama-cpp-maca-20261126:observe-ggml-blas-dispatch"
+  ],
+  "evaluated_checks": 4,
+  "lesson_keys": [
+    "ggml-mcblas-prefill",
+    "verified-regression-baseline"
+  ],
+  "origin": "remote_observation_and_acceptance"
+}

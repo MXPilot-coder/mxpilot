@@ -1,0 +1,75 @@
+going to execute cmake from cmake_mock
+-- The CXX compiler identification is GNU 13.3.0
+-- The CUDA compiler identification is NVIDIA 11.6.55
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/toolchain/cu-bridge/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/toolchain/cu-bridge/CUDA_DIR/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Testing CXX17 Support: TRUE
+-- Testing CXX20 Support: TRUE
+-- Testing CUDA17 Support: TRUE
+-- Testing CUDA20 Support: FALSE
+-- Found CUDAToolkit: /data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/toolchain/cu-bridge/CUDA_DIR/targets/x86_64-linux/include (found version "11.6.55")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Creating symlink from /data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/compile_commands.json to /data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/build/compile_commands.json...
+-- Performing Test NVBench_CXX_FLAG__Wall
+-- Performing Test NVBench_CXX_FLAG__Wall - Success
+-- Performing Test NVBench_CUDA_HOST_FLAG__Wall
+-- Performing Test NVBench_CUDA_HOST_FLAG__Wall - Failed
+-- Performing Test NVBench_CXX_FLAG__Wextra
+-- Performing Test NVBench_CXX_FLAG__Wextra - Success
+-- Performing Test NVBench_CUDA_HOST_FLAG__Wextra
+-- Performing Test NVBench_CUDA_HOST_FLAG__Wextra - Failed
+-- Performing Test NVBench_CXX_FLAG__Wconversion
+-- Performing Test NVBench_CXX_FLAG__Wconversion - Success
+-- Performing Test NVBench_CUDA_HOST_FLAG__Wconversion
+-- Performing Test NVBench_CUDA_HOST_FLAG__Wconversion - Failed
+-- Performing Test NVBench_CXX_FLAG__Woverloaded_virtual
+-- Performing Test NVBench_CXX_FLAG__Woverloaded_virtual - Success
+-- Performing Test NVBench_CUDA_HOST_FLAG__Woverloaded_virtual
+-- Performing Test NVBench_CUDA_HOST_FLAG__Woverloaded_virtual - Failed
+-- Performing Test NVBench_CXX_FLAG__Wcast_qual
+-- Performing Test NVBench_CXX_FLAG__Wcast_qual - Success
+-- Performing Test NVBench_CUDA_HOST_FLAG__Wcast_qual
+-- Performing Test NVBench_CUDA_HOST_FLAG__Wcast_qual - Failed
+-- Performing Test NVBench_CXX_FLAG__Wpointer_arith
+-- Performing Test NVBench_CXX_FLAG__Wpointer_arith - Success
+-- Performing Test NVBench_CUDA_HOST_FLAG__Wpointer_arith
+-- Performing Test NVBench_CUDA_HOST_FLAG__Wpointer_arith - Failed
+-- Performing Test NVBench_CXX_FLAG__Wunused_local_typedefs
+-- Performing Test NVBench_CXX_FLAG__Wunused_local_typedefs - Success
+-- Performing Test NVBench_CUDA_HOST_FLAG__Wunused_local_typedefs
+-- Performing Test NVBench_CUDA_HOST_FLAG__Wunused_local_typedefs - Failed
+-- Performing Test NVBench_CXX_FLAG__Wunused_parameter
+-- Performing Test NVBench_CXX_FLAG__Wunused_parameter - Success
+-- Performing Test NVBench_CUDA_HOST_FLAG__Wunused_parameter
+-- Performing Test NVBench_CUDA_HOST_FLAG__Wunused_parameter - Failed
+-- Performing Test NVBench_CXX_FLAG__Wvla
+-- Performing Test NVBench_CXX_FLAG__Wvla - Success
+-- Performing Test NVBench_CUDA_HOST_FLAG__Wvla
+-- Performing Test NVBench_CUDA_HOST_FLAG__Wvla - Failed
+-- Performing Test NVBench_CXX_FLAG__Wgnu
+-- Performing Test NVBench_CXX_FLAG__Wgnu - Failed
+-- Performing Test NVBench_CUDA_HOST_FLAG__Wgnu
+-- Performing Test NVBench_CUDA_HOST_FLAG__Wgnu - Failed
+-- Performing Test NVBench_CXX_FLAG__Wno_gnu_line_marker
+-- Performing Test NVBench_CXX_FLAG__Wno_gnu_line_marker - Success
+-- Performing Test NVBench_CUDA_HOST_FLAG__Wno_gnu_line_marker
+-- Performing Test NVBench_CUDA_HOST_FLAG__Wno_gnu_line_marker - Failed
+-- NVBench MACA CUDA filesystem probe linked
+-- CPM: Adding package fmt@12.2.0 (12.2.0)
+-- {fmt} version: 12.2.0
+-- Build type: Release
+-- CPM: Adding package nlohmann_json@3.12.0 (3.12.0)
+-- NVBench CUDA architectures: 80
+-- Configuring done (5.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/build

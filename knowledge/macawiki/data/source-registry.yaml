@@ -1,0 +1,109 @@
+{
+  "sources": [
+    {
+      "id": "doc-mxmaca-quick-start",
+      "name": "MXMACA 快速上手指南公开预览",
+      "url": "https://developer.metax-tech.com/api/client/document/preview/459/index.html",
+      "access": "public-preview",
+      "license_status": "source-terms",
+      "capture_policy": "metadata-and-original-summary-only"
+    },
+    {
+      "id": "doc-pytorch-operator-reference",
+      "name": "PyTorch stable operator reference",
+      "url": "https://docs.pytorch.org/docs/stable/torch.html",
+      "access": "public",
+      "license_status": "source-terms",
+      "capture_policy": "metadata-and-links-only"
+    },
+    {
+      "id": "repo-mxmaca-performance-tuning-guide",
+      "name": "MXMACA Performance Optimization Guide",
+      "url": "https://gitee.com/metax-maca/mxmaca-performance-tuning-guide",
+      "access": "public",
+      "license_status": "unknown",
+      "capture_policy": "metadata-and-original-summary-only"
+    },
+    {
+      "id": "doc-mxmaca-programming-model",
+      "name": "MXMACA Programming Model",
+      "url": "https://developer.metax-tech.com/doc",
+      "access": "public",
+      "license_status": "source-terms",
+      "capture_policy": "metadata-and-links-only"
+    },
+    {
+      "id": "doc-mxmaca-compiler-mxcc",
+      "name": "MXMACA C/C++ Compiler (mxcc)",
+      "url": "https://developer.metax-tech.com/doc",
+      "access": "public",
+      "license_status": "source-terms",
+      "capture_policy": "metadata-and-links-only"
+    },
+    {
+      "id": "repo-mxmaca-runtime",
+      "name": "MXMACA Runtime",
+      "url": "https://gitee.com/metax-maca",
+      "access": "public",
+      "license_status": "unknown",
+      "capture_policy": "metadata-and-links-only",
+      "note": "Gitee repo public, no explicit license file found (2026-07-23 check)"
+    },
+    {
+      "id": "repo-mcpytorch",
+      "name": "mcPyTorch",
+      "url": "https://gitee.com/metax-maca",
+      "access": "public",
+      "license_status": "unknown",
+      "capture_policy": "metadata-and-links-only",
+      "note": "Gitee repo public, no explicit license file found (2026-07-23 check)"
+    },
+    {
+      "id": "repo-vllm-metax",
+      "name": "vLLM-MetaX",
+      "url": "https://gitee.com/metax-maca",
+      "access": "public",
+      "license_status": "permissive",
+      "capture_policy": "metadata-and-links-only"
+    },
+    {
+      "id": "repo-vllm-metax-env-sh",
+      "name": "vLLM-MetaX env.sh (cu-bridge env config)",
+      "url": "https://gitee.com/metax-maca/vLLM-metax/blob/master/env.sh",
+      "access": "public",
+      "license_status": "permissive",
+      "capture_policy": "metadata-and-original-summary-only",
+      "fixed_ref": "commit 0bf07c51d32f24eb3a2adecf50476260f589db9c (blob 88b76bf4, master, 2026-07-24)",
+      "note": "Full env.sh (~16 lines) preserved due to minimal size; every line is evidence-relevant"
+    },
+    {
+      "id": "repo-flash-attention-v2-6-3",
+      "name": "Upstream FlashAttention v2.6.3",
+      "url": "https://github.com/Dao-AILab/flash-attention/commit/418d677192b483dfc1decfdf9aadca40b402485d",
+      "access": "public",
+      "license_status": "permissive",
+      "capture_policy": "metadata-and-original-summary-only",
+      "fixed_ref": "v2.6.3@418d677192b483dfc1decfdf9aadca40b402485d",
+      "note": "Upstream semantics only; this source does not establish MetaX C500 or MXMACA support"
+    },
+    {
+      "id": "local-c500-maca-sdk-install",
+      "name": "本地 C500 MXMACA SDK 安装实测记录（MACA 3.7.1.5）",
+      "url": "local:///opt/maca-3.7.1",
+      "access": "local-capture",
+      "license_status": "restricted",
+      "capture_policy": "metadata-and-original-summary-only",
+      "fixed_ref": "benchmarks/results/environment-c500-components.json (fingerprint 52bbcb62b59d098b123bb4d3710c90931b15671c5630e0d097af1ad0a74c4200, 2026-09-14)",
+      "note": "Local capture, not a copy of any published document. Version numbers are measured on the machine (headers + tool self-report), never inferred from docs. Reproduce with scripts/capture_environment.py --output <path>. License determined 2026-09-15: the install ships a proprietary End User License Agreement at /opt/maca-3.7.1/EULA-en.txt (Version 1.0, September 13, 2025) and EULA-zh.txt — recorded as 'restricted' on the presence and title of those files only; the EULA text itself is not copied or summarized, and this entry grants no rights."
+    },
+    {
+      "id": "doc-mctilelang-flash-attention-pr-2",
+      "name": "mcTileLang FlashAttention example PR !2",
+      "url": "https://gitee.com/metax-maca/mcTileLang/pulls/2",
+      "access": "public",
+      "license_status": "unknown",
+      "capture_policy": "metadata-and-original-summary-only",
+      "note": "Open and conflicted when retrieved on 2026-07-31; not the source of the MXMACA flash_attn wheel"
+    }
+  ]
+}

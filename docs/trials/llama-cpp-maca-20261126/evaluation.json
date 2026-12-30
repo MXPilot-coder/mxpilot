@@ -1,0 +1,115 @@
+{
+  "passed": true,
+  "patch_sha256": "4d37fd4e71752b3f4110b3ae90057eaabb4b6ec8b631af3a53207b49620a3cc8",
+  "device": "MetaX C500",
+  "visible_vram_bytes": 68719476736,
+  "maca_version": "3.3.0.15",
+  "framework": "llama.cpp-b6000",
+  "model_sha256": "66967fbece6dbe97886593fdbb73589584927e29119ec31f08090732d1861739",
+  "checks": {
+    "http_completion": {
+      "passed": true
+    },
+    "maca_prefill": {
+      "passed": true,
+      "gpu_sgemm_calls": 39,
+      "cpu_sgemm_calls": 0
+    },
+    "cpu_gpu_greedy_parity": {
+      "passed": true,
+      "cpu": {
+        "tokens": [
+          13,
+          10401,
+          365,
+          2354,
+          6496,
+          278,
+          3800,
+          29892,
+          1183,
+          471
+        ],
+        "evaluated_prompt_tokens": 70
+      },
+      "maca": {
+        "tokens": [
+          13,
+          10401,
+          365,
+          2354,
+          6496,
+          278,
+          3800,
+          29892,
+          1183,
+          471
+        ],
+        "evaluated_prompt_tokens": 70
+      },
+      "cpu_extended": {
+        "tokens": [
+          2296,
+          471,
+          577,
+          24173,
+          322,
+          6350,
+          304,
+          1284,
+          902,
+          5637
+        ],
+        "evaluated_prompt_tokens": 82
+      },
+      "maca_extended": {
+        "tokens": [
+          2296,
+          471,
+          577,
+          24173,
+          322,
+          6350,
+          304,
+          1284,
+          902,
+          5637
+        ],
+        "evaluated_prompt_tokens": 82
+      }
+    },
+    "kv_cache_resume": {
+      "passed": true,
+      "cached": {
+        "tokens": [
+          2296,
+          471,
+          577,
+          24173,
+          322,
+          6350,
+          304,
+          1284,
+          902,
+          5637
+        ],
+        "evaluated_prompt_tokens": 12
+      },
+      "cold": {
+        "tokens": [
+          2296,
+          471,
+          577,
+          24173,
+          322,
+          6350,
+          304,
+          1284,
+          902,
+          5637
+        ],
+        "evaluated_prompt_tokens": 82
+      }
+    }
+  }
+}

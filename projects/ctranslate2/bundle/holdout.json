@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "source_commit": "af9cb4e85b0a25f9e8fcf743fca1d3675be4cb3f",
+  "source_vocabulary_sha256": "c8148dcb5cee44e84ea3b53c97d0517dece1b2e0733c39f34e9f5a1d4ef8bee5",
+  "selection_seed_sha256": "d8485ebf8a1c39da74db33062fed7e6dc80b0d89847c1d31267ca91a56befd26",
+  "prompts": [
+    [
+      "ئ"
+    ],
+    [
+      "ف"
+    ],
+    [
+      "ى"
+    ],
+    [
+      "‬"
+    ],
+    [
+      "ّ"
+    ],
+    [
+      "خ"
+    ],
+    [
+      "غ"
+    ],
+    [
+      "."
+    ]
+  ]
+}

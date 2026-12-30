@@ -1,0 +1,38 @@
+{
+  "repository": "https://github.com/MetaX-MACA/vLLM-MetaX",
+  "commit": "b12e350951d57bd20e3da50260387ba534f8ef1e",
+  "title": {"en": "vLLM-MetaX 0.12.0 with Qwen3 on one C500", "zh": "单张沐曦 C500 部署 vLLM-MetaX 0.12.0 与 Qwen3"},
+  "summary": {
+    "en": "This deployment uses upstream vLLM 0.12.0 built without NVIDIA kernels, the official vLLM-MetaX plugin and MACA libraries, and a pinned Qwen3-0.6B snapshot. It includes the installation and launch code, a separate HTTP evaluator, and measured hardware and endpoint results.",
+    "zh": "本方案使用关闭 NVIDIA 内核构建的上游 vLLM 0.12.0、沐曦官方插件和 MACA 库，以及固定版本的 Qwen3-0.6B。仓库包含安装和启动代码、独立 HTTP 评测、实机与接口原始结果。"
+  },
+  "inputs": {
+    "en": "The fixture in `evaluate.py` asks for 3 + 4 in English and 5 + 6 in Chinese. Each request uses greedy decoding and a 32-token cap. The model revision and all eight file hashes are in `model-manifest.json`.",
+    "zh": "`evaluate.py` 固定了英文 3 + 4 和中文五加六两条测试，使用贪心解码，输出上限 32 token。`model-manifest.json` 固定模型 revision 与八个文件的摘要。"
+  },
+  "setup": {
+    "en": "Run on Linux x86-64 with one C500, MACA 3.3.0.15 and an existing Python 3.10 environment with mcPyTorch 2.8.0+metax3.3.0.2. Use fresh directories for the runtime and trial output. The commands below verify the model files, launch a loopback server, run HTTP checks and shut it down. See `REPORT.md` for exact binary and source provenance.",
+    "zh": "在 Linux x86-64、单张 C500、MACA 3.3.0.15 和已安装 mcPyTorch 2.8.0+metax3.3.0.2 的 Python 3.10 环境运行。为运行环境和验收结果指定新目录。命令先校验模型文件，再启动本地回环服务，完成 HTTP 验收后关闭进程。`REPORT.md` 记录二进制和源码来源。"
+  },
+  "limits": {
+    "en": "Measured scope is single-C500 FP16 inference, with eager execution and a 2,048-token configured context limit. The fixture covers API behavior and GPU use. It establishes neither model quality beyond these prompts nor comparative throughput, long context, multi-GPU, speculative decoding, SGLang or production readiness.",
+    "zh": "实测范围为单张 C500 上的 FP16 推理，使用即时执行模式，配置上下文上限为 2,048 token。测试覆盖接口行为和 GPU 执行。模型综合效果、对比吞吐、长上下文、多卡、投机解码、SGLang 和生产可用性需要各自验证。"
+  },
+  "evaluator": "evaluate.py",
+  "result": "evaluation.json",
+  "command": "bash install.sh.txt ./runtime\n./runtime/venv/bin/python download_model.py ./qwen3\nMACA_HOME=/opt/maca MACA_PATH=/opt/maca ./runtime/venv/bin/python run_trial.py --model-dir ./qwen3 --out ./trial",
+  "fixtures": [
+    {"type": "fixed HTTP prompts", "path": "evaluate.py"},
+    {"type": "external pinned model", "file_manifest": "model-manifest.json"}
+  ],
+  "cases": [
+    {"id": "models", "en": "/v1/models advertises exactly the Qwen3 model ID.", "zh": "/v1/models 只返回 Qwen3 的模型 ID。"},
+    {"id": "arithmetic", "en": "English prompt returns 7 and accounts for generated tokens.", "zh": "英文请求返回 7，且 token 用量自洽。"},
+    {"id": "chinese", "en": "Chinese prompt returns 11 and accounts for generated tokens.", "zh": "中文请求返回 11，且 token 用量自洽。"},
+    {"id": "stream_matches", "en": "SSE delivers the same output as non-streaming with one stop and a [DONE] event.", "zh": "SSE 输出与非流式一致，并包含一次结束原因和 [DONE]。"},
+    {"id": "parallel_requests", "en": "Two simultaneously submitted prompts each return the expected answer.", "zh": "同时发出的两条请求各自返回正确答案。"},
+    {"id": "unknown_model", "en": "An unknown model returns a structured HTTP 404.", "zh": "未知模型返回结构化 HTTP 404。"},
+    {"id": "engine_metrics", "en": "Engine metrics expose a positive generated-token counter.", "zh": "引擎指标报告已生成 token。"},
+    {"id": "gpu_execution", "en": "The MetaX platform plugin activates and mx-smi attributes GPU memory to a process within this server's process tree.", "zh": "MetaX 平台插件已激活，且 mx-smi 显示本次服务进程树内的进程占用了显存。"}
+  ]
+}

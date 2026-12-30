@@ -1,0 +1,16 @@
+{
+  "task_id": "nixl-c500-20261203",
+  "source": {"repository": "https://github.com/ai-dynamo/nixl", "commit": "08d6094ab1e49240bcc6476be42ea1b04925ba06", "license": "Apache-2.0"},
+  "environment": {"device": "MetaX C500", "cards": 1, "maca": "3.3.0.15", "ucx": "/opt/maca/ucx", "transport_allowlist": ["maca_ipc", "sm", "self"]},
+  "scope": "Native NIXL UCX plugin, two separate processes on one machine and physical card. Only metadata uses local files. Payloads use NIXL WRITE.",
+  "baseline": "Try unmodified NIXL with vendor UCX using the pinned dependency inputs. Test identical controls before attributing a source delta.",
+  "workloads": [
+    {"id": "dram-reference", "placement": "DRAM_SEG", "bytes": 4096, "directions": ["0-to-1", "1-to-0"], "error_bytes": 0},
+    {"id": "vram-small", "placement": "VRAM_SEG", "bytes": 4096, "directions": ["0-to-1", "1-to-0"], "error_bytes": 0},
+    {"id": "vram-large", "placement": "VRAM_SEG", "bytes": 262144, "directions": ["0-to-1", "1-to-0"], "error_bytes": 0},
+    {"id": "mutated-byte", "placement": "VRAM_SEG", "bytes": 4096, "required": "Both receivers detect precisely one mismatch; each exits 2."},
+    {"id": "missing-peer", "placement": "VRAM_SEG", "bytes": 4096, "required": "One process times out waiting for peer metadata and exits 3. No successful transfer is recorded."}
+  ],
+  "device_gate": "Verify independent PIDs, device allocation on card 0, application NIXL completion and notification per direction, full byte parity and explicit UCX maca_ipc payload lane. Do not infer IPC from a registered key alone.",
+  "limits": "No RDMA, inter-node, multi-card, performance, or Dynamo worker claim. A distinct live-disconnect test is needed to claim recovery from loss of an established connection."
+}

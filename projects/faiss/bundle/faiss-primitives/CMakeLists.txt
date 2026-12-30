@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.24)
+project(faiss_maca_primitives LANGUAGES CXX CUDA)
+find_package(CUDAToolkit REQUIRED)
+add_executable(faiss_maca_primitives probe.cu)
+target_link_libraries(faiss_maca_primitives PRIVATE CUDA::cudart)
+set_target_properties(faiss_maca_primitives PROPERTIES CUDA_STANDARD 17)

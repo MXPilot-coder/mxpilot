@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository_url": "https://github.com/facebookresearch/faiss",
+    "commit": "e09c72d189af70cdad6015cdd84178c80c2ca77c"
+  },
+  "evaluator": "vote-mask/device-trace/check-pendigits.py",
+  "result": "evaluation.json",
+  "command": "bash replay.sh.txt \"$OUT\" \"$UPSTREAM_GIT\" \"$OPTDIGITS_ZIP\" \"$PENDIGITS_TRAIN\" \"$PENDIGITS_TEST\"",
+  "fixtures": [
+    {
+      "type": "public-dataset",
+      "path": "faiss-primitives/OPTDIGITS_PLAN.md"
+    },
+    {
+      "type": "reviewer-holdout",
+      "file_manifest": "vote-mask/device-trace/holdout-fixture.json"
+    }
+  ],
+  "cases": [
+    {
+      "id": "gpu-flat-and-ivf",
+      "en": "Native device kernels complete.",
+      "zh": "原生设备内核完成。"
+    },
+    {
+      "id": "optdigits-regression",
+      "en": "The original Optdigits regression passes.",
+      "zh": "通过原 Optdigits 门槛。"
+    },
+    {
+      "id": "pendigits-holdout",
+      "en": "All reviewer-defined Pendigits configurations pass.",
+      "zh": "通过全部预登记 Pendigits 配置。"
+    },
+    {
+      "id": "ivf-feature-off",
+      "en": "Noninterleaved IVF agrees with the integer oracle.",
+      "zh": "非 interleaved IVF 与整数参考一致。"
+    },
+    {
+      "id": "reject-cpu-only",
+      "en": "Trace gate rejects CPU-only results.",
+      "zh": "设备 trace 拒绝纯 CPU 结果。"
+    },
+    {
+      "id": "reject-corrupted-id",
+      "en": "The incorrect ID is detected.",
+      "zh": "正确检出被篡改的 ID。"
+    }
+  ]
+}

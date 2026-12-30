@@ -1,0 +1,65 @@
+--- a/quant.py
++++ b/quant.py
+@@ -130,8 +130,44 @@
+ 
+ try:
+     import quant_cuda
+-except:
+-    print('CUDA extension not installed.')
++except Exception as exc:
++    quant_cuda = None
++    print(f'CUDA extension unavailable: {exc}')
++
++
++def _vecquant3_gpu(x, qweight, y, scales, zeros):
++    if not x.is_cuda or any(t.device != x.device for t in (qweight, y, scales, zeros)):
++        raise RuntimeError('Quant3Linear requires all tensors on the same GPU')
++    width = y.numel()
++    if (qweight.dtype != torch.int32 or x.numel() % 32 or
++            tuple(qweight.shape) != (x.numel() // 32 * 3, width)):
++        raise ValueError('Invalid 3-bit packed weight layout')
++
++    groups = qweight.view(-1, 3, width)
++    vec = x.reshape(-1, 32).float()
++    scale = scales.reshape(1, width).float()
++    zero = zeros.reshape(1, width).float()
++    acc = y.float()
++    shifts = torch.arange(0, 24, 3, device=x.device, dtype=torch.int32).view(1, 1, 8, 1)
++
++    # Four groups per tile bound temporary storage to 128 input channels.
++    for start in range(0, groups.shape[0], 4):
++        a, b, c = groups[start:start + 4].unbind(1)
++        # Repartition the 96-bit stream into four unsigned 24-bit chunks.
++        # Masks remove sign extension and preserve both cross-word codes.
++        chunks = torch.stack((
++            a & 0xffffff,
++            ((a >> 24) & 0xff) | ((b & 0xffff) << 8),
++            ((b >> 16) & 0xffff) | ((c & 0xff) << 16),
++            (c >> 8) & 0xffffff,
++        ), dim=1)
++        codes = (chunks.unsqueeze(2) >> shifts) & 7
++        values = codes.reshape(-1, width).float()
++        # pack() stores the zero point already multiplied by the scale.
++        values.mul_(scale).sub_(zero)
++        values.mul_(vec[start:start + 4].reshape(-1, 1))
++        acc.add_(values.sum(dim=0))
++    return acc
+ 
+ # Assumes layer is perfectly divisible into 1024 * 1024 blocks
+ class Quant3Linear(nn.Module): 
+@@ -189,11 +225,12 @@
+             y = self.bias.clone()
+             outshape[-1] = self.bias.numel()
+             dtype = x.dtype
+-            if self.faster:
+-                x = x.half()
++            x = x.half() if self.faster else x.float()
++            if quant_cuda is None:
++                y = _vecquant3_gpu(x, self.qweight, y, self.scales, self.zeros)
++            elif self.faster:
+                 quant_cuda.vecquant3matmul_faster(x, self.qweight, y, self.scales, self.zeros)
+             else:
+-                x = x.float()
+                 quant_cuda.vecquant3matmul(x, self.qweight, y, self.scales, self.zeros)
+             y = y.to(dtype)
+             return y.reshape(outshape)

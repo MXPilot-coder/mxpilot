@@ -1,0 +1,374 @@
+{
+  "task_id": "maca-infra-expansion-20261202-a/litserve",
+  "attempt": "banking77-independent-holdout-01",
+  "plan_sha256": "b5b8c19f9fb3509c08ad5f897f96a0c3ba4bc18140a5fecd810da7508ff9bfe9",
+  "evaluator_sha256": "763e3c2d83154dc0f4dd2977ee25d59f25dc724df437267e0efb971cc2548e4f",
+  "model": "https://huggingface.co/optimum/distilbert-base-uncased-finetuned-banking77",
+  "maca_version": "3.3.0.15",
+  "framework": "2.8.0+metax3.3.0.2",
+  "device": "MetaX C500",
+  "visible_vram_bytes": 68283269120,
+  "checks": {
+    "core": {
+      "passed": true
+    },
+    "workload": {
+      "passed": true
+    },
+    "negative": {
+      "passed": true
+    }
+  },
+  "passed": true,
+  "accuracy": 1.0,
+  "correct": 24,
+  "samples": 24,
+  "pairs": [
+    {
+      "index": 2840,
+      "input_sha256": "ac8e6235b465e378d28ca3a11fc15f3e7d95e7994379dbbc3d23ebb6a704ed47",
+      "truth": "activate_my_card",
+      "cpu": "activate_my_card",
+      "c500": "activate_my_card",
+      "max_logit_abs_error": 2.384185791015625e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 2880,
+      "input_sha256": "8d53abc8496054d33d2b4ced09de3d485b86f01050072484ce92fa6a3ee2008d",
+      "truth": "cash_withdrawal_charge",
+      "cpu": "cash_withdrawal_charge",
+      "c500": "cash_withdrawal_charge",
+      "max_logit_abs_error": 2.6226043701171875e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 2744,
+      "input_sha256": "c67858d6a962d2bfe2e1fc9d237554709219dfcb10b8b12a1c8beaae4137a8bc",
+      "truth": "cash_withdrawal_not_recognised",
+      "cpu": "cash_withdrawal_not_recognised",
+      "c500": "cash_withdrawal_not_recognised",
+      "max_logit_abs_error": 5.0067901611328125e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 811,
+      "input_sha256": "e18a1a24e9a27d39610ece02e0793adf2c0c35373d6b11ef922af7c684dbee72",
+      "truth": "card_payment_fee_charged",
+      "cpu": "card_payment_fee_charged",
+      "c500": "card_payment_fee_charged",
+      "max_logit_abs_error": 3.814697265625e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 2855,
+      "input_sha256": "c126cb9e57574d7a80c876927b5debc456bdbcd50abc3aaf9a9d1fbfd5246c43",
+      "truth": "activate_my_card",
+      "cpu": "activate_my_card",
+      "c500": "activate_my_card",
+      "max_logit_abs_error": 3.814697265625e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 2902,
+      "input_sha256": "38e2fe320445f9aa600f2f3913c197284069b64d906c94465b5a94f47a1d7678",
+      "truth": "cash_withdrawal_charge",
+      "cpu": "cash_withdrawal_charge",
+      "c500": "cash_withdrawal_charge",
+      "max_logit_abs_error": 4.76837158203125e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 2721,
+      "input_sha256": "616208337e5e91e5d8f02408e66d33b40d31d5aa71ddd8a5ec0b70020c0f138b",
+      "truth": "cash_withdrawal_not_recognised",
+      "cpu": "cash_withdrawal_not_recognised",
+      "c500": "cash_withdrawal_not_recognised",
+      "max_logit_abs_error": 3.5762786865234375e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 824,
+      "input_sha256": "fe52bf9a42de258d4b44951df1ff43af409371152b37bb11b9ecfe1824b65a9e",
+      "truth": "card_payment_fee_charged",
+      "cpu": "card_payment_fee_charged",
+      "c500": "card_payment_fee_charged",
+      "max_logit_abs_error": 4.291534423828125e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 2846,
+      "input_sha256": "d6e79ae063d09769cea890e96ee8169dfe3262f86e687502174eb0268ec1270e",
+      "truth": "activate_my_card",
+      "cpu": "activate_my_card",
+      "c500": "activate_my_card",
+      "max_logit_abs_error": 2.9802322387695312e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 2883,
+      "input_sha256": "33bbf1208f224839b1bff19e7220bd8e98a9a0b88c4b86a0528688afd23d53fe",
+      "truth": "cash_withdrawal_charge",
+      "cpu": "cash_withdrawal_charge",
+      "c500": "cash_withdrawal_charge",
+      "max_logit_abs_error": 5.245208740234375e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 2728,
+      "input_sha256": "6bbbc89775056b2efe2f8de1784ffd61b3a23a56fedfa1248fed94ab52a29f71",
+      "truth": "cash_withdrawal_not_recognised",
+      "cpu": "cash_withdrawal_not_recognised",
+      "c500": "cash_withdrawal_not_recognised",
+      "max_logit_abs_error": 5.245208740234375e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 838,
+      "input_sha256": "e13e5c257085a4bc866c087cf41a8f387a9aded85ffc0032c38c1c73b84eb452",
+      "truth": "card_payment_fee_charged",
+      "cpu": "card_payment_fee_charged",
+      "c500": "card_payment_fee_charged",
+      "max_logit_abs_error": 3.5762786865234375e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 2848,
+      "input_sha256": "43178217d73dfc630abf6dcc56e6a0f5d2731680000460f35ee78ae4adce7c15",
+      "truth": "activate_my_card",
+      "cpu": "activate_my_card",
+      "c500": "activate_my_card",
+      "max_logit_abs_error": 3.814697265625e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 2899,
+      "input_sha256": "8c618c60adb6e1eddacdcdc9434ae3f7e9988eb36e2083263f1a44ba91f5478b",
+      "truth": "cash_withdrawal_charge",
+      "cpu": "cash_withdrawal_charge",
+      "c500": "cash_withdrawal_charge",
+      "max_logit_abs_error": 3.0994415283203125e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 2749,
+      "input_sha256": "745d6260d09d7f650815bfc6b58ecf6f1fe58493f74e8d41b2375b3e2ce19d24",
+      "truth": "cash_withdrawal_not_recognised",
+      "cpu": "cash_withdrawal_not_recognised",
+      "c500": "cash_withdrawal_not_recognised",
+      "max_logit_abs_error": 3.814697265625e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 800,
+      "input_sha256": "f1c7bac23b5dca0be76393c0fe162416040311d37a5d3e0b98142e3def6d7b90",
+      "truth": "card_payment_fee_charged",
+      "cpu": "card_payment_fee_charged",
+      "c500": "card_payment_fee_charged",
+      "max_logit_abs_error": 2.86102294921875e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 2858,
+      "input_sha256": "66ab72732ef6b138e34f4974e3b1782b67b186297e9d34875222160bdbf01d92",
+      "truth": "activate_my_card",
+      "cpu": "activate_my_card",
+      "c500": "activate_my_card",
+      "max_logit_abs_error": 5.9604644775390625e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 2896,
+      "input_sha256": "512b7ebb1bb6b2e157b652c4a9ace13d5b1730dad3c4d463a6e1dba4657e1d77",
+      "truth": "cash_withdrawal_charge",
+      "cpu": "cash_withdrawal_charge",
+      "c500": "cash_withdrawal_charge",
+      "max_logit_abs_error": 6.198883056640625e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 2747,
+      "input_sha256": "3dd32c112252fa257339a87be3ad2b4525fe78ae5c14f153f598d51c9746098f",
+      "truth": "cash_withdrawal_not_recognised",
+      "cpu": "cash_withdrawal_not_recognised",
+      "c500": "cash_withdrawal_not_recognised",
+      "max_logit_abs_error": 4.76837158203125e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 805,
+      "input_sha256": "bb35030adbf8cc3d6dea72fd25bbf3f03050449c9d4761518b54521dec168e68",
+      "truth": "card_payment_fee_charged",
+      "cpu": "card_payment_fee_charged",
+      "c500": "card_payment_fee_charged",
+      "max_logit_abs_error": 3.337860107421875e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 2853,
+      "input_sha256": "fd3cb48ba9b9961f60135ab5810ae4b8e573834c3e23f55dc8f3a56c0a652dd1",
+      "truth": "activate_my_card",
+      "cpu": "activate_my_card",
+      "c500": "activate_my_card",
+      "max_logit_abs_error": 3.337860107421875e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 2915,
+      "input_sha256": "54b4a54a166ccf24e668fe815244bb0eafbda77fd28aa80863529921306e8eed",
+      "truth": "cash_withdrawal_charge",
+      "cpu": "cash_withdrawal_charge",
+      "c500": "cash_withdrawal_charge",
+      "max_logit_abs_error": 3.814697265625e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 2735,
+      "input_sha256": "83c4fea0a54596e05dfc740dc756e1a03925580103ab178190eacb34a0427dcc",
+      "truth": "cash_withdrawal_not_recognised",
+      "cpu": "cash_withdrawal_not_recognised",
+      "c500": "cash_withdrawal_not_recognised",
+      "max_logit_abs_error": 5.066394805908203e-06,
+      "http": [
+        200,
+        200
+      ]
+    },
+    {
+      "index": 833,
+      "input_sha256": "90e255a8ec35efa1fdc788e9fdf5b9b8abf4201fc4efdd059eaeda3ace29bcbc",
+      "truth": "card_payment_fee_charged",
+      "cpu": "card_payment_fee_charged",
+      "c500": "card_payment_fee_charged",
+      "max_logit_abs_error": 4.5299530029296875e-06,
+      "http": [
+        200,
+        200
+      ]
+    }
+  ],
+  "hardware_processes": [
+    940675
+  ],
+  "original_probe": {
+    "runtime_count": 1,
+    "nvidia_smi_count": 0,
+    "device": "MetaX C500",
+    "visible_vram_bytes": 68283269120,
+    "framework": "2.8.0+metax3.3.0.2",
+    "auto": [
+      "cpu",
+      1
+    ],
+    "cuda": [
+      "cuda",
+      0
+    ],
+    "cpu": [
+      "cpu",
+      1
+    ]
+  },
+  "patched_probe": {
+    "runtime_count": 1,
+    "nvidia_smi_count": 0,
+    "device": "MetaX C500",
+    "visible_vram_bytes": 68283269120,
+    "framework": "2.8.0+metax3.3.0.2",
+    "auto": [
+      "cuda",
+      1
+    ],
+    "cuda": [
+      "cuda",
+      1
+    ],
+    "cpu": [
+      "cpu",
+      1
+    ]
+  },
+  "hidden_probe": {
+    "runtime_count": 0,
+    "nvidia_smi_count": 0,
+    "framework": "2.8.0+metax3.3.0.2",
+    "auto": [
+      "cpu",
+      1
+    ],
+    "cuda": [
+      "cuda",
+      0
+    ],
+    "cpu": [
+      "cpu",
+      1
+    ]
+  }
+}

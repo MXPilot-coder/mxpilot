@@ -1,0 +1,9 @@
+{
+  "trace_files": [],
+  "completed_events_device_0": {
+    "faiss::gpu::l2SelectMinK<": 0,
+    "faiss::gpu::ivfInterleavedScan<": 0,
+    "faiss::gpu::ivfInterleavedScan2<": 0
+  },
+  "gpu_path_passed": false
+}

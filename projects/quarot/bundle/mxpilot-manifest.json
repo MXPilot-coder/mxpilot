@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "run_id": "c550-quarot-20261228",
+  "source": {
+    "repository_url": "https://github.com/spcl/QuaRot",
+    "commit": "5008669b08c1f11f9b64d52d16fddd47ca754c5a",
+    "license": "Apache-2.0"
+  },
+  "evidence": {
+    "execution": "local_on_c550",
+    "status": "measured",
+    "outcome": "bounded_local_pass",
+    "review": "paired-local",
+    "formal_e2": false,
+    "performance_claim": false
+  },
+  "files": [
+    {
+      "path": "candidate.diff",
+      "kind": "source_diff",
+      "sha256": "2a7f6d0a0c0d2054aa0acbdc1a7f2b267ff3698329f2e4f01fec3b3c33ce19fe",
+      "size_bytes": 2600
+    },
+    {
+      "path": "environment.json",
+      "kind": "environment",
+      "sha256": "b32dea583bc97d95270e7437d67068f64224fc82232778c0e9db373ce261445e",
+      "size_bytes": 760
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "3ea1c0fc782939639c1fe82814b3be5a7ad4ceca48ead8fbb0ee96954d1b3c65",
+      "size_bytes": 7558
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "84247628c417244ecb99d63d4fadf3f655aaa64d070b6dbda6e5d2555a34f842",
+      "size_bytes": 1999
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "3ee8e4b6f81d9b720d0c8d8a4bada1f94c766c82bf89f7d3f8bcd0ffce7f431f",
+      "size_bytes": 1966
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size_bytes": 11357
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "413644493ac6e419b886d9c508beb90f269f1087ba8e027857bc8e788d30090a",
+      "size_bytes": 2556
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "3691f4951f0a5677d2b19313cc22f3bfea1799f71ed88acc66483e0d125a820e",
+      "size_bytes": 2514
+    },
+    {
+      "path": "records/patched.json",
+      "kind": "correctness_report",
+      "sha256": "5912406602236c5b25c6d2cac384560a17d68f20eda92593d76abaaf6c88598e",
+      "size_bytes": 2134
+    },
+    {
+      "path": "records/stock.json",
+      "kind": "correctness_report",
+      "sha256": "39e44116fcd6fe86e6d62f4b8a73d697c99dc5dfdee8a98f9dc7d81b36cfdbc2",
+      "size_bytes": 421
+    },
+    {
+      "path": "requirements.txt",
+      "kind": "environment",
+      "sha256": "8fe4b3d3c3f1d367a7016783764b46e1151c85fa8132e1be74ec18c47023ba7d",
+      "size_bytes": 152
+    },
+    {
+      "path": "results.json",
+      "kind": "correctness_report",
+      "sha256": "5e319fc1a459c3f123aaa485600b7c596d0a141d128ee3835f342fdde8e28288",
+      "size_bytes": 1049
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "5409723de35a2ccdd6c31eb51e0da28efb9684486d5239815de26e04d6a4c868",
+      "size_bytes": 1949
+    },
+    {
+      "path": "tests/case.py",
+      "kind": "source_code",
+      "sha256": "c4d432601caef579218ca208ccbaab502e3823aef87d441d42b3eeb85727e10a",
+      "size_bytes": 3528
+    },
+    {
+      "path": "tests/verify.py",
+      "kind": "source_code",
+      "sha256": "90c9f057f9e9babe1e646100a58c167304615b81c5b0ba288776bd01675436f2",
+      "size_bytes": 2705
+    }
+  ],
+  "manifest_sha256": "6459f15c4b23442a1398f87b832fb1b668ba2de2a61034a04938de3b2ba352d7"
+}

@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "run_id": "ssh_ebbdb732-25b7-446c-ab88-1d7335f420ce",
+  "source": {
+    "repository_url": "https://github.com/openai/openai-python",
+    "commit": "a1493f92a7cd4399d57046aadc943aeadda5b8e7",
+    "license": "Apache-2.0"
+  },
+  "evidence": {
+    "execution": "direct_ssh",
+    "status": "measured",
+    "outcome": "passed",
+    "device": "MetaX C500",
+    "maca_version": "3.3.0.15",
+    "framework_version": "2.8.0+metax3.3.0.2",
+    "recipe_sha256": "a69f15db72fe48605b66bf4f2343a467cb4a6b1fe9d4be7297e61cdfa9f09c24",
+    "checks_passed": 5
+  },
+  "files": [
+    {
+      "path": "migration.patch",
+      "kind": "source_diff",
+      "sha256": "025afe4cdf29098a95ae548d86bb06aaae0b90a5de034045cef4de54673a0a57",
+      "size_bytes": 11141
+    },
+    {
+      "path": "self-review.json",
+      "kind": "report",
+      "sha256": "41c65e1b2de1f20b94892fd03ca114df36085be5bdce2a1aaaf3da861a924681",
+      "size_bytes": 860
+    },
+    {
+      "path": "evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "777c391f301a8a6799e82963fdf644e512ed1c3ad4a269eb15778be27525110e",
+      "size_bytes": 1849
+    },
+    {
+      "path": "REPORT.md",
+      "kind": "report",
+      "sha256": "b0a65beabedaaf59bb93ee205a59bf60372b223220af8f5afc6100e1a9caad1b",
+      "size_bytes": 90
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "767e38eb30367565a472269e1e50fb4f9027bad3074e6b895eafd1eda0c6352e",
+      "size_bytes": 9088
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "d711ed37bb19ae7249af8d093b8fc6ea758fd3554b92ac61500c1ad3cc0e3fb9",
+      "size_bytes": 11336
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "64576b8ef08e469d5ee5d99f22d2e892fe7238f79ffab28a7fefb553af579034",
+      "size_bytes": 324
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "06b21b4a8dd19aacbf7517dbdb7bdaf5512ab7f422e2bdd6b38e37f0b378701f",
+      "size_bytes": 320
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "067a4dd984c4a236c37d8d7dd010a6a978994c492a1722a642e252d9119ea99f",
+      "size_bytes": 1037
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "2657dc19e972da4adddda49726ded6b084b88cb2c90677328c9de9b63763995d",
+      "size_bytes": 940
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "5d8dddf479e550468d42993a055a76b4ad336bd5999d4e3467a633a760ff90d7",
+      "size_bytes": 1556
+    },
+    {
+      "path": "model-manifest.json",
+      "kind": "manifest",
+      "sha256": "29ba50b7e5d8dbab5ceb5eba8b0cfbad8141388ecb4f168166a876e198928ceb",
+      "size_bytes": 1519
+    },
+    {
+      "path": "download_model.py",
+      "kind": "source_code",
+      "sha256": "fc049193aad33991f7753661bc1033c5b5b19a3005a2d1bef275c43378d926ac",
+      "size_bytes": 1526
+    },
+    {
+      "path": "run_trial.py",
+      "kind": "source_code",
+      "sha256": "521d0fd4bb0bfec9aa2d2e3cc87a2b7c32492d891c813bec9aef61f2cabd5671",
+      "size_bytes": 5222
+    },
+    {
+      "path": "serve.py",
+      "kind": "source_code",
+      "sha256": "e9bea7fd1d6ac0b5040f292b0e651211231730ee8a7922960595ae4257771941",
+      "size_bytes": 12839
+    },
+    {
+      "path": "evaluate_harness.py",
+      "kind": "source_code",
+      "sha256": "f86998597a911c6f3e57a67629b5e4e97d30386f038c497153cb50434663d06a",
+      "size_bytes": 10780
+    },
+    {
+      "path": "install-harness.sh.txt",
+      "kind": "environment",
+      "sha256": "23ac17bd436faf86889bdf344e2d767576704ec229eeda004116bc378df6edf7",
+      "size_bytes": 1237
+    },
+    {
+      "path": "maca-experience.json",
+      "kind": "report",
+      "sha256": "238e3d2ed782f0d8adcb6662d8b99fcc371c5a7209e2e79be15626504b363ccc",
+      "size_bytes": 1482
+    },
+    {
+      "path": "maca-rsi.json",
+      "kind": "report",
+      "sha256": "563a2886983ea4f419a408cceb396e4324fc705164fe941c0928c926d82240d1",
+      "size_bytes": 346
+    }
+  ],
+  "manifest_sha256": "2acedf6f5b83678f5934af6a2a4a9ff29346831047b6f2a72823b124ec18eef6"
+}

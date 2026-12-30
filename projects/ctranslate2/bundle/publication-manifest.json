@@ -1,0 +1,655 @@
+{
+  "schema_version": 1,
+  "project": "github.com/opennmt/ctranslate2",
+  "source_commit": "af9cb4e85b0a25f9e8fcf743fca1d3675be4cb3f",
+  "run_id": "ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e",
+  "frozen_bundle_sha256": "1358225e684d183fa4590e484da1325231b9389e81435530e85a6ce133154fbb",
+  "measured_outcome": "passed",
+  "acceptance": {
+    "evidence_level": "E2",
+    "value_score": 61.25,
+    "dimension_scores": [
+      2,
+      3,
+      3,
+      2,
+      2
+    ],
+    "independent_review": "OpenCode R7 accepted the bounded functional scope.",
+    "performance": "not_established",
+    "awq": "unavailable_and_not_tested"
+  },
+  "maca_wiki": {
+    "experience_file": "maca-experience.json",
+    "review_file": "maca-rsi.json",
+    "card_key": "ctranslate2-maca-cccl-fp32-verification",
+    "evaluated_checks": 21
+  },
+  "files": [
+    {
+      "path": "assessment-binding-verification.json",
+      "kind": "manifest",
+      "size_bytes": 834,
+      "sha256": "8324295019c52e0c209dc534a2439ff4837d26d43739b0ade2712f87dd4fa1e6"
+    },
+    {
+      "path": "assessment.json",
+      "kind": "manifest",
+      "size_bytes": 10544,
+      "sha256": "2d30f01ae92a69eed293c1d3b799e7011fe314822ef328603d4471970423ed93"
+    },
+    {
+      "path": "batch-expected.tsv",
+      "kind": "manifest",
+      "size_bytes": 24,
+      "sha256": "e7dfeca1f07e20659b3d6b52e3deeee568aaf96927cc5b5b11add7008895c931"
+    },
+    {
+      "path": "batch.tsv",
+      "kind": "manifest",
+      "size_bytes": 27,
+      "sha256": "282872fee6bf16ca58da6b6df2bcc0f532e49e9fea4c073bf23455c356229643"
+    },
+    {
+      "path": "c550-run-plan.json",
+      "kind": "manifest",
+      "size_bytes": 5120,
+      "sha256": "f6ba0cfb11d13b1aa77c73431ba9384464db19466af6603ae0ec519a4c93aee5"
+    },
+    {
+      "path": "c550-run-test-suite.json",
+      "kind": "manifest",
+      "size_bytes": 4647,
+      "sha256": "7c59ced8f9d1b5e40c75fb829df9a6048509e88ad888041ce874586460fab4af"
+    },
+    {
+      "path": "candidate-build-completion-tail.txt",
+      "kind": "report",
+      "size_bytes": 1500,
+      "sha256": "76e2c6d60140cf83b74d4ab5617ee33e4d9cf9e5d90a7493cd98bd6f6ea0a4a0"
+    },
+    {
+      "path": "ctranslate2-maca-fp32.patch",
+      "kind": "source_diff",
+      "size_bytes": 162435,
+      "sha256": "731b4bbfd888e022e17d6d4d40fde2621b1c63d7e31610037698ff93323b564d"
+    },
+    {
+      "path": "delivery-manifest-r3.json",
+      "kind": "manifest",
+      "size_bytes": 37779,
+      "sha256": "361040bc668bbf0c13082b52e0504e14e1fd224c9d48687790da1f03830774fb"
+    },
+    {
+      "path": "delivery-manifest-verification.json",
+      "kind": "manifest",
+      "size_bytes": 674,
+      "sha256": "6973be0eac4a9c03c0a00c0bc26c2d10844b3aa2d763448bafee31ad6ad96fed"
+    },
+    {
+      "path": "delivery-manifest.json",
+      "kind": "manifest",
+      "size_bytes": 19407,
+      "sha256": "c9b38dcbe1b1c218cf422d4e7aaa4b1a17ba35b5f0ee0ed427a454c4a063faff"
+    },
+    {
+      "path": "evaluation.json",
+      "kind": "correctness_report",
+      "size_bytes": 2778,
+      "sha256": "ade683b006be4cf2ac3167e98be7f91038cbe1f7ff87929d8abb6b81e93e799b"
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "size_bytes": 2810,
+      "sha256": "2dcad3b7a4b61f99b8c7f3aea09f1c8f82c07da1ae7efd7557b04ca54c40341b"
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "size_bytes": 2599,
+      "sha256": "c4ced805e769d02f94637d0b465f2bec34d62e88641475c08a8952ce9722e798"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/result.json",
+      "kind": "correctness_report",
+      "size_bytes": 11655,
+      "sha256": "9a759ba2fbdaeed6fca4b3fe10cc5814216da5c087248ff8e91ff8d6021b384f"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/applied-delta.patch",
+      "kind": "source_diff",
+      "size_bytes": 25858,
+      "sha256": "c2896a99b9118baae2e9395cad1d4d88a2f5816c509958fdd6d78a0d9d8e23d9"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/batch-cpu.tsv",
+      "kind": "report",
+      "size_bytes": 24,
+      "sha256": "e7dfeca1f07e20659b3d6b52e3deeee568aaf96927cc5b5b11add7008895c931"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/batch-gpu.tsv",
+      "kind": "report",
+      "size_bytes": 24,
+      "sha256": "e7dfeca1f07e20659b3d6b52e3deeee568aaf96927cc5b5b11add7008895c931"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/binary-sha256.txt",
+      "kind": "report",
+      "size_bytes": 328,
+      "sha256": "6660bdbd6e8abb1061c332509b8c99acbc28082c7f6873e9dda6cb6e4c329291"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/cpu-fixture-ldd.txt",
+      "kind": "report",
+      "size_bytes": 754,
+      "sha256": "a636676564a036d5bac9f3de16283235b8a8289aa71491cfb05df2cd477fb2e1"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/cpu-tests.log",
+      "kind": "correctness_report",
+      "size_bytes": 1494,
+      "sha256": "00c50d7969d51c002d682c815c1765a19e2745a03d6d8a8097736f27c7406720"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/device.txt",
+      "kind": "environment",
+      "size_bytes": 789,
+      "sha256": "ac1c94d9a81e2c23aed7b0182c5275631cfcd3bdbaede51a2b567b249c25e160"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/framework.json",
+      "kind": "environment",
+      "size_bytes": 160,
+      "sha256": "d92b27b991d7b5276d593fa715123765c756340d314e3dc715dd7a8a62186c1a"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/gold-cpu.tsv",
+      "kind": "report",
+      "size_bytes": 14,
+      "sha256": "6957bddfa3bf0e3c3c794d7c5a54361154561a3fb1cac42bcaf948481a878dc1"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/gold-gpu.tsv",
+      "kind": "report",
+      "size_bytes": 14,
+      "sha256": "6957bddfa3bf0e3c3c794d7c5a54361154561a3fb1cac42bcaf948481a878dc1"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/gpu-fixture-ldd.txt",
+      "kind": "report",
+      "size_bytes": 2312,
+      "sha256": "32f4c54e6f003ac00011f91308bbb994b4300f816c405ad005592322231db8fa"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/gpu-process.txt",
+      "kind": "report",
+      "size_bytes": 5836,
+      "sha256": "d13bb8f3325438d1a700adf52eca720f5756bd3cfe11d85b2e32760d4f768f83"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/holdout-cpu.tsv",
+      "kind": "report",
+      "size_bytes": 66,
+      "sha256": "ccd09556bb4fb4d4796c59eef9571f37fb4cdc020bd792d0fd714c0067bc5b18"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/holdout-gpu.tsv",
+      "kind": "report",
+      "size_bytes": 66,
+      "sha256": "ccd09556bb4fb4d4796c59eef9571f37fb4cdc020bd792d0fd714c0067bc5b18"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/library-dynamic.txt",
+      "kind": "report",
+      "size_bytes": 2666,
+      "sha256": "47e8bbcd1f0ea849bab78e40565b0eea5630527d1861baa4348c8e1220c8fc93"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/library-sections.txt",
+      "kind": "report",
+      "size_bytes": 4819,
+      "sha256": "b4bc06b1459608713fcc946c49141feee5aad081df61faf8f3327975833d06db"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/maca-version.txt",
+      "kind": "environment",
+      "size_bytes": 17,
+      "sha256": "3284af08239a894351b89e42f03cf65f7a555c34375e48778b48306d451bbb05"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/package-verification.json",
+      "kind": "manifest",
+      "size_bytes": 2031,
+      "sha256": "38c578e2e6a6f31a6f5fa81ba746cca0bfac9311d88dc4b780488d93e24329b8"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/reference-cpu.tsv",
+      "kind": "report",
+      "size_bytes": 74,
+      "sha256": "8a989f3fbcc0eb0892729b884dd829e691c9c3d5aa533ff7e6058022461c9e64"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/results/reference-gpu.tsv",
+      "kind": "report",
+      "size_bytes": 74,
+      "sha256": "8a989f3fbcc0eb0892729b884dd829e691c9c3d5aa533ff7e6058022461c9e64"
+    },
+    {
+      "path": "evidence/run-20261212T184032Z/runner.log",
+      "kind": "report",
+      "size_bytes": 736,
+      "sha256": "c248e63baae7858078263165a7669c0e750a4f11559d3620aa9b878dc5fe1df6"
+    },
+    {
+      "path": "fixture.cc",
+      "kind": "source_code",
+      "size_bytes": 2986,
+      "sha256": "16ab164245e6b9046863eeb3dc97cf6180f6315326335cc879a1dc10ae58b7eb"
+    },
+    {
+      "path": "generate_holdout.py",
+      "kind": "source_code",
+      "size_bytes": 2430,
+      "sha256": "b04cfeac927855c01ad11a548050d75ac3c4155d4a7fb01b4d5fcfc8a3a0f876"
+    },
+    {
+      "path": "gold-expected.tsv",
+      "kind": "manifest",
+      "size_bytes": 14,
+      "sha256": "6957bddfa3bf0e3c3c794d7c5a54361154561a3fb1cac42bcaf948481a878dc1"
+    },
+    {
+      "path": "gold.tsv",
+      "kind": "manifest",
+      "size_bytes": 18,
+      "sha256": "7ac41f7243c18345a2ab4139329c7516f61f142c6f1687ea8b82e74ce2243b66"
+    },
+    {
+      "path": "holdout-selection-verification.json",
+      "kind": "manifest",
+      "size_bytes": 1606,
+      "sha256": "7026e419248eda9b68f98d965c289f244b4af669acb29fd01faa0492ad1ce8b2"
+    },
+    {
+      "path": "holdout.json",
+      "kind": "manifest",
+      "size_bytes": 525,
+      "sha256": "cd6afd39dcd356292f3d6986cd7bb00fd3f1de4ece8374c98d11a3358588637b"
+    },
+    {
+      "path": "holdout.tsv",
+      "kind": "manifest",
+      "size_bytes": 24,
+      "sha256": "13e4c29688c12033569944d07fabb9b9fbbdbc682121d04b29d21655a3e4bf20"
+    },
+    {
+      "path": "independent-review-final.json",
+      "kind": "manifest",
+      "size_bytes": 10658,
+      "sha256": "bef2eb79659aa4b9713102e6b829d80ec2bee00ccdd86715975570be3f2680f8"
+    },
+    {
+      "path": "independent-review-response-r4.md",
+      "kind": "report",
+      "size_bytes": 7623,
+      "sha256": "c71d78e64bf70174f179555637880765d3aa320ddcc6ecddec4fa8b54e31369a"
+    },
+    {
+      "path": "independent-review-response-r5.md",
+      "kind": "documentation",
+      "size_bytes": 12766,
+      "sha256": "7d26dcf110f9dc5d1e9d9e03753a5041da36ca1ebf97dfdafc516110a3252f5c"
+    },
+    {
+      "path": "independent-review-response-r6.md",
+      "kind": "documentation",
+      "size_bytes": 9130,
+      "sha256": "f8ed91be421e400adaf390b4d6d0c79ae173690f1d76c28ade85e4f556cba909"
+    },
+    {
+      "path": "independent-review-response-r7.md",
+      "kind": "documentation",
+      "size_bytes": 9319,
+      "sha256": "c2e272c3724ac9758db5a444aa2da6d10c9f04b603f177b1c6b96f6026cb1210"
+    },
+    {
+      "path": "independent-review-usage.json",
+      "kind": "manifest",
+      "size_bytes": 835,
+      "sha256": "beb2f373dec83d10b3e98aa63cee9edfa30108bdef87a90f332e43527b7f795f"
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "size_bytes": 1137,
+      "sha256": "9c508db56103485f3f4985cd7793acd19e40692008e30af5d5b3426a11ad55ef"
+    },
+    {
+      "path": "maca-experience.json",
+      "kind": "report",
+      "size_bytes": 1163,
+      "sha256": "fe9d697188688647101303d148af36732072b52d30d2f1faf577e40d9baf4fe7"
+    },
+    {
+      "path": "maca-rsi.json",
+      "kind": "report",
+      "size_bytes": 304,
+      "sha256": "d7c24e6981ac09e8c0f7eeb931f1fd0f482c5adfa1f84fb8eb099ede6a661c83"
+    },
+    {
+      "path": "model-manifest.json",
+      "kind": "manifest",
+      "size_bytes": 1121,
+      "sha256": "43471e8104c405a6b0457a0ee78d442e73c977b8a73576754366ded6ea09c007"
+    },
+    {
+      "path": "publication-test-suite.json",
+      "kind": "manifest",
+      "size_bytes": 8197,
+      "sha256": "687e3cf022ba45a320de13821137e275c75308ec4a455dd7cea4bf8a42e54da9"
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "size_bytes": 4814,
+      "sha256": "6dfadf421d7c411b06795efdc72164444fb98bd66f02eeb72b9f5cf417c15e31"
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "size_bytes": 2406,
+      "sha256": "1d2010a8d85d4dcc853140bf685ff1b10cc712ebb565ec617fedcea9e96dd058"
+    },
+    {
+      "path": "reference.tsv",
+      "kind": "manifest",
+      "size_bytes": 75,
+      "sha256": "14610bae0e130809a478e5a252134b69f6d9690fbce7fdfaf1c1a00a66366a39"
+    },
+    {
+      "path": "results/applied-delta.patch",
+      "kind": "source_diff",
+      "size_bytes": 25858,
+      "sha256": "c2896a99b9118baae2e9395cad1d4d88a2f5816c509958fdd6d78a0d9d8e23d9"
+    },
+    {
+      "path": "results/batch-cpu.tsv",
+      "kind": "report",
+      "size_bytes": 24,
+      "sha256": "e7dfeca1f07e20659b3d6b52e3deeee568aaf96927cc5b5b11add7008895c931"
+    },
+    {
+      "path": "results/batch-gpu.tsv",
+      "kind": "report",
+      "size_bytes": 24,
+      "sha256": "e7dfeca1f07e20659b3d6b52e3deeee568aaf96927cc5b5b11add7008895c931"
+    },
+    {
+      "path": "results/binary-sha256.txt",
+      "kind": "report",
+      "size_bytes": 328,
+      "sha256": "6660bdbd6e8abb1061c332509b8c99acbc28082c7f6873e9dda6cb6e4c329291"
+    },
+    {
+      "path": "results/cpu-fixture-ldd.txt",
+      "kind": "report",
+      "size_bytes": 754,
+      "sha256": "a636676564a036d5bac9f3de16283235b8a8289aa71491cfb05df2cd477fb2e1"
+    },
+    {
+      "path": "results/cpu-tests.log",
+      "kind": "correctness_report",
+      "size_bytes": 1494,
+      "sha256": "00c50d7969d51c002d682c815c1765a19e2745a03d6d8a8097736f27c7406720"
+    },
+    {
+      "path": "results/device.txt",
+      "kind": "environment",
+      "size_bytes": 789,
+      "sha256": "ac1c94d9a81e2c23aed7b0182c5275631cfcd3bdbaede51a2b567b249c25e160"
+    },
+    {
+      "path": "results/framework.json",
+      "kind": "environment",
+      "size_bytes": 160,
+      "sha256": "d92b27b991d7b5276d593fa715123765c756340d314e3dc715dd7a8a62186c1a"
+    },
+    {
+      "path": "results/gold-cpu.tsv",
+      "kind": "report",
+      "size_bytes": 14,
+      "sha256": "6957bddfa3bf0e3c3c794d7c5a54361154561a3fb1cac42bcaf948481a878dc1"
+    },
+    {
+      "path": "results/gold-gpu.tsv",
+      "kind": "report",
+      "size_bytes": 14,
+      "sha256": "6957bddfa3bf0e3c3c794d7c5a54361154561a3fb1cac42bcaf948481a878dc1"
+    },
+    {
+      "path": "results/gpu-fixture-ldd.txt",
+      "kind": "report",
+      "size_bytes": 2312,
+      "sha256": "32f4c54e6f003ac00011f91308bbb994b4300f816c405ad005592322231db8fa"
+    },
+    {
+      "path": "results/gpu-process.txt",
+      "kind": "report",
+      "size_bytes": 5836,
+      "sha256": "d13bb8f3325438d1a700adf52eca720f5756bd3cfe11d85b2e32760d4f768f83"
+    },
+    {
+      "path": "results/holdout-cpu.tsv",
+      "kind": "report",
+      "size_bytes": 66,
+      "sha256": "ccd09556bb4fb4d4796c59eef9571f37fb4cdc020bd792d0fd714c0067bc5b18"
+    },
+    {
+      "path": "results/holdout-gpu.tsv",
+      "kind": "report",
+      "size_bytes": 66,
+      "sha256": "ccd09556bb4fb4d4796c59eef9571f37fb4cdc020bd792d0fd714c0067bc5b18"
+    },
+    {
+      "path": "results/library-dynamic.txt",
+      "kind": "report",
+      "size_bytes": 2666,
+      "sha256": "47e8bbcd1f0ea849bab78e40565b0eea5630527d1861baa4348c8e1220c8fc93"
+    },
+    {
+      "path": "results/library-sections.txt",
+      "kind": "report",
+      "size_bytes": 4819,
+      "sha256": "b4bc06b1459608713fcc946c49141feee5aad081df61faf8f3327975833d06db"
+    },
+    {
+      "path": "results/maca-version.txt",
+      "kind": "environment",
+      "size_bytes": 17,
+      "sha256": "3284af08239a894351b89e42f03cf65f7a555c34375e48778b48306d451bbb05"
+    },
+    {
+      "path": "results/package-verification.json",
+      "kind": "manifest",
+      "size_bytes": 2031,
+      "sha256": "38c578e2e6a6f31a6f5fa81ba746cca0bfac9311d88dc4b780488d93e24329b8"
+    },
+    {
+      "path": "results/reference-cpu.tsv",
+      "kind": "report",
+      "size_bytes": 74,
+      "sha256": "8a989f3fbcc0eb0892729b884dd829e691c9c3d5aa533ff7e6058022461c9e64"
+    },
+    {
+      "path": "results/reference-gpu.tsv",
+      "kind": "report",
+      "size_bytes": 74,
+      "sha256": "8a989f3fbcc0eb0892729b884dd829e691c9c3d5aa533ff7e6058022461c9e64"
+    },
+    {
+      "path": "results/result.json",
+      "kind": "correctness_report",
+      "size_bytes": 11464,
+      "sha256": "6e70047a1dd9e94feae85ab98cef9caeea14a95eed57de3dc141ee9a813a9462"
+    },
+    {
+      "path": "run.sh",
+      "kind": "source_code",
+      "size_bytes": 24858,
+      "sha256": "d5b80780a1f05ea07c7c7a565912c6caf00240c9e30d7969e49c97ddb852f7f0"
+    },
+    {
+      "path": "scripts/build_c550_bundle.py",
+      "kind": "source_code",
+      "size_bytes": 9885,
+      "sha256": "19e6e60de6476a37985053c89dbaac2922f9f65cbdef6c87612c6c1f387b95c3"
+    },
+    {
+      "path": "scripts/verify_assessment_binding.mjs",
+      "kind": "source_code",
+      "size_bytes": 3302,
+      "sha256": "c10ef5c1bcc0713826d97c94aeed47862a91b5cb6753b68c9900939681ba5238"
+    },
+    {
+      "path": "scripts/verify_delivery_manifest.mjs",
+      "kind": "source_code",
+      "size_bytes": 4276,
+      "sha256": "f2921846165b3f0049be3a58e19580c0e855dfec12e4da2403faf62f5f365f4a"
+    },
+    {
+      "path": "scripts/verify_result.py",
+      "kind": "source_code",
+      "size_bytes": 8157,
+      "sha256": "763c0d24a958de4c8ffec80934df0370ab8581c6fc6feba58eb2624f6b71b857"
+    },
+    {
+      "path": "source-tree.json",
+      "kind": "manifest",
+      "size_bytes": 74975,
+      "sha256": "478bb7317c1edc9733e580b31fc33cb24287f54a485e4df083421fbce17e9d93"
+    },
+    {
+      "path": "stock-build-error-excerpt.txt",
+      "kind": "report",
+      "size_bytes": 975,
+      "sha256": "580ff2a6fb5151633c0803c964ea3918501d68d5aac2922dd6200369d62395a4"
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "size_bytes": 5455,
+      "sha256": "817cb1b69c94b0d71f533af6680edafcdac7f339490f7873a069ef31f2064928"
+    },
+    {
+      "path": "usage/c500-retest-ctranslate2-20261207-r2-review.json",
+      "kind": "manifest",
+      "size_bytes": 832,
+      "sha256": "da4c13e507804b52593b16444575b03e54d7a6c2c3a0e9f3fc265535be43f678"
+    },
+    {
+      "path": "usage/c500-retest-ctranslate2-20261207-review.json",
+      "kind": "manifest",
+      "size_bytes": 829,
+      "sha256": "3a78013f843c617499c7d8ae32647ff5c608b66faae6e580a37b3efae2f45da6"
+    },
+    {
+      "path": "usage/ctranslate2-c550-independent-review-20261213-01.json",
+      "kind": "manifest",
+      "size_bytes": 790,
+      "sha256": "b04b72aba5866eb4ef071f0b1a60c2cc720d3785b55e5f3ff1204688bc44f1dc"
+    },
+    {
+      "path": "usage/ctranslate2-c550-independent-review-20261213-02.json",
+      "kind": "manifest",
+      "size_bytes": 788,
+      "sha256": "ca95958ea2b3585ed00136ea7e99e924e96b5db848cc168d4ea60502dc7508d2"
+    },
+    {
+      "path": "usage/ctranslate2-c550-independent-review-20261213-04.json",
+      "kind": "manifest",
+      "size_bytes": 788,
+      "sha256": "3690ba87105370df03fb8bd3e1b0d988d736c5f97c1df101dc04039f42a2f76a"
+    },
+    {
+      "path": "usage/ctranslate2-c550-independent-review-20261213-05.json",
+      "kind": "manifest",
+      "size_bytes": 816,
+      "sha256": "3d20b28146b9b592d553b9e23c9a4e6c499a7c115d1a4e87e82ded51e90e37d6"
+    },
+    {
+      "path": "usage/ctranslate2-c550-independent-review-20261213-06.json",
+      "kind": "manifest",
+      "size_bytes": 839,
+      "sha256": "8d7002cc4cb30bbdc297758df057be99d29c761c1874a1617bd85cab78978e53"
+    },
+    {
+      "path": "usage/ctranslate2-c550-independent-review-20261213-07.json",
+      "kind": "manifest",
+      "size_bytes": 842,
+      "sha256": "b99e69f71830623bf7a1017b914937320f656f864f0086dd2b25ebdd7fa6f8fb"
+    },
+    {
+      "path": "usage/ctranslate2-c550-independent-review-r3-retry01.json",
+      "kind": "manifest",
+      "size_bytes": 843,
+      "sha256": "5c69b675b140853fe2a2bfee36fb7c07aaf913da4d9e05ef9470d96594e7e6a8"
+    },
+    {
+      "path": "usage/ctranslate2-c550-independent-review-r3.json",
+      "kind": "manifest",
+      "size_bytes": 779,
+      "sha256": "a1d1874b89edd67f99862e4a704a702e8958873d829f711db126ee5a854692d7"
+    },
+    {
+      "path": "usage/ctranslate2-c550-independent-review-r4.json",
+      "kind": "manifest",
+      "size_bytes": 835,
+      "sha256": "beb2f373dec83d10b3e98aa63cee9edfa30108bdef87a90f332e43527b7f795f"
+    },
+    {
+      "path": "usage/ctranslate2-c550-independent-review-r5.json",
+      "kind": "manifest",
+      "size_bytes": 832,
+      "sha256": "667b112bdfc72d7c8e45f11701cccda8b163115502ffb27995a21594341e3f11"
+    },
+    {
+      "path": "usage/ctranslate2-c550-independent-review-r6.json",
+      "kind": "manifest",
+      "size_bytes": 832,
+      "sha256": "a7a691c4fba35275e49dac3d922a287da699229a754cc68cec6e443bd4752cb8"
+    },
+    {
+      "path": "usage/ctranslate2-c550-independent-review-r7.json",
+      "kind": "manifest",
+      "size_bytes": 835,
+      "sha256": "819ab0276ea157c507c3f9c930130b70c860ea756d6f135c66fb5ec0ee0f82e7"
+    },
+    {
+      "path": "usage/near-threshold-20261207-01-ct2-review.json",
+      "kind": "manifest",
+      "size_bytes": 829,
+      "sha256": "a39b7b1a92ed89060be7f32c0e2ef0df367e798b5cf9ba93f1ea09b5ed464266"
+    },
+    {
+      "path": "usage/nightly-20261207-18-ctranslate2-development.json",
+      "kind": "manifest",
+      "size_bytes": 851,
+      "sha256": "dbfb552e5f0fa045f73d6c9b691508592fd9541d9cf276013f6d87b8cfd0b884"
+    },
+    {
+      "path": "usage/nightly-20261207-18-ctranslate2-review.json",
+      "kind": "manifest",
+      "size_bytes": 828,
+      "sha256": "101ab08db9cbc6687f4f2c6c3a1a65154ed24ec142e4a13c44b84de133a391fc"
+    },
+    {
+      "path": "usage/README.md",
+      "kind": "documentation",
+      "size_bytes": 2539,
+      "sha256": "86feef08e78fd9aeb90f67566c77e95d5162fd3a0d05793f70005301da73fbf5"
+    }
+  ],
+  "note": "Lists release files except this manifest. mxpilot-manifest.json is the authoritative complete publisher manifest for each GitLink commit."
+}

@@ -1,0 +1,12 @@
+-- The CXX compiler identification is GNU 13.3.0
+CMake Error at /data/mxpilot/vllm-metax-0120-repro/venv/lib/python3.10/site-packages/cmake/data/share/cmake-3.31/Modules/Internal/CMakeCUDAFindToolkit.cmake:104 (message):
+  Failed to find nvcc.
+
+  Compiler requires the CUDA toolkit.  Please set the CUDAToolkit_ROOT
+  variable.
+Call Stack (most recent call first):
+  /data/mxpilot/vllm-metax-0120-repro/venv/lib/python3.10/site-packages/cmake/data/share/cmake-3.31/Modules/CMakeDetermineCUDACompiler.cmake:85 (cmake_cuda_find_toolkit)
+  CMakeLists.txt:76 (project)
+
+
+-- Configuring incomplete, errors occurred!

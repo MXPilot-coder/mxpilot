@@ -1,0 +1,319 @@
+{
+  "task_id": "ssh_81f29def-a0a5-4602-9da6-2712b29aea00",
+  "run_id": "llama-gguf-20261203-02/smol",
+  "device": "MetaX C500",
+  "maca_version": "3.3.0.15",
+  "framework": "llama.cpp-b6000",
+  "model": {
+    "repository": "HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF",
+    "revision": "2d4a76a30b4af41ecd395c35725ac11688d4cfe4",
+    "file": "smollm2-1.7b-instruct-q4_k_m.gguf",
+    "sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33",
+    "bytes": 1055609536,
+    "license": "Apache-2.0"
+  },
+  "plan_sha256": "93551160577194642bbc8363e25b7ed333a28d119145fd6c1bc8b63f083ef2e8",
+  "evaluator_sha256": "cd235bd5ec8ab9fa3648381f914e95b3efe632123645e51d9f49bf6b5d679155",
+  "server_sha256": "28c0c767bbc7db482c77e9ea0cd52632e80e008deb1e6da4615fb75de0190d26",
+  "checks": {
+    "route": {
+      "passed": true
+    },
+    "correctness": {
+      "passed": true
+    },
+    "negative_and_recovery": {
+      "passed": true
+    },
+    "cache": {
+      "passed": true
+    }
+  },
+  "passed": true,
+  "cpu": {
+    "rows": [
+      {
+        "tokens": [
+          30199,
+          331,
+          16903,
+          12374,
+          2
+        ],
+        "text": "Denver Broncos",
+        "prompt_eval_n": 224,
+        "prompt_ms": 4114.409,
+        "decode_ms": 226.73,
+        "sgemm_count": 0,
+        "input_sha256": "3e59c987a0cfab389e872a65ff13788fc76b1e6ac42087d5f61365ad27d5159b",
+        "case": "56be4db0acb8001400a502ec",
+        "exact_match": true
+      },
+      {
+        "tokens": [
+          34776,
+          299,
+          13833,
+          2
+        ],
+        "text": "Nobel Prize",
+        "prompt_eval_n": 176,
+        "prompt_ms": 3204.927,
+        "decode_ms": 182.721,
+        "sgemm_count": 0,
+        "input_sha256": "9b58874983bc118ed6476f59b7655ab995de83ea470b711f22d8cbcfdf916cec",
+        "case": "5733a5f54776f41900660f45",
+        "exact_match": true
+      },
+      {
+        "tokens": [
+          1855,
+          5329,
+          2
+        ],
+        "text": "curriculum",
+        "prompt_eval_n": 151,
+        "prompt_ms": 2764.113,
+        "decode_ms": 108.845,
+        "sgemm_count": 0,
+        "input_sha256": "8b3fc56030806b417df8ccf9e6189f3ad7664f77e35c5bfe760c1d1994e5aad8",
+        "case": "56e7477700c9c71400d76f23",
+        "exact_match": true
+      },
+      {
+        "tokens": [
+          33,
+          40,
+          5096,
+          216,
+          33,
+          37,
+          36,
+          38,
+          2
+        ],
+        "text": "18 February 1546",
+        "prompt_eval_n": 247,
+        "prompt_ms": 4526.782,
+        "decode_ms": 449.786,
+        "sgemm_count": 0,
+        "input_sha256": "0d9562a0c57caf68d715ade4dc217b105a62ddafbf117889763c8933dc37b289",
+        "case": "56f7c651aef2371900625bf6",
+        "exact_match": true
+      }
+    ],
+    "negative_status": 400,
+    "recovered": {
+      "tokens": [
+        30199,
+        331,
+        16903,
+        12374,
+        2
+      ],
+      "text": "Denver Broncos",
+      "prompt_eval_n": 224,
+      "prompt_ms": 4092.045,
+      "decode_ms": 236.468,
+      "sgemm_count": 0,
+      "input_sha256": "3e59c987a0cfab389e872a65ff13788fc76b1e6ac42087d5f61365ad27d5159b"
+    },
+    "warm": {
+      "tokens": [
+        30199,
+        331,
+        16903,
+        12374,
+        2
+      ],
+      "text": "Denver Broncos",
+      "prompt_eval_n": 9,
+      "prompt_ms": 201.172,
+      "decode_ms": 219.766,
+      "sgemm_count": 0,
+      "input_sha256": "04ddb809f9ab5c45c91ae222d59e041ffc35a33ddbba1b0c7c451b41b7e0843f"
+    },
+    "cold": {
+      "tokens": [
+        30199,
+        331,
+        16903,
+        12374,
+        2
+      ],
+      "text": "Denver Broncos",
+      "prompt_eval_n": 233,
+      "prompt_ms": 4265.332,
+      "decode_ms": 221.003,
+      "sgemm_count": 0,
+      "input_sha256": "04ddb809f9ab5c45c91ae222d59e041ffc35a33ddbba1b0c7c451b41b7e0843f"
+    },
+    "prime": {
+      "tokens": [
+        30199,
+        331,
+        16903,
+        12374,
+        2
+      ],
+      "text": "Denver Broncos",
+      "prompt_eval_n": 1,
+      "prompt_ms": 54.578,
+      "decode_ms": 218.255,
+      "sgemm_count": 0,
+      "input_sha256": "3e59c987a0cfab389e872a65ff13788fc76b1e6ac42087d5f61365ad27d5159b"
+    },
+    "pid": 1034770,
+    "device_pid": false,
+    "trace_calls": 0,
+    "device": true
+  },
+  "c500": {
+    "rows": [
+      {
+        "tokens": [
+          30199,
+          331,
+          16903,
+          12374,
+          2
+        ],
+        "text": "Denver Broncos",
+        "prompt_eval_n": 224,
+        "prompt_ms": 1672.334,
+        "decode_ms": 222.339,
+        "sgemm_count": 165,
+        "input_sha256": "3e59c987a0cfab389e872a65ff13788fc76b1e6ac42087d5f61365ad27d5159b",
+        "case": "56be4db0acb8001400a502ec",
+        "exact_match": true
+      },
+      {
+        "tokens": [
+          34776,
+          299,
+          13833,
+          2
+        ],
+        "text": "Nobel Prize",
+        "prompt_eval_n": 176,
+        "prompt_ms": 1085.743,
+        "decode_ms": 171.945,
+        "sgemm_count": 165,
+        "input_sha256": "9b58874983bc118ed6476f59b7655ab995de83ea470b711f22d8cbcfdf916cec",
+        "case": "5733a5f54776f41900660f45",
+        "exact_match": true
+      },
+      {
+        "tokens": [
+          1855,
+          5329,
+          2
+        ],
+        "text": "curriculum",
+        "prompt_eval_n": 151,
+        "prompt_ms": 1040.513,
+        "decode_ms": 110.344,
+        "sgemm_count": 165,
+        "input_sha256": "8b3fc56030806b417df8ccf9e6189f3ad7664f77e35c5bfe760c1d1994e5aad8",
+        "case": "56e7477700c9c71400d76f23",
+        "exact_match": true
+      },
+      {
+        "tokens": [
+          33,
+          40,
+          5096,
+          216,
+          33,
+          37,
+          36,
+          38,
+          2
+        ],
+        "text": "18 February 1546",
+        "prompt_eval_n": 247,
+        "prompt_ms": 1234.706,
+        "decode_ms": 441.099,
+        "sgemm_count": 165,
+        "input_sha256": "0d9562a0c57caf68d715ade4dc217b105a62ddafbf117889763c8933dc37b289",
+        "case": "56f7c651aef2371900625bf6",
+        "exact_match": true
+      }
+    ],
+    "negative_status": 400,
+    "recovered": {
+      "tokens": [
+        30199,
+        331,
+        16903,
+        12374,
+        2
+      ],
+      "text": "Denver Broncos",
+      "prompt_eval_n": 224,
+      "prompt_ms": 1193.848,
+      "decode_ms": 218.741,
+      "sgemm_count": 165,
+      "input_sha256": "3e59c987a0cfab389e872a65ff13788fc76b1e6ac42087d5f61365ad27d5159b"
+    },
+    "warm": {
+      "tokens": [
+        30199,
+        331,
+        16903,
+        12374,
+        2
+      ],
+      "text": "Denver Broncos",
+      "prompt_eval_n": 9,
+      "prompt_ms": 205.874,
+      "decode_ms": 213.838,
+      "sgemm_count": 0,
+      "input_sha256": "04ddb809f9ab5c45c91ae222d59e041ffc35a33ddbba1b0c7c451b41b7e0843f"
+    },
+    "cold": {
+      "tokens": [
+        30199,
+        331,
+        16903,
+        12374,
+        2
+      ],
+      "text": "Denver Broncos",
+      "prompt_eval_n": 233,
+      "prompt_ms": 1289.128,
+      "decode_ms": 236.085,
+      "sgemm_count": 165,
+      "input_sha256": "04ddb809f9ab5c45c91ae222d59e041ffc35a33ddbba1b0c7c451b41b7e0843f"
+    },
+    "prime": {
+      "tokens": [
+        30199,
+        331,
+        16903,
+        12374,
+        2
+      ],
+      "text": "Denver Broncos",
+      "prompt_eval_n": 1,
+      "prompt_ms": 52.92,
+      "decode_ms": 211.597,
+      "sgemm_count": 0,
+      "input_sha256": "3e59c987a0cfab389e872a65ff13788fc76b1e6ac42087d5f61365ad27d5159b"
+    },
+    "pid": 1034930,
+    "device_pid": true,
+    "trace_calls": 990,
+    "device": true
+  },
+  "observed_inference_tokens": {
+    "cpu": {
+      "evaluated_input": 1265,
+      "output": 41
+    },
+    "c500": {
+      "evaluated_input": 1265,
+      "output": 41
+    }
+  }
+}

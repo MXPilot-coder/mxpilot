@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#24212d">
+  <meta name="description" content="MXPilot 沐曦迁移与评测工作台：把值得复现的方法，变成有证据的实验。">
+  <title>MXPilot · 沐曦迁移实验室</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+  <script src="/research.js" defer></script>
+  <script src="/assets.js" defer></script>
+  <script src="/automation.js" defer></script>
+  <script src="/learning.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <a class="brand" href="#overview" aria-label="MXPilot 首页"><img src="/mark.svg" width="35" height="35" alt=""><span>MXPilot<span class="brand-dot">.</span></span><small>LAB</small></a>
+      <button class="workspace-switch" id="workspace-info"><span class="workspace-monogram">M</span><span><strong>沐曦迁移实验室</strong><small>Local workspace</small></span><span class="workspace-chevron">⌄</span></button>
+      <div class="nav-label">WORKSPACE</div>
+      <nav id="navigation"></nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="tiny-orbit">✳</span><strong>每一次尝试，都留下证据。</strong><p>迁移 · 验证 · 复盘 · 再出发</p></div>
+        <a href="https://gitlink.org.cn/ccf-ai-infra/macawiki" target="_blank" rel="noopener noreferrer" class="wiki-link"><span>⌘</span> MACA Wiki <span>↗</span></a>
+        <div class="profile"><div class="avatar">MX</div><div><strong>Research workspace</strong><small>MXPilot v0.1 · 本地预览</small></div><span class="status-dot green"></span></div>
+      </div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobile-menu" aria-label="展开导航">☰</button>
+        <div class="breadcrumb"><span>工作空间</span><span class="slash">/</span><strong id="breadcrumb-title">概览</strong></div>
+        <div class="topbar-actions"><span class="local-label"><span class="status-dot green"></span> 本地工作区</span><button class="help-link" id="guide-button" aria-label="使用指南">?</button><button class="button primary small" id="new-task-top"></button></div>
+      </header>
+      <main id="main-content" tabindex="-1"><div class="initial-loading"><img src="/mark.svg" width="42" height="42" alt=""><p>正在连接实验工作台…</p></div></main>
+      <footer class="page-footer"><span>MXPilot <span class="footer-separator">/</span> Built for the next experiment.</span><span id="footer-status">连接中</span></footer>
+    </div>
+  </div>
+  <div id="modal-root"></div>
+  <div id="drawer-root"></div>
+  <div id="toast-root" role="status" aria-live="polite"></div>
+</body>
+</html>

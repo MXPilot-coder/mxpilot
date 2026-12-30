@@ -1,0 +1,36 @@
+{
+  "task_id": "faiss-c500-20261203",
+  "run_id": "faiss-c500-20261203-pendigits-01",
+  "device": "MetaX C500",
+  "maca_version": "3.3.0.15",
+  "passed": true,
+  "checks": {
+    "gpu-flat-and-ivf": {
+      "passed": true,
+      "record": "run-03/device.json and raw trace."
+    },
+    "optdigits-regression": {
+      "passed": true,
+      "record": "../vote-mask/native-run-01/optdigits.log and status.json."
+    },
+    "pendigits-holdout": {
+      "passed": true,
+      "record": "holdout-run-01/matrix.csv, per-case results.csv, result.json and traces."
+    },
+    "ivf-feature-off": {
+      "passed": true,
+      "record": "holdout-run-01/noninterleaved-k*/result.json and traces."
+    },
+    "reject-cpu-only": {
+      "passed": true,
+      "record": "run-03/cpu-only.json and holdout-run-01/cpu-k32-b256/result.json."
+    },
+    "reject-corrupted-id": {
+      "passed": true,
+      "record": "../vote-mask/native-run-01/optdigits-negative.log."
+    }
+  },
+  "gpu_configurations": 18,
+  "gpu_output_positions": 203148,
+  "optdigits_exact_positions_per_path": 17970
+}

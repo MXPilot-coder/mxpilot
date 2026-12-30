@@ -1,0 +1,21 @@
+usage: offline_inference.py [-h] [--model_name MODEL_NAME] [--ep EP] [--dp DP]
+                            [--cp CP] [--disable_eplb]
+                            [--sampler_force_topk SAMPLER_FORCE_TOPK]
+                            [--long_context] [--check_structured_output]
+
+V4 offline inference
+
+options:
+  -h, --help            show this help message and exit
+  --model_name MODEL_NAME
+                        HF model id or local HF checkpoint directory
+  --ep EP
+  --dp DP
+  --cp CP
+  --disable_eplb
+  --sampler_force_topk SAMPLER_FORCE_TOPK
+  --long_context        Use 16389 input tokens and 4096 output tokens per
+                        sample
+  --check_structured_output
+                        Validate structured output using the same LLM after
+                        PPL generation

@@ -1,0 +1,29 @@
+[
+  {
+    "project": "litserve",
+    "plan_id": "d65cf94a-24a7-4578-83fe-d9e63b154b1e",
+    "plan_status": "frozen",
+    "source_id": "source_0974fd1a-8a4c-426b-aa48-d7122d0e096a",
+    "metadata": "pending_metadata",
+    "observed_commit": null,
+    "pinned_commit": "68c4943be1eeabd18561ac6704b6043459d6fa40"
+  },
+  {
+    "project": "quanto",
+    "plan_id": "3abd3987-5780-4fae-97f7-ecea53c5ffd8",
+    "plan_status": "frozen",
+    "source_id": "source_f2cbd530-de7e-49b8-b0b5-f62afd83ae07",
+    "metadata": "pending_metadata",
+    "observed_commit": null,
+    "pinned_commit": "d0b252b64a93df68594cf8674818df509737c77b"
+  },
+  {
+    "project": "infinity",
+    "plan_id": "d26a084a-f713-4239-82dc-3a2b09073f55",
+    "plan_status": "frozen",
+    "source_id": "source_8b0e2e1a-e467-48ad-9a17-45ce56a3c868",
+    "metadata": "pending_metadata",
+    "observed_commit": null,
+    "pinned_commit": "4355feffbcbb037cab5c68f510855043d57e6bd7"
+  }
+]

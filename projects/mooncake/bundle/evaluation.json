@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "execution": "direct_ssh",
+  "transport": "local_tcp_with_pinned_host_staging",
+  "device": "MetaX C500",
+  "visible_vram_bytes": 68283269120,
+  "maca_version": "3.3.0.15",
+  "framework": "2.8.0+metax3.3.0.2",
+  "checks": {
+    "maca_engine": {
+      "passed": true,
+      "binary_sha256": "3b82fafa9013a3c254a05231fdbd30a505d311490829112a64eff1f226d641d1"
+    },
+    "isolated_gpu_processes": {
+      "passed": true,
+      "sender_pid": 659540,
+      "receiver_pid": 659682
+    },
+    "tcp_tensor_parity": {
+      "passed": true,
+      "bytes": 524288,
+      "different_values": 0,
+      "sha256": "87299389f7770b85724cd64e6c22eda3ae29f412bf1f6a0a1cccd59269cefdad"
+    },
+    "worker_shutdown": {
+      "passed": true,
+      "exit_codes": {
+        "decode": 0,
+        "prefill": 0
+      }
+    }
+  },
+  "sources": {
+    "evaluate_tcp.py": "9f095c762240dbd628b12c6944a470eff8063bb6e89fd3dac22982fdc0378756",
+    "build.sh.txt": "cf512ce14502d2f144db56f47e70ff3785581db4ed0f5b641779b8fc68e23587",
+    "raw-tcp-evaluation.json": "a9833d065e72628429b150914b1e0cd7ecd7dcd3c109a21d4be426d90bcc9298"
+  }
+}

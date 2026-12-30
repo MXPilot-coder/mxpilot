@@ -1,0 +1,45 @@
+diff --git a/optimum/quanto/library/extensions/__init__.py b/optimum/quanto/library/extensions/__init__.py
+--- a/optimum/quanto/library/extensions/__init__.py
++++ b/optimum/quanto/library/extensions/__init__.py
+@@ -22,7 +22,8 @@
+ 
+ 
+ if torch.cuda.is_available() and platform.system() == "Linux":
+-    if torch.version.cuda:
++    # mcPyTorch exposes a CUDA compatibility version on MACA devices.
++    if torch.version.cuda and not getattr(torch.version, "maca", None):
+         from .cuda import *
+     elif torch.version.hip:
+         from .hip import *
+diff --git a/optimum/quanto/tensor/weights/qbits.py b/optimum/quanto/tensor/weights/qbits.py
+--- a/optimum/quanto/tensor/weights/qbits.py
++++ b/optimum/quanto/tensor/weights/qbits.py
+@@ -94,6 +94,10 @@
+         from .awq import AWQWeightQBitsTensor
+         from .tinygemm import TinyGemmWeightQBitsTensor
+ 
++        nvidia_cuda = (
++            data.device.type == "cuda" and torch.version.cuda and not getattr(torch.version, "maca", None)
++        )
++
+         if (
+             qtype == qint4
+             and size[0] >= 128  # FIXME Workaround AWQ GEMM crash (GEMV might work for short inputs)
+@@ -101,7 +105,7 @@
+             and axis == 0
+             and group_size == 128
+             and len(size) == 2
+-            and (data.device.type == "cuda" and torch.version.cuda)
++            and nvidia_cuda
+             and torch.cuda.get_device_capability(data.device)[0] >= 8
+             and is_extension_available("quanto_cuda")
+         ) or (
+@@ -125,7 +129,7 @@
+             and len(size) == 2
+         ):
+             if data.device.type == "cpu" or (
+-                (data.device.type == "cuda" and torch.version.cuda)
++                nvidia_cuda
+                 and version.parse(torch.version.cuda).release >= (12, 1)
+                 and torch.cuda.get_device_capability(data.device)[0] >= 8
+             ):

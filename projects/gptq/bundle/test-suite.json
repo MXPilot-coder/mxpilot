@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "project": "gptq",
+  "source": {
+    "repository_url": "https://github.com/IST-DASLab/gptq",
+    "commit": "2d65066eeb06a5c9ff5184d8cebdf33662c67faf",
+    "license": "Apache-2.0"
+  },
+  "archive_sha256": "d73caed5934a3b874ece862b547742f68448d4ac9df38792e752134ac24dd9a9",
+  "after": {
+    "stock": {
+      "quant.py": "211528568b962b868d20fc58b55200b615f41ebd9f36b4d2d7e4a196a095ea5a"
+    },
+    "candidate": {
+      "quant.py": "1e486eb9fac9e59dfa080de61bc59dc957bb15bb70a3705b3a2f693d099b800b"
+    }
+  },
+  "frames": {},
+  "evaluator": "evaluate.py",
+  "result": "results.json",
+  "command": "python3 -IB evaluate.py --run --archive upstream.tar.gz",
+  "entry": "verify.py",
+  "marker": "ACCEPTANCE_CHECKS_OK",
+  "fixtures": [
+    {
+      "type": "seeded_python",
+      "path": "tests/case.py",
+      "sha256": "6e4cb3050306d31daf6bcdc81afbc36888d46be1bd6d66c71a828e158e8c1f37"
+    }
+  ],
+  "cases": [
+    {
+      "id": "stock",
+      "variant": "stock",
+      "driver": "paired",
+      "seed": 231219,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对原版阻塞",
+      "en": "Confirm the original baseline failure",
+      "failure_contains": [
+        "NameError: name 'quant_cuda' is not defined"
+      ],
+      "reject": [],
+      "require_over": false
+    },
+    {
+      "id": "patched",
+      "variant": "candidate",
+      "driver": "paired",
+      "seed": 231219,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [],
+      "require_over": false
+    }
+  ]
+}

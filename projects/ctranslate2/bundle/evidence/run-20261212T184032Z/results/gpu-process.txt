@@ -1,0 +1,64 @@
+    PID COMMAND         COMMAND
+ 443766 gpu-fixture     /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/gpu-fixture /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/package/fixtures/models/v2/aren-transliteration gpu /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/package/fixtures/reference.tsv single 1 10
+total 0
+lr-x------ 1 root root 64 Dec 12 18:48 0 -> /dev/null
+l-wx------ 1 root root 64 Dec 12 18:48 1 -> /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/results/reference-gpu.tsv
+l-wx------ 1 root root 64 Dec 12 18:48 2 -> /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/results/reference-gpu.stderr
+lrwx------ 1 root root 64 Dec 12 18:48 3 -> /dev/shm/shm_snapshot_443766
+lrwx------ 1 root root 64 Dec 12 18:48 4 -> /dev/mxcd
+lr-x------ 1 root root 64 Dec 12 18:48 5 -> /sys/devices/virtual/mxcd/mxcd/layout/nodes/305/mem_mxme_total
+lrwx------ 1 root root 64 Dec 12 18:48 6 -> /dev/dri/renderD130
+l-wx------ 1 root root 64 Dec 12 18:48 9 -> /root/.local/share/mxpilot/ssh-batches/gpu-acceptance.lock
+7f38eeb06000-7f38eec0c000 r--p 00000000 07:0f 8153190                    /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/candidate-gpu/libctranslate2.so.4.9.1
+7f38eec0c000-7f38eef34000 r-xp 00106000 07:0f 8153190                    /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/candidate-gpu/libctranslate2.so.4.9.1
+7f38eef34000-7f38ef7fe000 r--p 0042e000 07:0f 8153190                    /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/candidate-gpu/libctranslate2.so.4.9.1
+7f38ef7fe000-7f38ef808000 r--p 00cf8000 07:0f 8153190                    /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/candidate-gpu/libctranslate2.so.4.9.1
+7f38ef808000-7f38ef80e000 rw-p 00d02000 07:0f 8153190                    /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/candidate-gpu/libctranslate2.so.4.9.1
+mx-smi  version: 3.100.1
+
+=================== MetaX System Management Interface Log ===================
+Timestamp                                         : Sat Dec 12 18:48:32 2026
+
+Attached GPUs                                     : 1
+
++---------------------------------------------------------------------------------+
+| Process:                                                                        |
+|  GPU                    PID         Process Name                 GPU Memory     |
+|                                                                  Usage(MiB)     |
+|=================================================================================|
+|  no process found                                                               |
++---------------------------------------------------------------------------------+
+
+End of Log
+    PID COMMAND         COMMAND
+ 443866 gpu-fixture     /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/gpu-fixture /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/package/fixtures/models/v2/aren-transliteration gpu /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/package/fixtures/holdout.tsv single 1 12
+total 0
+lr-x------ 1 root root 64 Dec 12 18:48 0 -> /dev/null
+l-wx------ 1 root root 64 Dec 12 18:48 1 -> /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/results/holdout-gpu.tsv
+l-wx------ 1 root root 64 Dec 12 18:48 2 -> /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/results/holdout-gpu.stderr
+lrwx------ 1 root root 64 Dec 12 18:48 3 -> /dev/shm/shm_snapshot_443866
+lrwx------ 1 root root 64 Dec 12 18:48 4 -> /dev/mxcd
+lr-x------ 1 root root 64 Dec 12 18:48 5 -> /sys/devices/virtual/mxcd/mxcd/layout/nodes/305/mem_mxme_total
+lrwx------ 1 root root 64 Dec 12 18:48 6 -> /dev/dri/renderD130
+l-wx------ 1 root root 64 Dec 12 18:48 9 -> /root/.local/share/mxpilot/ssh-batches/gpu-acceptance.lock
+7f1e6132b000-7f1e61431000 r--p 00000000 07:0f 8153190                    /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/candidate-gpu/libctranslate2.so.4.9.1
+7f1e61431000-7f1e61759000 r-xp 00106000 07:0f 8153190                    /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/candidate-gpu/libctranslate2.so.4.9.1
+7f1e61759000-7f1e62023000 r--p 0042e000 07:0f 8153190                    /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/candidate-gpu/libctranslate2.so.4.9.1
+7f1e62023000-7f1e6202d000 r--p 00cf8000 07:0f 8153190                    /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/candidate-gpu/libctranslate2.so.4.9.1
+7f1e6202d000-7f1e62033000 rw-p 00d02000 07:0f 8153190                    /data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/candidate-gpu/libctranslate2.so.4.9.1
+mx-smi  version: 3.100.1
+
+=================== MetaX System Management Interface Log ===================
+Timestamp                                         : Sat Dec 12 18:48:45 2026
+
+Attached GPUs                                     : 1
+
++---------------------------------------------------------------------------------+
+| Process:                                                                        |
+|  GPU                    PID         Process Name                 GPU Memory     |
+|                                                                  Usage(MiB)     |
+|=================================================================================|
+|  no process found                                                               |
++---------------------------------------------------------------------------------+
+
+End of Log

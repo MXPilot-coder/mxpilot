@@ -1,0 +1,40 @@
+{
+  "source": {
+    "repository_url": "https://github.com/spcl/QuaRot",
+    "commit": "5008669b08c1f11f9b64d52d16fddd47ca754c5a",
+    "license": "Apache-2.0"
+  },
+  "project": "QuaRot",
+  "description": "QuaRot · MetaX C550 | Hadamard 旋转与假量化前向。含补丁、可复现输入、离线校验与本机实测记录。限定范围研究版。",
+  "group": "Quantization",
+  "tier": "paired-local",
+  "execution": "local_on_c550",
+  "snapshot": "2026-12-22",
+  "plan_sha256": "0fe4faabebe31b36e05279285f25a6b09772c363155fbf67e448390272846f13",
+  "original_harness_sha256": "1f3aedb0fdbb3e34bdd893cc30f908e20c073ffefb36ea7f137c657c5c8986d0",
+  "official_e2": false,
+  "official_e3": false,
+  "value": 67.5,
+  "dimensions": [
+    3,
+    3,
+    3,
+    2,
+    2
+  ],
+  "score_kind": "registered",
+  "checks": {
+    "stock": {
+      "passed": true,
+      "rc": 1,
+      "elements": 0,
+      "max_abs": null
+    },
+    "patched": {
+      "passed": true,
+      "rc": 0,
+      "elements": 3072,
+      "max_abs": 1.1793439118612525e-06
+    }
+  }
+}

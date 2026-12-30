@@ -1,0 +1,17 @@
+{
+  "id": "maca-serial-10-20261201-a",
+  "device": "MetaX C500",
+  "maca_version": "3.3.0.15",
+  "jobs": [
+    {"id":"dynamo","timeout_seconds":160,"scope":"Dynamo 0.8.0 native vLLM worker startup on Qwen3-0.6B"},
+    {"id":"ctranslate2","timeout_seconds":470,"scope":"C500 Thrust functor port build and frozen transliteration comparison"},
+    {"id":"lightllm","timeout_seconds":220,"scope":"LightLLM 1.1.0 Qwen3 serving after isolated audio dependency repair"},
+    {"id":"tei","timeout_seconds":415,"scope":"Pinned Rust 1.92.0 installation and native Candle CUDA feature build probe"},
+    {"id":"sglang","timeout_seconds":230,"scope":"Repeat deterministic BF16 HTTP acceptance on a fresh service process"},
+    {"id":"llama","timeout_seconds":160,"scope":"Run the reviewed llama.cpp CPU versus MACA path and KV correctness with a fresh server"},
+    {"id":"nanochat","timeout_seconds":130,"scope":"CPU versus C500 cache regression on two independent fixture seeds"},
+    {"id":"vllm","timeout_seconds":400,"scope":"Same-C500 cache-off/cold/hot longer prefix experiment, 1025 and 1537 tokens"},
+    {"id":"mooncake","timeout_seconds":330,"scope":"Repeat real layer transport, corruption rejection and vLLM Decode import"},
+    {"id":"xgrammar","timeout_seconds":180,"scope":"Native device and host fallback on an extended tool payload with the fixed Qwen3 model"}
+  ]
+}

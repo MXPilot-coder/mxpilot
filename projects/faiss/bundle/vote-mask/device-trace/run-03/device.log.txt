@@ -1,0 +1,13 @@
+(Tracer): 08:18:55 [INFO ] Tracer startup
+(Tracer): 08:18:55 [INFO ] =====Name Enable=====
+(Tracer): 08:18:56 [INFO ] Rpc connection established!
+(Tracer): 08:18:59 [INFO ] Output file: 	/data/mxpilot/migration-goal-50/faiss-vote-mask/device-trace/run-03/device/device-1107766.json
+mctxAutoStart called! 
+mcToolsExtPid_UsedPort:1107766-38577
+device=MetaX C500 runtime_warp_size=64
+flat rows=17970 invalid=0 recall_at_10_tie_aware=1.000000000 max_distance_error=0
+ivf_all_lists rows=17970 invalid=0 recall_at_10_tie_aware=1.000000000 max_distance_error=0
+ivf_four_lists rows=17970 invalid=0 recall_at_10_tie_aware=0.997217585 max_distance_error=0
+workload_exit=0
+(Tracer): 08:19:00 [INFO ] User process ends execution.
+(Tracer): 08:19:00 [INFO ] Tracer ends execution.

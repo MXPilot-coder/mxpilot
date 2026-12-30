@@ -1,0 +1,65 @@
+# DuoAttention · MetaX C550
+
+[简体中文](README.zh-CN.md) · [English](README.md) · [Evaluation](bundle/EVALUATION.md) · [All projects](../README.md) · [MXPilot](../../README.en.md)
+
+**Chunked prefill and incremental decoding with a hybrid Llama KV cache**
+
+Local review with independent fixtures · 2026-12-28  
+The 4 required candidate runs recorded 1,172,158 element comparisons against CPU references with zero tolerance violations. Counts include repeated comparisons. Formal E2/E3 qualification and performance evaluation remain open.
+
+> Static cache with default RoPE and no padding. Mistral and memory savings remain untested.
+
+## Verify the saved results first
+
+Install Git and Python 3.10+. After cloning, this step needs no network, model or GPU.
+
+```bash
+git clone https://github.com/MXPilot-coder/mxpilot.git
+cd mxpilot/projects/duo-attention
+python3 -IB verify.py
+cd bundle
+python3 -IB evaluate.py --verify
+```
+
+`VERIFIED` means the manifests and recorded checks agree. Inspect the [results](bundle/results.json) and [case table](bundle/EVALUATION.md).
+
+## Inspect the changes
+
+The [original bundle](bundle/) contains the tests, pinned inputs, patch and measured results. The links below open the complete modified files. For a full checkout including unchanged upstream files, stay in `bundle/` and follow the next section.
+
+- [`duo_attn/patch/llama.py`](adapted/duo_attn/patch/llama.py)
+- [`duo_attn/patch/mistral.py`](adapted/duo_attn/patch/mistral.py)
+
+## Prepare the patched source
+
+[MIT](bundle/LICENSE) · [fe93c314ae87306ef6629dc16713250b4718ffe7](https://github.com/mit-han-lab/duo-attention/tree/fe93c314ae87306ef6629dc16713250b4718ffe7) · [Patch](bundle/candidate.diff)
+
+```bash
+curl --fail --location --proto "=https" --proto-redir "=https" https://codeload.github.com/mit-han-lab/duo-attention/tar.gz/fe93c314ae87306ef6629dc16713250b4718ffe7 -o upstream.tar.gz
+python3 -IB evaluate.py --check-patch --archive upstream.tar.gz
+python3 -IB evaluate.py --export patched-src --archive upstream.tar.gz
+```
+
+Export writes to a new directory. The test runner uses separate temporary trees. It leaves your working checkout untouched.
+
+## Replay on C550
+
+The recorded setup used one MetaX C550 slice, MACA 3.10.2.6, PyTorch 2.10.0+metax3.10.2.6 and Python 3.12. Use a Linux account without root privileges on a MetaX PyTorch installation. Keep vendor packages available in a fresh virtual environment.
+
+```bash
+python3.12 -m venv --system-site-packages .venv
+. .venv/bin/activate
+python3 -m pip install --only-binary=:all: --no-deps --require-hashes -r requirements.txt
+python3 -IB evaluate.py --run --archive upstream.tar.gz
+```
+
+Each successful case prints `REPLAY_OK`. The requirements list contains only extra wheels. Check [environment.json](bundle/environment.json) for the base environment.
+
+## Compare with the original files
+
+- [duo_attn/patch/llama.py](https://github.com/mit-han-lab/duo-attention/blob/fe93c314ae87306ef6629dc16713250b4718ffe7/duo_attn/patch/llama.py)
+- [duo_attn/patch/mistral.py](https://github.com/mit-han-lab/duo-attention/blob/fe93c314ae87306ef6629dc16713250b4718ffe7/duo_attn/patch/mistral.py)
+
+[Release checksums](release.json) · [Test scripts](bundle/tests/) · [Case records](bundle/records/)
+
+[Standalone repository](https://github.com/MXPilot-coder/duo-attention-maca)

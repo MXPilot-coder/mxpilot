@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository_url": "https://github.com/OpenNMT/CTranslate2",
+    "commit": "af9cb4e85b0a25f9e8fcf743fca1d3675be4cb3f",
+    "license": "MIT"
+  },
+  "evaluator": "scripts/verify_result.py",
+  "result": "results/result.json",
+  "command": "python scripts/verify_result.py\npython scripts/build_c550_bundle.py --source-checkout <checkout> --out ctranslate2-c550.tar.gz\nbash run.sh ctranslate2-c550.tar.gz <work-directory>",
+  "fixtures": [
+    {
+      "type": "pinned upstream source and runtime plan",
+      "path": "c550-run-plan.json"
+    },
+    {
+      "type": "preserved reference inputs",
+      "path": "reference.tsv"
+    },
+    {
+      "type": "generated independent holdout",
+      "path": "holdout-selection-verification.json"
+    },
+    {
+      "type": "upstream model and vocabulary digests",
+      "file_manifest": "model-manifest.json"
+    },
+    {
+      "type": "raw C550 execution result",
+      "path": "results/result.json"
+    }
+  ],
+  "cases": [
+    {
+      "id": "package_verified",
+      "en": "The frozen package inventory, upstream source objects and model assets verify without errors.",
+      "zh": "冻结包清单、上游源码对象和模型文件摘要均校验通过。"
+    },
+    {
+      "id": "c550_device_visible",
+      "en": "Device inventory identifies the allocated MetaX C550 sGPU.",
+      "zh": "设备清单识别到已分配的 MetaX C550 sGPU。"
+    },
+    {
+      "id": "expected_framework",
+      "en": "The recorded PyTorch build matches the pinned MetaX MACA runtime.",
+      "zh": "记录的 PyTorch 构建与固定的 MetaX MACA 运行时一致。"
+    },
+    {
+      "id": "sdk_version_pinned",
+      "en": "The installed MACA SDK reports version 3.10.2.6.",
+      "zh": "已安装的 MACA SDK 版本为 3.10.2.6。"
+    },
+    {
+      "id": "holdout_generation_reproducible",
+      "en": "The deterministic selector reproduces the frozen holdout prompts.",
+      "zh": "确定性选择器能够重现冻结的留出提示。"
+    },
+    {
+      "id": "runtime_plan_bound",
+      "en": "The package runtime plan matches its frozen SHA-256 and plan contents.",
+      "zh": "包内运行计划与冻结 SHA-256 及评测计划内容一致。"
+    },
+    {
+      "id": "executing_runner_bound",
+      "en": "The executed runner matches the bundled runner digest.",
+      "zh": "实际执行的 runner 与包内 runner 摘要一致。"
+    },
+    {
+      "id": "holdout_fixture_matches_selection",
+      "en": "The executed holdout.tsv exactly matches the regenerated prompts.",
+      "zh": "实际执行的 holdout.tsv 与重新生成的提示逐字节一致。"
+    },
+    {
+      "id": "run_labels_bound",
+      "en": "The frozen plan and test-suite run labels match.",
+      "zh": "冻结计划和测试套件的运行标签一致。"
+    },
+    {
+      "id": "stock_gpu_gap_captured",
+      "en": "The unmodified upstream GPU build records the NVIDIA CCCL/PTX compatibility failure.",
+      "zh": "未修改的上游 GPU 构建记录了 NVIDIA CCCL/PTX 兼容性失败。"
+    },
+    {
+      "id": "complete_port_patch_applied",
+      "en": "The complete MACA patch passes check and applies to the pinned source.",
+      "zh": "完整 MACA 补丁通过检查并应用到固定上游源码。"
+    },
+    {
+      "id": "candidate_gpu_build",
+      "en": "The patched CTranslate2 GPU library builds successfully.",
+      "zh": "补丁版 CTranslate2 GPU 库构建成功。"
+    },
+    {
+      "id": "candidate_contains_maca_fatbin",
+      "en": "The candidate library contains an embedded MACA device image.",
+      "zh": "候选库包含嵌入的 MACA 设备镜像。"
+    },
+    {
+      "id": "cpu_regression_tests",
+      "en": "All seven selected upstream CPU regression tests pass.",
+      "zh": "选定的 7 项上游 CPU 回归测试全部通过。"
+    },
+    {
+      "id": "original_cpu_gpu_parity",
+      "en": "The eight preserved inputs produce byte-identical CPU and GPU outputs.",
+      "zh": "8 条保留输入的 CPU 和 GPU 输出逐字节一致。"
+    },
+    {
+      "id": "independent_holdout_cpu_gpu_parity",
+      "en": "All eight generated holdout inputs produce distinct, byte-identical CPU and GPU outputs.",
+      "zh": "8 条生成的留出输入均产生不同输出，且 CPU/GPU 结果逐字节一致。"
+    },
+    {
+      "id": "upstream_known_translation",
+      "en": "The upstream golden input produces its expected output on CPU and GPU.",
+      "zh": "上游黄金输入在 CPU 和 GPU 上均得到预期译文。"
+    },
+    {
+      "id": "upstream_batch_translation",
+      "en": "The two-item batch matches the pinned expected outputs on CPU and GPU.",
+      "zh": "两项批量输入在 CPU 和 GPU 上均匹配固定预期输出。"
+    },
+    {
+      "id": "correct_library_pairing",
+      "en": "The CPU fixture uses the stock CPU library and the GPU fixture uses the patched MACA library.",
+      "zh": "CPU 测试使用原版 CPU 库，GPU 测试使用 MACA 补丁库。"
+    },
+    {
+      "id": "gpu_process_observed",
+      "en": "Live process evidence maps the candidate library and opens the MetaX device nodes.",
+      "zh": "实时进程证据显示已映射候选库并打开 MetaX 设备节点。"
+    },
+    {
+      "id": "missing_model_control",
+      "en": "A missing model returns exit code 5 and identifies model.bin.",
+      "zh": "模型缺失负例返回代码 5，并指出 model.bin。"
+    }
+  ]
+}

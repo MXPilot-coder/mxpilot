@@ -1,0 +1,86 @@
+{
+  "id": "patched",
+  "variant": "candidate",
+  "seed": 231219,
+  "rc": 0,
+  "comparisons": [
+    {
+      "count": 1860459,
+      "max_abs": 0.00023905704812854367,
+      "over": 0,
+      "reference": "450f1c802eb6fcd46261092bb39eba247f54a358c78310464f7a11f85ed21ac4",
+      "actual": "33c904dbbae9e734e412c1d068f14734ebc5ca67ab89d42a55661caeac1190d7",
+      "device": "cuda:0",
+      "negative": [
+        true,
+        true,
+        true
+      ],
+      "seed": 1903,
+      "shape": [
+        1860459
+      ]
+    },
+    {
+      "count": 1860459,
+      "max_abs": 0.0002368124258028681,
+      "over": 0,
+      "reference": "ebc3e24583862a717bd8b4a08f5d4c1911a9ada744650dfed4b1b5c09b0e9387",
+      "actual": "b21ff8591e70e09862660ceea3c930043e0f79fb5b9b3eb18dd050a831d89f1e",
+      "device": "cuda:0",
+      "negative": [
+        true,
+        true,
+        true
+      ],
+      "seed": 7107,
+      "shape": [
+        1860459
+      ]
+    },
+    {
+      "count": 1860459,
+      "max_abs": 0.0002398364688911414,
+      "over": 0,
+      "reference": "c4a8639f391af031198da8f6fbe90241dd6eebbc3e34db2384d88f98c68576b9",
+      "actual": "28efe5120fecd448498c8f3aab2331983092ab83faa99c8d8700dd9a8e567efa",
+      "device": "cuda:0",
+      "negative": [
+        true,
+        true,
+        true
+      ],
+      "seed": 231219,
+      "shape": [
+        1860459
+      ]
+    },
+    {
+      "count": 1860459,
+      "max_abs": 0.00022890765402217017,
+      "over": 0,
+      "reference": "cda9cc19823e2daf9ac147193cc4487ef5fd19388136f557f3640ad9ca5237c1",
+      "actual": "7a16a73421f4dc95e5a851c72c4132a2d4d73eb7af45636dd95a1f053e003824",
+      "device": "cuda:0",
+      "negative": [
+        true,
+        true,
+        true
+      ],
+      "seed": 231290,
+      "shape": [
+        1860459
+      ]
+    }
+  ],
+  "original_log_sha256": "5b96e479aaebb5fa904b579293e814b9862c25329a71063745bf7201c92ad5fc",
+  "original_receipt_sha256": "c3dad2165d3d83aaf358d1db022316bea7779843f2f0a0d120e3a7af364d0ba0",
+  "seeds": [
+    1903,
+    7107,
+    231219,
+    231290
+  ],
+  "start": "2026-12-22T05:51:57+00:00",
+  "end": "2026-12-22T05:52:20+00:00"
+}

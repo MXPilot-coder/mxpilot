@@ -1,0 +1,6 @@
+case,gate_exit
+dram-reference,0
+vram-small,1
+vram-large,1
+mutated-byte,1
+missing-peer,0

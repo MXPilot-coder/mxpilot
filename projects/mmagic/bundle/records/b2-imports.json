@@ -1,0 +1,31 @@
+{
+  "id": "b2-imports",
+  "variant": "imports",
+  "seed": 2812251,
+  "rc": 1,
+  "comparisons": [
+    {
+      "count": 599040,
+      "max_abs": 0.0003902098603836279,
+      "over": 88,
+      "actual": "7cdc3355f0d9e2f764c9235a73b51b44e0aacb5dfd0b5107a8968056f415a45d",
+      "reference": "378b18d4ba16297e25056e047f6704b59b66b19ec8834dd4fbf499873e58ebba",
+      "field": "regression",
+      "exact": false,
+      "shape": [
+        1,
+        3,
+        3,
+        256,
+        260
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0"
+    }
+  ],
+  "original_log_sha256": "e969ea916280b0e484cec991e953c5d0af59519c23c29381ff49db9bf5cc0af2",
+  "original_receipt_sha256": "c8bdd00649e38b2416babf2a4a885ba7716606ef827014840a80a36756d4048c",
+  "rejections": [],
+  "start": "MetaX C550",
+  "failure": ""
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "outcome": "accepted",
+  "evaluation_sha256": "f3ac2f6731f0389ed17d462191fd26e6d4fd0307b3161bbe7c97d0eff7e700c2",
+  "reused_experience_ids": [
+    "2acedf6f5b83678f5934af6a2a4a9ff29346831047b6f2a72823b124ec18eef6:loopback-accelerator-attribution",
+    "087ca901fb205888e72dbaaabecd886ef893a26b76d9314ccbe338111498c28c:loopback-accelerator-attribution"
+  ],
+  "evaluated_checks": 4,
+  "lesson_keys": [
+    "loopback-accelerator-attribution",
+    "verified-regression-baseline"
+  ],
+  "origin": "remote_observation_and_acceptance"
+}

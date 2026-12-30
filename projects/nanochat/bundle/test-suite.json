@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository_url": "https://github.com/karpathy/nanochat",
+    "commit": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+    "license": "MIT"
+  },
+  "evaluator": "evaluate.py",
+  "result": "evaluation.json",
+  "command": "git -C \"$UPSTREAM\" apply \"$DELIVERY/migration.patch\"\nMACA_HOME=/opt/maca MACA_PATH=/opt/maca NANOCHAT_DTYPE=float32 \\\n  /opt/conda/bin/python \"$DELIVERY/evaluate.py\" \"$UPSTREAM\" evaluation.json",
+  "fixtures": [
+    {
+      "type": "generated_fp32_model",
+      "seed": 212,
+      "layers": 2,
+      "heads": 4,
+      "kv_heads": 2,
+      "embedding_dimension": 64,
+      "sequence_length": 32
+    },
+    {
+      "type": "token_ids",
+      "prefill": [
+        [
+          1,
+          2,
+          3,
+          5,
+          8,
+          13,
+          21
+        ],
+        [
+          8,
+          6,
+          7,
+          5,
+          3,
+          0,
+          9
+        ]
+      ],
+      "generation_prompt": [
+        1,
+        6,
+        11,
+        16,
+        21
+      ],
+      "chunk_offsets": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "atol": 0.001,
+      "rtol": 0.01
+    }
+  ],
+  "cases": [
+    {
+      "id": "prefill_gqa_cpu_reference",
+      "en": "C500 prefill logits match CPU at atol=1e-3 and rtol=1e-2.",
+      "zh": "预填充 logits 按 atol=1e-3、rtol=1e-2 与 CPU 对齐。"
+    },
+    {
+      "id": "chunk_and_single_token_decode",
+      "en": "Cache positions match the sequence boundaries and cached logits meet the same tolerance.",
+      "zh": "缓存位置匹配分块边界，缓存 logits 达到相同容差。"
+    },
+    {
+      "id": "two_sample_greedy_engine",
+      "en": "Both greedy samples produce the same four token IDs as the CPU reference.",
+      "zh": "两条样本的四步贪心生成均与 CPU token ID 一致。"
+    }
+  ]
+}

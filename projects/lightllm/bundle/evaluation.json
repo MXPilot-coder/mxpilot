@@ -1,0 +1,342 @@
+{
+  "task_id": "maca-infra-expansion-20261202-a/lightllm",
+  "attempt": "scope-acceptance-01",
+  "plan_sha256": "acbba4263d9b711fe75aa28597fc9a0793487cb77ad2dedc346a414d3ae2036a",
+  "evaluator_sha256": "bb8c83ca4081f26b9f5f8f6b7f6d383e2433c5ef2d2ffced5c4b239d25251558",
+  "commit": "0f5d0ccf98b654e77fe9b0d9de81bda19cb907ad",
+  "device": "MetaX C500",
+  "maca_version": "3.3.0.15",
+  "framework": "2.8.0+metax3.3.0.2",
+  "visible_vram_bytes": 68283269120,
+  "checks": {
+    "gpu_worker": {
+      "passed": true
+    },
+    "serial_parallel_tokens": {
+      "passed": true
+    },
+    "cpu_reference": {
+      "passed": true
+    },
+    "invalid_and_recover": {
+      "passed": true
+    }
+  },
+  "passed": true,
+  "matched_cpu_top3": 32,
+  "cpu_reference_total": 32,
+  "observed_inference_tokens": {
+    "input": 630,
+    "output": 64
+  },
+  "cpu_reference": [
+    {
+      "input_tokens": 16,
+      "tokens": [
+        {
+          "actual": 576,
+          "reference_top3": [
+            576,
+            3555,
+            1096
+          ],
+          "passed": true
+        },
+        {
+          "actual": 5662,
+          "reference_top3": [
+            5662,
+            1849,
+            7177
+          ],
+          "passed": true
+        },
+        {
+          "actual": 572,
+          "reference_top3": [
+            572,
+            374,
+            702
+          ],
+          "passed": true
+        },
+        {
+          "actual": 4303,
+          "reference_top3": [
+            4303,
+            80654,
+            537
+          ],
+          "passed": true
+        },
+        {
+          "actual": 389,
+          "reference_top3": [
+            389,
+            264,
+            518
+          ],
+          "passed": true
+        },
+        {
+          "actual": 264,
+          "reference_top3": [
+            264,
+            5515,
+            458
+          ],
+          "passed": true
+        },
+        {
+          "actual": 5515,
+          "reference_top3": [
+            5515,
+            3538,
+            220
+          ],
+          "passed": true
+        },
+        {
+          "actual": 220,
+          "reference_top3": [
+            8422,
+            220,
+            3538
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "input_tokens": 18,
+      "tokens": [
+        {
+          "actual": 43288,
+          "reference_top3": [
+            43288,
+            39165,
+            47874
+          ],
+          "passed": true
+        },
+        {
+          "actual": 87267,
+          "reference_top3": [
+            87267,
+            102406,
+            66394
+          ],
+          "passed": true
+        },
+        {
+          "actual": 101449,
+          "reference_top3": [
+            101449,
+            104404,
+            57218
+          ],
+          "passed": true
+        },
+        {
+          "actual": 47874,
+          "reference_top3": [
+            47874,
+            99245,
+            72448
+          ],
+          "passed": true
+        },
+        {
+          "actual": 101556,
+          "reference_top3": [
+            101556,
+            112788,
+            96555
+          ],
+          "passed": true
+        },
+        {
+          "actual": 18493,
+          "reference_top3": [
+            18493,
+            85106,
+            87267
+          ],
+          "passed": true
+        },
+        {
+          "actual": 104001,
+          "reference_top3": [
+            104001,
+            54542,
+            114843
+          ],
+          "passed": true
+        },
+        {
+          "actual": 13343,
+          "reference_top3": [
+            13343,
+            15946,
+            101925
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "input_tokens": 20,
+      "tokens": [
+        {
+          "actual": 220,
+          "reference_top3": [
+            220,
+            264,
+            320
+          ],
+          "passed": true
+        },
+        {
+          "actual": 22,
+          "reference_top3": [
+            22,
+            20,
+            16
+          ],
+          "passed": true
+        },
+        {
+          "actual": 7337,
+          "reference_top3": [
+            7337,
+            803,
+            7798
+          ],
+          "passed": true
+        },
+        {
+          "actual": 13,
+          "reference_top3": [
+            13,
+            624,
+            382
+          ],
+          "passed": true
+        },
+        {
+          "actual": 576,
+          "reference_top3": [
+            576,
+            3555,
+            220
+          ],
+          "passed": true
+        },
+        {
+          "actual": 4396,
+          "reference_top3": [
+            4396,
+            4226,
+            1372
+          ],
+          "passed": true
+        },
+        {
+          "actual": 4226,
+          "reference_top3": [
+            4226,
+            34784,
+            7493
+          ],
+          "passed": true
+        },
+        {
+          "actual": 374,
+          "reference_top3": [
+            374,
+            1265,
+            1035
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "input_tokens": 261,
+      "tokens": [
+        {
+          "actual": 576,
+          "reference_top3": [
+            576,
+            358,
+            508
+          ],
+          "passed": true
+        },
+        {
+          "actual": 2618,
+          "reference_top3": [
+            2618,
+            4226,
+            1790
+          ],
+          "passed": true
+        },
+        {
+          "actual": 1487,
+          "reference_top3": [
+            1487,
+            18422,
+            374
+          ],
+          "passed": true
+        },
+        {
+          "actual": 12433,
+          "reference_top3": [
+            12433,
+            3255,
+            7424
+          ],
+          "passed": true
+        },
+        {
+          "actual": 264,
+          "reference_top3": [
+            264,
+            1112,
+            279
+          ],
+          "passed": true
+        },
+        {
+          "actual": 22259,
+          "reference_top3": [
+            22259,
+            1598,
+            48547
+          ],
+          "passed": true
+        },
+        {
+          "actual": 17024,
+          "reference_top3": [
+            17024,
+            2732,
+            80654
+          ],
+          "passed": true
+        },
+        {
+          "actual": 11,
+          "reference_top3": [
+            11,
+            323,
+            1112
+          ],
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

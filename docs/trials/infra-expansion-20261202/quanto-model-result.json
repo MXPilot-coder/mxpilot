@@ -1,0 +1,64 @@
+{
+  "commit": "d0b252b64a93df68594cf8674818df509737c77b",
+  "device": "MetaX C500",
+  "framework": "2.8.0+metax3.3.0.2",
+  "maca_version": "Version:3.3.0.15",
+  "fixture_sha256": "8b7052d3fee7b3d276ebcba0053347e1dc27406a4788b9358e30912d7047bea5",
+  "fp32_cpu_tokens": [
+    576,
+    2073,
+    1304,
+    220,
+    12095,
+    220,
+    11049,
+    2422
+  ],
+  "int4_cpu_tokens": [
+    576,
+    2130,
+    9186,
+    6,
+    220,
+    220,
+    792,
+    220
+  ],
+  "int4_gpu_tokens": [
+    576,
+    2130,
+    9186,
+    6,
+    220,
+    220,
+    792,
+    220
+  ],
+  "int4_max_logit_abs_errors": [
+    3.4332275390625e-05,
+    5.066394805908203e-05,
+    4.6253204345703125e-05,
+    3.9577484130859375e-05,
+    4.3392181396484375e-05,
+    4.4345855712890625e-05,
+    4.38690185546875e-05,
+    4.5299530029296875e-05
+  ],
+  "reference_top5_per_prompt": [
+    true,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true
+  ],
+  "packed_int4_parameter_count": 196,
+  "checks": {
+    "packed_int4_model": true,
+    "quantized_cpu_parity": true,
+    "reference_top5": false
+  },
+  "passed": false
+}

@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "plan": {
+    "project_id": "github.com/nvidia/nvbench",
+    "category": "migration",
+    "upstream_url": "https://github.com/NVIDIA/nvbench",
+    "upstream_commit": "ee1dbedefbf892a63244b9fa17b5c06d61188d96",
+    "license": "Apache-2.0 WITH LLVM-exception",
+    "user_workload": "GPU event timing and machine-readable device-copy benchmarks.",
+    "maca_gap": "The stock CUDA filesystem probe produces no CUDA object on MACA. NVIDIA inline clock assembly also fails compilation.",
+    "delta": "An explicit cucc configure probe and MACA event-timing implementation path with unsupported SM-frequency sampling rejected.",
+    "value": {
+      "user_workload": {
+        "score": 2,
+        "evidence": "Representative NVBench functionality runs through its actual library and native runner: device discovery, event timing, 4096-byte and 64-MiB device copies, and JSON/CSV reporting. The upstream throughput example also executes. Named downstream users and adoption are not established."
+      },
+      "maca_gap": {
+        "score": 4,
+        "evidence": "Recorded failures establish actual MACA incompatibilities: the CUDA filesystem configuration probe cannot link, and timestamps_kernel.cu fails on an NVIDIA assembly constraint. Substantive patches change compiler probing and remove unsupported frequency sampling while retaining event timing and explicitly rejecting unsupported throttle settings."
+      },
+      "deliverable": {
+        "score": 3,
+        "evidence": "Pinned upstream source and dependency archives produce libnvbench.so and downstream executables linked to that library and libmcruntime.so. Native reports show complete byte parity, positive event timings, and matching JSON/CSV results. Invalid-device, invalid-throttle, and deliberate-corruption controls pass. Final publication packaging remains outside this acceptance."
+      },
+      "reuse": {
+        "score": 2,
+        "evidence": "Build, runtime, and evaluation scripts support reconstruction and replay. Separate builds 08/09 and runs 02/03 support physical clean-path reproducibility with matching source and patch identities. Portability is limited by fixed environment paths and the externally supplied consumer.CMakeLists.txt, whose contents and hash are absent."
+      },
+      "maintainability": {
+        "score": 2,
+        "evidence": "MACA behavior is conditionally isolated, unsupported throttle requests fail explicitly, and automated validation covers reports and corruption. Remaining limitations include the custom filesystem probe, environment-specific scripts, and no supplied regression evidence for the original CUDA configuration."
+      }
+    },
+    "environment": "Single MetaX C500, xcore1000, MACA 3.3.0.15, CMake 3.31.10, GNU C++.",
+    "fixture": {
+      "path": "test-suite.json",
+      "sha256": "4fc9bc42a0894b8b4f0543210d68e56308c9a81a1d28259b63e2a3ffbc167f2b"
+    },
+    "command": "bash run-maca-build.sh.txt inputs replay && bash run-copy-benchmark.sh.txt nvbench-build-replay replay && python3 evaluate.py nvbench-copy-replay",
+    "performance_claim": false,
+    "baselines": {
+      "B1": "No NVIDIA device comparison.",
+      "B2": "Build the stock pinned upstream on the same SDK.",
+      "B3": "Independent manual GPU-event timing and deterministic byte comparison on the same stream.",
+      "B4": "No evaluated replacement."
+    },
+    "cases": [
+      {
+        "id": "baseline-build",
+        "kind": "core",
+        "criterion": "Reproduce the original MACA CUDA filesystem configuration failure.",
+        "required": true
+      },
+      {
+        "id": "core-build",
+        "kind": "core",
+        "criterion": "Build the shared library and link the downstream test.",
+        "required": true
+      },
+      {
+        "id": "device-path",
+        "kind": "workload",
+        "criterion": "Require full byte parity on C500 at both fixed sizes.",
+        "required": true
+      },
+      {
+        "id": "manual-events",
+        "kind": "workload",
+        "criterion": "Require positive event timing on both independent timing paths.",
+        "required": true
+      },
+      {
+        "id": "report-formats",
+        "kind": "workload",
+        "criterion": "Check JSON and CSV identity, sizes, counters and GPU timing.",
+        "required": true
+      },
+      {
+        "id": "negative",
+        "kind": "negative",
+        "criterion": "Reject invalid device, unsupported throttle, and deliberately corrupted bytes.",
+        "required": true
+      },
+      {
+        "id": "independent-replay",
+        "kind": "core",
+        "criterion": "Rebuild in a fresh directory and replay on a physical C500.",
+        "required": true
+      }
+    ]
+  },
+  "result": {
+    "plan_sha256": "ddddfb1fcb5772d3146d187c5cc30ffc28335d5dc7a1df6a9df8785710d320bf",
+    "execution": "direct_ssh",
+    "identity": "nvbench-c500-20261203-copy-04",
+    "value": {
+      "user_workload": {
+        "score": 2,
+        "evidence": "Representative NVBench functionality runs through its actual library and native runner: device discovery, event timing, 4096-byte and 64-MiB device copies, and JSON/CSV reporting. The upstream throughput example also executes. Named downstream users and adoption are not established."
+      },
+      "maca_gap": {
+        "score": 4,
+        "evidence": "Recorded failures establish actual MACA incompatibilities: the CUDA filesystem configuration probe cannot link, and timestamps_kernel.cu fails on an NVIDIA assembly constraint. Substantive patches change compiler probing and remove unsupported frequency sampling while retaining event timing and explicitly rejecting unsupported throttle settings."
+      },
+      "deliverable": {
+        "score": 3,
+        "evidence": "Pinned upstream source and dependency archives produce libnvbench.so and downstream executables linked to that library and libmcruntime.so. Native reports show complete byte parity, positive event timings, and matching JSON/CSV results. Invalid-device, invalid-throttle, and deliberate-corruption controls pass. Final publication packaging remains outside this acceptance."
+      },
+      "reuse": {
+        "score": 2,
+        "evidence": "Build, runtime, and evaluation scripts support reconstruction and replay. Separate builds 08/09 and runs 02/03 support physical clean-path reproducibility with matching source and patch identities. Portability is limited by fixed environment paths and the externally supplied consumer.CMakeLists.txt, whose contents and hash are absent."
+      },
+      "maintainability": {
+        "score": 2,
+        "evidence": "MACA behavior is conditionally isolated, unsupported throttle requests fail explicitly, and automated validation covers reports and corruption. Remaining limitations include the custom filesystem probe, environment-specific scripts, and no supplied regression evidence for the original CUDA configuration."
+      }
+    },
+    "raw": {
+      "path": "nvbench-copy-04/evaluation.json",
+      "sha256": "d2c9f7b0887713f528def761e09c562cc871a5aefd852b2b31d5f559935d6cac"
+    },
+    "cases": [
+      {
+        "id": "baseline-build",
+        "status": "passed",
+        "record": "baseline/configure.txt"
+      },
+      {
+        "id": "core-build",
+        "status": "passed",
+        "record": "nvbench-build-10/status.json"
+      },
+      {
+        "id": "device-path",
+        "status": "passed",
+        "record": "nvbench-copy-04/positive/run.txt"
+      },
+      {
+        "id": "manual-events",
+        "status": "passed",
+        "record": "nvbench-copy-04/evaluation.json"
+      },
+      {
+        "id": "report-formats",
+        "status": "passed",
+        "record": "nvbench-copy-04/positive/result.csv"
+      },
+      {
+        "id": "negative",
+        "status": "passed",
+        "record": "nvbench-copy-04/corrupted-output/result.json"
+      },
+      {
+        "id": "independent-replay",
+        "status": "passed",
+        "record": "nvbench-copy-04/status.json"
+      }
+    ],
+    "baselines": {
+      "B1": {
+        "status": "not_run",
+        "reason": "No NVIDIA test node in this frozen evaluation."
+      },
+      "B2": {
+        "status": "blocked",
+        "reason": "Stock configure stops at the missing CUDA filesystem object. See baseline/configure.txt."
+      },
+      "B3": {
+        "status": "measured",
+        "evidence": {
+          "path": "nvbench-copy-04/positive/run.txt",
+          "sha256": "03f89e5e5cb2d7a4d995abe31e06178b155ebcac2959ae53d99c30fde5772a20"
+        }
+      },
+      "B4": {
+        "status": "not_run",
+        "reason": "Alternate tools are outside this functional scope."
+      }
+    },
+    "independent_receipt": {
+      "path": "independent-technical-review.json",
+      "sha256": "bf6ffeacbbe823ee30b43f69ed39dd1e64b2756d88e82a6e50712b06692c6dc3"
+    },
+    "delivery": {
+      "path": "delivery.json",
+      "sha256": "15bd9a9d70a5be7ea0118a339e2e3bf7fd88a3028f8e42dc236cf36428d0a70f"
+    }
+  }
+}

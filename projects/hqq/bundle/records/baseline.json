@@ -1,0 +1,24 @@
+{
+  "id": "baseline",
+  "variant": "stock",
+  "seed": 1903,
+  "rc": 1,
+  "comparisons": [
+    {
+      "count": 133440,
+      "max_abs": 0.00048828125,
+      "over": null,
+      "unequal": 41,
+      "seed": 1903,
+      "shape": [
+        133440
+      ]
+    }
+  ],
+  "original_log_sha256": "1422b7192f16bed22795b67e3a54a4b6d0f8da057ce235a3079721accd136d70",
+  "original_receipt_sha256": "b358e4e781c454c183bbc3d549a05c1af861f39fd1cd75712771df825fef724c",
+  "seeds": [
+    1903,
+    1974
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "checks": [
+    "legacy browser authentication helper establishes a cookie without logging credentials",
+    "memory opt-out persists during polling; experience search dialog",
+    "reference status and candidates match read-only API",
+    "mobile pages and offline lookup tab; no horizontal overflow"
+  ],
+  "javascript_errors": [],
+  "config_reference": {
+    "status": "reference_available",
+    "usable": true,
+    "recommended": [
+      {
+        "key": "w4r1",
+        "config": {
+          "num_warps": 4,
+          "rows_per_program": 1
+        },
+        "median_ms": 0.09343359699655338,
+        "n": 6,
+        "relative_spread": 0.0230543510427109
+      },
+      {
+        "key": "w4r2",
+        "config": {
+          "num_warps": 4,
+          "rows_per_program": 2
+        },
+        "median_ms": 0.0970860927006329,
+        "n": 6,
+        "relative_spread": 0.030718205317183014
+      },
+      {
+        "key": "w2r1",
+        "config": {
+          "num_warps": 2,
+          "rows_per_program": 1
+        },
+        "median_ms": 0.09742742616568544,
+        "n": 6,
+        "relative_spread": 0.048824054153518814
+      },
+      {
+        "key": "w8r1",
+        "config": {
+          "num_warps": 8,
+          "rows_per_program": 1
+        },
+        "median_ms": 0.0975108411865712,
+        "n": 6,
+        "relative_spread": 0.017361996050247006
+      },
+      {
+        "key": "w1r1",
+        "config": {
+          "num_warps": 1,
+          "rows_per_program": 1
+        },
+        "median_ms": 0.09789737108421676,
+        "n": 6,
+        "relative_spread": 0.022368602568047513
+      }
+    ],
+    "avoid": [
+      {
+        "key": "w1r8",
+        "config": {
+          "num_warps": 1,
+          "rows_per_program": 8
+        },
+        "failed": 6,
+        "failure_reasons": [
+          "RuntimeError: Triton Error [MACA]: memory size or pointer value too large to fit in 32 bit"
+        ]
+      }
+    ],
+    "scope": "recorded advisory table; not verified; no model or reinforcement learning",
+    "limits": "Only the recorded shapes/dtype and device slice. Clocks, quota and load require checking before reuse.",
+    "sweep_id": "sweep-0962b966",
+    "environment_fingerprint": "85068273314e343a",
+    "evidence_url": "/api/sweeps/sweep-0962b966",
+    "contract_files": [
+      "harness/evaluate.py",
+      "harness/kernel_template.py"
+    ],
+    "decision": "table_lookup",
+    "configs_measured": 15,
+    "attempted": 96,
+    "failed": 6,
+    "ranking_correlation": 0.9035714285714286,
+    "reason": "matching_recorded_contract",
+    "selection_rule": "2-sigma heuristic shortlist, not a statistical equivalence test or a unique champion",
+    "failure_rule": "Repeated observed failures in this contract only; hardware root cause is not proven"
+  },
+  "scope": "UI and historical evidence; no new model or GPU call"
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository_url": "https://github.com/NVIDIA/nvbench",
+    "commit": "ee1dbedefbf892a63244b9fa17b5c06d61188d96",
+    "license": "Apache-2.0 WITH LLVM-exception"
+  },
+  "evaluator": "evaluate.py",
+  "result": "evaluation.json",
+  "command": "python3 evaluate.py nvbench-copy-04",
+  "fixtures": [
+    {
+      "type": "frozen-plan",
+      "path": "plan.json"
+    },
+    {
+      "type": "device-copy-workload",
+      "path": "copy-benchmark.cu"
+    },
+    {
+      "type": "dependency-downloads",
+      "path": "fetch-inputs.sh.txt"
+    }
+  ],
+  "cases": [
+    {
+      "id": "baseline-build",
+      "en": "Reproduce the original MACA CUDA filesystem configuration failure.",
+      "zh": "复现原版在 MACA 上的 CUDA 文件系统配置失败。"
+    },
+    {
+      "id": "core-build",
+      "en": "Build the shared library and link the downstream test.",
+      "zh": "构建共享库并链接下游测试。"
+    },
+    {
+      "id": "device-path",
+      "en": "Require full byte parity on C500 at both fixed sizes.",
+      "zh": "在 C500 上核对两种固定尺寸的完整字节。"
+    },
+    {
+      "id": "manual-events",
+      "en": "Require positive event timing on both independent timing paths.",
+      "zh": "分别验证两条事件计时路径均产生有效时间。"
+    },
+    {
+      "id": "report-formats",
+      "en": "Check JSON and CSV identity, sizes, counters and GPU timing.",
+      "zh": "核对 JSON 和 CSV 中的设备、尺寸、计数和 GPU 时间。"
+    },
+    {
+      "id": "negative",
+      "en": "Reject invalid device, unsupported throttle, and deliberately corrupted bytes.",
+      "zh": "拒绝无效设备、不支持的降频设置和故意损坏的字节。"
+    },
+    {
+      "id": "independent-replay",
+      "en": "Rebuild in a fresh directory and replay on a physical C500.",
+      "zh": "在干净目录重建并在 C500 实卡复跑。"
+    }
+  ]
+}

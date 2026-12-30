@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "assessment_plan_sha256": "50dbf979dbde7c1d1206ba6df8f0d7b4805e9ac2935026e7c80ab1a409b9fe7e",
+  "declared_assessment_plan_sha256": "50dbf979dbde7c1d1206ba6df8f0d7b4805e9ac2935026e7c80ab1a409b9fe7e",
+  "fixture": {
+    "path": "c550-run-test-suite.json",
+    "sha256": "7c59ced8f9d1b5e40c75fb829df9a6048509e88ad888041ce874586460fab4af"
+  },
+  "runtime_plan": {
+    "path": "c550-run-plan.json",
+    "sha256": "f6ba0cfb11d13b1aa77c73431ba9384464db19466af6603ae0ec519a4c93aee5"
+  },
+  "checks": {
+    "assessment_plan_digest_matches_result": true,
+    "fixture_bytes_match_declared_sha256": true,
+    "fixture_matches_pinned_upstream": true,
+    "fixture_case_ids_match_plan": true,
+    "runtime_plan_bytes_match_declared_sha256": true,
+    "runtime_plan_matches_pinned_upstream": true
+  },
+  "passed": true
+}

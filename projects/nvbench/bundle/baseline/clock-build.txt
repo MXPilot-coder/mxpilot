@@ -1,0 +1,53 @@
+going to execute cmake from cmake_mock
+dir:/data/mxpilot/migration-goal-50/nvbench-maca/nvbench-build-07/build, transfer param:, cmd:make_maca -j 6 nvbench 
+make maca verion:0220 ...
+[  2%] Generate git revision file for nvbench_git_revision
+[  5%] Building CXX object _deps/fmt-build/CMakeFiles/fmt.dir/src/format.cc.o
+[  7%] Building CXX object _deps/fmt-build/CMakeFiles/fmt.dir/src/os.cc.o
+[  7%] Built target nvbench_git_revision_compute_git_info
+[ 10%] Linking CXX static library libfmt.a
+[ 10%] Built target fmt
+[ 12%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/axes_metadata.cxx.o
+[ 15%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/axis_base.cxx.o
+[ 17%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/benchmark_base.cxx.o
+[ 20%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/benchmark_manager.cxx.o
+[ 23%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/blocking_kernel.cu.o
+[ 25%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/criterion_manager.cxx.o
+[ 28%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/csv_printer.cu.o
+[ 30%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/cuda_call.cu.o
+[ 33%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/device_info.cu.o
+[ 35%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/device_manager.cu.o
+[ 38%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/float64_axis.cxx.o
+[ 41%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/int64_axis.cxx.o
+[ 43%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/markdown_printer.cu.o
+[ 46%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/named_values.cxx.o
+[ 48%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/option_parser.cu.o
+[ 51%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/printer_base.cxx.o
+[ 53%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/printer_multiplex.cxx.o
+[ 56%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/runner.cxx.o
+[ 58%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/state.cxx.o
+[ 61%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/stopping_criterion.cxx.o
+[ 64%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/string_axis.cxx.o
+[ 66%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/type_axis.cxx.o
+[ 69%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/type_strings.cxx.o
+[ 71%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/detail/entropy_criterion.cxx.o
+[ 74%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/detail/measure_cold.cu.o
+[ 76%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/detail/measure_cpu_only.cxx.o
+[ 79%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/detail/measure_hot.cu.o
+[ 82%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/detail/sample_count_criterion.cxx.o
+[ 84%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/detail/state_generator.cxx.o
+[ 87%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/detail/stdrel_criterion.cxx.o
+[ 89%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/detail/gpu_frequency.cxx.o
+[ 92%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/detail/timestamps_kernel.cu.o
+[ 94%] Building CXX object nvbench-project/nvbench/CMakeFiles/nvbench.dir/internal/nvml.cxx.o
+[ 97%] Building CUDA object nvbench-project/nvbench/CMakeFiles/nvbench.dir/json_printer.cu.o
+/data/mxpilot/migration-goal-50/nvbench-maca/nvbench-build-07/source/nvbench/detail/timestamps_kernel.cu:40:49: error: invalid output constraint '=l' in asm
+   40 |     asm volatile("mov.u64 %0, %%globaltimer;" : "=l"(gts));
+      |                                                 ^
+1 error generated when compiling for xcore1000.
+make[3]: *** [nvbench-project/nvbench/CMakeFiles/nvbench.dir/build.make:523: nvbench-project/nvbench/CMakeFiles/nvbench.dir/detail/timestamps_kernel.cu.o] Error 1
+make[3]: *** Waiting for unfinished jobs....
+make[2]: *** [CMakeFiles/Makefile2:1286: nvbench-project/nvbench/CMakeFiles/nvbench.dir/all] Error 2
+make[1]: *** [CMakeFiles/Makefile2:1293: nvbench-project/nvbench/CMakeFiles/nvbench.dir/rule] Error 2
+make: *** [Makefile:527: nvbench] Error 2
+/data/mxpilot/migration-goal-50/nvbench-maca

@@ -1,0 +1,689 @@
+[
+  {
+    "schema_version": 1,
+    "id": "transformers-maca-20261120",
+    "maca_version": "3.3.0.15",
+    "device": "MetaX C500",
+    "framework_version": "2.8.0+metax3.3.0.2",
+    "source_url": "https://github.com/huggingface/transformers",
+    "source_commit": null,
+    "evidence": [
+      {
+        "name": "trials/transformers-maca-20261120/REPORT.md",
+        "sha256": "fc3e3af2c6639a137baa214eb12cc12024539d040122d8c3161979552faea724"
+      },
+      {
+        "name": "trials/transformers-maca-20261120/attempt-20261120-02/evaluation.json",
+        "sha256": "5a6b40e90d4ac6862aae35344f8bbe59c1782965646cb88cde16ccacca9ab3e3"
+      }
+    ],
+    "cards": [
+      {
+        "key": "noninteractive-maca-runtime",
+        "title": "非交互 SSH 启动时检查 MACA 安装路径",
+        "observation": "Transformers 在非交互 SSH 启动时，Triton MetaX 驱动未解析到 MACA 安装目录。为该进程设置 MACA_HOME 和 MACA_PATH 后，7 项 HTTP 检查通过。",
+        "suggestion": "先确认目标节点的实际 SDK 位置，并在与服务相同的非交互环境中验证 MACA_HOME、MACA_PATH 和框架导入。",
+        "limit": "在这次 C500 和 mcPyTorch 版本下观察到。实际路径由镜像决定，修改前需核验。未测性能收益。",
+        "scope": "matching_environment",
+        "families": [
+          "inference-service",
+          "inference-engine"
+        ],
+        "signals": []
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "nanochat-maca-20261123",
+    "maca_version": "3.3.0.15",
+    "device": "MetaX C500",
+    "framework_version": "2.8.0+metax3.3.0.2",
+    "source_url": "https://github.com/karpathy/nanochat",
+    "source_commit": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+    "evidence": [
+      {
+        "name": "trials/nanochat-maca-20261123/REPORT.md",
+        "sha256": "83c9c2a59ed7b6ce5a470a72daa3534c77a7bcd0d95f274a560401a4df0f0905"
+      },
+      {
+        "name": "trials/nanochat-maca-20261123/evaluation.json",
+        "sha256": "7c7bf9f4d4c0bef54aa65ab58b8dbef4eefcd766f32e9bf91c0a09581898452e"
+      }
+    ],
+    "cards": [
+      {
+        "key": "optional-tokenizer-import",
+        "title": "NanoChat 推理入口的可选 tokenizer 依赖",
+        "observation": "NanoChat 推理模块导入时触发了 rustbpe 依赖，目标镜像缺少该训练依赖。将 tokenizer 依赖移到实际使用的方法后，推理入口可以导入。",
+        "suggestion": "检查失败的导入链及推理和训练的依赖边界。对该上游提交可查看迁移补丁后再复测。",
+        "limit": "仅用于该仓库同类导入错误。仍需按实际 tokenizer 后端配置预训练模型依赖。",
+        "scope": "project",
+        "families": [
+          "inference-engine",
+          "inference-service"
+        ],
+        "signals": [
+          "rustbpe",
+          "tiktoken"
+        ]
+      },
+      {
+        "key": "chunked-kv-state",
+        "portable_test_method": true,
+        "title": "有状态解码要单独检查跨分块边界",
+        "observation": "NanoChat 多 token 解码时，首 token 丢失上一个分块的 embedding。修复后分块与单 token 解码的最大误差约为 1.3e-8，通过原定容差。",
+        "suggestion": "对有跨 token 状态的推理引擎，比较全序列和跨分块缓存路径，分别覆盖分块续解码和单 token 解码。",
+        "limit": "可复用的是验收方法。NanoChat 的 embedding 修复只适用于其架构，固定随机权重试跑未覆盖预训练权重和服务性能。",
+        "scope": "matching_environment",
+        "families": [
+          "inference-engine",
+          "inference-service"
+        ],
+        "signals": [
+          "kv-cache",
+          "chunked-decode"
+        ]
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "llama-cpp-maca-20261126",
+    "maca_version": "3.3.0.15",
+    "device": "MetaX C500",
+    "framework_version": "llama.cpp-b6000",
+    "source_url": "https://github.com/ggml-org/llama.cpp",
+    "source_commit": "4762ad7316dcdec20016ab5985fb46a27902204d",
+    "evidence": [
+      {
+        "name": "trials/llama-cpp-maca-20261126/REPORT.md",
+        "sha256": "15246879d39d39dd7a6070a335dabc4fa4085394bc8a993d4adbfb4a4c575e2e"
+      },
+      {
+        "name": "trials/llama-cpp-maca-20261126/evaluation.json",
+        "sha256": "7e320d36605e5266ac359a8ead08f847a9b6c907a0ed9984ac23238badd3a67c"
+      }
+    ],
+    "cards": [
+      {
+        "key": "observe-ggml-blas-dispatch",
+        "portable_test_method": true,
+        "title": "用实际设备调用确认 GGML BLAS 调度",
+        "observation": "llama.cpp b6000 使用 Q4_0 模型时，CPU_REPACK 使部分关键权重保留在 CPU 专用缓冲区，HTTP 正常但没有记录到 mcBLAS 调用。",
+        "suggestion": "对 GGML 派生项目先核对 BLAS 源码和权重缓冲区路径，独立验收要求实际 mcBLAS 调用和同输入 CPU 对照。",
+        "limit": "可复用的是调度检查和验收方法。关闭 CPU_REPACK 的结论已在 llama.cpp b6000 的固定模型上实测。",
+        "scope": "matching_environment",
+        "families": [
+          "inference-engine",
+          "inference-service"
+        ],
+        "signals": [
+          "ggml-blas"
+        ]
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "vllm-metax-qwen3-c500-20261127",
+    "maca_version": "3.3.0.15",
+    "device": "MetaX C500",
+    "framework_version": "2.8.0+metax3.3.0.2",
+    "source_url": "https://github.com/MetaX-MACA/vLLM-MetaX",
+    "source_commit": "b12e350951d57bd20e3da50260387ba534f8ef1e",
+    "evidence": [
+      {
+        "name": "trials/vllm-metax-20261127/evaluation.json",
+        "sha256": "8ea1c0d5f8108b0b77f0a9f8dea679064239397dc74cb21528565f010ba6d1d0"
+      },
+      {
+        "name": "trials/vllm-metax-20261127/REPORT.md",
+        "sha256": "158fef77465d7f3e4167fe3585f9111ab09beb980f0cca6b71823c5bceeb57e9"
+      }
+    ],
+    "cards": [
+      {
+        "key": "check-vllm-vendor-wheels",
+        "title": "按当前 MACA、Torch 和 Python 匹配推理引擎 wheel",
+        "observation": "C500 镜像没有容器工具。沐曦官方包源提供匹配 MACA 3.3.0.15、Torch 2.8 和 CPython 3.10 的 vLLM-MetaX、mcoplib 与 FlashInfer wheel。",
+        "suggestion": "先在厂商软件源核对平台标签和摘要。复用节点的 mcPyTorch，在独立环境中构建 vLLM 主体并以实际 HTTP 请求验证官方插件。",
+        "limit": "已在单张 C500 上验证 Qwen3-0.6B FP16 和 vLLM-MetaX 0.12.0。SGLang 需要单独验证其依赖。",
+        "scope": "matching_environment",
+        "portable_test_method": true,
+        "families": ["inference-engine", "inference-service"],
+        "signals": ["vllm", "mcoplib", "flash-attn"]
+      },
+      {
+        "key": "verify-vllm-worker-and-http",
+        "title": "同时核验推理 API 与 GPU 引擎进程",
+        "observation": "验收同时验证了响应、SSE 结束标记和生成 token 计数。mx-smi 将 13,134 MiB 归属到本次服务的 GPU 引擎进程，其中包含 KV 缓存。",
+        "suggestion": "固定模型权重和请求，记录引擎后端选择，并把 GPU 进程与服务进程树匹配。单独定义模型格式遵循和服务功能的通过标准。",
+        "limit": "进程显存包含预留，最低显存与生产吞吐需用独立测试测量。",
+        "scope": "matching_environment",
+        "portable_test_method": true,
+        "families": ["inference-engine", "inference-service"],
+        "signals": ["vllm", "sse", "flash-attn"]
+      }
+    ]
+  },
+  {
+    "id": "serial-ten-20261201-ctranslate2",
+    "schema_version": 1,
+    "maca_version": "3.3.0.15",
+    "device": "MetaX C500",
+    "source_url": "https://github.com/OpenNMT/CTranslate2",
+    "source_commit": "af9cb4e85b0a25f9e8fcf743fca1d3675be4cb3f",
+    "evidence": [
+      {"name":"trials/serial-ten-20261201/README.md","sha256":"93859f9f337c871c78cbd0ffe33ab2ab284fa9a48153c7648f0ca177d9caf0fe"}
+    ],
+    "cards": [
+      {
+        "key":"verify-native-build-outputs",
+        "title":"核验 CMake 包装器实际产出的设备库",
+        "observation":"CTranslate2 的 MACA CMake 包装器曾在底层 make 失败时返回 0。切换 SDK 的 CUB/Thrust 头文件后，原内联 PTX 和 128 位类型阻塞推进到了设备 functor 的 std::invoke_result 推导失败，仍无 GPU 共享库。",
+        "suggestion":"记录底层编译错误，检查预期共享库实际存在并可链接加载，再执行原项目的设备工作负载。保留 CPU 参考作为后续对照。",
+        "limit":"构建诊断方法。该 CTranslate2 版本的 Thrust 编译问题仍未解决。",
+        "scope":"matching_environment","families":["inference-engine","inference-service"],"signals":["cmake-maca","thrust","native-build"]
+      }
+    ]
+  },
+  {
+    "id": "serial-ten-20261201-dynamo",
+    "schema_version": 1,
+    "maca_version": "3.3.0.15",
+    "device": "MetaX C500",
+    "source_url": "https://github.com/ai-dynamo/dynamo",
+    "source_commit": "115531a0c0bf58ff12df7ef7e69082d50fd4d707",
+    "evidence": [{"name":"trials/serial-ten-20261201/README.md","sha256":"93859f9f337c871c78cbd0ffe33ab2ab284fa9a48153c7648f0ca177d9caf0fe"}],
+    "cards": [{"key":"probe-real-worker-entrypoint","title":"在占用 GPU 前预检服务的真实 worker 入口","observation":"Dynamo v0.8.0 的通用 runtime 可导入，vLLM worker 入口在解析参数之前因缺少 NIXL Python 绑定失败。","suggestion":"对固定后端运行实际 worker 入口，单独记录运行时可导入、worker 启动、服务回包和 KV 交接。","limit":"仅定位到本版本的依赖缺口。安装 NIXL 之后的 MACA 兼容性待验证。","scope":"project","families":["inference-service","inference-engine"],"signals":["nixl","prefill","decode"]}]
+  },
+  {
+    "id": "serial-ten-20261201-tei",
+    "schema_version": 1,
+    "maca_version": "3.3.0.15",
+    "device": "MetaX C500",
+    "source_url": "https://github.com/huggingface/text-embeddings-inference",
+    "source_commit": "96053ddb5bb25d48283d0593597cf3b4a12e7bc5",
+    "evidence": [{"name":"trials/serial-ten-20261201/README.md","sha256":"93859f9f337c871c78cbd0ffe33ab2ab284fa9a48153c7648f0ca177d9caf0fe"}],
+    "cards": [{"key":"check-complete-service-feature-graph","title":"按完整服务入口核对 Cargo feature","observation":"Rust 1.92.0 安装成功。单独检查 Candle CUDA 后端时，cudarc 没有开启三种加载或链接 feature 中的任意一种。","suggestion":"先比对上游服务构建命令和已解析的 Cargo feature 图，再决定在哪一层添加 MACA 链接适配。","limit":"这是孤立 Cargo 检查的结果。完整服务是否能构建仍待实测。","scope":"project","families":["inference-service"],"signals":["cargo","candle","cudarc"]}]
+  },
+  {
+    "id": "serial-ten-20261201-lmcache",
+    "schema_version": 1,
+    "maca_version": "3.3.0.15",
+    "device": "MetaX C500",
+    "framework_version": "2.8.0+metax3.3.0.2",
+    "source_url": "https://github.com/LMCache/LMCache",
+    "source_commit": "0b4c03720a3e04accfcb2283fc3c22c55581776a",
+    "evidence": [{"name":"trials/serial-ten-20261201/vllm-cache-summary.json","sha256":"92adb51195c04a5e84723750e4de186873da43eaf979650a2a273475a64abbb6"}],
+    "cards": [{"key":"compare-real-hits-with-cache-off","title":"缓存命中后继续做同卡端到端对照","observation":"48 条配对请求通过，热组确有 KV 读取。在 1537 输入 token 和并发 4 时，热缓存 TTFT p50 为 389.63 ms，关闭为 96.03 ms，达标吞吐为 6.73 与 12.12 请求/秒。","suggestion":"对同一组请求保留关闭、冷、热三路和逐 token 对照，同时检查真实读取、回退、TTFT 与达标吞吐。","limit":"每格每模式四条，使用同卡 TCP 工况。本组数据用于定位开销。","scope":"matching_environment","portable_test_method":true,"families":["inference-service","inference-engine"],"signals":["external-cache","cache-benchmark"]}]
+  },
+  {
+    "id": "serial-ten-20261201-xgrammar",
+    "schema_version": 1,
+    "maca_version": "3.3.0.15",
+    "device": "MetaX C500",
+    "framework_version": "2.8.0+metax3.3.0.2",
+    "source_url": "https://github.com/mlc-ai/xgrammar",
+    "source_commit": null,
+    "evidence": [
+      {"name":"trials/serial-ten-20261201/xgrammar-native.json","sha256":"bbedf2f3ce6cff929c7c5bf7a9f034261d569a806cdb44e4bb4992b9f23d2b68"},
+      {"name":"trials/serial-ten-20261201/xgrammar-fallback.json","sha256":"dff53838a6963c402abe3e30995e3aa2a8617112e43de4ae797029fe7ccc318f"}
+    ],
+    "cards": [{"key":"track-native-mask-and-host-fallback","title":"分别验收主机掩码与设备原生掩码","observation":"XGrammar 0.1.27 的主机掩码通过长工具参数检查，同版本设备掩码仍报 num_warps 断言。","suggestion":"让两条路径消费相同的模型、语法和长输出 fixture。保留原生失败，并记录回退后主机和设备各自承担的步骤。","limit":"实测的设备掩码故障仍未修复。","scope":"project","families":["inference-service","inference-engine","harness"],"signals":["xgrammar","structured-decoding","num-warps"]}]
+  },
+  {
+    "id": "litserve-20261202",
+    "schema_version": 1,
+    "maca_version": "3.3.0.15",
+    "device": "MetaX C500",
+    "framework_version": "2.8.0+metax3.3.0.2",
+    "source_url": "https://github.com/Lightning-AI/LitServe",
+    "source_commit": "68c4943be1eeabd18561ac6704b6043459d6fa40",
+    "evidence": [
+      {"name":"trials/infra-expansion-20261202/evaluation.json","sha256":"cbc425df24f5eaf68895ceb6e13d4a6930f1db19954d921e46cfac89b0351058"},
+      {"name":"trials/infra-expansion-20261202/evaluation-repeat.json","sha256":"2dfc91b0019d40e4988a691b047f19cccb64736b897aad3bcccb9f429f3e311a"}
+    ],
+    "cards": [{"key":"detect-runtime-device-and-verify-worker","title":"用运行时发现设备，并把请求绑定到实际 worker","observation":"原版 LitServe 因 nvidia-smi 缺失自动选 CPU。增加运行时枚举后选中 C500，两轮并发推理都匹配 CPU 的 next-token，设备进程与请求回执 PID 一致。隐藏设备后回到 CPU。","suggestion":"先检查默认模式的实际设备选择，再配对原版、CPU 和适配版。验收真实批量请求、worker PID、输出张量设备和隐藏设备这一负例。","limit":"同一软件环境中用固定 Qwen3-0.6B FP32 两轮验证。其他服务和多卡设备枚举需独立验证。","scope":"matching_environment","families":["inference-service","inference-engine"],"signals":["device-discovery","nvidia-smi","gpu-worker"]}]
+  },
+  {
+    "id": "lightllm-20261202",
+    "schema_version": 1,
+    "maca_version": "3.3.0.15",
+    "device": "MetaX C500",
+    "framework_version": "2.8.0+metax3.3.0.2",
+    "source_url": "https://github.com/ModelTC/lightllm",
+    "source_commit": "0f5d0ccf98b654e77fe9b0d9de81bda19cb907ad",
+    "evidence": [{"name":"trials/infra-expansion-20261202/lightllm-status.json","sha256":"b8115c88a3eb9526aa286d0d88b70dd524791a142566171b814b56c1df410293"},
+      {"name":"trials/infra-expansion-20261202/lightllm-result.json","sha256":"993b2229401f3f87b22dba3913b14e720354c61de46865cfca1c6196184d013e"}],
+    "cards": [{"key":"reuse-compatible-scientific-wheels","title":"复用节点已安装且匹配的科学计算轮子","observation":"LightLLM 整组解依赖曾在 SciPy 下载超时。保留已有 SciPy 1.15.3、NumPy 1.26.4 和 Numba 0.61.2，只补缺失轮子后，librosa 导入通过，服务继续推进到 orjson 缺失。","suggestion":"先读取实际环境版本与依赖，再隔离安装缺失轮子。把依赖下载、导入、服务启动和 GPU 回包分别写入回执。","limit":"服务本轮未成功启动。需继续核对与该版本相容的依赖、FlashInfer、Triton 和真正的 GPU 请求。","scope":"project","families":["inference-service","inference-engine"],"signals":["dependency-resolution","wheel","lightllm"]}]
+  },
+  {
+    "id": "quanto-20261202",
+    "schema_version": 1,
+    "maca_version": "3.3.0.15",
+    "device": "MetaX C500",
+    "framework_version": "2.8.0+metax3.3.0.2",
+    "source_url": "https://github.com/huggingface/optimum-quanto",
+    "source_commit": "d0b252b64a93df68594cf8674818df509737c77b",
+    "evidence": [{"name":"trials/infra-expansion-20261202/quanto-status.json","sha256":"585b8ee4c414efc936db42ac9b15dc035a33dd259a62f5b62fa6a8761d2d5c23"},
+      {"name":"trials/infra-expansion-20261202/quanto-portable.json","sha256":"6b6964bf6acc15e229a264e4ee204db8f46f65b06c29f4703c04224e1e4df998"},
+      {"name":"trials/infra-expansion-20261202/quanto-model-result.json","sha256":"ba5d6c7a60067b191d779158671ad0347ee91a076e3fbb182eec5307f49c30a6"}],
+    "cards": [{"key":"separate-device-compatibility-from-native-extension","title":"区分扩展加载、设备正确性和量化质量","observation":"mcPyTorch 报告 sm_80，Quanto 进入原生扩展后找不到 quanto_cuda.so。停用该扩展后，C500 通过 INT2 与 INT4 字节对照。Qwen3 INT4 的 CPU 与 C500 逐例一致，但 FP32 首选 token 仅 5/8 落在 INT4 top-5。","suggestion":"分别核验扩展产出和设备派发、同量化 CPU 与目标卡的一致性、量化模型相对 FP32 的质量和显存。","limit":"单卡和八条固定输入。原生扩展仍未验证可用，INT4 模型未过预登记质量线。","scope":"matching_environment","families":["inference-engine","inference-service"],"signals":["native-extension","int4","quantization"]}]
+  },
+  {
+    "id":"litserve-banking77-20261202",
+    "schema_version":1,
+    "maca_version":"3.3.0.15",
+    "device":"MetaX C500",
+    "framework_version":"2.8.0+metax3.3.0.2",
+    "source_url":"https://github.com/Lightning-AI/LitServe",
+    "source_commit":"68c4943be1eeabd18561ac6704b6043459d6fa40",
+    "evidence":[
+      {"name":"trials/migration-sprint-20261202/litserve-banking77-result.json","sha256":"7e8a9d6c5c76030dc6c3c984063b525affe0933a1ecb5c220070e2c392d0acbf"},
+      {"name":"trials/migration-sprint-20261202/litserve-classifier-result.json","sha256":"1add28730634446fe173e07e1e5fe0e9f625b85d19f29ceb340a3b9649e80f06"}
+    ],
+    "cards":[{"key":"bind-device-parity-to-task-quality","title":"服务验收同时核对设备一致性和任务正确率","observation":"Qwen3 分类的 CPU 和 C500 逐条一致，但仅答对 6/24。更换专用分类模型后保持同一固定样本与 75%门槛，C500 答对 22/24 并与 CPU 逐条一致。","suggestion":"分别记录同模型的 CPU 与设备输出偏差和相对真实标签的任务质量。保持失败回执，更换模型时冻结新计划。","limit":"Banking77 固定四类抽样，准确率只覆盖这 24 条。","scope":"matching_environment","families":["inference-service","inference-engine"],"signals":["task-quality","classification","cpu-parity"]}]
+  },
+  {
+    "id":"lightllm-prefill-20261202",
+    "schema_version":1,
+    "maca_version":"3.3.0.15",
+    "device":"MetaX C500",
+    "framework_version":"2.8.0+metax3.3.0.2",
+    "source_url":"https://github.com/ModelTC/lightllm",
+    "source_commit":"0f5d0ccf98b654e77fe9b0d9de81bda19cb907ad",
+    "evidence":[
+      {"name":"trials/migration-sprint-20261202/lightllm-attempt-03-status.json","sha256":"d80fc1c01913d8773869313683e1e2be40d8bc5eb2f7746c04b3480aa5e77dd7"},
+      {"name":"trials/migration-sprint-20261202/lightllm-attempt-04-status.json","sha256":"7c22de954cb25ff57f1f605524972c678b6fe6224a77597e320b3f5c1045dcd2"},
+      {"name":"trials/migration-sprint-20261202/lightllm-attempt-08-result.json","sha256":"20ef4dce692fd0774499c2d0b9486cb2a75672b923c9b9eee084bbcd53b8f9ad"}
+    ],
+    "cards":[
+      {"key":"trace-earliest-prefill-resource-failure","title":"按时间顺序排查 worker 的首个设备故障","observation":"LightLLM 启动首先因 prefill 共享内存要求 98,304 字节超过 65,536 字节上限而失败。后续重试才报重复初始化进程组。指定路径改为 64 的 tile 后，模型加载和 512 token 预热成功。","suggestion":"保留完整启动栈、第一处设备失败及后续重试。先核对目标设备共享内存上限和目标 kernel 的 tile，再复跑实际预填充和 HTTP 验收。","limit":"适用于本机运行的固定 LightLLM 版本及测试模型。此观察只覆盖 prefill 到启动控制面之前。","scope":"project","families":["inference-service","inference-engine"],"signals":["shared-memory","prefill","lightllm"]},
+      {"key":"verify-counter-fallback-separately","title":"分别验证模型运行和词频统计路径","observation":"LightLLM 默认 GPU 词频内核报 PassManager 错误。保留设备 prefill 与 scatter 修复并启用 cpu_counter 后，两条提示的串行与并发四次请求均成功，实际 LightLLM 进程由 mx-smi 观测到。","suggestion":"固定模型与提示重测，记录词频统计位置、设备推理进程和同输入输出。保留 GPU 计数路径的失败，避免把冒烟结果用于性能结论。","limit":"仅短输出和并发 2 的 HTTP 冒烟。完整验收及默认 GPU 词频内核仍待验证。","scope":"project","families":["inference-service","inference-engine"],"signals":["lightllm","gpu-counter","triton"]}
+    ]
+  },
+  {
+    "id":"deepinfer-20261202",
+    "schema_version":1,
+    "maca_version":"3.3.0.15",
+    "device":"MetaX C500",
+    "framework_version":"2.8.0+metax3.3.0.2",
+    "source_url":"https://github.com/deepseek-ai/DeepInfer",
+    "source_commit":"68f0edbe7f273b2465303b014a5b763b0d3643df",
+    "evidence":[
+      {"name":"trials/deepinfer-20261202/native-preflight.json","sha256":"d6b870547775628f7202799792747df6737f943c0a7bdb2b3b12c34f2f6f0a06"},
+      {"name":"trials/deepinfer-20261202/evaluation-first.json","sha256":"4fddc7fb83fa8a810c604399dea449d1d4543c1423ddf60453fe3fff9dc0af1f"},
+      {"name":"trials/deepinfer-20261202/evaluation-repeat.json","sha256":"57e481287579d6451b9a552d69ed53a3f63e1ed77a32195dde8242f2e485ecb0"}
+    ],
+    "cards":[
+      {"key":"bound-replay-with-absolute-positions","title":"缩短 consumer 状态时保留绝对位置与回退余量","observation":"两轮 C500 试验中，保留 128 滑窗加 12 回退余量，1024 token 的末层 consumer 只需 140 行，masked 与 compact 续解码逐 token 一致。","suggestion":"并行保留全长掩码对照、绝对 RoPE 位置、回退边界和跨进程状态摘要，验证不安全窗口及错误摘要会被拒绝。","limit":"同卡、Qwen3 最末层、文件交接。DeepSeek 原模型、压缩 KV、CP 和跨卡传输需单独测量。","scope":"matching_environment","families":["inference-engine","inference-service"],"signals":["bounded-replay","sliding-window","kv-replay"]},
+      {"key":"check-accelerator-and-wheel-in-same-interpreter","title":"在项目要求的 Python 环境内验证设备和 Torch","observation":"官方 DeepInfer 构建仅接受 NVIDIA 与 Ascend。C500 系统 Python 3.12 能列出 CLI 帮助，但没有 Torch，已验证的 mcPyTorch 位于 Python 3.10。","suggestion":"核对实际 Python、Torch、设备与编译工具链是否处于同一环境，启动前验证全部必要后端与目标尺寸。保存构建拒绝和帮助打印各自的结果。","limit":"当前节点和固定上游版本的实测；原生 DeepInfer 尚未运行。","scope":"project","families":["inference-engine"],"signals":["deepinfer","toolchain","sm100"]}
+    ]
+  },
+  {
+    "id":"lightllm-http-20261202",
+    "schema_version":1,
+    "device":"MetaX C500",
+    "maca_version":"3.3.0.15",
+    "framework_version":"2.8.0+metax3.3.0.2",
+    "source_url":"https://github.com/ModelTC/lightllm",
+    "source_commit":"0f5d0ccf98b654e77fe9b0d9de81bda19cb907ad",
+    "evidence":[
+      {"name":"trials/migration-goal-lightllm/evaluation.json","sha256":"e7fa5bbb744b6665064950e77e1a7ca9776eeb5bae26c57f07b773f3a50cd051"},
+      {"name":"trials/migration-goal-lightllm/status-repeat.json","sha256":"79b050d93ceebbfe7fdb45c447cf8fc9f7384c4af03ac57018c78b37cab098e6"}
+    ],
+    "cards":[{"key":"verify-http-tokens-and-worker-after-prefill-fix","title":"修复启动后用请求 token、参照输出和进程证据验收","observation":"LightLLM 修正 MetaX prefill tile 和 scatter 布尔 mask 后，启用 CPU 词频统计。两轮串行和并发一致，32/32 个输出 token 在 CPU top-3，非法请求后可恢复。","suggestion":"验证同一前缀的 CPU 排名与实际返回 token，并核对模型加载进程是否由目标卡执行。版本升级时重放非法请求与后续恢复。","limit":"固定的单张 C500、BF16、少量合成短输出来验证服务。原生 GPU 词频统计、CUDA 性能和不同算力仍需实测。","scope":"project","families":["inference-service","inference-engine"],"signals":["lightllm","http-parity","gpu-counter"]}]
+  },
+  {
+    "id":"litserve-public-replay-20261202",
+    "schema_version":1,
+    "maca_version":"3.3.0.15",
+    "device":"MetaX C500",
+    "framework_version":"2.8.0+metax3.3.0.2",
+    "source_url":"https://github.com/Lightning-AI/LitServe",
+    "source_commit":"68c4943be1eeabd18561ac6704b6043459d6fa40",
+    "evidence":[
+      {"name":"trials/goal-litserve-replay-20261202/replay-01-status.json","sha256":"ed95a9ad4d50245c4292eca8f8998e73a97f0d5e3a5d19455ee8d4a797875e7e"},
+      {"name":"trials/goal-litserve-replay-20261202/recomputed.json","sha256":"5b3ffcce3ac7504f3314d0eaaa3eb627b68efc09e350bbe96755e3a4abd0de08"}
+    ],
+    "cards":[{"key":"preserve-release-blob-bytes","title":"跨 Windows 和 Linux 复验时先核对归档字节","observation":"首次归档因 Windows 换行转换未过发布摘要检查。同一提交关闭自动换行后，32 个文件摘要全部一致，C500 批量工单验收通过。","suggestion":"生成复验输入时禁用自动换行转换，解包后对照发布清单核对每个文件的大小和 SHA-256。保留传输失败回执以便区分归档问题和设备故障。","limit":"适用于由 Git 提交建立的冻结制品。实际字节始终以发布清单为准。","scope":"matching_environment","portable_test_method":true,"families":["inference-service","inference-engine","agent","harness"],"signals":["reproducibility","archive","release-readback"]}]
+  },
+  {
+    "id":"sglang-squad-20261202",
+    "schema_version":1,
+    "maca_version":"3.3.0.15",
+    "device":"MetaX C500",
+    "framework_version":"2.8.0+metax3.3.0.2",
+    "source_url":"https://github.com/MetaX-MACA/sglang",
+    "source_commit":"0900c2e1cb5cea1ef75a3e8ed31c016a51830e5a",
+    "evidence":[
+      {"name":"trials/goal-sglang-squad-20261202/run-01/status.json","sha256":"6c4039c78bb738cb91accf819441ba5064ccd2348e95275c466e07423a7c9cb1"},
+      {"name":"trials/goal-sglang-squad-20261202/run-01/qwen3-deterministic/evaluation.json","sha256":"ec53d8d9806ce0ada5acff1d34b871048037db692aaac3e327093c4a5c3ed937"},
+      {"name":"trials/goal-sglang-squad-20261202/run-01/qwen3-normal/evaluation.json","sha256":"6750ffc1fd788f6aa930c8e26dbf495b52752cf7edd0850dd207e9e2c6f37d4e"},
+      {"name":"trials/goal-sglang-squad-20261202/run-01/qwen25-deterministic/evaluation.json","sha256":"aaad8a96153da98c7d2381e8706371799265adff4f6f04d3328a0f0b874f2e5d"}
+    ],
+    "cards":[{"key":"separate-answer-quality-from-serving-determinism","title":"分别验收答案、并发一致性和适配归因","observation":"固定 SQuAD 切片中，两种 Qwen3 模式均达 8/8 串并行一致，但答案只完全匹配 3/8。Qwen2.5 确定性模式答对 8/8。","suggestion":"同模型保留功能开关前后的完整回答和用量，并与标签质量独立计分。单独复核回答格式、错误事实和调度分歧，维持预登记门槛。","limit":"单卡八条样本、并发四。该结果没有覆盖其他提示或负载下的确定性。","scope":"matching_environment","portable_test_method":true,"families":["inference-engine","inference-service"],"signals":["task-quality","determinism","prefill"]}]
+  },
+  {
+    "id":"lightllm-squad-20261202",
+    "schema_version":1,
+    "device":"MetaX C500",
+    "maca_version":"3.3.0.15",
+    "framework_version":"2.8.0+metax3.3.0.2",
+    "source_url":"https://github.com/ModelTC/lightllm",
+    "source_commit":"0f5d0ccf98b654e77fe9b0d9de81bda19cb907ad",
+    "evidence":[
+      {"name":"trials/goal-lightllm-squad-20261202/run-01/status.json","sha256":"55bff41aca9ca5c635129d3c555e8d409a1d47b3615ee2dc68bb7939fa1ba6ba"},
+      {"name":"trials/goal-lightllm-squad-20261202/run-01/evidence/evaluation.json","sha256":"9bc6afa5c4eb3bc77b9db328d6e3fd4cd6766853638f3f3f5ce65735e4d8cdae"}
+    ],
+    "cards":[{"key":"pair-qa-labels-with-exact-prefix-cpu-reference","title":"同时用公开问答标签和同前缀 CPU 参考验收","observation":"LightLLM C500 使用公开 SQuAD 切片答对 8/8，且 33/33 个生成 token 位于 FP32 CPU 同前缀参考 top-3。两个指标分别覆盖回答质量和设备执行输出。","suggestion":"用固定聊天模板、完全匹配规则和同前缀概率排序做验收。分开记录 CPU 参考、并发一致性以及失败后有效请求重放。","limit":"单卡 BF16、8 条固定样本、并发 2，设备词频统计和 CUDA 性能待测。","scope":"matching_environment","portable_test_method":true,"families":["inference-engine","inference-service"],"signals":["task-quality","cpu-parity","prefill"]}]
+  },
+  {
+    "id":"lightllm-holdout-20261203",
+    "schema_version":1,
+    "maca_version":"3.3.0.15",
+    "device":"MetaX C500",
+    "framework_version":"2.8.0+metax3.3.0.2",
+    "source_url":"https://github.com/ModelTC/LightLLM",
+    "source_commit":"0f5d0ccf98b654e77fe9b0d9de81bda19cb907ad",
+    "evidence":[
+      {"name":"trials/goal-lightllm-holdout-20261203/run-01/evidence/evaluation.json","sha256":"a4a28ddceb2a1a888df000de040e1b2970a41be32e1d1b60d2314d4203e87019"},
+      {"name":"trials/goal-lightllm-holdout-20261203/cpu-diagnostic.json","sha256":"dc77c28349bc1365bcad1d94650415efa282e1475a6c6795c31a4a22dd3fb210"},
+      {"name":"trials/goal-lightllm-holdout-20261203/upstream-provenance.json","sha256":"ecec86910168e8ba5f374894eb7a1c318022abb2412f3c4b58495eb5001317a3"}
+    ],
+    "cards":[
+      {"key":"replay-quality-misses-with-independent-cpu-generation","title":"用独立 CPU 生成定位任务质量失配","observation":"同前缀 FP32 top-3 校验 37/37 通过，C500 问答仍只有 5/8。CPU 独立贪心生成重现全部八条标准化答案和 5/8 质量。","suggestion":"保留原门槛，把 CPU 教师强制参考和独立生成分开记录，核对输入模板、生成参数和样本身份。","limit":"固定问答切片和单卡环境，只支持这轮失败的归因。","scope":"matching_environment","portable_test_method":true,"families":["inference-engine","inference-service"],"signals":["task-quality","cpu-parity","independent-review"]},
+      {"key":"audit-compatibility-patches-against-upstream-review-refs","title":"核验旧版本补丁在上游开发分支的先例","observation":"固定 LightLLM 版本的 tile 64 和掩码转换存在较早的上游 PR 实现。旧版本回移有可复跑证据，当前范围的独立增量不足。","suggestion":"立项时除检查已发布标签，也固定相关上游 PR 的具体提交和对应源码。把回移验证和新增代码分别登记。","limit":"上游比较基于源文件。对应 PR 的设备运行待测。","scope":"matching_environment","portable_test_method":true,"families":["inference-engine","inference-service"],"signals":["upstream-attribution","portability","independent-review"]}
+    ]
+  },
+  {
+    "id":"ctranslate2-thrust-20261203",
+    "schema_version":1,
+    "maca_version":"3.3.0.15",
+    "device":"MetaX C500",
+    "source_url":"https://github.com/OpenNMT/CTranslate2",
+    "source_commit":"af9cb4e85b0a25f9e8fcf743fca1d3675be4cb3f",
+    "evidence":[
+      {"name":"trials/goal-ctranslate2-thrust-20261203/run-01/status.json","sha256":"65a2c7b61b642104e005735a8dd326fb8c003451d7c9f177c77bd8004a4a6bf5"},
+      {"name":"trials/goal-ctranslate2-thrust-20261203/dp4a/run-01/status.json","sha256":"2b6e07771c2bce0ead94247dc915017f4a13aecdbe107ef27811429ac7feda1a"}
+    ],
+    "cards":[{"key":"follow-device-compiler-failures-across-core-paths","title":"区分 Thrust 类型推导、专用内建函数和 PTX 汇编","observation":"C500 构建补齐原报错 functor 的 host/device 声明后，继续到缺失的 dp4a，再使用已有标量后备路径后继续到 AWQ 的 PTX 汇编错误。","suggestion":"逐阶段保存完整编译日志，额外核查 CUDA 专用内建函数和内联汇编。验收需回到可链接库和实际推理流程。","limit":"此轮仅验证构建故障推进，GPU 库和端到端推理均待通过。","scope":"project","families":["inference-engine"],"signals":["native-extension","toolchain","quantization"]}]
+  },
+  {
+    "id": "llama-maca-amx-20261203",
+    "schema_version": 1,
+    "maca_version": "3.3.0.15",
+    "device": "MetaX C500",
+    "source_url": "https://github.com/ggml-org/llama.cpp",
+    "source_commit": "4762ad7316dcdec20016ab5985fb46a27902204d",
+    "evidence": [
+      {
+        "name": "trials/goal-llama-gguf-20261203/raw/llama-gguf-holdout/run-01/qwen/evaluation.json",
+        "sha256": "b26b2b2503e49bfd92811ca67ed5bc13d72b980ce54fceb45782a19af74aa6ab"
+      },
+      {
+        "name": "trials/goal-llama-gguf-20261203/raw/llama-gguf-guard/run-01/qwen/evaluation.json",
+        "sha256": "b1a19d7b11acaec6067a628fa329925cfe33ef87eac8ca61a24aaf5bb8fe2e1b"
+      },
+      {
+        "name": "trials/goal-llama-gguf-20261203/raw/llama-gguf-guard/run-01/smol/evaluation.json",
+        "sha256": "520b4e9f452435b5a396df2bafd11afd7f0b839a6b9636d276750e042f49f738"
+      }
+    ],
+    "cards": [
+      {
+        "key": "guard-against-native-amx-stealing-blas-path",
+        "title": "重建时检查 AMX 是否绕过设备预填充",
+        "observation": "相同源码干净重建默认启用 native，AMX buffer 接管计算，两个模型仍返回正确文本，但 mcBLAS 调用为零。关闭 native 和 AMX 后恢复设备派发。",
+        "suggestion": "固定主机编译参数，保留 CPU 对照，用逐请求调用记录和设备进程验证派发。独立保留两模型的严格输出判定。",
+        "limit": "llama.cpp b6000 的 C500 BLAS 路径和固定 Q4_K_M 样本，其他 SDK 与原生 GPU 后端待测。",
+        "scope": "project",
+        "families": [
+          "inference-engine"
+        ],
+        "signals": [
+          "prefill",
+          "toolchain",
+          "amx"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "faiss-maca-openmp-20261203",
+    "schema_version": 1,
+    "maca_version": "3.3.0.15",
+    "device": "MetaX C500",
+    "source_url": "https://github.com/facebookresearch/faiss",
+    "source_commit": "e09c72d189af70cdad6015cdd84178c80c2ca77c",
+    "evidence": [
+      {
+        "name": "trials/goal-faiss-preflight-20261203/openmp-retry/raw/status.json",
+        "sha256": "82c63a9ea2063b02bfc293153404166ae4318d976d8f5f3512edd02f79f35797"
+      },
+      {
+        "name": "trials/goal-faiss-preflight-20261203/README.md",
+        "sha256": "ccc3555fda2fd388706377ca45082c24d364da8e8e85c36f2e9b4b131f3b289a"
+      }
+    ],
+    "cards": [
+      {
+        "key": "check-build-artifacts-after-wrapper-zero",
+        "title": "用编译日志和目标产物核对包装器返回码",
+        "observation": "FAISS 在限制 OpenMP 查找组件后进入 GPU 编译。底层 make 报 PTX 与 Thrust 错误并失败，cu-bridge 包装器仍返回 0。",
+        "suggestion": "校验完整的设备目标或链接库是否产出，复核底层编译错误与实际设备验收，再确认迁移状态。",
+        "limit": "MACA 3.3.0.15 固定工具链和 FAISS 源码实测，完整索引未运行。",
+        "scope": "matching_environment",
+        "portable_test_method": true,
+        "families": [
+          "inference-engine",
+          "inference-service"
+        ],
+        "signals": [
+          "native-extension",
+          "toolchain",
+          "build"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "faiss-maca-lane-groups-20261203",
+    "schema_version": 1,
+    "maca_version": "3.3.0.15",
+    "device": "MetaX C500",
+    "source_url": "https://github.com/facebookresearch/faiss",
+    "source_commit": "e09c72d189af70cdad6015cdd84178c80c2ca77c",
+    "evidence": [
+      {
+        "name": "trials/goal-faiss-preflight-20261203/primitives/status.json",
+        "sha256": "f48747e9a89a4afdf8fc9d33fb62ade1674cb943dc7b119ecc62bb545f38027f"
+      },
+      {
+        "name": "trials/goal-faiss-preflight-20261203/primitives/retrieval/status.json",
+        "sha256": "f8c1e289fc100dd7b283fffdfd56c7e01a72f254564eb5db5be3230c5a820911"
+      },
+      {
+        "name": "trials/goal-faiss-preflight-20261203/primitives/optdigits-diagnostic/status.json",
+        "sha256": "ca76a9ae7efb9232c2916e25f9135dfad335e19453e1d4ccf41c2107a8486369"
+      }
+    ],
+    "cards": [
+      {
+        "key": "probe-logical-lane-groups",
+        "title": "同时验证物理 wave、逻辑 lane 和主机侧布局",
+        "observation": "C500 报告物理 wave 64，实际 lane 超过 31。128 个线程在 32-lane 分组、shuffle 和设备 Thrust stream 上通过。主机端与设备都按逻辑 32 分组后，FAISS Flat 和 IVFFlat 冒烟结果与 CPU 匹配。",
+        "suggestion": "移植有 CUDA warp 布局的路径时，先实测跨 32 的 lane 对照，再核对主机端 launch、设备归约和索引存储是否使用同一个逻辑宽度。至少保留一个篡改结果的负例。",
+        "limit": "FAISS 的 C500 和 MACA 3.3.0.15 结果，探针使用完整活跃组。Optdigits 精确排名失败，部分活跃组、其他设备与 PQ 仍须独立验证。",
+        "scope": "matching_environment",
+        "portable_test_method": true,
+        "families": ["inference-engine", "inference-service"],
+        "signals": ["native-extension", "toolchain", "build"]
+      },
+      {
+        "key": "compare-distance-and-exact-ranking",
+        "title": "检索验收同时比对返回距离和精确排名",
+        "observation": "FAISS 合成冒烟通过，但 Optdigits 在 Flat 和全列表 IVFFlat 的精确排名不符项分别为 558 和 251，返回 ID 自身的距离误差为 0。FAISS CPU 与整数穷举一致。",
+        "suggestion": "把合法 ID、重复、单调顺序、逐 ID 距离和精确排名作为独立断言。用朴素参考核对 CPU 库，避免以距离精度或近似召回代替穷举正确性。",
+        "limit": "固定 C500、SDK 3.3.0.15、补丁和 Optdigits 负载。GPU 排名失配的具体代码位置待诊断。",
+        "scope": "matching_environment",
+        "portable_test_method": true,
+        "families": ["inference-engine", "inference-service"],
+        "signals": ["retrieval", "vector-search"]
+      }
+    ]
+  },
+  {
+    "id": "nixl-maca-ucx-preflight-20261203",
+    "schema_version": 1,
+    "maca_version": "3.3.0.15",
+    "device": "MetaX C500",
+    "source_url": "https://github.com/ai-dynamo/nixl",
+    "source_commit": "08d6094ab1e49240bcc6476be42ea1b04925ba06",
+    "evidence": [
+      {
+        "name": "trials/goal-selection-wave-20261203/README.md",
+        "sha256": "5fd35a2ce9ca85541d6fd44bb1c74016404b51c786dd7c2033d876e071d91f87"
+      },
+      {
+        "name": "trials/goal-nixl-registration-20261203/two-process/stock-path-01/result.json",
+        "sha256": "cd5b24b840dc6b601bb69614427d42bef86dd99ed8f913770f25827da1071cff"
+      },
+      {
+        "name": "trials/goal-nixl-registration-20261203/two-process/ucp-put-01/result.json",
+        "sha256": "3e7d8704f551c770c9ccf83e8cbdb74d08ec6d7fddfbb293a47c218fa25ed3ae"
+      }
+    ],
+    "cards": [
+      {
+        "key": "inspect-vendor-ucx-before-porting",
+        "title": "UCX 端点包含 IPC 时仍需核对实际设备写入路径",
+        "observation": "单张 C500 上双进程 NIXL WRITE 字节一致，端点含 maca_ipc rma_bw，写入走 tcp/lo。绕开 NIXL 后，UCX PUT 在开启 peer 错误处理时走 TCP，关闭时走 sysv/memory。指定 PUT rendezvous 仍走 TCP，旧协议下两个 NIXL 进程均以 139 退出。",
+        "suggestion": "双进程核对设备地址、字节完整性和错误注入，再检查 GPU 到 GPU 的 WRITE 协议表中实际选中的 lane。保留 SDK 版本、端点配置和回退证据。",
+        "limit": "仅实测 NIXL 0.8.0、UCX 1.14.0、单张 C500。同节点的设备直传、已连接的对端退出与 Dynamo worker 仍待验收。",
+        "scope": "matching_environment",
+        "portable_test_method": true,
+        "families": ["inference-engine", "inference-service"],
+        "signals": ["nixl", "prefill", "decode"]
+      }
+    ]
+  },
+  {
+    "id": "faiss-physical-vote-mask-20261203",
+    "schema_version": 1,
+    "maca_version": "3.3.0.15",
+    "device": "MetaX C500",
+    "source_url": "https://github.com/facebookresearch/faiss",
+    "source_commit": "e09c72d189af70cdad6015cdd84178c80c2ca77c",
+    "evidence": [
+      {
+        "name": "trials/goal-faiss-preflight-20261203/vote-mask/probe-run-01/status.json",
+        "sha256": "b9e2bdd289ae4c4adc8d3ec24300c58228eec8ba50ef8487598eb9c4b75bf327"
+      },
+      {
+        "name": "trials/goal-faiss-preflight-20261203/vote-mask/letter-run-01/status.json",
+        "sha256": "8f2138fbb7d0f87fc9cc609df83fd8a9b3d8f507623de1ef4b36339861b74626"
+      }
+    ],
+    "cards": [
+      {
+        "key": "test-votes-on-both-physical-halves",
+        "title": "逻辑 32-lane 迁移要单测投票掩码的上下半组",
+        "observation": "C500 的 64-lane wave 上，CUDA 的低 32 位掩码造成 128 次队列投票失配。按物理 lane 选择 64 位掩码后探针失配为 0。FAISS 修复后两个公开数据集的精确排名通过。",
+        "suggestion": "构造低半组、高半组、两组及空谓词，逐 lane 检查聚合。用真实负载复跑原正确性门槛，覆盖依赖投票触发的 Top-K 路径。",
+        "limit": "固定 C500 和 MACA 3.3.0.15，覆盖两套单卡 L2 数据集和全组投票。更多算子、部分活跃组和不同设备需要独立复验。",
+        "scope": "matching_environment",
+        "portable_test_method": true,
+        "families": ["inference-engine", "inference-service"],
+        "signals": ["native-extension", "retrieval", "vector-search"]
+      }
+    ]
+  },
+  {
+    "id": "nixl-ucx-registration-20261203",
+    "schema_version": 1,
+    "maca_version": "3.3.0.15",
+    "device": "MetaX C500",
+    "source_url": "https://github.com/ai-dynamo/nixl",
+    "source_commit": "08d6094ab1e49240bcc6476be42ea1b04925ba06",
+    "evidence": [
+      {
+        "name": "trials/goal-nixl-registration-20261203/raw/status.json",
+        "sha256": "3e1a7bf681d62d352048baee5ba0fdd06430f4300c015a432834307fc32d91c9"
+      }
+    ],
+    "cards": [
+      {
+        "key": "register-maca-and-host-memory-as-controls",
+        "title": "设备传输先验证内存归类与注册键",
+        "observation": "C500 SDK UCX 对同样的 64 KiB 内存分别返回 host 与 maca 类型，地址和长度一致，并生成各自的注册键。",
+        "suggestion": "在进入上层 VRAM 通道前同时注册 MACA 分配和主机对照。后续在双进程检查注册键解包、数据字节和实际 transport。",
+        "limit": "仅覆盖 C500 现有 UCX 的本地注册及打包。没有 NIXL 插件、双进程传输或带宽证据。",
+        "scope": "matching_environment",
+        "portable_test_method": true,
+        "families": ["inference-engine", "inference-service"],
+        "signals": ["nixl", "prefill", "decode"]
+      }
+    ]
+  },
+  {
+    "id": "faiss-prove-device-path-20261203",
+    "schema_version": 1,
+    "maca_version": "3.3.0.15",
+    "device": "MetaX C500",
+    "source_url": "https://github.com/facebookresearch/faiss",
+    "source_commit": "e09c72d189af70cdad6015cdd84178c80c2ca77c",
+    "evidence": [
+      {
+        "name": "trials/goal-faiss-preflight-20261203/device-trace/run-03/status.json",
+        "sha256": "48a2bb43bfde768cf433cc8e3d0c3a380dc5ca40a84c746b824245dd2deccfb3"
+      },
+      {
+        "name": "trials/goal-faiss-preflight-20261203/device-trace/holdout-run-01/status.json",
+        "sha256": "4b88555bfacb3336bf831bc4494cadf548d19b37b092953b1902f76cb6a5c752"
+      }
+    ],
+    "cards": [
+      {
+        "key": "validate-kernel-completion-and-reject-cpu-fallback",
+        "title": "同时验收实际工作负载退出码和指定内核完成事件",
+        "observation": "mcTracer 直追测试二进制并使用相对输出路径后，记录了 C500 的 Flat 选择和 IVF 扫描完成事件。CPU 对照排名全对，因缺少设备内核而被验收拒绝。",
+        "suggestion": "在冻结用例上同时校验退出码、数值和设备端 kernel 完成事件；为 CPU 路径保留数值正确的负对照。包装层自身退出 0 时仍检查应用退出与原始 trace。",
+        "limit": "已验证当前 C500 和 SDK 3.3.0.15 的 mcTracer，事件名称随项目和工具版本变化。此次只测功能正确性。",
+        "scope": "matching_environment",
+        "portable_test_method": true,
+        "families": ["inference-engine", "inference-service"],
+        "signals": ["native-extension", "retrieval", "vector-search"]
+      }
+    ]
+  },
+  {
+    "id": "faiss-portable-fixture-bytes-20261203",
+    "schema_version": 1,
+    "maca_version": "3.3.0.15",
+    "device": "MetaX C500",
+    "source_url": "https://github.com/facebookresearch/faiss",
+    "source_commit": "e09c72d189af70cdad6015cdd84178c80c2ca77c",
+    "evidence": [
+      {
+        "name": "trials/goal-faiss-preflight-20261203/release/replay-evidence/replay.json",
+        "sha256": "df60f313ef551951cf8f98ecca9576a87455624cea14db36818434abd63804a0"
+      }
+    ],
+    "cards": [
+      {
+        "key": "preserve-fixture-bytes-across-hosts",
+        "title": "在跨系统复跑中固定序列化字节",
+        "observation": "同一份 Pendigits 从 Windows 和 Linux 生成的 CSV 因换行不同导致摘要不符，整数参考摘要相同。显式沿用冻结时的换行后，干净重建与 18 项 GPU 配置均通过。",
+        "suggestion": "固定输入编码、换行和输出顺序，在目标节点重建并复核摘要。把发布时附带的历史证据和新执行的输出目录隔离。",
+        "limit": "持久化格式须按项目原计划决定，本例沿用原冻结输入的 CRLF。设备正确性仍通过原负载验证。",
+        "scope": "matching_environment",
+        "portable_test_method": true,
+        "families": ["inference-engine", "inference-service"],
+        "signals": ["retrieval", "vector-search", "build"]
+      }
+    ]
+  }
+]

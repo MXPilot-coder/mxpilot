@@ -1,0 +1,5 @@
+(Tracer): 08:19:00 [INFO ] Tracer startup
+(Tracer): 08:19:00 [INFO ] =====Name Enable=====
+cpu_control rows=17970 invalid=0 recall_at_10_tie_aware=1.000000000 max_distance_error=0
+workload_exit=0
+(Tracer): 08:19:01 [INFO ] User process ends execution.

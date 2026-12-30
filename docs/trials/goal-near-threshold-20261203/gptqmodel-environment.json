@@ -1,0 +1,95 @@
+{
+  "task_id": "gptqmodel-20261203-near-threshold",
+  "run_id": "gptqmodel-20261203-near-threshold-01",
+  "scope": "read-only dependency metadata, no installation or device workload",
+  "upstream_commit": "db41ae4b458ecd88a2e98b871216ed11ad6308af",
+  "requirements_sha256": "7370e7b6038e6a3e26eb7ce7383a2b2298641ab4f217cb3fe071acc370a61f06",
+  "python": "3.10.10",
+  "requirements": [
+    {
+      "requirement": "accelerate>=1.10.1",
+      "installed": null,
+      "satisfied": false
+    },
+    {
+      "requirement": "numpy>=2.2.6",
+      "installed": "1.26.4",
+      "satisfied": false
+    },
+    {
+      "requirement": "torch>=2.8.0",
+      "installed": "2.8.0+metax3.3.0.2",
+      "satisfied": true
+    },
+    {
+      "requirement": "safetensors>=0.6.2",
+      "installed": "0.7.0",
+      "satisfied": true
+    },
+    {
+      "requirement": "transformers>=4.56.0",
+      "installed": "4.57.3",
+      "satisfied": true
+    },
+    {
+      "requirement": "threadpoolctl>=3.6.0",
+      "installed": null,
+      "satisfied": false
+    },
+    {
+      "requirement": "packaging>=24.2",
+      "installed": "25.0",
+      "satisfied": true
+    },
+    {
+      "requirement": "device-smi==0.4.1",
+      "installed": null,
+      "satisfied": false
+    },
+    {
+      "requirement": "protobuf>=6.32.0",
+      "installed": "7.36.2",
+      "satisfied": true
+    },
+    {
+      "requirement": "pillow>=11.3.0",
+      "installed": "11.2.1",
+      "satisfied": false
+    },
+    {
+      "requirement": "hf_transfer>=0.1.9",
+      "installed": null,
+      "satisfied": false
+    },
+    {
+      "requirement": "huggingface_hub>=0.34.4",
+      "installed": "0.36.0",
+      "satisfied": true
+    },
+    {
+      "requirement": "random_word==1.0.13",
+      "installed": null,
+      "satisfied": false
+    },
+    {
+      "requirement": "tokenicer>=0.0.5",
+      "installed": null,
+      "satisfied": false
+    },
+    {
+      "requirement": "logbar==0.0.4",
+      "installed": null,
+      "satisfied": false
+    },
+    {
+      "requirement": "wheel>=0.45.1",
+      "installed": "0.45.1",
+      "satisfied": true
+    },
+    {
+      "requirement": "maturin>=1.9.3",
+      "installed": null,
+      "satisfied": false
+    }
+  ]
+}

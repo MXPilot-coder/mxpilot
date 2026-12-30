@@ -1,0 +1,477 @@
+{
+  "task_id": "maca-infra-expansion-20261202-a/lightllm",
+  "run_id": "lightllm-squad-20261202-01",
+  "plan_sha256": "44bc4828d15a7cf5ffc25d0e86a8c48a01bc48e23747c412e2e19cf30285ee12",
+  "evaluator_sha256": "658de2dcacf09e6607043a150a76efe79dd7e0009ea60d10367cbeb2d4500564",
+  "device": "MetaX C500",
+  "maca_version": "3.3.0.15",
+  "framework": "2.8.0+metax3.3.0.2",
+  "visible_vram_bytes": 68283269120,
+  "checks": {
+    "gpu_worker": {
+      "passed": true
+    },
+    "quality": {
+      "passed": true
+    },
+    "serial_parallel": {
+      "passed": true
+    },
+    "cpu_reference": {
+      "passed": true
+    },
+    "invalid_and_recovery": {
+      "passed": true
+    }
+  },
+  "passed": true,
+  "rows": [
+    {
+      "case": "56be4db0acb8001400a502ec",
+      "prompt_sha256": "f728aa467b76a2209ffd10ccc45cdf8a78761caa92abe48e8401ead80aae598c",
+      "answer": "Denver Broncos",
+      "reference_answers": [
+        "Denver Broncos",
+        "Denver Broncos",
+        "Denver Broncos"
+      ],
+      "exact_match": true,
+      "serial_parallel_equal": true
+    },
+    {
+      "case": "5733a5f54776f41900660f45",
+      "prompt_sha256": "9c7ca6b351b6315ce4c3a1aa2d74ebd94cc2f361fbf325eed1e50d93f355dc5f",
+      "answer": "Nobel Prize",
+      "reference_answers": [
+        "Nobel Prize",
+        "Nobel Prize",
+        "Nobel Prize"
+      ],
+      "exact_match": true,
+      "serial_parallel_equal": true
+    },
+    {
+      "case": "56ddde6b9a695914005b962b",
+      "prompt_sha256": "9d42a70f749d7a9ae9ec6ac10e22e061c10e19d49c084c88e5065851f62798d3",
+      "answer": "Rollo",
+      "reference_answers": [
+        "Rollo",
+        "Rollo",
+        "Rollo",
+        "Rollo"
+      ],
+      "exact_match": true,
+      "serial_parallel_equal": true
+    },
+    {
+      "case": "56df9ee138dc421700152109",
+      "prompt_sha256": "3c854f5b505d7fb04516a15590d7c649ad7817c2f98668ee1860cf2b0cb5ba98",
+      "answer": "Thomas Edison",
+      "reference_answers": [
+        "Thomas Edison",
+        "Thomas Edison",
+        "Thomas Edison"
+      ],
+      "exact_match": true,
+      "serial_parallel_equal": true
+    },
+    {
+      "case": "56e16182e3433e1400422e28",
+      "prompt_sha256": "e3baf2cffc036caf1bbec7b2817bd7ffaa2647af05ef3c12a7a5c8732ed60835",
+      "answer": "Computational complexity theory",
+      "reference_answers": [
+        "Computational complexity theory",
+        "Computational complexity theory",
+        "Computational complexity theory"
+      ],
+      "exact_match": true,
+      "serial_parallel_equal": true
+    },
+    {
+      "case": "56e7477700c9c71400d76f23",
+      "prompt_sha256": "4492feb4a9ba5853a65e925053e708751bb30c88d969efede8a6ffef2f0d71f1",
+      "answer": "curriculum",
+      "reference_answers": [
+        "the curriculum.",
+        "curriculum",
+        "curriculum"
+      ],
+      "exact_match": true,
+      "serial_parallel_equal": true
+    },
+    {
+      "case": "56f7c651aef2371900625bf6",
+      "prompt_sha256": "bd75219b2baef8a4b7505b6cacea07b64760b9e5385d2057a281b8a8004debfc",
+      "answer": "18 February 1546",
+      "reference_answers": [
+        "18 February 1546",
+        "1546",
+        "1546"
+      ],
+      "exact_match": true,
+      "serial_parallel_equal": true
+    },
+    {
+      "case": "5705e26d75f01819005e76d4",
+      "prompt_sha256": "eaae11acc90c29e7f293b9a1b97ccfd6d5894f01574b4a5d80c8658c52ab7fec",
+      "answer": "SoCal",
+      "reference_answers": [
+        "SoCal",
+        "SoCal",
+        "SoCal"
+      ],
+      "exact_match": true,
+      "serial_parallel_equal": true
+    }
+  ],
+  "correct": 8,
+  "samples": 8,
+  "matched_cpu_top3": 33,
+  "cpu_reference_total": 33,
+  "cpu_reference": [
+    {
+      "input_tokens": 239,
+      "tokens": [
+        {
+          "actual": 95201,
+          "reference_top3": [
+            95201,
+            785,
+            22117
+          ],
+          "passed": true
+        },
+        {
+          "actual": 41594,
+          "reference_top3": [
+            41594,
+            19820,
+            35968
+          ],
+          "passed": true
+        },
+        {
+          "actual": 151645,
+          "reference_top3": [
+            151645,
+            13,
+            151644
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "input_tokens": 372,
+      "tokens": [
+        {
+          "actual": 45,
+          "reference_top3": [
+            45,
+            785,
+            1782
+          ],
+          "passed": true
+        },
+        {
+          "actual": 77106,
+          "reference_top3": [
+            77106,
+            674,
+            9637
+          ],
+          "passed": true
+        },
+        {
+          "actual": 31193,
+          "reference_top3": [
+            31193,
+            21882,
+            2340
+          ],
+          "passed": true
+        },
+        {
+          "actual": 151645,
+          "reference_top3": [
+            151645,
+            13,
+            304
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "input_tokens": 228,
+      "tokens": [
+        {
+          "actual": 49,
+          "reference_top3": [
+            49,
+            33555,
+            785
+          ],
+          "passed": true
+        },
+        {
+          "actual": 27961,
+          "reference_top3": [
+            27961,
+            54048,
+            43684
+          ],
+          "passed": true
+        },
+        {
+          "actual": 151645,
+          "reference_top3": [
+            151645,
+            13,
+            151644
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "input_tokens": 277,
+      "tokens": [
+        {
+          "actual": 41393,
+          "reference_top3": [
+            41393,
+            2715,
+            89441
+          ],
+          "passed": true
+        },
+        {
+          "actual": 73776,
+          "reference_top3": [
+            73776,
+            3199,
+            36763
+          ],
+          "passed": true
+        },
+        {
+          "actual": 151645,
+          "reference_top3": [
+            151645,
+            304,
+            13
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "input_tokens": 156,
+      "tokens": [
+        {
+          "actual": 58022,
+          "reference_top3": [
+            58022,
+            64947,
+            1092
+          ],
+          "passed": true
+        },
+        {
+          "actual": 1663,
+          "reference_top3": [
+            1663,
+            3914,
+            39585
+          ],
+          "passed": true
+        },
+        {
+          "actual": 23094,
+          "reference_top3": [
+            23094,
+            70618,
+            6351
+          ],
+          "passed": true
+        },
+        {
+          "actual": 10126,
+          "reference_top3": [
+            10126,
+            101911,
+            13
+          ],
+          "passed": true
+        },
+        {
+          "actual": 151645,
+          "reference_top3": [
+            151645,
+            13,
+            374
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "input_tokens": 386,
+      "tokens": [
+        {
+          "actual": 2352,
+          "reference_top3": [
+            2352,
+            16704,
+            785
+          ],
+          "passed": true
+        },
+        {
+          "actual": 23136,
+          "reference_top3": [
+            23136,
+            2216,
+            56233
+          ],
+          "passed": true
+        },
+        {
+          "actual": 151645,
+          "reference_top3": [
+            151645,
+            13,
+            151644
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "input_tokens": 264,
+      "tokens": [
+        {
+          "actual": 16,
+          "reference_top3": [
+            16,
+            32777,
+            49119
+          ],
+          "passed": true
+        },
+        {
+          "actual": 23,
+          "reference_top3": [
+            23,
+            20,
+            7400
+          ],
+          "passed": true
+        },
+        {
+          "actual": 7400,
+          "reference_top3": [
+            7400,
+            32777,
+            140720
+          ],
+          "passed": true
+        },
+        {
+          "actual": 220,
+          "reference_top3": [
+            220,
+            11,
+            13
+          ],
+          "passed": true
+        },
+        {
+          "actual": 16,
+          "reference_top3": [
+            16,
+            17,
+            20
+          ],
+          "passed": true
+        },
+        {
+          "actual": 20,
+          "reference_top3": [
+            20,
+            21,
+            220
+          ],
+          "passed": true
+        },
+        {
+          "actual": 19,
+          "reference_top3": [
+            19,
+            5813,
+            20
+          ],
+          "passed": true
+        },
+        {
+          "actual": 21,
+          "reference_top3": [
+            21,
+            20,
+            151643
+          ],
+          "passed": true
+        },
+        {
+          "actual": 151645,
+          "reference_top3": [
+            151645,
+            13,
+            151644
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "input_tokens": 290,
+      "tokens": [
+        {
+          "actual": 4416,
+          "reference_top3": [
+            4416,
+            25018,
+            85738
+          ],
+          "passed": true
+        },
+        {
+          "actual": 8851,
+          "reference_top3": [
+            8851,
+            22571,
+            3319
+          ],
+          "passed": true
+        },
+        {
+          "actual": 151645,
+          "reference_top3": [
+            151645,
+            13,
+            151644
+          ],
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "worker_pids": [
+    "941928"
+  ],
+  "observed_inference_tokens": {
+    "input_tokens": 4424,
+    "output_tokens": 66
+  }
+}

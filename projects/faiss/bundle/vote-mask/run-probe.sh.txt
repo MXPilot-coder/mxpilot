@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname "$0")"
+out=$PWD/probe-run-01
+mkdir "$out" "$out/toolchain"
+phase=inputs
+finish() {
+    local rc=$?
+    printf '{"task_id":"faiss-c500-20261203","run_id":"faiss-c500-20261203-vote-mask-probe-01","phase":"%s","exit_code":%d,"finished_at":"%s"}\n' \
+        "$phase" "$rc" "$(date -u +%FT%TZ)" > "$out/status.json"
+    exit "$rc"
+}
+trap finish EXIT
+sha256sum probe.cu > "$out/inputs.sha256"
+export MACA_HOME=/opt/maca MACA_PATH=/opt/maca
+test "$(cat "$MACA_HOME/Version.txt")" = Version:3.3.0.15
+export PATH="/data/mxpilot/vllm-metax-0120-repro/venv/bin:/opt/maca/tools/cu-bridge/tools:/opt/conda/bin:$PATH"
+export CUCC_TARGETS=xcore1000 CUCC_CMAKE_ENTRY=2 CUBRIDGE_HOME="$out/toolchain"
+bridge=/opt/maca/tools/cu-bridge/tools/cmake_maca
+cp ../faiss-primitives/CMakeLists.txt CMakeLists.txt
+phase=configure
+timeout 60 "$bridge" -S . -B "$out/build" -DCMAKE_CUDA_ARCHITECTURES=80 > "$out/configure.log" 2>&1
+phase=build
+timeout 80 "$bridge" --build "$out/build" --parallel 2 > "$out/build.log" 2>&1
+test -x "$out/build/faiss_maca_primitives"
+export CUDA_VISIBLE_DEVICES=0 MACA_VISIBLE_DEVICES=0 LD_LIBRARY_PATH=/opt/maca/lib:/opt/maca/lib64
+phase=device
+lock="$HOME/.local/share/mxpilot/ssh-batches/gpu-acceptance.lock"
+test -f "$lock"
+timeout 50 flock -w 30 "$lock" "$out/build/faiss_maca_primitives" > "$out/device.log" 2>&1
+phase=complete

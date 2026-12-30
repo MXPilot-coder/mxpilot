@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "project": "OpenNMT/CTranslate2",
+  "source_commit": "af9cb4e85b0a25f9e8fcf743fca1d3675be4cb3f",
+  "execution": {
+    "run_id": "ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e",
+    "bundle_sha256": "1358225e684d183fa4590e484da1325231b9389e81435530e85a6ce133154fbb",
+    "device": "MetaX C550 sGPU 1, 50% allocation, 31.25 GiB",
+    "maca": "3.10.2.6",
+    "torch": "2.10.0+metax3.10.2.6",
+    "result_path": "evidence/run-20261212T184032Z/result.json",
+    "result_sha256": "9a759ba2fbdaeed6fca4b3fe10cc5814216da5c087248ff8e91ff8d6021b384f",
+    "recorded_checks_passed": 21,
+    "recorded_checks_total": 21
+  },
+  "independent_review": {
+    "verdict": "accept_e2",
+    "value_score": 61.25,
+    "dimension_scores": [
+      2,
+      3,
+      3,
+      2,
+      2
+    ],
+    "model": "openai/gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "review_run_id": "ctranslate2-c550-independent-review-r7",
+    "response_path": "independent-review-response-r7.md",
+    "usage_path": "usage/ctranslate2-c550-independent-review-r7.json",
+    "tokens": {
+      "input_tokens": 296618,
+      "cached_input_tokens": 3968,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 7277,
+      "total_tokens": 303895
+    }
+  },
+  "scope": "C++ FP32 greedy translation using the upstream v2 Aren transliteration regression model on one MetaX C550 sGPU.",
+  "limitations": [
+    "No production translation quality evaluation.",
+    "No latency or throughput evaluation and no E3 performance acceptance.",
+    "No broader model or quantized inference coverage.",
+    "AWQ CUDA entry points return unavailable in this MACA build and AWQ was not tested.",
+    "Independent E2 acceptance does not establish E3 performance or broad model compatibility."
+  ],
+  "passed": true,
+  "checks": {
+    "package_verified": true,
+    "c550_device_visible": true,
+    "expected_framework": true,
+    "sdk_version_pinned": true,
+    "holdout_generation_reproducible": true,
+    "runtime_plan_bound": true,
+    "executing_runner_bound": true,
+    "holdout_fixture_matches_selection": true,
+    "run_labels_bound": true,
+    "stock_gpu_gap_captured": true,
+    "complete_port_patch_applied": true,
+    "candidate_gpu_build": true,
+    "candidate_contains_maca_fatbin": true,
+    "cpu_regression_tests": true,
+    "original_cpu_gpu_parity": true,
+    "independent_holdout_cpu_gpu_parity": true,
+    "upstream_known_translation": true,
+    "upstream_batch_translation": true,
+    "correct_library_pairing": true,
+    "gpu_process_observed": true,
+    "missing_model_control": true
+  },
+  "device": "MetaX C550 sGPU 1 (50% allocation)",
+  "visible_vram_bytes": 33118224384,
+  "maca_version": "3.10.2.6",
+  "framework": "2.10.0+metax3.10.2.6",
+  "evidence_level": "E2"
+}

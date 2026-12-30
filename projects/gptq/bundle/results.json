@@ -1,0 +1,40 @@
+{
+  "source": {
+    "repository_url": "https://github.com/IST-DASLab/gptq",
+    "commit": "2d65066eeb06a5c9ff5184d8cebdf33662c67faf",
+    "license": "Apache-2.0"
+  },
+  "project": "GPTQ",
+  "description": "GPTQ · MetaX C550 | Quant3Linear 的 3 位权重解包与小型 OPT 推理。含补丁、可复现输入、离线校验与本机实测记录。限定范围研究版。",
+  "group": "Quantization",
+  "tier": "paired-local",
+  "execution": "local_on_c550",
+  "snapshot": "2026-12-22",
+  "plan_sha256": "1cd8352838f740cceed63bf7f3937003979f91415624ef2b6dfff208fab284c6",
+  "original_harness_sha256": "1f3aedb0fdbb3e34bdd893cc30f908e20c073ffefb36ea7f137c657c5c8986d0",
+  "official_e2": false,
+  "official_e3": false,
+  "value": 67.5,
+  "dimensions": [
+    3,
+    3,
+    3,
+    2,
+    2
+  ],
+  "score_kind": "registered",
+  "checks": {
+    "stock": {
+      "passed": true,
+      "rc": 1,
+      "elements": 0,
+      "max_abs": null
+    },
+    "patched": {
+      "passed": true,
+      "rc": 0,
+      "elements": 1714176,
+      "max_abs": 9.725828739592934e-07
+    }
+  }
+}

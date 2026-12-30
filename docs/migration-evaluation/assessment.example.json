@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "plan": {
+    "project_id": "github.com/owner/project",
+    "upstream_url": "https://github.com/owner/project",
+    "upstream_commit": "0000000000000000000000000000000000000000",
+    "license": "REPLACE_WITH_SPDX",
+    "category": "migration",
+    "user_workload": "Describe a downstream user and workload.",
+    "maca_gap": "Cite the unmodified failure, missing feature or bottleneck.",
+    "delta": "Describe what MXPilot adds and compare with available alternatives.",
+    "value": {
+      "user_workload": { "score": 0, "evidence": "Pending" },
+      "maca_gap": { "score": 0, "evidence": "Pending" },
+      "deliverable": { "score": 0, "evidence": "Pending" },
+      "reuse": { "score": 0, "evidence": "Pending" },
+      "maintainability": { "score": 0, "evidence": "Pending" }
+    },
+    "environment": "Pin accelerator/count, OS/image, driver, SDK, framework and build flags.",
+    "fixture": { "path": "test-suite.json", "sha256": "0000000000000000000000000000000000000000000000000000000000000000" },
+    "command": "Provide the full independent acceptance command.",
+    "performance_claim": false,
+    "baselines": {
+      "B1": "Give the command for the unmodified upstream CUDA run.",
+      "B2": "Give the command for the unmodified or feature-off MACA run.",
+      "B3": "Give the command for the CPU or reference implementation.",
+      "B4": "Give the alternative's benchmark command or explain why it does not apply."
+    },
+    "cases": [
+      { "id": "core", "kind": "core", "required": true, "criterion": "Define the accelerator-specific path and expected output." },
+      { "id": "workload", "kind": "workload", "required": true, "criterion": "Declare the representative workload and metric threshold." },
+      { "id": "negative", "kind": "negative", "required": true, "criterion": "Declare the expected rejection, recovery or failure of the negative control." }
+    ]
+  },
+  "result": null
+}

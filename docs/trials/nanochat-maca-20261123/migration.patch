@@ -1,0 +1,66 @@
+diff --git a/nanochat/gpt.py b/nanochat/gpt.py
+index 1e89378..2f46e4e 100644
+--- a/nanochat/gpt.py
++++ b/nanochat/gpt.py
+@@ -482,14 +482,15 @@ class GPT(nn.Module):
+             # KV cache inference: read prev embedding from cache, store current for next step
+             x_pre_smear = kv_cache.prev_embedding
+             kv_cache.prev_embedding = x[:, -1:, :]
+-            if T > 1:
+-                # Prefill: apply smear to positions 1+, same as training
++            if x_pre_smear is not None:
++                # Decode can process multiple tokens after a cached prefix.
++                prior = torch.cat([x_pre_smear, x[:, :-1]], dim=1)
++                gate = self.smear_lambda.to(x.dtype) * torch.sigmoid(self.smear_gate(x[:, :, :24]))
++                x = x + gate * prior
++            elif T > 1:
++                # Initial prefill has no previous token at position zero.
+                 gate = self.smear_lambda.to(x.dtype) * torch.sigmoid(self.smear_gate(x[:, 1:, :24]))
+                 x = torch.cat([x[:, :1], x[:, 1:] + gate * x[:, :-1]], dim=1)
+-            elif x_pre_smear is not None:
+-                # Decode: single token, use cached prev embedding
+-                gate = self.smear_lambda.to(x.dtype) * torch.sigmoid(self.smear_gate(x[:, :, :24]))
+-                x = x + gate * x_pre_smear
+ 
+         # Forward the trunk of the Transformer
+         x0 = x  # save initial normalized embedding for x0 residual
+diff --git a/nanochat/tokenizer.py b/nanochat/tokenizer.py
+index 36880f5..2826f45 100644
+--- a/nanochat/tokenizer.py
++++ b/nanochat/tokenizer.py
+@@ -28,8 +28,6 @@ SPLIT_PATTERN = r"""'(?i:[sdmt]|ll|ve|re)|[^\r\n\p{L}\p{N}]?+\p{L}+|\p{N}{1,2}|
+ # -----------------------------------------------------------------------------
+ # Tokenizer based on rustbpe + tiktoken combo
+ import pickle
+-import rustbpe
+-import tiktoken
+ 
+ class RustBPETokenizer:
+     """Light wrapper around tiktoken (for efficient inference) but train with rustbpe"""
+@@ -41,6 +39,10 @@ class RustBPETokenizer:
+     @classmethod
+     def train_from_iterator(cls, text_iterator, vocab_size):
+         # 1) train using rustbpe
++        # Training is optional for inference-only installs; keep rustbpe out of
++        # the module import path so loading a saved tokenizer needs only tiktoken.
++        import rustbpe
++        import tiktoken
+         tokenizer = rustbpe.Tokenizer()
+         # the special tokens are inserted later in __init__, we don't train them here
+         vocab_size_no_special = vocab_size - len(SPECIAL_TOKENS)
+@@ -62,6 +64,7 @@ class RustBPETokenizer:
+ 
+     @classmethod
+     def from_directory(cls, tokenizer_dir):
++        import tiktoken  # needed to unpickle the saved Encoding object
+         pickle_path = os.path.join(tokenizer_dir, "tokenizer.pkl")
+         with open(pickle_path, "rb") as f:
+             enc = pickle.load(f)
+@@ -69,6 +72,7 @@ class RustBPETokenizer:
+ 
+     @classmethod
+     def from_pretrained(cls, tiktoken_name):
++        import tiktoken
+         # https://github.com/openai/tiktoken/blob/eedc8563/tiktoken_ext/openai_public.py
+         enc = tiktoken.get_encoding(tiktoken_name)
+         # tiktoken calls the special document delimiter token "<|endoftext|>"

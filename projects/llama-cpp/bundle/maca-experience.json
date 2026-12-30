@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "device": "MetaX C500",
+  "maca_version": "3.3.0.15",
+  "framework_version": "llama.cpp-b6000",
+  "cards": [
+    {
+      "key": "ggml-mcblas-prefill",
+      "title": "用实际 mcBLAS 调用验证 GGML prefill 卸载",
+      "observation": "b6000 默认 CPU_REPACK 把部分 Q4_0 权重放进 CPU 专用缓冲区。关闭后，固定 HTTP 验收捕获 mcBLAS SGEMM，且 CPU 与 GPU 生成 token 一致。",
+      "suggestion": "用足够长的 prompt 覆盖 GGML BLAS 调度阈值，记录实际 SGEMM 调用，并用 CPU 与冷启动缓存路径作对照。",
+      "limit": "结论限 llama.cpp b6000 和 TinyStories 15M Q4_0。未覆盖完整 CUDA 后端移植或性能提升。",
+      "families": [
+        "inference-engine",
+        "inference-service"
+      ],
+      "signals": [
+        "kv-cache",
+        "ggml-blas"
+      ],
+      "scope": "matching_environment"
+    },
+    {
+      "key": "verified-regression-baseline",
+      "title": "复用本项目通过的回归基线",
+      "observation": "本次固定源提交在实机上通过 4 项独立验收。",
+      "suggestion": "升级该仓库时保留这些对照项：http_completion、maca_prefill、cpu_gpu_greedy_parity、kv_cache_resume。详见评测回执和测试清单。",
+      "limit": "范围以原评测回执为准。更换源版本、硬件、模型或传输方式时需要重新实测。",
+      "families": [
+        "inference-engine"
+      ],
+      "signals": [],
+      "scope": "project"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-11-17T13:01:17.359808+00:00",
+  "source": "ssh_read_only_probe",
+  "os": "linux",
+  "architecture": "x86_64",
+  "os_release": {
+    "pretty_name": "Ubuntu 24.04.1 LTS",
+    "version_id": "24.04",
+    "id": "ubuntu"
+  },
+  "python": "3.10.10",
+  "python_executable": "/opt/conda/bin/python",
+  "package_scope": "selected_interpreter_only",
+  "maca_version": "3.3.0.15",
+  "driver_version": "3.8.30",
+  "packages": {
+    "torch": "2.8.0+metax3.3.0.2",
+    "triton": "3.0.0+metax3.3.0.2",
+    "numpy": "1.26.4",
+    "torchvision": "0.15.1+metax3.3.0.2",
+    "torchaudio": "2.4.1+metax3.3.0.2"
+  },
+  "sdk_version_files": {
+    "/opt/maca/Version.txt": "Version:3.3.0.15\n",
+    "/opt/maca/.version.txt": "mxgpu_llvm:3.3.0.15\nvscode-clangd:3.3.0.15\nmcgpufort:3.3.0.15\nmxfortran:3.3.0.15\nmcanalyzer:3.3.0.15\ncommonlib:3.3.0.15\nmxkw:3.3.0.15\nmxcompute:3.3.0.15\nmxvpu:3.3.0.15\nmacainfo:3.3.0.15\nmccompiler:3.3.0.15\nmcruntime:3.3.0.15\nmchotspot:3.3.0.15\nmcpti:3.3.0.15\nmcmathlib:3.3.0.15\nmckernellib:3.3.0.15\nm"
+  },
+  "compilers": {
+    "mxcc": {
+      "path": "/opt/maca/mxgpu_llvm/bin/mxcc",
+      "version": {
+        "exit_code": 0,
+        "stdout": "mxcc version 1.0.0 (de3b0e5687)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/maca-3.3.0/mxgpu_llvm/bin\n"
+      }
+    },
+    "g++": {
+      "path": "/usr/bin/g++",
+      "version": {
+        "exit_code": 0,
+        "stdout": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+      }
+    }
+  },
+  "device_inventory": {
+    "exit_code": 0,
+    "summary": [
+      "| MX-SMI 2.2.9                       Kernel Mode Driver Version: 3.8.30           |",
+      "| MACA Version: 3.3.0.15             BIOS Version: 1.33.5.0                       |",
+      "| 0     MetaX C500 | 0           Off | 0000:0f:00.0        | 0%           Enabled |",
+      "| 50W / 350W       | 35C          P0 | 826/65536 MiB       | Available            |",
+      "| 007      0      2          25%     | 0/16000 MiB         | 0%                   |",
+      "|                                                                  Usage(MiB)     |"
+    ]
+  },
+  "container_digest": null,
+  "image": {
+    "reference": null,
+    "digest": null
+  },
+  "container_digest_status": "requires_platform_or_host_runtime_evidence",
+  "gpu_workload_executed": false,
+  "environment_modified": false,
+  "devices": [
+    {
+      "name": "MetaX C500",
+      "memory_gib": 15.25,
+      "available_memory_gib": 15.083984375,
+      "runtime_total_memory_gib": 15.25,
+      "index": 0
+    }
+  ],
+  "torch_device_probe": "properties_and_memory_only",
+  "environment_fingerprint": "sha256:97ad6d8d245400140749cb37a5102dc2fcf781b0aef85098149dbfee6291b257"
+}

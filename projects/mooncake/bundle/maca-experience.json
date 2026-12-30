@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "device": "MetaX C500",
+  "maca_version": "3.3.0.15",
+  "framework_version": "2.8.0+metax3.3.0.2",
+  "cards": [
+    {
+      "key": "tcp-host-staging-integrity",
+      "title": "MACA TCP 传输校验完整数据",
+      "observation": "Mooncake TCP 直接读取 C500 显存来源时返回成功，但 262144 个值中有 261096 个不同。使用框架在两端显式进行主机内存中转后，524288 字节逐项匹配。",
+      "suggestion": "对固定输入分别验证主机和设备缓冲区，按全量比较与 SHA-256 判断数据完整性。需要隔离错误时复用已验证的锁页主机中转路径。",
+      "limit": "单张 C500、MACA 3.3.0.15 的回环实测。跨设备、跨节点和推理服务需复测。",
+      "scope": "matching_environment",
+      "families": [
+        "inference-engine",
+        "inference-service"
+      ],
+      "signals": [
+        "kv-cache",
+        "prefill",
+        "decode",
+        "mooncake"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+ordering [-Wpass-failed=transform-warning]
+  182 |   __global__ void topk_stage_1(T* log_probs,
+      |                   ^
+/data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/source-candidate/src/ops/topk_gpu.cu:231:19: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+  231 |   __global__ void topk_stage_2(const int* __restrict topk_tmp_id_buf,
+      |                   ^
+/data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/source-candidate/src/ops/topk_gpu.cu:231:19: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/data/mxpilot/ctranslate2-c550-e2-20261212-r2-20261212T184032Z-1358225e/run/source-candidate/src/ops/topk_gpu.cu:182:19: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+  182 |   __global__ void topk_stage_1(T* log_probs,
+      |                   ^
+24 warnings generated when compiling for xcore1000.
+[100%] Linking CXX shared library libctranslate2.so
+[100%] Built target ctranslate2
+/root

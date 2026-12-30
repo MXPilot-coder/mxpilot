@@ -1,0 +1,79 @@
+{
+  "decision": "pass",
+  "category": "migration",
+  "evidence_level": "E2",
+  "published_commit": "0a75b512cbc53e2a6149988ab45f255abe088437",
+  "manifest_sha256": "0bc5e27dece5e3c6b31921a53b2845a40e4686a1cc4c5786eb9d1b4f9c844339",
+  "plan_sha256": "0c969e6d2be5c0ef0e8a42a4b8940001b809665a2d48f642aa16a8980f2465b8",
+  "dimensions": {
+    "user_workload": {
+      "score": 3,
+      "evidence": [
+        "release/banking77/litserve-classifier-plan.json defines a measurable support-ticket routing task, pinned assets, deterministic sampling and unchanged accuracy/numerical thresholds.",
+        "replay-02/result/evaluation.json records 22/24 correct and 24/24 CPU/C500 label agreement. holdout-01/result/evaluation.json records 24/24 correct and agreement on 24 disjoint samples from four additional intents.",
+        "These support a predefined, measured user task. They do not establish production adoption or accuracy across all Banking77 intents."
+      ]
+    },
+    "maca_gap": {
+      "score": 3,
+      "evidence": [
+        "original/src/litserve/connector.py uses check_cuda_with_nvidia_smi() for GPU backend selection and automatic CUDA device counting.",
+        "Both acceptance evaluations record runtime_count=1 and nvidia_smi_count=0: original auto selects ['cpu',1], while patched auto selects ['cuda',1].",
+        "C500 response PIDs 929224 and 940675 match replay-02/result/auto-mx-smi.txt and holdout-01/result/auto-mx-smi.txt, respectively. Reported model/tensor devices are cuda:0."
+      ]
+    },
+    "deliverable": {
+      "score": 3,
+      "evidence": [
+        "release/litserve-maca.patch changes two upstream discovery call sites and adds a torch.cuda.device_count() fallback. This repairs a named upstream execution path rather than merely adding a serving example.",
+        "release/banking77/serve.py runs FP32 classification inside LitServe workers. release/banking77/evaluate-classifier.py supplies functional, numerical and negative gates; bilingual reproduction documents and pinned inputs accompany it.",
+        "replay-02/status.json and holdout-01/status.json bind successful executions to the submitted release; their logs record verification of 32 release files."
+      ]
+    },
+    "reuse": {
+      "score": 2,
+      "evidence": [
+        "The connector fallback is independent of the Banking77 classifier and operates at LitServe's shared device-selection interface.",
+        "The holdout increases input coverage for the same model and environment. It does not demonstrate another downstream deployment, runtime version or device family.",
+        "release/EVALUATION.md reports CPU/C500 agreement for the earlier Qwen3 attempt, but its 6/24 accuracy failed the workload gate. That is limited reuse evidence, not a second successful end-to-end workload."
+      ]
+    },
+    "maintainability": {
+      "score": 3,
+      "evidence": [
+        "release/litserve-maca.patch has a small additive surface and preserves the existing successful NVIDIA detection branch.",
+        "release/EVALUATION.md records reproduction commands and dependency versions; release/banking77/litserve-classifier-plan.json hashes the patch, dataset and model files.",
+        "Successful clean replay and a separate holdout execution provide practical reproduction evidence. CPU selection, hidden-device behavior and HTTP recovery are exercised. Compatibility across upstream releases and broader environments remains unverified."
+      ]
+    }
+  },
+  "value_score": 71.25,
+  "min_dimension": 2,
+  "blockers": [],
+  "scope": {
+    "project_id": "github.com/lightning-ai/litserve",
+    "upstream_commit": "68c4943be1eeabd18561ac6704b6043459d6fa40",
+    "accepted_function": "Automatic single-C500 discovery and batched LitServe HTTP classification when NVIDIA management tools report no devices.",
+    "environment": "One MetaX C500, MACA 3.3.0.15, driver 3.8.30, mcPyTorch 2.8.0+metax3.3.0.2, FP32.",
+    "coverage": "Two 24-request slices covering eight disjoint ground-truth intents; predictions consider all 77 labels. Both rounds record all three required cases passing.",
+    "excluded_claims": [
+      "CUDA-relative performance or E3",
+      "Production throughput, latency or sustained stability",
+      "Representative accuracy across all 77 intents",
+      "Multiple cards, other device families or upstream-version compatibility"
+    ]
+  },
+  "notes": [
+    "The independently assessed scores yield 71.25 using standard.md's weights; every dimension is at least 2. Both value thresholds pass.",
+    "B2 is an appropriate same-environment selector control for this functional claim. It demonstrates silent CPU fallback, not an upstream startup failure. Original explicit accelerator='cuda', devices=1 bypasses automatic counting; the patch restores default scheduling rather than introducing the first usable C500 execution path.",
+    "B3 uses the same pinned classifier through explicit CPU serving. Recorded per-request comparisons show maximum logit errors of 0.00001049041748046875 in replay-02/result/evaluation.json and 0.000006198883056640625 in holdout-01/result/evaluation.json, both below 0.03. CPU/C500 accuracy differences are zero percentage points in each 24-sample slice.",
+    "Negative records in both evaluations show hidden runtime_count=0 with automatic CPU selection, [422,422] rejection codes on both servers, and subsequent GPU recovery with HTTP 200, the expected label and cuda:0.",
+    "The evaluator has an assertion weakness: zip(samples,cpu,gpu) can truncate without an explicit CPU response-count check. It also does not independently assert finite logits or recompute labels from returned logits. The supplied recomputations contain all 24 successful pairs in each round, so the count weakness does not invalidate these observed runs. Strengthen these assertions before relying on future automated acceptance.",
+    "Clean replay establishes fixture reproducibility. holdout-plan.json and holdout-01/result/evaluation.json separately establish additional sample coverage through four disjoint intents selected before evaluation with unchanged thresholds. These are distinct forms of evidence; neither establishes population-wide accuracy.",
+    "The assessment-plan digest is distinct from the evaluator's classifier-plan digest b3c8e611634fecc87fefd8882fe2b105924305733e94f79da75ceb08b028d1e0. The additional holdout has its own attempt and recorded plan digest b5b8c19f9fb3509c08ad5f897f96a0c3ba4bc18140a5fecd810da7508ff9bfe9.",
+    "B1 and B4 remain not_run. No CUDA performance ratio is established. The assessment's B4 rationale should acknowledge that explicit device configuration can retain LitServe's serving path; comparative adoption cost was not measured.",
+    "The supplied pinned-card declarations support Apache-2.0 for the classifier and CC BY 4.0 for Banking77. release/LICENSE and the upstream source header support project licensing; release/EVALUATION.md attributes PolyAI and links both pins. Improve attribution with explicit license links, model provenance and a selection/transformation statement for published ticket excerpts. Absence of redistributed parquet does not remove attribution considerations for reproduced text.",
+    "release/README.md's 6.199e-6 maximum describes the original run; the supplied replay maximum is higher but still passes. The documented Qwen3 6/24 failure remains a failure. first-attempt.log's AssertionError is not counted as successful acceptance evidence.",
+    "This review used the supplied inline source and recorded results without shell calls, edits or a new device run. Digest verification and per-request recomputation are recorded evidence, not operations performed during this review."
+  ]
+}

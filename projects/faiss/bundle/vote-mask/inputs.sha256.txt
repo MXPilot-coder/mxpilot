@@ -1,0 +1,8 @@
+aef4be845522ccbce22548279a440a1c410d6ecf49c8ed7f390d291d49e8798f  vote-mask.patch
+a2e962cb84e5984e4ac46de661aa684a4db4de61e6ec43ae87dee48c58917109  run-faiss.sh
+bc7cf3acedbbe079a5b3fb721613e920b4d667882a00403a4de2f5145fbb50f8  ../faiss-preflight-openmp/source.tar.gz
+180d51a66a61eee811538034af1317ef99341617e8eb7ff1da1417bdee5c4dee  ../faiss-primitives/maca-build-probe.patch
+b596479127fe38ab09015f60979a9d735d0342eb933aaab7abdedf577505c218  ../faiss-primitives/retrieval.cpp
+2e9ceb2031394f7f489f5888bed43edace28b5f51d219ebe6aea3ea69da69228  ../faiss-primitives/optdigits.cpp
+e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd  ../faiss-primitives/optdigits.tra
+6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8  ../faiss-primitives/optdigits.tes

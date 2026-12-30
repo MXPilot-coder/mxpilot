@@ -1,0 +1,62 @@
+INFO:     Uvicorn running on http://127.0.0.1:35959 (Press CTRL+C to quit)
+2026-12-02 06:49:59,595 - MainProcess[896578] - litserve.server - INFO - server.py:1523 - Swagger UI is available at http://127.0.0.1:35959/docs
+INFO:     Started server process [896578]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:42434 - "GET /health HTTP/1.1" 200 OK
+2026-12-02 06:49:59,974 - inference-worker[896661] - litserve.loops.simple_loops - ERROR - simple_loops.py:414 - LitAPI ran into an error while processing the batched request.
+Please check the error trace for more details.
+Traceback (most recent call last):
+  File "/data/mxpilot/maca-infra-expansion-20261202-a/attempt-02/patched/src/litserve/loops/simple_loops.py", line 373, in run_batched_loop
+    y = _inject_context(contexts, lit_api.predict, x)
+  File "/data/mxpilot/maca-infra-expansion-20261202-a/attempt-02/patched/src/litserve/loops/base.py", line 47, in _inject_context
+    return func(*args, **kwargs)
+  File "/opt/conda/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/data/mxpilot/maca-infra-expansion-20261202-a/serve.py", line 48, in predict
+    "gpu_memory_bytes": torch.cuda.memory_allocated(self.device) if self.device.type == "cuda" else 0,
+AttributeError: 'str' object has no attribute 'type'
+2026-12-02 06:49:59,976 - MainProcess[896578] - litserve.server - ERROR - server.py:361 - Error while handling request: 'str' object has no attribute 'type'
+INFO:     127.0.0.1:42438 - "POST /predict HTTP/1.1" 500 Internal Server Error
+2026-12-02 06:49:59,977 - MainProcess[896578] - litserve.server - ERROR - server.py:361 - Error while handling request: 'str' object has no attribute 'type'
+INFO:     127.0.0.1:42444 - "POST /predict HTTP/1.1" 500 Internal Server Error
+2026-12-02 06:49:59,977 - MainProcess[896578] - litserve.server - ERROR - server.py:361 - Error while handling request: 'str' object has no attribute 'type'
+INFO:     127.0.0.1:42446 - "POST /predict HTTP/1.1" 500 Internal Server Error
+2026-12-02 06:49:59,977 - MainProcess[896578] - litserve.server - ERROR - server.py:361 - Error while handling request: 'str' object has no attribute 'type'
+INFO:     127.0.0.1:42450 - "POST /predict HTTP/1.1" 500 Internal Server Error
+2026-12-02 06:50:04,762 - inference-worker[896661] - litserve.loops.simple_loops - ERROR - simple_loops.py:414 - LitAPI ran into an error while processing the batched request.
+Please check the error trace for more details.
+Traceback (most recent call last):
+  File "/data/mxpilot/maca-infra-expansion-20261202-a/attempt-02/patched/src/litserve/loops/simple_loops.py", line 373, in run_batched_loop
+    y = _inject_context(contexts, lit_api.predict, x)
+  File "/data/mxpilot/maca-infra-expansion-20261202-a/attempt-02/patched/src/litserve/loops/base.py", line 47, in _inject_context
+    return func(*args, **kwargs)
+  File "/opt/conda/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/data/mxpilot/maca-infra-expansion-20261202-a/serve.py", line 48, in predict
+    "gpu_memory_bytes": torch.cuda.memory_allocated(self.device) if self.device.type == "cuda" else 0,
+AttributeError: 'str' object has no attribute 'type'
+2026-12-02 06:50:04,763 - MainProcess[896578] - litserve.server - ERROR - server.py:361 - Error while handling request: 'str' object has no attribute 'type'
+INFO:     127.0.0.1:42456 - "POST /predict HTTP/1.1" 500 Internal Server Error
+2026-12-02 06:50:04,764 - MainProcess[896578] - litserve.server - ERROR - server.py:361 - Error while handling request: 'str' object has no attribute 'type'
+INFO:     127.0.0.1:42470 - "POST /predict HTTP/1.1" 500 Internal Server Error
+2026-12-02 06:50:04,765 - MainProcess[896578] - litserve.server - ERROR - server.py:361 - Error while handling request: 'str' object has no attribute 'type'
+INFO:     127.0.0.1:42472 - "POST /predict HTTP/1.1" 500 Internal Server Error
+2026-12-02 06:50:04,765 - MainProcess[896578] - litserve.server - ERROR - server.py:361 - Error while handling request: 'str' object has no attribute 'type'
+INFO:     127.0.0.1:42476 - "POST /predict HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:42484 - "POST /predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:42490 - "POST /predict HTTP/1.1" 422 Unprocessable Entity
+2026-12-02 06:50:05,202 - inference-worker[896661] - litserve.loops.simple_loops - ERROR - simple_loops.py:414 - LitAPI ran into an error while processing the batched request.
+Please check the error trace for more details.
+Traceback (most recent call last):
+  File "/data/mxpilot/maca-infra-expansion-20261202-a/attempt-02/patched/src/litserve/loops/simple_loops.py", line 373, in run_batched_loop
+    y = _inject_context(contexts, lit_api.predict, x)
+  File "/data/mxpilot/maca-infra-expansion-20261202-a/attempt-02/patched/src/litserve/loops/base.py", line 47, in _inject_context
+    return func(*args, **kwargs)
+  File "/opt/conda/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/data/mxpilot/maca-infra-expansion-20261202-a/serve.py", line 48, in predict
+    "gpu_memory_bytes": torch.cuda.memory_allocated(self.device) if self.device.type == "cuda" else 0,
+AttributeError: 'str' object has no attribute 'type'
+2026-12-02 06:50:05,204 - MainProcess[896578] - litserve.server - ERROR - server.py:361 - Error while handling request: 'str' object has no attribute 'type'
+INFO:     127.0.0.1:42502 - "POST /predict HTTP/1.1" 500 Internal Server Error

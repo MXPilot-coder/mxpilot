@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "project": "mmagic",
+  "source": {
+    "repository_url": "https://github.com/open-mmlab/mmagic",
+    "commit": "0a560bba9b79ebe78574e1d4cbbdd0e798e63568",
+    "license": "Apache-2.0"
+  },
+  "archive_sha256": "95564fed66739e93b1df7d137f4fb7ccd51d7d9541fa142aea8cf89dd52a55bd",
+  "after": {
+    "stock": {
+      "mmagic/models/editors/__init__.py": "784d34bd4966fbf9f9eb8438148754b6aa8980a491235fa1d79d63af40d42c4a",
+      "mmagic/models/__init__.py": "435dc61eb9d45950f7711a2fdf6313986e1b1df0ba3cfc51d5b68c97b217f6ad",
+      "mmagic/models/editors/basicvsr/basicvsr_net.py": "fbe7f1c5add38df66458a54ed4d6f1da9ef623708705a97e026a72453f9ec8a0"
+    },
+    "candidate": {
+      "mmagic/models/editors/__init__.py": "5e90f948ee9ab6ed6ae28546281e0849ff9f36b9e1e0d730c3f78725d5782ea3",
+      "mmagic/models/__init__.py": "ea06ccb0c99582893e4556a7d956cee4b3b94dfa7732ed7f25c98e1e939f23c2",
+      "mmagic/models/editors/basicvsr/basicvsr_net.py": "dd66c4264907a7225ed4ae1a0ec1f4942881db98392daeee11ddca2b4065d2ef"
+    },
+    "imports": {
+      "mmagic/models/editors/__init__.py": "5e90f948ee9ab6ed6ae28546281e0849ff9f36b9e1e0d730c3f78725d5782ea3",
+      "mmagic/models/__init__.py": "ea06ccb0c99582893e4556a7d956cee4b3b94dfa7732ed7f25c98e1e939f23c2",
+      "mmagic/models/editors/basicvsr/basicvsr_net.py": "fbe7f1c5add38df66458a54ed4d6f1da9ef623708705a97e026a72453f9ec8a0"
+    }
+  },
+  "frames": {
+    "tests/data/frames/sequence/gt/sequence_2/00000001.png": "f6b46a2078435f11a51f4a3be5852a6c845dfe338220846f393152f6b8fa159a",
+    "tests/data/frames/sequence/gt/sequence_2/00000002.png": "8b2ff8db0a326048824d855d7256c5bb35421af97180b1171a9ac7ec93b36520",
+    "tests/data/frames/sequence/gt/sequence_2/00000000.png": "f6b46a2078435f11a51f4a3be5852a6c845dfe338220846f393152f6b8fa159a"
+  },
+  "evaluator": "evaluate.py",
+  "result": "results.json",
+  "command": "python3 -IB evaluate.py --run --archive upstream.tar.gz",
+  "entry": "judge.py",
+  "marker": "INDEPENDENT_OK",
+  "fixtures": [
+    {
+      "type": "seeded_python",
+      "path": "tests/holdout.py",
+      "sha256": "dfbd04aac495ff9bd0c2a7bc5b338092f4f026b79bf54598fa933b5afcccf9a2"
+    },
+    {
+      "type": "seeded_python",
+      "path": "tests/regression.py",
+      "sha256": "5edb08cbd1cc04e3d03de1b5aa2983266e3c96329ca998d39708f836603ba394"
+    }
+  ],
+  "cases": [
+    {
+      "id": "b2-upstream",
+      "variant": "stock",
+      "driver": "regression",
+      "seed": 2812251,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对原版阻塞",
+      "en": "Confirm the original baseline failure",
+      "failure_contains": [
+        "mmcv._ext"
+      ],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "b2-imports",
+      "variant": "imports",
+      "driver": "regression",
+      "seed": 2812251,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对只修导入时的预期失败",
+      "en": "Confirm the expected failure with imports fixed only",
+      "failure_contains": [
+        "ValueError: over"
+      ],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan"
+      ],
+      "require_over": true
+    },
+    {
+      "id": "regression-1",
+      "variant": "candidate",
+      "driver": "regression",
+      "seed": 2812251,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "regression-2",
+      "variant": "candidate",
+      "driver": "regression",
+      "seed": 2812379,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "independent-1",
+      "variant": "candidate",
+      "driver": "holdout",
+      "seed": 2826073,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan",
+        "inner failure",
+        "interpolation only",
+        "gradient path unchanged"
+      ],
+      "require_over": false
+    },
+    {
+      "id": "independent-2",
+      "variant": "candidate",
+      "driver": "holdout",
+      "seed": 2827181,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [
+        "cpu-substitution",
+        "damaged-shape",
+        "one-bad-value",
+        "nan",
+        "inner failure",
+        "interpolation only",
+        "gradient path unchanged"
+      ],
+      "require_over": false
+    }
+  ]
+}

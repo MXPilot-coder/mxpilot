@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "project": "lmdeploy",
+  "source": {
+    "repository_url": "https://github.com/InternLM/lmdeploy",
+    "commit": "ac6932f514661a842ea5a4c8f16a287fc8f9a6ca",
+    "license": "Apache-2.0"
+  },
+  "archive_sha256": "c7b4f680a88ab5c69756fecbf838ede04222385798c985c50f2f74f727080ec2",
+  "after": {
+    "stock": {
+      "lmdeploy/pytorch/backends/dlinfer/maca/op_backend.py": "07532f57e34d415785d0685a7ad51557d6a6d4f530c3f6dbb2b518dabd876edf",
+      "lmdeploy/pytorch/backends/dlinfer/attention.py": "3632c0729906cc2588e80d0c6fef81fb3510c31c785383b532865787d006b9df"
+    },
+    "candidate": {
+      "lmdeploy/pytorch/backends/dlinfer/maca/op_backend.py": "172e7ea6e0087a7daa9676c7ee4b29d3c41729821fdcaeabc924bc7a79d5ce7c",
+      "lmdeploy/pytorch/backends/dlinfer/attention.py": "3ffca6d693e351a8db7df24d890a3a2645d341ea4d5cbdddc7350813876ef3fa"
+    }
+  },
+  "frames": {},
+  "evaluator": "evaluate.py",
+  "result": "results.json",
+  "command": "python3 -IB evaluate.py --run --archive upstream.tar.gz",
+  "entry": "verify.py",
+  "marker": "ACCEPTANCE_CHECKS_OK",
+  "fixtures": [
+    {
+      "type": "seeded_python",
+      "path": "tests/case.py",
+      "sha256": "abe81778855bad5f626710a92a030ba7373b29b0d38e2b929d53cbf4dd54eb03"
+    }
+  ],
+  "cases": [
+    {
+      "id": "stock",
+      "variant": "stock",
+      "driver": "paired",
+      "seed": 231219,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对原版阻塞",
+      "en": "Confirm the original baseline failure",
+      "failure_contains": [
+        "TypeError: DlinferAttentionMetadata.__init__() got an unexpected keyword argument 'max_q_seq_len'"
+      ],
+      "reject": [],
+      "require_over": false
+    },
+    {
+      "id": "patched",
+      "variant": "candidate",
+      "driver": "paired",
+      "seed": 231219,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [],
+      "require_over": false
+    }
+  ]
+}

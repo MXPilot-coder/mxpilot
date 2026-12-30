@@ -1,0 +1,6 @@
+f0203e1c0b6ffe3c0b139e9f23cc00b2375a4b0fce9d7c371980ed6063efe065  holdout-01.log
+01c5887dd00ce837ed9dfb7de2ff75d5b79e950e6a217165f1020f96c2cd3e1e  holdout-01/status.json
+bd353098dbb8de46ac17ab2420da8781dcbe6bcc98cee10b6b223f17b751e4d9  holdout-01/result/evaluation.json
+a84cab8c0c9f27097cc7dc96b2364630af3f6e64d7f5577416e167827f98b28e  holdout-01/result/cpu-http.json
+dd31fbc70130f35b1bab61bff15d27cf6c1b7b0c2d1acba5088e04bdd35c7eb6  holdout-01/result/auto-http.json
+dd328eca22ae226ad5058788c9944499a809952b3d14da8258d99bb4023d8e61  holdout-01/result/auto-mx-smi.txt

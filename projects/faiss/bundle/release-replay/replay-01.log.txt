@@ -1,0 +1,11 @@
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/source.tar.gz: OK
+/data/mxpilot/migration-goal-50/faiss-release-replay/optdigits.zip: OK
+vote-mask.patch: OK
+../faiss-primitives/maca-build-probe.patch: OK
+../faiss-primitives/retrieval.cpp: OK
+../faiss-primitives/optdigits.cpp: OK
+../faiss-primitives/optdigits.tra: OK
+../faiss-primitives/optdigits.tes: OK
+run-faiss.sh: OK
+../faiss-preflight-openmp/source.tar.gz: OK
+mkdir: cannot create directory '/data/mxpilot/migration-goal-50/faiss-release-replay/rebuilt-01/vote-mask/probe-run-01': File exists

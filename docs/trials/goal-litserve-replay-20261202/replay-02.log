@@ -1,0 +1,2 @@
+{"manifest_sha256": "0bc5e27dece5e3c6b31921a53b2845a40e4686a1cc4c5786eb9d1b4f9c844339", "assessed_plan_sha256": "0c969e6d2be5c0ef0e8a42a4b8940001b809665a2d48f642aa16a8980f2465b8", "files_verified": 32}
+{"checks": {"core": true, "workload": true, "negative": true}, "correct": 22, "total": 24}

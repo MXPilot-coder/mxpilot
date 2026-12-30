@@ -1,0 +1,897 @@
+{
+  "serial": [
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          " The machine was running on a Windows "
+        ],
+        "count_output_tokens": 8,
+        "finish_reason": "length",
+        "prompt_tokens": 16,
+        "tokens": [
+          {
+            "id": 576,
+            "logprob": -1.4456766843795776,
+            "cumlogprob": -1.4456766843795776,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 16,
+            "text": " The"
+          },
+          {
+            "id": 5662,
+            "logprob": -1.2672187089920044,
+            "cumlogprob": -1.356447696685791,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 16,
+            "text": " machine"
+          },
+          {
+            "id": 572,
+            "logprob": -1.315301775932312,
+            "cumlogprob": -1.3427324295043945,
+            "special": false,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 16,
+            "text": " was"
+          },
+          {
+            "id": 4303,
+            "logprob": -2.658790111541748,
+            "cumlogprob": -1.671746850013733,
+            "special": false,
+            "count_output_tokens": 4,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 16,
+            "text": " running"
+          },
+          {
+            "id": 389,
+            "logprob": -1.5216646194458008,
+            "cumlogprob": -1.641730499267578,
+            "special": false,
+            "count_output_tokens": 5,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 16,
+            "text": " on"
+          },
+          {
+            "id": 264,
+            "logprob": -0.8852972388267517,
+            "cumlogprob": -1.5156582196553547,
+            "special": false,
+            "count_output_tokens": 6,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 16,
+            "text": " a"
+          },
+          {
+            "id": 5515,
+            "logprob": -1.472269892692566,
+            "cumlogprob": -1.5094599042619978,
+            "special": false,
+            "count_output_tokens": 7,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 16,
+            "text": " Windows"
+          },
+          {
+            "id": 220,
+            "logprob": -1.0510655641555786,
+            "cumlogprob": -1.4521605968475342,
+            "special": false,
+            "count_output_tokens": 8,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 16,
+            "text": " "
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 16,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    },
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          "这可能意味着服务进程在运行时"
+        ],
+        "count_output_tokens": 8,
+        "finish_reason": "length",
+        "prompt_tokens": 18,
+        "tokens": [
+          {
+            "id": 43288,
+            "logprob": -2.5351929664611816,
+            "cumlogprob": -2.5351929664611816,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 18,
+            "text": "这"
+          },
+          {
+            "id": 87267,
+            "logprob": -1.4144879579544067,
+            "cumlogprob": -1.9748404026031494,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 18,
+            "text": "可能"
+          },
+          {
+            "id": 101449,
+            "logprob": -1.1832972764968872,
+            "cumlogprob": -1.710992654164632,
+            "special": false,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 18,
+            "text": "意味着"
+          },
+          {
+            "id": 47874,
+            "logprob": -1.5019701719284058,
+            "cumlogprob": -1.658737063407898,
+            "special": false,
+            "count_output_tokens": 4,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 18,
+            "text": "服务"
+          },
+          {
+            "id": 101556,
+            "logprob": -1.3800321817398071,
+            "cumlogprob": -1.6029960632324218,
+            "special": false,
+            "count_output_tokens": 5,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 18,
+            "text": "进程"
+          },
+          {
+            "id": 18493,
+            "logprob": -2.0290937423706055,
+            "cumlogprob": -1.6740123430887859,
+            "special": false,
+            "count_output_tokens": 6,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 18,
+            "text": "在"
+          },
+          {
+            "id": 104001,
+            "logprob": -2.590996265411377,
+            "cumlogprob": -1.8050101143973214,
+            "special": false,
+            "count_output_tokens": 7,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 18,
+            "text": "运行"
+          },
+          {
+            "id": 13343,
+            "logprob": -1.2292819023132324,
+            "cumlogprob": -1.733044147491455,
+            "special": false,
+            "count_output_tokens": 8,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 18,
+            "text": "时"
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 18,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    },
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          " 7 workers. The correct answer is"
+        ],
+        "count_output_tokens": 8,
+        "finish_reason": "length",
+        "prompt_tokens": 20,
+        "tokens": [
+          {
+            "id": 220,
+            "logprob": -0.3971405327320099,
+            "cumlogprob": -0.3971405327320099,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 20,
+            "text": " "
+          },
+          {
+            "id": 22,
+            "logprob": -0.7424807548522949,
+            "cumlogprob": -0.5698106288909912,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 20,
+            "text": "7"
+          },
+          {
+            "id": 7337,
+            "logprob": -0.5463649034500122,
+            "cumlogprob": -0.5619953870773315,
+            "special": false,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 20,
+            "text": " workers"
+          },
+          {
+            "id": 13,
+            "logprob": -1.063380479812622,
+            "cumlogprob": -0.6873416900634766,
+            "special": false,
+            "count_output_tokens": 4,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 20,
+            "text": "."
+          },
+          {
+            "id": 576,
+            "logprob": -1.9200621843338013,
+            "cumlogprob": -0.9338857650756835,
+            "special": false,
+            "count_output_tokens": 5,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 20,
+            "text": " The"
+          },
+          {
+            "id": 4396,
+            "logprob": -1.1077858209609985,
+            "cumlogprob": -0.9628690878550211,
+            "special": false,
+            "count_output_tokens": 6,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 20,
+            "text": " correct"
+          },
+          {
+            "id": 4226,
+            "logprob": -0.1870114803314209,
+            "cumlogprob": -0.8520322527204242,
+            "special": false,
+            "count_output_tokens": 7,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 20,
+            "text": " answer"
+          },
+          {
+            "id": 374,
+            "logprob": -0.24725672602653503,
+            "cumlogprob": -0.7764353156089783,
+            "special": false,
+            "count_output_tokens": 8,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 20,
+            "text": " is"
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 20,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    },
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          " The job log recorded a runner restart,"
+        ],
+        "count_output_tokens": 8,
+        "finish_reason": "length",
+        "prompt_tokens": 261,
+        "tokens": [
+          {
+            "id": 576,
+            "logprob": -0.44675904512405396,
+            "cumlogprob": -0.44675904512405396,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 261,
+            "text": " The"
+          },
+          {
+            "id": 2618,
+            "logprob": -0.01688014529645443,
+            "cumlogprob": -0.23181959986686707,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 261,
+            "text": " job"
+          },
+          {
+            "id": 1487,
+            "logprob": -0.0017059684032574296,
+            "cumlogprob": -0.15511505802472433,
+            "special": false,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 261,
+            "text": " log"
+          },
+          {
+            "id": 12433,
+            "logprob": -0.007376691792160273,
+            "cumlogprob": -0.11818046867847443,
+            "special": false,
+            "count_output_tokens": 4,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 261,
+            "text": " recorded"
+          },
+          {
+            "id": 264,
+            "logprob": -0.0016001742333173752,
+            "cumlogprob": -0.09486441016197204,
+            "special": false,
+            "count_output_tokens": 5,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 261,
+            "text": " a"
+          },
+          {
+            "id": 22259,
+            "logprob": -0.003384948242455721,
+            "cumlogprob": -0.07961783309777577,
+            "special": false,
+            "count_output_tokens": 6,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 261,
+            "text": " runner"
+          },
+          {
+            "id": 17024,
+            "logprob": -0.0012909157667309046,
+            "cumlogprob": -0.06842827371188573,
+            "special": false,
+            "count_output_tokens": 7,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 261,
+            "text": " restart"
+          },
+          {
+            "id": 11,
+            "logprob": -0.0005919300601817667,
+            "cumlogprob": -0.05994873121380806,
+            "special": false,
+            "count_output_tokens": 8,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 261,
+            "text": ","
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 261,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    }
+  ],
+  "parallel": [
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          " The machine was running on a Windows "
+        ],
+        "count_output_tokens": 8,
+        "finish_reason": "length",
+        "prompt_tokens": 16,
+        "tokens": [
+          {
+            "id": 576,
+            "logprob": -1.4456766843795776,
+            "cumlogprob": -1.4456766843795776,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 16,
+            "text": " The"
+          },
+          {
+            "id": 5662,
+            "logprob": -1.2674273252487183,
+            "cumlogprob": -1.356552004814148,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 16,
+            "text": " machine"
+          },
+          {
+            "id": 572,
+            "logprob": -1.3489140272140503,
+            "cumlogprob": -1.3540059725443523,
+            "special": false,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 16,
+            "text": " was"
+          },
+          {
+            "id": 4303,
+            "logprob": -2.7621827125549316,
+            "cumlogprob": -1.706050157546997,
+            "special": false,
+            "count_output_tokens": 4,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 16,
+            "text": " running"
+          },
+          {
+            "id": 389,
+            "logprob": -1.5212043523788452,
+            "cumlogprob": -1.669080924987793,
+            "special": false,
+            "count_output_tokens": 5,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 16,
+            "text": " on"
+          },
+          {
+            "id": 264,
+            "logprob": -0.8463682532310486,
+            "cumlogprob": -1.5319620768229167,
+            "special": false,
+            "count_output_tokens": 6,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 16,
+            "text": " a"
+          },
+          {
+            "id": 5515,
+            "logprob": -1.575912594795227,
+            "cumlogprob": -1.538240705217634,
+            "special": false,
+            "count_output_tokens": 7,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 16,
+            "text": " Windows"
+          },
+          {
+            "id": 220,
+            "logprob": -1.0575478076934814,
+            "cumlogprob": -1.4781540632247925,
+            "special": false,
+            "count_output_tokens": 8,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 16,
+            "text": " "
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 16,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    },
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          "这可能意味着服务进程在运行时"
+        ],
+        "count_output_tokens": 8,
+        "finish_reason": "length",
+        "prompt_tokens": 18,
+        "tokens": [
+          {
+            "id": 43288,
+            "logprob": -2.5351929664611816,
+            "cumlogprob": -2.5351929664611816,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 18,
+            "text": "这"
+          },
+          {
+            "id": 87267,
+            "logprob": -1.3883899450302124,
+            "cumlogprob": -1.9617915153503418,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 18,
+            "text": "可能"
+          },
+          {
+            "id": 101449,
+            "logprob": -1.2049250602722168,
+            "cumlogprob": -1.7095026969909668,
+            "special": false,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 18,
+            "text": "意味着"
+          },
+          {
+            "id": 47874,
+            "logprob": -1.5173224210739136,
+            "cumlogprob": -1.6614576578140259,
+            "special": false,
+            "count_output_tokens": 4,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 18,
+            "text": "服务"
+          },
+          {
+            "id": 101556,
+            "logprob": -1.308046817779541,
+            "cumlogprob": -1.590775489807129,
+            "special": false,
+            "count_output_tokens": 5,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 18,
+            "text": "进程"
+          },
+          {
+            "id": 18493,
+            "logprob": -2.0665879249572754,
+            "cumlogprob": -1.670077641805013,
+            "special": false,
+            "count_output_tokens": 6,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 18,
+            "text": "在"
+          },
+          {
+            "id": 104001,
+            "logprob": -2.586148977279663,
+            "cumlogprob": -1.8009450095040458,
+            "special": false,
+            "count_output_tokens": 7,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 18,
+            "text": "运行"
+          },
+          {
+            "id": 13343,
+            "logprob": -1.309768557548523,
+            "cumlogprob": -1.7395479679107666,
+            "special": false,
+            "count_output_tokens": 8,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 18,
+            "text": "时"
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 18,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    },
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          " 7 workers. The correct answer is"
+        ],
+        "count_output_tokens": 8,
+        "finish_reason": "length",
+        "prompt_tokens": 20,
+        "tokens": [
+          {
+            "id": 220,
+            "logprob": -0.4180350601673126,
+            "cumlogprob": -0.4180350601673126,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 20,
+            "text": " "
+          },
+          {
+            "id": 22,
+            "logprob": -0.6844539642333984,
+            "cumlogprob": -0.5512444972991943,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 20,
+            "text": "7"
+          },
+          {
+            "id": 7337,
+            "logprob": -0.5621102452278137,
+            "cumlogprob": -0.5548663934071859,
+            "special": false,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 20,
+            "text": " workers"
+          },
+          {
+            "id": 13,
+            "logprob": -1.1221733093261719,
+            "cumlogprob": -0.6966931223869324,
+            "special": false,
+            "count_output_tokens": 4,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 20,
+            "text": "."
+          },
+          {
+            "id": 576,
+            "logprob": -1.907228708267212,
+            "cumlogprob": -0.9388002395629883,
+            "special": false,
+            "count_output_tokens": 5,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 20,
+            "text": " The"
+          },
+          {
+            "id": 4396,
+            "logprob": -1.1085067987442017,
+            "cumlogprob": -0.9670846462249756,
+            "special": false,
+            "count_output_tokens": 6,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 20,
+            "text": " correct"
+          },
+          {
+            "id": 4226,
+            "logprob": -0.17907780408859253,
+            "cumlogprob": -0.8545122146606445,
+            "special": false,
+            "count_output_tokens": 7,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 20,
+            "text": " answer"
+          },
+          {
+            "id": 374,
+            "logprob": -0.2457731068134308,
+            "cumlogprob": -0.7784198522567749,
+            "special": false,
+            "count_output_tokens": 8,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 20,
+            "text": " is"
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 20,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    },
+    {
+      "http": 200,
+      "response": {
+        "generated_text": [
+          " The job log recorded a runner restart,"
+        ],
+        "count_output_tokens": 8,
+        "finish_reason": "length",
+        "prompt_tokens": 261,
+        "tokens": [
+          {
+            "id": 576,
+            "logprob": -0.4308640956878662,
+            "cumlogprob": -0.4308640956878662,
+            "special": false,
+            "count_output_tokens": 1,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 261,
+            "text": " The"
+          },
+          {
+            "id": 2618,
+            "logprob": -0.01745140366256237,
+            "cumlogprob": -0.22415775060653687,
+            "special": false,
+            "count_output_tokens": 2,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 261,
+            "text": " job"
+          },
+          {
+            "id": 1487,
+            "logprob": -0.0015343868872150779,
+            "cumlogprob": -0.14994995792706808,
+            "special": false,
+            "count_output_tokens": 3,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 261,
+            "text": " log"
+          },
+          {
+            "id": 12433,
+            "logprob": -0.007402271497994661,
+            "cumlogprob": -0.1143130362033844,
+            "special": false,
+            "count_output_tokens": 4,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 261,
+            "text": " recorded"
+          },
+          {
+            "id": 264,
+            "logprob": -0.0015773093327879906,
+            "cumlogprob": -0.09176589250564575,
+            "special": false,
+            "count_output_tokens": 5,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 261,
+            "text": " a"
+          },
+          {
+            "id": 22259,
+            "logprob": -0.003286929801106453,
+            "cumlogprob": -0.077019398411115,
+            "special": false,
+            "count_output_tokens": 6,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 261,
+            "text": " runner"
+          },
+          {
+            "id": 17024,
+            "logprob": -0.0012467523338273168,
+            "cumlogprob": -0.06619473440306527,
+            "special": false,
+            "count_output_tokens": 7,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 261,
+            "text": " restart"
+          },
+          {
+            "id": 11,
+            "logprob": -0.000564555695746094,
+            "cumlogprob": -0.05799096077680588,
+            "special": false,
+            "count_output_tokens": 8,
+            "mtp_accepted_token_num": 0,
+            "prompt_tokens": 261,
+            "text": ","
+          }
+        ],
+        "input_usage": {
+          "input_text_tokens": 261,
+          "input_audio_tokens": 0,
+          "input_image_tokens": 0
+        }
+      }
+    }
+  ],
+  "invalid": {
+    "http": 417,
+    "response": "{\"message\":\"max_new_tokens must be at least 1, got -1.\"}"
+  },
+  "recovered": {
+    "http": 200,
+    "response": {
+      "generated_text": [
+        " The machine was running on a Windows "
+      ],
+      "count_output_tokens": 8,
+      "finish_reason": "length",
+      "prompt_tokens": 16,
+      "tokens": [
+        {
+          "id": 576,
+          "logprob": -1.4456766843795776,
+          "cumlogprob": -1.4456766843795776,
+          "special": false,
+          "count_output_tokens": 1,
+          "mtp_accepted_token_num": 0,
+          "prompt_tokens": 16,
+          "text": " The"
+        },
+        {
+          "id": 5662,
+          "logprob": -1.2672187089920044,
+          "cumlogprob": -1.356447696685791,
+          "special": false,
+          "count_output_tokens": 2,
+          "mtp_accepted_token_num": 0,
+          "prompt_tokens": 16,
+          "text": " machine"
+        },
+        {
+          "id": 572,
+          "logprob": -1.315301775932312,
+          "cumlogprob": -1.3427324295043945,
+          "special": false,
+          "count_output_tokens": 3,
+          "mtp_accepted_token_num": 0,
+          "prompt_tokens": 16,
+          "text": " was"
+        },
+        {
+          "id": 4303,
+          "logprob": -2.658790111541748,
+          "cumlogprob": -1.671746850013733,
+          "special": false,
+          "count_output_tokens": 4,
+          "mtp_accepted_token_num": 0,
+          "prompt_tokens": 16,
+          "text": " running"
+        },
+        {
+          "id": 389,
+          "logprob": -1.5216646194458008,
+          "cumlogprob": -1.641730499267578,
+          "special": false,
+          "count_output_tokens": 5,
+          "mtp_accepted_token_num": 0,
+          "prompt_tokens": 16,
+          "text": " on"
+        },
+        {
+          "id": 264,
+          "logprob": -0.8852972388267517,
+          "cumlogprob": -1.5156582196553547,
+          "special": false,
+          "count_output_tokens": 6,
+          "mtp_accepted_token_num": 0,
+          "prompt_tokens": 16,
+          "text": " a"
+        },
+        {
+          "id": 5515,
+          "logprob": -1.472269892692566,
+          "cumlogprob": -1.5094599042619978,
+          "special": false,
+          "count_output_tokens": 7,
+          "mtp_accepted_token_num": 0,
+          "prompt_tokens": 16,
+          "text": " Windows"
+        },
+        {
+          "id": 220,
+          "logprob": -1.0510655641555786,
+          "cumlogprob": -1.4521605968475342,
+          "special": false,
+          "count_output_tokens": 8,
+          "mtp_accepted_token_num": 0,
+          "prompt_tokens": 16,
+          "text": " "
+        }
+      ],
+      "input_usage": {
+        "input_text_tokens": 16,
+        "input_audio_tokens": 0,
+        "input_image_tokens": 0
+      }
+    }
+  },
+  "worker_pids": [
+    "927041"
+  ],
+  "gpu_match": true,
+  "server_pid": 926538
+}

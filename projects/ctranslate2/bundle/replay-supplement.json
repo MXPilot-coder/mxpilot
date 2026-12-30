@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "project": "github.com/opennmt/ctranslate2",
+  "base_commit": "41f43a5312ccf8a1e77cd9253811ad64861e8d4f",
+  "source_commit": "af9cb4e85b0a25f9e8fcf743fca1d3675be4cb3f",
+  "publication_manifest": {
+    "path": "publication-manifest.json",
+    "sha256": "752093f0d801774e1a4ec52953ef4668b0d56b55556cc57cacaedd8b42cac6d1"
+  },
+  "original_manifest": "delivery-manifest-r3.json",
+  "files": [
+    {
+      "path": "run_c550.sh.txt",
+      "original_path": "originals/runner",
+      "public_mirror": "run.sh",
+      "size_bytes": 24858,
+      "sha256": "d5b80780a1f05ea07c7c7a565912c6caf00240c9e30d7969e49c97ddb852f7f0"
+    },
+    {
+      "path": "results/holdout-input.tsv",
+      "original_path": "originals/fixture",
+      "public_mirror": "holdout.tsv",
+      "size_bytes": 24,
+      "sha256": "13e4c29688c12033569944d07fabb9b9fbbdbc682121d04b29d21655a3e4bf20"
+    }
+  ],
+  "offline_commands": [
+    "sha256sum publication-manifest.json run_c550.sh.txt results/holdout-input.tsv run.sh holdout.tsv",
+    "python3 -IB scripts/verify_result.py"
+  ]
+}

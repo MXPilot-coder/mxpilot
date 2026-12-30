@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "run_id": "maca-infra-expansion-20261202-a/litserve/banking77-classifier-01",
+  "source": {
+    "repository_url": "https://github.com/Lightning-AI/LitServe",
+    "commit": "68c4943be1eeabd18561ac6704b6043459d6fa40",
+    "license": "Apache-2.0"
+  },
+  "evidence": {
+    "execution": "direct_ssh",
+    "status": "measured",
+    "outcome": "passed",
+    "device": "MetaX C500",
+    "maca_version": "3.3.0.15",
+    "framework_version": "2.8.0+metax3.3.0.2",
+    "checks_passed": 3,
+    "evidence_level": "E2",
+    "coverage": "single_c500_batched_intent_classification",
+    "frozen_workload_sha256": "b3c8e611634fecc87fefd8882fe2b105924305733e94f79da75ceb08b028d1e0"
+  },
+  "files": [
+    {
+      "path": "litserve-maca.patch",
+      "kind": "source_diff",
+      "sha256": "70c12ab0707b18b8dd8b8b522b3763d394365e370a6f3f99fb487776202d4643",
+      "size_bytes": 1116
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "4efd91d9cabd3ed594032e915f590e9cc46b1f352d6419c49004ec091de05423",
+      "size_bytes": 8212
+    },
+    {
+      "path": "serve.py",
+      "kind": "source_code",
+      "sha256": "4c939349f49a2c5507fed0e7567cd01ef2add24da0ba6e71c697a88f2595af57",
+      "size_bytes": 2974
+    },
+    {
+      "path": "next-token-evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "cbc425df24f5eaf68895ceb6e13d4a6930f1db19954d921e46cfac89b0351058",
+      "size_bytes": 11741
+    },
+    {
+      "path": "evaluation-repeat.json",
+      "kind": "correctness_report",
+      "sha256": "2dfc91b0019d40e4988a691b047f19cccb64736b897aad3bcccb9f429f3e311a",
+      "size_bytes": 11750
+    },
+    {
+      "path": "attempt-03-status.json",
+      "kind": "report",
+      "sha256": "2f5a06a59894b4566f700eac54365a85ec6c5386b2b8c79624cbfa08831a1877",
+      "size_bytes": 267
+    },
+    {
+      "path": "attempt-04-status.json",
+      "kind": "report",
+      "sha256": "438cc50335f8ef62e97a40c584130d5b011d763694cf8b1b9f4a34cf5efa4608",
+      "size_bytes": 267
+    },
+    {
+      "path": "cpu-http.json",
+      "kind": "report",
+      "sha256": "cfb6df1f5d210b9398516e8e4b156f6b2c710245afc76891e1478c27305a430e",
+      "size_bytes": 5063
+    },
+    {
+      "path": "auto-http.json",
+      "kind": "report",
+      "sha256": "26b1c46e556bf5facbe49d9a6c8514fef86683ccb24c3770b4d910a5cca580c6",
+      "size_bytes": 5190
+    },
+    {
+      "path": "auto-mx-smi.txt",
+      "kind": "environment",
+      "sha256": "7110440ca7fc5e3b8722bf5ec3331810441486c9f8592f45d64ab7edb4f61a7d",
+      "size_bytes": 1675
+    },
+    {
+      "path": "auto-mx-smi-repeat.txt",
+      "kind": "environment",
+      "sha256": "03fc2a9aabd8b88d5e8e642291e0f4245ded9ba7875890d3efe889c081c25143",
+      "size_bytes": 1675
+    },
+    {
+      "path": "workload.json",
+      "kind": "manifest",
+      "sha256": "8b7052d3fee7b3d276ebcba0053347e1dc27406a4788b9358e30912d7047bea5",
+      "size_bytes": 1936
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "2c1b4a2cb84755694f021b9c5d21dc058d50056742403301aa9f480417fa55f2",
+      "size_bytes": 11543
+    },
+    {
+      "path": "banking77/status.json",
+      "kind": "report",
+      "sha256": "a2de38611a41059d420a03374cb2066569f06638b1537c056b16577f44e1e438",
+      "size_bytes": 277
+    },
+    {
+      "path": "evaluation.json",
+      "kind": "correctness_report",
+      "sha256": "1add28730634446fe173e07e1e5fe0e9f625b85d19f29ceb340a3b9649e80f06",
+      "size_bytes": 9606
+    },
+    {
+      "path": "banking77/c500-process.txt",
+      "kind": "environment",
+      "sha256": "32c378db4c03d920bf033996b8be74b5d893f133f5227f5c4a3d0804619c8f35",
+      "size_bytes": 1675
+    },
+    {
+      "path": "banking77/c500-http.json",
+      "kind": "report",
+      "sha256": "2628c4bcbd20d3ca8339a8fcc594d55d7a18f0cb7458b6d3b0c0162efc53cdb9",
+      "size_bytes": 66436
+    },
+    {
+      "path": "banking77/cpu-http.json",
+      "kind": "report",
+      "sha256": "b24a697f84ddb92bdbbc80bb7ff343763259f1b313082037f6c63a2ff6cd638b",
+      "size_bytes": 66302
+    },
+    {
+      "path": "banking77/evaluate-classifier.py",
+      "kind": "source_code",
+      "sha256": "763e3c2d83154dc0f4dd2977ee25d59f25dc724df437267e0efb971cc2548e4f",
+      "size_bytes": 4480
+    },
+    {
+      "path": "banking77/evaluate-banking77.py",
+      "kind": "source_code",
+      "sha256": "cf9e11c59e24809c5285d32947e42c04064a3f7eeceed181a20af2f416bd0d7e",
+      "size_bytes": 6940
+    },
+    {
+      "path": "banking77/serve.py",
+      "kind": "source_code",
+      "sha256": "e338eb9854a594ca62b01fd85f1f8340977a573df739edba6b6fa19a78e80698",
+      "size_bytes": 2503
+    },
+    {
+      "path": "banking77/litserve-classifier-plan.json",
+      "kind": "manifest",
+      "sha256": "b3c8e611634fecc87fefd8882fe2b105924305733e94f79da75ceb08b028d1e0",
+      "size_bytes": 2927
+    },
+    {
+      "path": "banking77/litserve-banking77-result.json",
+      "kind": "report",
+      "sha256": "7e8a9d6c5c76030dc6c3c984063b525affe0933a1ecb5c220070e2c392d0acbf",
+      "size_bytes": 8305
+    },
+    {
+      "path": "banking77/litserve-plan-retry.json",
+      "kind": "manifest",
+      "sha256": "26e1b0fb84f0c0d4615f8a4c0e48f2eac1837e45d3398d49677b7b657ba4e945",
+      "size_bytes": 2010
+    },
+    {
+      "path": "banking77/litserve-attempt-02-status.json",
+      "kind": "report",
+      "sha256": "299739a3b1fd237d9ad935abc7116c6cfd6e719f42c61871f27a8432008ec826",
+      "size_bytes": 266
+    },
+    {
+      "path": "banking77/remote-evidence.txt",
+      "kind": "environment",
+      "sha256": "d232d6141844aa476214fb57fa0aef4819e9a4419992f4562c97e9158b1a83f7",
+      "size_bytes": 403
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "4e7e466aacd47f7bd71abb8165b7d801134d61ee0860ee714b188a7617184ade",
+      "size_bytes": 2251
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "556c4e24b368eb74fabc44bbddeac1a2156aa1f671ab3d937aa0fc3d7120cb8d",
+      "size_bytes": 828
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "3ebf08d24ded38c44e796a1bb0c6871b53dd7d6ad548b3522df24e9f3c4be245",
+      "size_bytes": 3034
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "05a224807175466d9d9aee27434d1ea840fb921062e4caa38905194253dca028",
+      "size_bytes": 705
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "7aecb44ea9820b14618dc7cfcc585453aed8c70e8c5b3dcea07903604be71c8c",
+      "size_bytes": 2823
+    },
+    {
+      "path": "assessment.json",
+      "kind": "manifest",
+      "sha256": "1fc0c7bf091aa2a3782d1003a96638f8f471fd8a50876d4514f517c8628dad62",
+      "size_bytes": 6849
+    }
+  ],
+  "manifest_sha256": "0bc5e27dece5e3c6b31921a53b2845a40e4686a1cc4c5786eb9d1b4f9c844339"
+}

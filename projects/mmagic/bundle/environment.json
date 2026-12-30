@@ -1,0 +1,148 @@
+{
+  "device": "MetaX C550, 50%, 32000 MiB",
+  "torch": "2.10.0+metax3.10.2.6",
+  "maca": "3.10.2.6",
+  "python": "3.12",
+  "image_digest": null,
+  "observed_packages": {
+    "torch": "2.10.0+metax3.10.2.6",
+    "torchvision": "0.25.0+metax3.10.2.6torch2.10",
+    "transformers": "4.45.2",
+    "flash-attn": "2.6.3+metax3.10.2.6torch2.10",
+    "mmengine": "0.10.7",
+    "mmcv-lite": "2.1.0",
+    "numpy": "1.26.4",
+    "pillow": "11.2.1"
+  },
+  "extra_wheels": {
+    "addict": {
+      "wheel": "addict-2.4.0-py3-none-any.whl",
+      "sha256": "249bb56bbfd3cdc2a004ea0ff4c2b6ddc84d53bc2194761636eb314d5cfa5dfc"
+    },
+    "contourpy": {
+      "wheel": "contourpy-1.3.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "4d00e655fcef08aba35ec9610536bfe90267d7ab5ba944f7032549c55a146da1"
+    },
+    "cycler": {
+      "wheel": "cycler-0.12.1-py3-none-any.whl",
+      "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30"
+    },
+    "diffusers": {
+      "wheel": "diffusers-0.30.3-py3-none-any.whl",
+      "sha256": "1b70209e4d2c61223b96a7e13bc4d70869c8b0b68f54a35ce3a67fcf813edeee"
+    },
+    "einops": {
+      "wheel": "einops-0.8.1-py3-none-any.whl",
+      "sha256": "919387eb55330f5757c6bea9165c5ff5cfe63a642682ea788a6d472576d81737"
+    },
+    "fonttools": {
+      "wheel": "fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "b5d90b9fac1989a85661c3e4b2a9d482f98b62b7fdc817178f117a26e7329118"
+    },
+    "huggingface-hub": {
+      "wheel": "huggingface_hub-0.35.3-py3-none-any.whl",
+      "sha256": "0e3a01829c19d86d03793e4577816fe3bdfc1602ac62c7fb220d593d351224ba"
+    },
+    "imageio": {
+      "wheel": "imageio-2.37.0-py3-none-any.whl",
+      "sha256": "11efa15b87bc7871b61590326b2d635439acc321cf7f8ce996f812543ce10eed"
+    },
+    "importlib-metadata": {
+      "wheel": "importlib_metadata-8.7.0-py3-none-any.whl",
+      "sha256": "e5dd1551894c77868a30651cef00984d50e1002d06942a7101d34870c5f02afd"
+    },
+    "kiwisolver": {
+      "wheel": "kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "34633ecf50d16187ab8e5528b7a2530f2feb4e23f300db4672538b51cfc5cd38"
+    },
+    "lazy-loader": {
+      "wheel": "lazy_loader-0.4-py3-none-any.whl",
+      "sha256": "342aa8e14d543a154047afb4ba8ef17f5563baad3fc610d7b15b213b0f119efc"
+    },
+    "lmdb": {
+      "wheel": "lmdb-1.7.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "50438f2b333f53539805d3565c0049507e743dff6280229980f1717ef5fcb0ac"
+    },
+    "matplotlib": {
+      "wheel": "matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "df4f7784aca81a94f254c0a2767d592ee25f407e488f5fa7203e51093fb6ca27"
+    },
+    "mmcv-lite": {
+      "wheel": "mmcv_lite-2.1.0-py2.py3-none-any.whl",
+      "sha256": "1d9913c35f793de4a3a022b93cecb712e1e7262eb4704eb8cd15e623dd375000"
+    },
+    "mmengine": {
+      "wheel": "mmengine-0.10.7-py3-none-any.whl",
+      "sha256": "262ac976a925562f78cd5fd14dd1bc9b680ed0aa81f0d85b723ef782f99c54ee"
+    },
+    "opencv-python-headless": {
+      "wheel": "opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "0e0a27c19dd1f40ddff94976cfe43066fbbe9dfbb2ec1907d66c19caef42a57b"
+    },
+    "pandas": {
+      "wheel": "pandas-2.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "fffb8ae78d8af97f849404f21411c95062db1496aeb3e56f146f0355c9989319"
+    },
+    "protobuf": {
+      "wheel": "protobuf-4.25.6-cp37-abi3-manylinux2014_x86_64.whl",
+      "sha256": "4434ff8bb5576f9e0c78f47c41cdf3a152c0b44de475784cd3fd170aef16205a"
+    },
+    "pyparsing": {
+      "wheel": "pyparsing-3.3.4-py3-none-any.whl",
+      "sha256": "908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac"
+    },
+    "pytz": {
+      "wheel": "pytz-2025.2-py2.py3-none-any.whl",
+      "sha256": "5ddf76296dd8c44c26eb8f4b6f35488f3ccbf6fbbd7adee0b7262d43f0ec2f00"
+    },
+    "resize-right": {
+      "wheel": "resize_right-0.0.2-py3-none-any.whl",
+      "sha256": "78351ca3eda0872208fcbc90861b45de559f90fb4027ce41825fdeb9b995005c"
+    },
+    "scikit-image": {
+      "wheel": "scikit_image-0.25.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "a17e17eb8562660cc0d31bb55643a4da996a81944b82c54805c91b3fe66f4824"
+    },
+    "sentencepiece": {
+      "wheel": "sentencepiece-0.2.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "0cdfecef430d985f1c2bcbfff3defd1d95dae876fbd0173376012d2d7d24044b"
+    },
+    "tifffile": {
+      "wheel": "tifffile-2025.6.11-py3-none-any.whl",
+      "sha256": "32effb78b10b3a283eb92d4ebf844ae7e93e151458b0412f38518b4e6d2d7542"
+    },
+    "tokenizers": {
+      "wheel": "tokenizers-0.20.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "f2b7cb962564785a83dafbba0144ecb7f579f1d57d8c406cdaa7f32fe32f18ad"
+    },
+    "transformers": {
+      "wheel": "transformers-4.45.2-py3-none-any.whl",
+      "sha256": "c551b33660cfc815bae1f9f097ecfd1e65be623f13c6ee0dda372bd881460210"
+    },
+    "tzdata": {
+      "wheel": "tzdata-2025.2-py2.py3-none-any.whl",
+      "sha256": "1a403fada01ff9221ca8044d701868fa132215d84beb92242d9acd2147f667a8"
+    },
+    "yapf": {
+      "wheel": "yapf-0.43.0-py3-none-any.whl",
+      "sha256": "224faffbc39c428cb095818cf6ef5511fdab6f7430a10783fdfb292ccf2852ca"
+    },
+    "zipp": {
+      "wheel": "zipp-3.23.0-py3-none-any.whl",
+      "sha256": "071652d6115ed432f5ce1d34c336c0adfd6a884660d1e9712a256d3d3bd4b14e"
+    }
+  },
+  "base_inventory_at_packaging": {
+    "torch": "2.10.0+metax3.10.2.6",
+    "torchvision": "0.25.0+metax3.10.2.6torch2.10",
+    "transformers": "5.24.1",
+    "numpy": "1.26.4",
+    "scipy": "1.16.0",
+    "pillow": "11.2.1",
+    "triton": "3.6.0+metax3.10.2.6torch2.10",
+    "einops": "0.8.1",
+    "flashinfer": "0.2.6+metax3.10.2.6torch2.10",
+    "safetensors": "0.8.0",
+    "packaging": "26.4"
+  }
+}

@@ -1,0 +1,13 @@
+/data/mxpilot/migration-goal-50/faiss-preflight-openmp/source.tar.gz: OK
+/data/mxpilot/migration-goal-50/faiss-release-replay/optdigits.zip: OK
+vote-mask.patch: OK
+../faiss-primitives/maca-build-probe.patch: OK
+../faiss-primitives/retrieval.cpp: OK
+../faiss-primitives/optdigits.cpp: OK
+../faiss-primitives/optdigits.tra: OK
+../faiss-primitives/optdigits.tes: OK
+run-faiss.sh: OK
+../faiss-preflight-openmp/source.tar.gz: OK
+/data/mxpilot/migration-goal-50/faiss-release-replay/pendigits.tra: OK
+/data/mxpilot/migration-goal-50/faiss-release-replay/pendigits.tes: OK
+holdout/fixture.json holdout-fixture.json differ: char 5684, line 554

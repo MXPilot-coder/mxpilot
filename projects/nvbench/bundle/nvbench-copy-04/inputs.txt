@@ -1,0 +1,5 @@
+/data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/build/lib/libnvbench.so: OK
+8569b42f7fd3e8a76cdd377a2c864d1e1cb42495005f2560470e783c8738b912  /data/mxpilot/migration-goal-50/nvbench-public-replay/nvbench-build-10/status.json
+4306351137ff3416f85dc9b43d9c03b345d6f5315d097afe504888c555822633  copy-benchmark.cu
+f5ad2b2b81a2d8334428f13d15fb50f4c333d435d5b9c9b00cef97b3bdd60474  run-copy-benchmark.sh.txt
+f85b7233374d2057be27b331161f2a8b22234ae0797a1a6f297bd44d7ac05d22  plan.json

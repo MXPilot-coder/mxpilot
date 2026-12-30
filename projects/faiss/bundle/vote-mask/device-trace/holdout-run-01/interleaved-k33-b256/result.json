@@ -1,0 +1,24 @@
+{
+  "mode": "interleaved",
+  "k": 33,
+  "requested_batch": 256,
+  "rows": 16929,
+  "errors": {
+    "shape": 0,
+    "id": 0,
+    "duplicate": 0,
+    "rank": 0,
+    "distance": 0,
+    "order": 0
+  },
+  "trace_files": {
+    "interleaved-1109953.json": "fdebdcf1c1980868ae32b789e89b2c73bbbf7c96f6f1e665af00668e97e56de4"
+  },
+  "completed_device_kernels": {
+    "ivfInterleavedScan<": 3,
+    "ivfInterleavedScan2<": 3
+  },
+  "raw_sha256": "f075aab362f25b09975c706682417ec74a7504cc6ec7553436d35eefcaa2f3e4",
+  "correctness_passed": true,
+  "gpu_path_passed": true
+}

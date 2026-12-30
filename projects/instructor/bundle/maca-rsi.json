@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "outcome": "accepted",
+  "evaluation_sha256": "3422ecee3e90847049e55a02c0c5cb846028bc9c4f981959ac30190e9b45bc8b",
+  "reused_experience_ids": [],
+  "evaluated_checks": 4,
+  "lesson_keys": [
+    "loopback-accelerator-attribution",
+    "verified-regression-baseline"
+  ],
+  "origin": "remote_observation_and_acceptance"
+}

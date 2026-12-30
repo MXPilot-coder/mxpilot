@@ -1,0 +1,183 @@
+{
+  "passed": true,
+  "mode": "c500_validation",
+  "framework": "2.10.0+metax3.8.4.1",
+  "version_maca": "3.8.4.1",
+  "reported_cuda": "11.6",
+  "model": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "profiles": {
+    "int4": {
+      "modules": {
+        "qint4": 196
+      },
+      "device_pid": 395224,
+      "device_process": true,
+      "cpu_gpu_max_logit_abs_error": 6.389617919921875e-05,
+      "cpu_gpu_exact_argmax": true,
+      "suites": {
+        "original": {
+          "hits": 5,
+          "required": 6,
+          "per_prompt": [
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "reference_ids": [
+            576,
+            2073,
+            1304,
+            220,
+            12095,
+            220,
+            11049,
+            2422
+          ],
+          "observed_ids": [
+            576,
+            2130,
+            9186,
+            6,
+            220,
+            220,
+            792,
+            220
+          ],
+          "passed": false
+        },
+        "holdout": {
+          "hits": 8,
+          "required": 6,
+          "per_prompt": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "reference_ids": [
+            576,
+            2130,
+            220,
+            220,
+            22217,
+            220,
+            2130,
+            576
+          ],
+          "observed_ids": [
+            576,
+            2130,
+            220,
+            220,
+            5035,
+            220,
+            2130,
+            576
+          ],
+          "passed": true
+        }
+      }
+    },
+    "attention_int8_mlp_int4": {
+      "modules": {
+        "qint8": 112,
+        "qint4": 84
+      },
+      "device_pid": 395224,
+      "device_process": true,
+      "cpu_gpu_max_logit_abs_error": 6.29425048828125e-05,
+      "cpu_gpu_exact_argmax": true,
+      "suites": {
+        "original": {
+          "hits": 7,
+          "required": 6,
+          "per_prompt": [
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "reference_ids": [
+            576,
+            2073,
+            1304,
+            220,
+            12095,
+            220,
+            11049,
+            2422
+          ],
+          "observed_ids": [
+            576,
+            2130,
+            1304,
+            3876,
+            12095,
+            220,
+            792,
+            220
+          ],
+          "passed": true
+        },
+        "holdout": {
+          "hits": 8,
+          "required": 6,
+          "per_prompt": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "reference_ids": [
+            576,
+            2130,
+            220,
+            220,
+            22217,
+            220,
+            2130,
+            576
+          ],
+          "observed_ids": [
+            576,
+            2130,
+            220,
+            220,
+            22217,
+            220,
+            2130,
+            576
+          ],
+          "passed": true
+        }
+      }
+    }
+  },
+  "observed_inference_tokens": {
+    "input_tokens": 1135,
+    "output_tokens": 0
+  },
+  "frozen_reference_reproduced": true,
+  "device": "MetaX C500",
+  "maca_sdk": "Version:3.8.4.9",
+  "nvidia_unpack_registered": false,
+  "int4_original_control_reproduced": true
+}

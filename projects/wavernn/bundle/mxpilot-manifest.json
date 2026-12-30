@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "run_id": "c550-wavernn-20261228",
+  "source": {
+    "repository_url": "https://github.com/fatchord/WaveRNN",
+    "commit": "83c08fdcd625be56244f4145f41500468974b144",
+    "license": "MIT"
+  },
+  "evidence": {
+    "execution": "local_on_c550",
+    "status": "measured",
+    "outcome": "bounded_local_pass",
+    "review": "repeat-local",
+    "formal_e2": false,
+    "performance_claim": false
+  },
+  "files": [
+    {
+      "path": "candidate.diff",
+      "kind": "source_diff",
+      "sha256": "4bd7732430618ead15bad39c80edfb20b0460915fe72ebe4711ed3d1d4589fb4",
+      "size_bytes": 3744
+    },
+    {
+      "path": "environment.json",
+      "kind": "environment",
+      "sha256": "b48f64aedbc8b2ac0fd9189f0593f9f630df16c8a529ee3bf7e84e21a88ae490",
+      "size_bytes": 4004
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "3ea1c0fc782939639c1fe82814b3be5a7ad4ceca48ead8fbb0ee96954d1b3c65",
+      "size_bytes": 7558
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "e40567e80cfb55e688c73086f1ed7c4919bf922279575139eec05119a9a0ec05",
+      "size_bytes": 2103
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "a6d418f855f1c8583b248e4b78c7a38e0f5d163ca649e2ac481687356cc1879c",
+      "size_bytes": 2063
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "48338626526cf05991462e8bbad1fd283334ddb6d8835d22c40857dd128f5b7e",
+      "size_bytes": 1095
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "e3046a73ecee875e71ddee3ca6d5ac40c93fd13ba81e8591903eca0ca2133520",
+      "size_bytes": 2486
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "aa5e6505aed56c7b3ce8b5dd2e4a1eb2c46fbc95b7174e2dbe67e775cde260a8",
+      "size_bytes": 2426
+    },
+    {
+      "path": "records/baseline.json",
+      "kind": "correctness_report",
+      "sha256": "10b48eb43129e3b33852fa7f2682a18296bd30cf0f1e338e5c60abcbe6f1fdb5",
+      "size_bytes": 678
+    },
+    {
+      "path": "records/evidence.json",
+      "kind": "correctness_report",
+      "sha256": "fc969b8a1f61e571d8f053a120bd6c211cd82766881e60e207f29eb6813fc431",
+      "size_bytes": 678
+    },
+    {
+      "path": "records/repeat.json",
+      "kind": "correctness_report",
+      "sha256": "18c590b824de3d0761537ab502cfda4727464a9668aa89af5ae43fe767f355b2",
+      "size_bytes": 676
+    },
+    {
+      "path": "requirements.txt",
+      "kind": "environment",
+      "sha256": "3fc1dbbbf501c9e9a7daf7b2f0465bf7586cf5a7bd7b573674a5a6662de28b89",
+      "size_bytes": 1876
+    },
+    {
+      "path": "results.json",
+      "kind": "correctness_report",
+      "sha256": "0cff7f1b811bda0a41ca33151189a2624b1ff011e00a11507200872d7d4bdbbf",
+      "size_bytes": 1163
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "38410af4e69d53a043595375a43fba22f5fd902d1c0910bc4fd3c628f2b9a7d9",
+      "size_bytes": 2057
+    },
+    {
+      "path": "tests/case.py",
+      "kind": "source_code",
+      "sha256": "e061e8029ab6cab35ff6728de3f110846ce30003623dc0948d8c07796313e73b",
+      "size_bytes": 13144
+    },
+    {
+      "path": "tests/probe.py",
+      "kind": "source_code",
+      "sha256": "6c8e62c93c2dd6fcb3f7e920f4a2354e4b690f4b07102310dbb389f7dc63889d",
+      "size_bytes": 1803
+    }
+  ],
+  "manifest_sha256": "b458f2daea55da9b47b87d14e560a1bab5ba82b26ae913f858d7f7ee3b0264bf"
+}
