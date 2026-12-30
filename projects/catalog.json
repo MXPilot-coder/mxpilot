@@ -94,7 +94,11 @@
         "files": 25,
         "size": 29466
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/fast-transformers-maca",
+        "head": "1faee245337b47a9f1b9d8ac70e7abdc2fb249b1",
+        "tree": "02f8b2d01e85724de3959b45260517b4b860dd56"
+      }
     },
     {
       "title": "KIVI",
@@ -185,7 +189,11 @@
         "files": 26,
         "size": 40632
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/lmdeploy-maca",
+        "head": "c22f933e4bdc027828569d64752a70c78299e0b4",
+        "tree": "62c58ff6f34532da950373fac25f74ae051a8ad6"
+      }
     },
     {
       "title": "Longformer",
@@ -276,7 +284,11 @@
         "files": 26,
         "size": 33768
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/quest-maca",
+        "head": "78f11da6280c28265e0c7953708c14c6db7715e3",
+        "tree": "44a6eb60eb0074e91b225107073e42bdf49d9c06"
+      }
     },
     {
       "title": "Optimum Quanto",
@@ -400,7 +412,11 @@
         "files": 26,
         "size": 42894
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/hqq-maca",
+        "head": "169ad548f895033a6ca79b4d2f637790cb1e5241",
+        "tree": "2cd4ccf6191f2d659a365a9333fb549ee3ab3d1e"
+      }
     },
     {
       "title": "Neural Compressor",
@@ -462,7 +478,11 @@
         "files": 26,
         "size": 54754
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/quarot-maca",
+        "head": "0cb9fcd7cc3d40d7552e751709ec8db59faffeee",
+        "tree": "e257e716fcd7646f174663b107bf9168c71132fc"
+      }
     },
     {
       "title": "QuIP#",
@@ -590,7 +610,11 @@
         "files": 26,
         "size": 45857
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/vector-quantize-pytorch-maca",
+        "head": "7b0170d075fce5d0779b760b3e341ba8f1fb28a1",
+        "tree": "be8da835e9761534dfc8f8bba722c08862b12b86"
+      }
     },
     {
       "title": "LitServe",
@@ -921,7 +945,11 @@
         "files": 28,
         "size": 41187
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/punica-maca",
+        "head": "b7e913e7b8b757a9583ddc403ecc22e200887574",
+        "tree": "f83199aca8908239c361c3644a6aa26b10759776"
+      }
     },
     {
       "title": "FAISS",
@@ -1140,7 +1168,11 @@
         "files": 26,
         "size": 33279
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/hifi-gan-maca",
+        "head": "9c65df7affab82f49236987d3581bd1ca0687eee",
+        "tree": "270fc0f5f01bb4b387228ad4332ca8edfbf0f537"
+      }
     },
     {
       "title": "Tacotron 2",
@@ -1169,7 +1201,11 @@
         "files": 27,
         "size": 36906
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/tacotron2-maca",
+        "head": "f6835ea6831630c1afbb1d69b151953201fd6563",
+        "tree": "63047685565dcd2baef8a12ccf3ffa0a1cab1b5c"
+      }
     },
     {
       "title": "WaveGlow",
@@ -1198,7 +1234,11 @@
         "files": 25,
         "size": 32534
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/waveglow-maca",
+        "head": "37c0e2b6eafd4c054f5af55d31b0281a7ee4d6d8",
+        "tree": "2c865b8531fec6ef4b6f583ecb52f838e13984be"
+      }
     },
     {
       "title": "WaveRNN",
@@ -1586,6 +1626,6 @@
       }
     }
   ],
-  "standalone_count": 19,
+  "standalone_count": 29,
   "download_commit": "61d1b7eabe2059ca243322cfa15bcdf75b73cabf"
 }
