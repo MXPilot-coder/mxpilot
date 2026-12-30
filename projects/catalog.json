@@ -160,7 +160,11 @@
         "files": 27,
         "size": 37696
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/lmcache-maca",
+        "head": "4348f7f223faa7168b3fbb99afa245365f86cba5",
+        "tree": "3e22bdd0c59742e25084df87359ed58eae9ed528"
+      }
     },
     {
       "title": "LMDeploy",
@@ -783,7 +787,11 @@
         "files": 29,
         "size": 41462
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/vllm-maca",
+        "head": "ebd0773f34f1ba119a3035d4d39b0632e7f5122a",
+        "tree": "16a817fc15bf85487492b27823f7072de0f09531"
+      }
     },
     {
       "title": "CTranslate2",
@@ -1039,7 +1047,11 @@
         "files": 22,
         "size": 50167
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/sentence-transformers-maca",
+        "head": "589f2fb020e80692c006ef6c69e869dd2f8bd9f8",
+        "tree": "0fa1625a206d44003bd826b7cb0a8511a2e8c8ab"
+      }
     },
     {
       "title": "Deformable DETR",
@@ -1365,7 +1377,11 @@
         "files": 27,
         "size": 28414
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/guidance-maca",
+        "head": "d26cb09dad911400a12fdebd2d6463272efe04cd",
+        "tree": "66a39dfefc3435e0103603cdd6bf8af54da3d44d"
+      }
     },
     {
       "title": "LLGuidance",
@@ -1394,7 +1410,11 @@
         "files": 27,
         "size": 29159
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/llguidance-maca",
+        "head": "da97493cd455d245fa083526bb2f83e2fd175404",
+        "tree": "5894091ac41e3f2755c415a59561a28affaf72b6"
+      }
     },
     {
       "title": "LM Format Enforcer",
@@ -1423,7 +1443,11 @@
         "files": 27,
         "size": 26793
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/lm-format-enforcer-maca",
+        "head": "3d305631893633659b0c8e801de36c76c8fbce72",
+        "tree": "430a2764423ad8b382bdebffb3ac8c8c906267bd"
+      }
     },
     {
       "title": "Outlines",
@@ -1452,7 +1476,11 @@
         "files": 27,
         "size": 32789
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/outlines-maca",
+        "head": "5e9a9acfd890035132c2d5c606196e9e9cd3580e",
+        "tree": "312a4592c7b88acb04bffc260d67546b69044c1a"
+      }
     },
     {
       "title": "XGrammar",
@@ -1514,7 +1542,11 @@
         "files": 28,
         "size": 35613
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/instructor-maca",
+        "head": "7825f0642184d419fc6d2a5522b2bb567067944b",
+        "tree": "33a24e70b0473fddda351ae6f9f2c2d0bb4abe28"
+      }
     },
     {
       "title": "LangChain OpenAI",
@@ -1543,7 +1575,11 @@
         "files": 28,
         "size": 35398
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/langchain-maca",
+        "head": "ef883b07b650c19db8b4aa8938a2990866e8f936",
+        "tree": "2b5e3f1f5946d291bd4aef952088cf9fee8428b3"
+      }
     },
     {
       "title": "OpenAI Agents SDK",
@@ -1630,7 +1666,11 @@
         "files": 28,
         "size": 36027
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/pydantic-ai-maca",
+        "head": "00218975d100905d084b7b83b8455fc8ce5124b0",
+        "tree": "14e218aecae1249c3bb556cc05545a254541642b"
+      }
     },
     {
       "title": "NVBench",
@@ -1666,6 +1706,6 @@
       }
     }
   ],
-  "standalone_count": 39,
+  "standalone_count": 49,
   "download_commit": "61d1b7eabe2059ca243322cfa15bcdf75b73cabf"
 }

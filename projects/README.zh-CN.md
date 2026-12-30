@@ -40,7 +40,7 @@ python3 -IB projects/check.py
 |[DuoAttention](duo-attention/README.zh-CN.md)|Llama 混合 KV 缓存的分块预填与逐步解码|C550|本机独立样本|[评测](duo-attention/bundle/EVALUATION.zh-CN.md) · [结果](duo-attention/bundle/results.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/duo-attention-maca.zip) · [仓库](https://github.com/MXPilot-coder/duo-attention-maca)|
 |[Fast Transformers](fast-transformers/README.zh-CN.md)|变长分类的局部注意力乘积|C550|原版与补丁配对|[评测](fast-transformers/bundle/EVALUATION.zh-CN.md) · [结果](fast-transformers/bundle/results.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/fast-transformers-maca.zip) · [仓库](https://github.com/MXPilot-coder/fast-transformers-maca)|
 |[KIVI](kivi/README.zh-CN.md)|Llama 注意力中的 2 位 KV 缓存更新与连续解码|C550|原版与补丁配对|[评测](kivi/bundle/EVALUATION.zh-CN.md) · [结果](kivi/bundle/results.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/kivi-maca.zip) · [仓库](https://github.com/MXPilot-coder/kivi-maca)|
-|[LMCache](lmcache/README.zh-CN.md)|通过本地缓存服务在推理进程间复用 KV|C500|历史实验|[评测](lmcache/bundle/EVALUATION.zh-CN.md) · [结果](lmcache/bundle/raw-evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/lmcache-maca.zip)|
+|[LMCache](lmcache/README.zh-CN.md)|通过本地缓存服务在推理进程间复用 KV|C500|历史实验|[评测](lmcache/bundle/EVALUATION.zh-CN.md) · [结果](lmcache/bundle/raw-evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/lmcache-maca.zip) · [仓库](https://github.com/MXPilot-coder/lmcache-maca)|
 |[LMDeploy](lmdeploy/README.zh-CN.md)|因果注意力的分页缓存写入、预填与解码|C550|原版与补丁配对|[评测](lmdeploy/bundle/EVALUATION.zh-CN.md) · [结果](lmdeploy/bundle/results.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/lmdeploy-maca.zip) · [仓库](https://github.com/MXPilot-coder/lmdeploy-maca)|
 |[Longformer](longformer/README.zh-CN.md)|双层局部与全局注意力、扩张窗口乘法和反向传播|C550|本机独立样本|[评测](longformer/bundle/EVALUATION.zh-CN.md) · [结果](longformer/bundle/results.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/longformer-maca.zip) · [仓库](https://github.com/MXPilot-coder/longformer-maca)|
 |[Mooncake](mooncake/README.zh-CN.md)|两个进程通过主机中转和本机 TCP 传输张量|C500|历史实验|[评测](mooncake/bundle/EVALUATION.zh-CN.md) · [结果](mooncake/bundle/raw-tcp-evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/mooncake-maca.zip) · [仓库](https://github.com/MXPilot-coder/mooncake-maca)|
@@ -69,7 +69,7 @@ python3 -IB projects/check.py
 |[LightLLM](lightllm/README.zh-CN.md)|单卡预填充共享内存与布尔掩码兼容性|C500|历史实验|[评测](lightllm/bundle/EVALUATION.zh-CN.md) · [结果](lightllm/bundle/holdout/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/lightllm-maca.zip) · [仓库](https://github.com/MXPilot-coder/lightllm-maca)|
 |[SGLang-MetaX](sglang/README.zh-CN.md)|Qwen3 单卡 BF16 推理与 Triton 注意力|C500|历史实验|[评测](sglang/bundle/EVALUATION.zh-CN.md) · [结果](sglang/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/sglang-maca.zip) · [仓库](https://github.com/MXPilot-coder/sglang-maca)|
 |[Transformers](transformers/README.zh-CN.md)|Qwen 本地服务的流式和普通 HTTP 响应|C500|历史实验|[评测](transformers/bundle/EVALUATION.zh-CN.md) · [结果](transformers/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/transformers-maca.zip) · [仓库](https://github.com/MXPilot-coder/transformers-maca)|
-|[vLLM](vllm/README.zh-CN.md)|单卡服务和共享存储中的 KV 缓存复用|C500|历史实验|[评测](vllm/bundle/EVALUATION.zh-CN.md) · [结果](vllm/bundle/pd-evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/vllm-maca.zip)|
+|[vLLM](vllm/README.zh-CN.md)|单卡服务和共享存储中的 KV 缓存复用|C500|历史实验|[评测](vllm/bundle/EVALUATION.zh-CN.md) · [结果](vllm/bundle/pd-evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/vllm-maca.zip) · [仓库](https://github.com/MXPilot-coder/vllm-maca)|
 
 ## 推理与解码 (6)
 
@@ -87,7 +87,7 @@ python3 -IB projects/check.py
 |项目|功能|设备|证据|复现|单项下载|
 |---|---|---|---|---|---|
 |[FAISS](faiss/README.zh-CN.md)|原生 FP32 Flat 和 IVFFlat 向量检索|C500|独立 E2|[评测](faiss/bundle/EVALUATION.zh-CN.md) · [结果](faiss/bundle/release-replay/replay.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/faiss-maca.zip) · [仓库](https://github.com/MXPilot-coder/faiss-maca)|
-|[Sentence Transformers](sentence-transformers/README.zh-CN.md)|显式选择沐曦设备并验证 MiniLM 检索|C500|历史实验|[评测](sentence-transformers/bundle/EVALUATION.zh-CN.md) · [结果](sentence-transformers/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/sentence-transformers-maca.zip)|
+|[Sentence Transformers](sentence-transformers/README.zh-CN.md)|显式选择沐曦设备并验证 MiniLM 检索|C500|历史实验|[评测](sentence-transformers/bundle/EVALUATION.zh-CN.md) · [结果](sentence-transformers/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/sentence-transformers-maca.zip) · [仓库](https://github.com/MXPilot-coder/sentence-transformers-maca)|
 
 ## 图像与视频 (4)
 
@@ -112,21 +112,21 @@ python3 -IB projects/check.py
 
 |项目|功能|设备|证据|复现|单项下载|
 |---|---|---|---|---|---|
-|[Guidance](guidance/README.zh-CN.md)|用 Transformers 和 LLGuidance 约束 JSON 生成|C500|历史实验|[评测](guidance/bundle/EVALUATION.zh-CN.md) · [结果](guidance/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/guidance-maca.zip)|
-|[LLGuidance](llguidance/README.zh-CN.md)|将主机计算的语法位掩码应用到设备端 logits|C500|历史实验|[评测](llguidance/bundle/EVALUATION.zh-CN.md) · [结果](llguidance/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/llguidance-maca.zip)|
-|[LM Format Enforcer](lm-format-enforcer/README.zh-CN.md)|测试受 JSON 模式限制的贪心解码|C500|历史实验|[评测](lm-format-enforcer/bundle/EVALUATION.zh-CN.md) · [结果](lm-format-enforcer/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/lm-format-enforcer-maca.zip)|
-|[Outlines](outlines/README.zh-CN.md)|使用固定模式约束 JSON 输出|C500|历史实验|[评测](outlines/bundle/EVALUATION.zh-CN.md) · [结果](outlines/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/outlines-maca.zip)|
+|[Guidance](guidance/README.zh-CN.md)|用 Transformers 和 LLGuidance 约束 JSON 生成|C500|历史实验|[评测](guidance/bundle/EVALUATION.zh-CN.md) · [结果](guidance/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/guidance-maca.zip) · [仓库](https://github.com/MXPilot-coder/guidance-maca)|
+|[LLGuidance](llguidance/README.zh-CN.md)|将主机计算的语法位掩码应用到设备端 logits|C500|历史实验|[评测](llguidance/bundle/EVALUATION.zh-CN.md) · [结果](llguidance/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/llguidance-maca.zip) · [仓库](https://github.com/MXPilot-coder/llguidance-maca)|
+|[LM Format Enforcer](lm-format-enforcer/README.zh-CN.md)|测试受 JSON 模式限制的贪心解码|C500|历史实验|[评测](lm-format-enforcer/bundle/EVALUATION.zh-CN.md) · [结果](lm-format-enforcer/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/lm-format-enforcer-maca.zip) · [仓库](https://github.com/MXPilot-coder/lm-format-enforcer-maca)|
+|[Outlines](outlines/README.zh-CN.md)|使用固定模式约束 JSON 输出|C500|历史实验|[评测](outlines/bundle/EVALUATION.zh-CN.md) · [结果](outlines/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/outlines-maca.zip) · [仓库](https://github.com/MXPilot-coder/outlines-maca)|
 |[XGrammar](xgrammar/README.zh-CN.md)|在主机应用语法掩码，设备端运行 Qwen|C500|历史实验|[评测](xgrammar/bundle/EVALUATION.zh-CN.md) · [结果](xgrammar/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/xgrammar-maca.zip) · [仓库](https://github.com/MXPilot-coder/xgrammar-maca)|
 
 ## 客户端与智能体 (5)
 
 |项目|功能|设备|证据|复现|单项下载|
 |---|---|---|---|---|---|
-|[Instructor](instructor/README.zh-CN.md)|检查结构化整数输出与严格类型校验|C500|历史实验|[评测](instructor/bundle/EVALUATION.zh-CN.md) · [结果](instructor/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/instructor-maca.zip)|
-|[LangChain OpenAI](langchain/README.zh-CN.md)|验证本机对话调用和流式输出|C500|历史实验|[评测](langchain/bundle/EVALUATION.zh-CN.md) · [结果](langchain/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/langchain-maca.zip)|
+|[Instructor](instructor/README.zh-CN.md)|检查结构化整数输出与严格类型校验|C500|历史实验|[评测](instructor/bundle/EVALUATION.zh-CN.md) · [结果](instructor/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/instructor-maca.zip) · [仓库](https://github.com/MXPilot-coder/instructor-maca)|
+|[LangChain OpenAI](langchain/README.zh-CN.md)|验证本机对话调用和流式输出|C500|历史实验|[评测](langchain/bundle/EVALUATION.zh-CN.md) · [结果](langchain/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/langchain-maca.zip) · [仓库](https://github.com/MXPilot-coder/langchain-maca)|
 |[OpenAI Agents SDK](openai-agents-python/README.zh-CN.md)|本机对话请求、用量与模型调用记录|C500|历史实验|[评测](openai-agents-python/bundle/EVALUATION.zh-CN.md) · [结果](openai-agents-python/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/openai-agents-python-maca.zip)|
 |[OpenAI Python](openai-python/README.zh-CN.md)|测试本地兼容端点的模型发现和流式对话|C500|历史实验|[评测](openai-python/bundle/EVALUATION.zh-CN.md) · [结果](openai-python/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/openai-python-maca.zip)|
-|[Pydantic AI](pydantic-ai/README.zh-CN.md)|验证本地 Qwen 服务的类型化输出|C500|历史实验|[评测](pydantic-ai/bundle/EVALUATION.zh-CN.md) · [结果](pydantic-ai/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/pydantic-ai-maca.zip)|
+|[Pydantic AI](pydantic-ai/README.zh-CN.md)|验证本地 Qwen 服务的类型化输出|C500|历史实验|[评测](pydantic-ai/bundle/EVALUATION.zh-CN.md) · [结果](pydantic-ai/bundle/evaluation.json)|[ZIP](https://raw.githubusercontent.com/MXPilot-coder/mxpilot/61d1b7eabe2059ca243322cfa15bcdf75b73cabf/pydantic-ai-maca.zip) · [仓库](https://github.com/MXPilot-coder/pydantic-ai-maca)|
 
 ## 开发工具 (1)
 
