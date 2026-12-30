@@ -255,7 +255,11 @@
         "files": 20,
         "size": 25147
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/mooncake-maca",
+        "head": "0e65a7eee625fc6d18acb26ea4d0a679dc062f6e",
+        "tree": "5ec29885c0b722c62865a4aca50d57a42c998e38"
+      }
     },
     {
       "title": "Quest",
@@ -350,7 +354,11 @@
         "files": 30,
         "size": 45639
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/bitsandbytes-maca",
+        "head": "42304d3d80ea9a0e641fa8a8eca012c3331ae35b",
+        "tree": "04d3bb10725bdb4d8779f21676d1b4d1e37b1d36"
+      }
     },
     {
       "title": "GPTQ",
@@ -676,7 +684,11 @@
         "files": 53,
         "size": 86359
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/lightllm-maca",
+        "head": "2b0fdb5426c3aa78ca68c853649e11b6465b7fc7",
+        "tree": "6fb93da1a6b4f984c7d09267b6b0609aaba39a7a"
+      }
     },
     {
       "title": "SGLang-MetaX",
@@ -705,7 +717,11 @@
         "files": 30,
         "size": 46095
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/sglang-maca",
+        "head": "a5ec489cc729b65d0a60a7e30000b65eb988dfd2",
+        "tree": "72c07a47c22640cc7b158e6748dac11759f9f9f7"
+      }
     },
     {
       "title": "Transformers",
@@ -734,7 +750,11 @@
         "files": 26,
         "size": 37080
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/transformers-maca",
+        "head": "bfd55a4b700246d5fc9da59b428e616ad335418d",
+        "tree": "8e6aa7cc2c196005ccb7446cf4eb9730bd52f59a"
+      }
     },
     {
       "title": "vLLM",
@@ -887,7 +907,11 @@
         "files": 54,
         "size": 71426
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/llama-cpp-maca",
+        "head": "a649b74293c2c6040607640c4c93caea12821fea",
+        "tree": "959972849d4d708d17c7442a58ca9a82cbefa7f3"
+      }
     },
     {
       "title": "NanoChat",
@@ -916,7 +940,11 @@
         "files": 21,
         "size": 31175
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/nanochat-maca",
+        "head": "da3d812314f3cedc92e82bac05f4064564d5c693",
+        "tree": "87771469e87b7f23d1994612fb043ec6213f9aeb"
+      }
     },
     {
       "title": "Punica",
@@ -1139,7 +1167,11 @@
         "files": 27,
         "size": 57661
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/pytracking-maca",
+        "head": "3180bd854fef1c9c2adaa193704a9404cf82995b",
+        "tree": "8b78af307d745c68ac01bb1400f1e21fd877cf67"
+      }
     },
     {
       "title": "HiFi-GAN",
@@ -1300,7 +1332,11 @@
         "files": 25,
         "size": 27792
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/whisper-cpp-maca",
+        "head": "116cc1325c14ca4fabf19b5860df2fcb036120ea",
+        "tree": "174f0ebc643f20edb1ed812b0cc193edf27e3ea5"
+      }
     },
     {
       "title": "Guidance",
@@ -1445,7 +1481,11 @@
         "files": 27,
         "size": 35604
       },
-      "standalone": null
+      "standalone": {
+        "url": "https://github.com/MXPilot-coder/xgrammar-maca",
+        "head": "73ca9d7fa3785a06062ed8ada8f034898e103a36",
+        "tree": "6586ef9ee81a2a265c23d8d5add4241391c0480c"
+      }
     },
     {
       "title": "Instructor",
@@ -1626,6 +1666,6 @@
       }
     }
   ],
-  "standalone_count": 29,
+  "standalone_count": 39,
   "download_commit": "61d1b7eabe2059ca243322cfa15bcdf75b73cabf"
 }
